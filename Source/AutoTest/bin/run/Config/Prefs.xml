@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<PrefsData>
+  <volumeMaster>1</volumeMaster>
+  <volumeGame>1</volumeGame>
+  <volumeMusic>0.4426699</volumeMusic>
+  <volumeAmbient>0.7235872</volumeAmbient>
+  <volumeUI>1</volumeUI>
+  <screenWidth>1536</screenWidth>
+  <screenHeight>816</screenHeight>
+  <windowPositionX>1814</windowPositionX>
+  <windowPositionY>309</windowPositionY>
+  <fullscreen>False</fullscreen>
+  <scaleRelativeToSystem>True</scaleRelativeToSystem>
+  <windowedSizeLogical>True</windowedSizeLogical>
+  <uiScale>0.75</uiScale>
+  <customCursorEnabled>True</customCursorEnabled>
+  <hatsOnlyOnMap>False</hatsOnlyOnMap>
+  <plantWindSway>True</plantWindSway>
+  <screenShakeIntensity>1</screenShakeIntensity>
+  <textureCompression>True</textureCompression>
+  <showRealtimeClock>False</showRealtimeClock>
+  <disableTinyText>False</disableTinyText>
+  <animalNameMode>None</animalNameMode>
+  <mechNameMode>WhileDrafted</mechNameMode>
+  <backgroundExpansionId IsNull="True" />
+  <randomBackground>False</randomBackground>
+  <showWeaponsUnderPortraitMode>WhileDrafted</showWeaponsUnderPortraitMode>
+  <dotHighlightDisplayMode>HighlightAll</dotHighlightDisplayMode>
+  <highlightStyleMode>Silhouettes</highlightStyleMode>
+  <visibleMood>True</visibleMood>
+  <twelveHourClock>False</twelveHourClock>
+  <adaptiveTrainingEnabled>True</adaptiveTrainingEnabled>
+  <steamDeckKeyboardMode>False</steamDeckKeyboardMode>
+  <preferredNames>
+    <li>Fujikenkawa 'Aoba' Aoba</li>
+  </preferredNames>
+  <resourceReadoutCategorized>True</resourceReadoutCategorized>
+  <runInBackground>True</runInBackground>
+  <edgeScreenScroll>True</edgeScreenScroll>
+  <rememberDrawStyles>False</rememberDrawStyles>
+  <zoomSwitchWorldLayer>True</zoomSwitchWorldLayer>
+  <zoomToMouse>False</zoomToMouse>
+  <temperatureMode>Celsius</temperatureMode>
+  <autosaveIntervalDays>1</autosaveIntervalDays>
+  <testMapSizes>False</testMapSizes>
+  <maxNumberOfPlayerSettlements>2</maxNumberOfPlayerSettlements>
+  <pauseOnLoad>False</pauseOnLoad>
+  <automaticPauseMode>MajorThreat</automaticPauseMode>
+  <mapDragSensitivity>1.3</mapDragSensitivity>
+  <smoothCameraJumps>True</smoothCameraJumps>
+  <gravshipCutscenes>True</gravshipCutscenes>
+  <autosavesCount>5</autosavesCount>
+  <extremeDifficultyUnlocked>False</extremeDifficultyUnlocked>
+  <pauseOnError>False</pauseOnError>
+  <devMode>False</devMode>
+  <debugActionPalette>
+    <li>Actions\Hot reload Defs</li>
+    <li>Actions\T: View render tree</li>
+    <li>Actions\Spawn thing...</li>
+    <li>Actions\T: Set Color</li>
+    <li>Actions\Spawn full thing stack...</li>
+    <li>Actions\Spawn Pawn...</li>
+    <li>Actions\Wear apparel (selected)...</li>
+    <li>Actions\Equip primary (selected)...</li>
+    <li>Actions\T: Destroy</li>
+    <li>Actions\Clear area (rect)</li>
+    <li>Actions\Create Prefab</li>
+    <li>Actions\Execute raid with points...\1000 points</li>
+    <li>Actions\T: Change Thing Style</li>
+    <li>Actions\Spawn thing with style...</li>
+    <li>Actions\T: Resurrect</li>
+    <li>Actions\Rotate...\Clockwise</li>
+    <li>Actions\Spawn Filth</li>
+    <li>Actions\Spawn thing...\ChunkSlagSteel</li>
+    <li>Actions\Spawn thing...\CraterLarge</li>
+    <li>Actions\Spawn thing...\CraterMedium</li>
+    <li>Actions\Spawn thing...\CraterSmall</li>
+    <li>Actions\Set terrain (rect)...</li>
+    <li>Actions\Export FFF Visual Tool...</li>
+    <li>Actions\Spawn IFFF_Structure...</li>
+    <li>Actions\Refog Map</li>
+    <li>Actions\Spawn thing...\FFF_ExportTool_LinkAccessKeyWanter</li>
+    <li>Actions\Spawn thing...\FFF_ExportTool_PawnGroup</li>
+    <li>Actions\Spawn thing...\FFF_ExportTool_RandomStructure</li>
+    <li>Actions\Clear All Fog</li>
+    <li>Actions\Execute raid with points...\10000 points</li>
+    <li>Actions\Spawn thing...\DMSE_PodItem_Gun</li>
+    <li>Actions\Spawn thing...\DMSE_PodItem_Rocket</li>
+    <li>Actions\Spawn thing...\DMSE_PodItem_Relay</li>
+  </debugActionPalette>
+  <devPalettePosition>
+    <x>1427</x>
+    <y>14</y>
+  </devPalettePosition>
+  <langFolderName>ChineseTraditional (繁體中文)</langFolderName>
+  <logVerbose>False</logVerbose>
+  <openLogOnWarnings>False</openLogOnWarnings>
+  <closeLogWindowOnEscape>True</closeLogWindowOnEscape>
+  <disableQuickStartCryptoSickness>True</disableQuickStartCryptoSickness>
+  <quickStartDevPaletteOn>False</quickStartDevPaletteOn>
+  <resetModsConfigOnCrash>True</resetModsConfigOnCrash>
+  <simulateNotOwningRoyalty>False</simulateNotOwningRoyalty>
+  <simulateNotOwningIdeology>False</simulateNotOwningIdeology>
+  <simulateNotOwningBiotech>False</simulateNotOwningBiotech>
+  <simulateNotOwningAnomaly>False</simulateNotOwningAnomaly>
+</PrefsData>

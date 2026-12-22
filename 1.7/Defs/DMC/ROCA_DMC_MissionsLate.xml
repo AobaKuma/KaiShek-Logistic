@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       階段 F 任務（DESIGN §6.2）：E1、E2、M6、M8、M9、M10。M8 須有軍官在場才全額計功；M10 有區域指揮機首領。
+       M7 長期倉儲定義在 1.7/Defs/Quests/ROCA_LongStorage.xml。
+  ==================================================================== -->
+
+  <!-- M10 首領：共軍區域指揮機。59 式車體加裝指揮核心（受到傷害減半），由 QuestPart_ROCAPLANCommander 在據點地圖生成。 -->
+  <PawnKindDef ParentName="MechCentipedeBase">
+    <defName>ROCA_Mech_Type59Command</defName>
+    <label>NORIMCO regional command unit</label>
+    <race>ROCA_Mech_Type59Tank</race>
+    <combatPower>900</combatPower>
+    <lifeStages Inherit="False">
+      <li MayRequire="Ludeon.RimWorld.Biotech">
+        <bodyGraphicData>
+          <texPath>Things/PLAN/Pawn/Type59Mech</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3.1</drawSize>
+          <color>(170,150,120)</color>
+          <shadowData>
+            <volume>(0.8, 0.6, 0.8)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/PLAN/Pawn/Type59Mech</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3.1</drawSize>
+          <color>(170,150,120)</color>
+          <shadowData>
+            <volume>(0.8, 0.6, 0.8)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>ChargeBlasterHeavyGun</li>
+    </weaponTags>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>9999~9999</techHediffsMoney>
+  </PawnKindDef>
+
+  <HediffDef>
+    <defName>ROCA_Hediff_PLANCommandCore</defName>
+    <label>command core</label>
+    <description>A hardened command-and-control core bolted into the hull. It directs the whole theater offensive, and the armour around it halves incoming damage.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <defaultLabelColor>(0.9, 0.6, 0.3)</defaultLabelColor>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statFactors>
+          <IncomingDamageFactor>0.5</IncomingDamageFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.1</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <!-- E1 緊急求援：只在危急時出現，時限短；接了失敗、或沒接就過期，都扣戰線。 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_E1_EmergencyRelief</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <expireDaysRange>1~2</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Emergency: relieve the line</li>
+        <li>questName->Emergency: draw their fire</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->FLASH from the Defense Mobilization Command: the line is breaking. Command needs NORIMCO forces pulled off the front now.\n\nIf we accept, our position goes out on the open channel and a NORIMCO force will hit [map_definite] within [delayMin] to [delayMax] days. Beat it off.\n\nThis is an emergency call. If we fail it, or let it lapse without answering, the front suffers a [frontLoss] setback.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_DMCDelayingAction">
+      <pointsFactor>1.0</pointsFactor>
+      <delayDays>0.3~1</delayDays>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Emergency relief</label>
+        <tier>1</tier>
+        <emergency>true</emergency>
+        <frontReward>60</frontReward>
+        <meritReward>22</meritReward>
+        <frontPenaltyOnFail>30</frontPenaltyOnFail>
+        <commonality>2.0</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- E2 穩定防線：只由「共軍攻勢」戰線事件發出，成功可收回攻勢損失的一半（frontReward 由事件決定）。 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_E2_StabilizeLine</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>2~3</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Stabilize the line</li>
+        <li>questName->Blunt the offensive</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: the NORIMCO offensive has pushed the line back. Command wants a diversion to stop the bleeding.\n\nIf we accept, a NORIMCO force will be drawn onto [map_definite] within [delayMin] to [delayMax] days. Beat it off, and the command can win back part of the lost ground.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_DMCDelayingAction">
+      <pointsFactor>0.9</pointsFactor>
+      <delayDays>0.5~1.5</delayDays>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Stabilize the line</label>
+        <tier>1</tier>
+        <eventOnly>true</eventOnly>
+        <frontReward>0</frontReward>
+        <meritReward>20</meritReward>
+        <frontPenaltyOnFail>0</frontPenaltyOnFail>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- M6 人員派遣 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M6_PersonnelLoan</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Detached duty</li>
+        <li>questName->Loan of personnel</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: a front-line unit is short of experienced soldiers. Command requests [loanedPawns] by name for about [loanDays] days of detached duty.\n\nIf we accept, a shuttle collects them at once. They come back by drop pod when the tour is over, quite possibly wounded.\n\nThe order is complete when all of them come back. If anyone is killed on duty, the order counts as failed and the front suffers a [frontLoss] setback.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_DMCPersonnelLoan">
+      <count>1~3</count>
+      <minEnlistedRankOrder>3</minEnlistedRankOrder>
+      <loanDays>6~10</loanDays>
+      <deathChance>0.08</deathChance>
+      <injuryChance>0.45</injuryChance>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Detached duty</label>
+        <tier>3</tier>
+        <frontReward>70</frontReward>
+        <meritReward>40</meritReward>
+        <frontPenaltyOnFail>30</frontPenaltyOnFail>
+        <commonality>0.8</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- M8 據點突擊：共軍指揮所，兵力 ×2。 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M8_StrongholdAssault</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <expireDaysRange>4~7</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Stronghold assault</li>
+        <li>questName->Storm the bunker</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: a major NORIMCO stronghold anchors the enemy line in this sector. It is held by (*Threat)[enemiesCount] [enemiesLabel](/Threat), wired into an alert network that calls mortar fire and a quick-reaction force.\n\nCommand orders that the assault be led by an officer. If no officer of ours is on the site when it falls, command credits only [noOfficerPercent] of the front and merit.\n\nThe position fix holds for [siteTimeout]. Once we are on the map, the stronghold calls reinforcements after a countdown.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCAPLANOutpost">
+      <factionDef>ROCA_PLAN</factionDef>
+      <adjustPointsForDistantFight>true</adjustPointsForDistantFight>
+      <baseTimeoutDays>12</baseTimeoutDays>
+      <minTimeoutDays>5</minTimeoutDays>
+      <maxTimeoutDays>24</maxTimeoutDays>
+      <installations>
+        <li>
+          <sitePartDef>ROCA_PLANCommandNodeSite</sitePartDef>
+          <weight>1</weight>
+          <minPoints>0</minPoints>
+          <expiredLetterLabelKey>ROCA_PLANOutpost_ExpiredLabel</expiredLetterLabelKey>
+          <expiredLetterTextKey>ROCA_PLANOutpost_ExpiredText</expiredLetterTextKey>
+          <clearedLetterLabelKey>ROCA_PLANOutpost_ClearedLabel</clearedLetterLabelKey>
+          <clearedLetterTextKey>ROCA_PLANOutpost_ClearedText_CommandNode</clearedLetterTextKey>
+          <frontGain>120</frontGain>
+          <merit>70</merit>
+          <requireOfficer>true</requireOfficer>
+          <noOfficerFactor>0.5</noOfficerFactor>
+        </li>
+      </installations>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Stronghold assault</label>
+        <tier>4</tier>
+        <paysOwnReward>true</paysOwnReward>
+        <pointsFactor>2.0</pointsFactor>
+        <frontReward>120</frontReward>
+        <meritReward>70</meritReward>
+        <frontPenaltyOnFail>40</frontPenaltyOnFail>
+        <commonality>0.8</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- M9 防線支撐 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M9_HoldLine</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Hold the line</li>
+        <li>questName->Sector defense</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: our colony is to hold a sector of the line for [holdDays] days while a broken unit regroups behind us.\n\nIf we accept, NORIMCO forces will attack [map_definite] repeatedly, each wave heavier than the last. The order is complete when the period is over and the last wave is beaten off.\n\nIf the colony falls, the order fails and the front suffers a [frontLoss] setback.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_DMCHoldLine">
+      <holdDays>3~5</holdDays>
+      <waveIntervalDays>0.8~1.3</waveIntervalDays>
+      <wavePointsFactor>0.6</wavePointsFactor>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Hold the line</label>
+        <tier>5</tier>
+        <frontReward>150</frontReward>
+        <meritReward>100</meritReward>
+        <frontPenaltyOnFail>60</frontPenaltyOnFail>
+        <commonality>0.8</commonality>
+        <bandWeights>
+          <li><key>Disadvantage</key><value>1.3</value></li>
+          <li><key>Critical</key><value>1.5</value></li>
+        </bandWeights>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- M10 斬首作戰：區域指揮節點，兵力 ×3。 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M10_Decapitation</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>3</defaultChallengeRating>
+    <expireDaysRange>5~8</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Decapitation strike</li>
+        <li>questName->Cut off the head</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command, highest priority: signals intelligence has fixed the NORIMCO regional command node that directs the whole offensive in this theater. It is held by (*Threat)[enemiesCount] [enemiesLabel](/Threat), commanded by a heavily armoured [commanderLabel], and protected by its full alert network.\n\nDestroy it. Command expects heavy losses.\n\nThe position fix holds for [siteTimeout]. Once we are on the map, the node calls reinforcements after a countdown.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCAPLANOutpost">
+      <factionDef>ROCA_PLAN</factionDef>
+      <adjustPointsForDistantFight>true</adjustPointsForDistantFight>
+      <baseTimeoutDays>14</baseTimeoutDays>
+      <minTimeoutDays>6</minTimeoutDays>
+      <maxTimeoutDays>28</maxTimeoutDays>
+      <installations>
+        <li>
+          <sitePartDef>ROCA_PLANCommandNodeSite</sitePartDef>
+          <weight>1</weight>
+          <minPoints>0</minPoints>
+          <expiredLetterLabelKey>ROCA_PLANOutpost_ExpiredLabel</expiredLetterLabelKey>
+          <expiredLetterTextKey>ROCA_PLANOutpost_ExpiredText</expiredLetterTextKey>
+          <clearedLetterLabelKey>ROCA_PLANOutpost_ClearedLabel</clearedLetterLabelKey>
+          <clearedLetterTextKey>ROCA_PLANOutpost_ClearedText_CommandNode</clearedLetterTextKey>
+          <frontGain>250</frontGain>
+          <merit>160</merit>
+          <commanderKind>ROCA_Mech_Type59Command</commanderKind>
+          <commanderHediff>ROCA_Hediff_PLANCommandCore</commanderHediff>
+        </li>
+      </installations>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Decapitation strike</label>
+        <tier>6</tier>
+        <paysOwnReward>true</paysOwnReward>
+        <pointsFactor>3.0</pointsFactor>
+        <frontReward>250</frontReward>
+        <meritReward>160</meritReward>
+        <frontPenaltyOnFail>80</frontPenaltyOnFail>
+        <commonality>0.6</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+</Defs>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_DMC_M1_DelayingAction.questNameRules.rulesStrings>
+    <li>questName->阻滞作战</li>
+    <li>questName->引开敌军</li>
+    <li>questName->牵制机兵</li>
+  </ROCA_DMC_M1_DelayingAction.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M1_DelayingAction.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：一支无人军团突击群正在我军防区外集结，司令部要我们把它从前线引开。\n\n接受后，司令部会在公开频道上泄漏我们的位置，[delayMin]～[delayMax] 天内会有一支无人军团部队进攻[map_definite]。击退敌军即完成命令。\n\n若殖民地失守，命令失败，战线后退：[frontLoss]。</li>
+  </ROCA_DMC_M1_DelayingAction.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M3_Casualties.questNameRules.rulesStrings>
+    <li>questName->伤兵收容</li>
+    <li>questName->前线伤患</li>
+    <li>questName->野战医院</li>
+  </ROCA_DMC_M3_Casualties.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M3_Casualties.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：前线救护站已经满载，司令部请我们收容 [woundedCount] 名伤兵。\n\n接受后，他们会用空投舱送到[map_definite]附近。抵达时都已倒地，有些还在失血：请把他们救到床上并治疗。后送穿梭机会在 [stayDays] 天后来接人。\n\n届时至少要有 [requiredCount] 人存活；人数不足则命令失败，战线后退：[frontLoss]。</li>
+  </ROCA_DMC_M3_Casualties.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M5_IntelRecovery.questNameRules.rulesStrings>
+    <li>questName->情报回收</li>
+    <li>questName->坠落的指挥单位</li>
+    <li>questName->取回核心</li>
+  </ROCA_DMC_M5_IntelRecovery.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M5_IntelRecovery.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：一架无人军团指挥单位在[map_definite]附近坠毁，它的数据核心里有司令部需要的命令与防区地图。
+
+接受后，坠毁点会标示在世界地图上。无人军团机兵已经在看守残骸。取回无人军团数据核心并带回我们任一据点，传令会在那里接手。
+
+若核心毁损或遗失，命令失败，战线后退：[frontLoss]。坠毁点不会一直没人管：若没有及时赶到，无人军团会先把核心回收。</li>
+  </ROCA_DMC_M5_IntelRecovery.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.label.slateRef>任务过期：[resolvedQuestName]</ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.label.slateRef>
+  <ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.text.slateRef>无人军团回收小组已抵达坠毁点并取走数据核心。任务「[resolvedQuestName]」已过期。</ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.text.slateRef>
+
+</LanguageData>

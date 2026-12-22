@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ROCA.CE - Combat Extended-only code (RimWorld 1.7, .NET 10).
+    Replaces the old prebuilt WeaponUtility.dll. That assembly name and its WeaponUtility.CE namespace
+    were shared with other mods (PLA series etc.), so types could collide depending on load order;
+    this assembly uses its own name and the ROCALogistic.CE namespace.
+    Builds to ..\..\1.7\CombatExtended\Assemblies\ROCA.CE.dll (loaded only when CE is active).
+
+    Build:  dotnet build Source/ROCA.CE/ROCA.CE.csproj -c Release
+    Needs Combat Extended for 1.7 in <RimWorld>/Mods/CombatExtended (or set CombatExtendedDll).
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ROCA.CE</AssemblyName>
+    <RootNamespace>ROCALogistic.CE</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\..\1.7\CombatExtended\Assemblies\</OutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <CombatExtendedDll Condition="'$(CombatExtendedDll)' == ''">$(RimWorldDir)Mods\CombatExtended\Assemblies\CombatExtended.dll</CombatExtendedDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CombatExtended">
+      <HintPath>$(CombatExtendedDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

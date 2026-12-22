@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 快反射擊 buff：瞄準時間減半 -->
+  <HediffDef>
+    <defName>ROCA_Hediff_QuickFire</defName>
+    <label>quick reaction</label>
+    <description>Firing and reloading at a frantic pace.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statFactors>
+          <AimingDelayFactor>0.5</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <ShootingAccuracyPawn>0.5</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks><min>600</min><max>600</max></disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 火力援護 buff：射擊更快、移動受限 -->
+  <HediffDef>
+    <defName>ROCA_Hediff_FireSupport</defName>
+    <label>fire support</label>
+    <description>Pouring fire onto a fixed sector. Faster shooting, but rooted in place.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statFactors>
+          <AimingDelayFactor>0.4</AimingDelayFactor>
+        </statFactors>
+        <statOffsets>
+          <MoveSpeed>-3</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks><min>10000</min><max>10000</max></disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+  <!-- 衝鋒前進 buff：移動加速 -->
+  <HediffDef>
+    <defName>ROCA_Hediff_Charge</defName>
+    <label>charging</label>
+    <description>Driving forward at the double.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statOffsets>
+          <MoveSpeed>1.5</MoveSpeed>
+        </statOffsets>
+      </li>
+    </stages>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks><min>3000</min><max>3000</max></disappearsAfterTicks>
+        <showRemainingTime>true</showRemainingTime>
+      </li>
+    </comps>
+  </HediffDef>
+
+</Defs>

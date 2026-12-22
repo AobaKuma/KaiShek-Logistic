@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "JEe0xz5GiqA=",
+  "success": true,
+  "projectFilePath": "D:\\Steam\\steamapps\\common\\RimWorld\\Mods\\_KaiShek Logistic\\Source\\AutoTest\\ROCA_AutoTest.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\user\\.nuget\\packages\\lib.harmony\\3.0.0-rc.2\\lib.harmony.3.0.0-rc.2.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_DefenseMobilization.messageDefendersAttacking>來自{1}的{0}正在攻擊你的{2}。</ROCA_DefenseMobilization.messageDefendersAttacking>
+  <ROCA_GarrisonCommand.messageDefendersAttacking>來自{1}的{0}正在攻擊你的{2}。</ROCA_GarrisonCommand.messageDefendersAttacking>
+  <ROCA_PLAN.messageDefendersAttacking>來自{1}的{0}正在攻擊你的{2}。</ROCA_PLAN.messageDefendersAttacking>
+  <ROCA_PlayerColony.messageDefendersAttacking>來自{1}的{0}正在攻擊你的{2}。</ROCA_PlayerColony.messageDefendersAttacking>
+  <ROCA_GarrisonCommand.label>衛戍司令部</ROCA_GarrisonCommand.label>
+  <ROCA_GarrisonCommand.description>負責為遠征軍基地提供駐防兵力的地區衛戍單位。在無人兵團的登陸行動發起後便與中央指揮斷了聯繫，這些後備役與正規部隊以制式裝備據守著防禦陣地。他們紀律嚴明、裝備精良，對陌生人抱持謹慎務實的態度。</ROCA_GarrisonCommand.description>
+  <ROCA_GarrisonCommand.leaderTitle>衛戍司令</ROCA_GarrisonCommand.leaderTitle>
+  <ROCA_GarrisonCommand.pawnSingular>士兵</ROCA_GarrisonCommand.pawnSingular>
+  <ROCA_GarrisonCommand.pawnsPlural>士兵</ROCA_GarrisonCommand.pawnsPlural>
+  <ROCA_PLAN.leaderTitle>指揮官</ROCA_PLAN.leaderTitle>
+  <ROCA_PlayerColony.leaderTitle>下士</ROCA_PlayerColony.leaderTitle>
+</LanguageData>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- PLAN forward outposts -->
+  <ROCA_PLANOutpost_MissionReason>Destroyed a {0}</ROCA_PLANOutpost_MissionReason>
+  <ROCA_PLANOutpost_MissionCredited>Defense Mobilization Command: {0}. Front advance: {1}, merit +{2}.</ROCA_PLANOutpost_MissionCredited>
+  <ROCA_PLANOutpost_NoOfficer>No officer was on the site when it fell: command credits only {0} of the reward.</ROCA_PLANOutpost_NoOfficer>
+
+  <ROCA_PLANOutpost_EntryCountdownLabel>NORIMCO alert</ROCA_PLANOutpost_EntryCountdownLabel>
+  <ROCA_PLANOutpost_EntryCountdownText>The post's watch cycle will report us within {0}. After that, NORIMCO reinforcements will start arriving, and they will keep coming until we leave.</ROCA_PLANOutpost_EntryCountdownText>
+
+  <ROCA_PLANOutpost_ExpiredLabel>NORIMCO post relocated</ROCA_PLANOutpost_ExpiredLabel>
+  <ROCA_PLANOutpost_ExpiredText>The NORIMCO post has packed up and moved. The position fix is no longer good, and the chance to hit it is gone.</ROCA_PLANOutpost_ExpiredText>
+
+  <ROCA_PLANOutpost_ClearedLabel>NORIMCO post destroyed</ROCA_PLANOutpost_ClearedLabel>
+  <ROCA_PLANOutpost_ClearedText_ObservationPost>The observation post's garrison has been wiped out. The mortar batteries that relied on its spotting are firing blind for now.</ROCA_PLANOutpost_ClearedText_ObservationPost>
+  <ROCA_PLANOutpost_ClearedText_SupplyDepot>The supply depot's garrison has been wiped out. The machines at the front will be short of fuel and parts for a while, and the depot's stores are ours to take.</ROCA_PLANOutpost_ClearedText_SupplyDepot>
+  <ROCA_PLANOutpost_ClearedText_CommandNode>The command node's garrison has been wiped out. Without it, the machines in this sector have lost their coordination.</ROCA_PLANOutpost_ClearedText_CommandNode>
+
+  <ROCA_PLANUplink_FireMission>{0} has called a mortar fire mission!</ROCA_PLANUplink_FireMission>
+  <ROCA_PLANUplink_QuickReaction>{0} has called the NORIMCO quick-reaction force!</ROCA_PLANUplink_QuickReaction>
+
+</LanguageData>

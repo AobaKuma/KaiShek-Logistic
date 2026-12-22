@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Hediff_Charge.label>冲锋中</ROCA_Hediff_Charge.label>
+  <ROCA_Hediff_Charge.description>以跑步速度向前推进。</ROCA_Hediff_Charge.description>
+  <ROCA_Hediff_FireSupport.label>火力支援</ROCA_Hediff_FireSupport.label>
+  <ROCA_Hediff_FireSupport.description>向固定区域倾泻火力。射速提升，但必须原地不动。</ROCA_Hediff_FireSupport.description>
+  <ROCA_Hediff_MaskDeployed.label>防护面具</ROCA_Hediff_MaskDeployed.label>
+  <ROCA_Hediff_MaskDeployed.description>已从随身面具袋取出快速穿戴式防护面具，密封面部以抵御毒气。</ROCA_Hediff_MaskDeployed.description>
+  <ROCA_Hediff_QuickFire.label>快速反应</ROCA_Hediff_QuickFire.label>
+  <ROCA_Hediff_QuickFire.description>以极快的速度射击与装填。</ROCA_Hediff_QuickFire.description>
+</LanguageData>

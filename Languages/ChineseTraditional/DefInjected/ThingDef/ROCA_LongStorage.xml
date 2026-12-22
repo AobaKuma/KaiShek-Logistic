@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_StorageCrate_Small.label>封存貨箱</ROCA_StorageCrate_Small.label>
+  <ROCA_StorageCrate_Small.description>封存的軍用貨箱，長期儲存中。在物主收回前，必須安裝在符合儲存標準的倉庫內。要移動或交付時請拆下；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Small.description>
+
+  <ROCA_StorageCrate_Medium.label>封存貨櫃</ROCA_StorageCrate_Medium.label>
+  <ROCA_StorageCrate_Medium.description>封存的軍用貨櫃，長期儲存中。在物主收回前，必須安裝在符合儲存標準的倉庫內。要移動或交付時請拆下；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Medium.description>
+
+  <ROCA_StorageCrate_Large.label>封存大型貨櫃</ROCA_StorageCrate_Large.label>
+  <ROCA_StorageCrate_Large.description>封存的軍用大型貨櫃，長期儲存中。在物主收回前，必須安裝在符合儲存標準的倉庫內。要移動或交付時請拆下；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Large.description>
+
+
+
+  <!-- 裝卸場 -->
+  <ROCA_LoadingDock.label>裝卸場信號桅杆</ROCA_LoadingDock.label>
+  <ROCA_LoadingDock.description>附有降落燈與裝卸班崗亭的信號桅杆，在前方標出一塊降落坪與一圈待運區。降落坪淨空且上方沒有屋頂時，補給貨運艙會降落在這裡。貨運艙停在坪上時，裝卸班會從待運區把它要的貨物裝上艙：把貨箱和貨物送到待運區就好，不必有人扛上艙。從降落坪起飛的貨運艙不會留下底座。</ROCA_LoadingDock.description>
+</LanguageData>

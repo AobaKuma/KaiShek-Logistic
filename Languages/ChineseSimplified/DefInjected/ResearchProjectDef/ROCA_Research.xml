@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: Battle Dress Uniform -->
+  <ROCA_BDU.label>作战制服</ROCA_BDU.label>
+  <!-- EN: ... -->
+  <ROCA_BDU.description>TODO</ROCA_BDU.description>
+  
+  <!-- EN: Combined Logistics Command -->
+  <ROCA_Research_A.label>联合后勤司令部</ROCA_Research_A.label>
+  <!-- EN: .... -->
+  <ROCA_Research_A.description>TODO</ROCA_Research_A.description>
+  
+  <!-- EN: Armament Upgrade Program -->
+  <ROCA_Research_B.label>武备升级方案</ROCA_Research_B.label>
+  <!-- EN: .... -->
+  <ROCA_Research_B.description>TODO</ROCA_Research_B.description>
+  
+  <!-- EN: Experimental production -->
+  <ROCA_Research_C.label>实验性装备生产</ROCA_Research_C.label>
+  <!-- EN: .... -->
+  <ROCA_Research_C.description>TODO</ROCA_Research_C.description>
+  
+  <!-- EN: Tatical gears -->
+  <ROCA_VestGear.label>战术装备</ROCA_VestGear.label>
+  <!-- EN: ... -->
+  <ROCA_VestGear.description>TODO</ROCA_VestGear.description>
+  
+  <!-- EN: Advanced Tatical gears -->
+  <ROCA_VestGearAdv.label>先进战术装备</ROCA_VestGearAdv.label>
+  <!-- EN: ... -->
+  <ROCA_VestGearAdv.description>TODO</ROCA_VestGearAdv.description>
+  
+</LanguageData>

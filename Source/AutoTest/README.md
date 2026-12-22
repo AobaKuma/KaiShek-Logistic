@@ -1,0 +1,51 @@
+# ROCA 遊戲內 UI 自動測試與截圖
+
+開發用工具，不隨模組上傳。參考 DMST（Taktikmagier）的 `.source/AutoTest` 寫成。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
+```
+
+腳本做的事：
+
+1. 建置 `ROCA.dll`，再把測試 harness 建置到 `<RimWorld>\Mods\_ROCA_AutoTest`（獨立的模組資料夾）。
+2. 在 `Source\AutoTest\bin\run` 建立獨立的存檔資料夾（`-savedatafolder`），只啟用 Harmony、五個 DLC、FFF、本模組與 harness。你平常的模組清單、存檔和設定都不會被動到；`Prefs.xml` 從你的設定複製（保留語言），但視窗固定為 1600×900、關閉開發者模式，讓截圖與玩家看到的一致。
+3. 用 `-quicktest -rocaautotest` 啟動遊戲。harness 把 quick test 的墜毀劇本換成 `ROCA_Scenario`（固定世界種子），依序開啟本模組的每個 UI、截圖、做檢查，寫報告後關閉遊戲。
+
+產出：
+
+- 報告：`Source\AutoTest\bin\run\ROCA_AutoTest_Report.txt`，每行 `PASS`／`FAIL`，最後列出所有錯誤與警告（`OURS` = 訊息含 ROCA/DMC）。
+- 截圖：`Source\AutoTest\bin\run\Screenshots\*.png`。
+
+截圖方式（`WindowCapture.cs`）：Waylith 的 `ScreenCapture`／`ScreenshotTaker` 在這台機器讀不回畫面（不是沒寫檔，就是寫出空白圖），所以改用 Windows 的 `PrintWindow(PW_RENDERFULLCONTENT)` 擷取遊戲視窗、自己編 PNG。幾個要注意的地方：
+
+- `PrintWindow` 回傳的是 DWM 上一次的視窗內容並要求重繪，所以每張圖先擷取一次暖機、等約 1 秒再擷取正式的一張，否則會拿到上一步的畫面。
+- 視窗沒有焦點時更新較慢，所以每張圖除了等 30 個畫面外，還至少等 2 秒。視窗被遮住也能截，但不能最小化。
+- 浮動選單會在滑鼠遠離時自動關閉，harness 會把它固定在畫面中央（`PinFloatMenu`）。警示列在遊戲前 600 tick 不顯示，所以警示測試前會先推進時間。
+
+參數：`-Seed <字串>`、`-TimeoutMinutes <分鐘>`（預設 20）、`-Width`／`-Height`、`-CombatExtended`、`-NoIdeology`。
+
+## 截圖項目
+
+| 檔名 | 內容 |
+|---|---|
+| `01_StartDialog` | 劇本開場對話 |
+| `02_Gizmos_Officer` | 少尉（步兵科）的指令列：兵籍資料、呼叫支援、面具攜行袋（晉升與解除軍籍已移至集合場） |
+| `03_ITab_Service_Officer` / `04_ITab_Service_NCO` | 「軍籍」檢視分頁（軍官／士官） |
+| `05a_AssemblyGround` / `05b_AssemblyGround_Ceremony` | 集合場的三個指令；在集合場上舉行的晉升典禮 |
+| `05c_CeremonyWindow` / `05d_CeremonyWindow_NoPresider` | 晉升典禮視窗（原版儀式版面）；缺主持軍官時的阻擋提示 |
+| `05e_Conferral_Quest` / `05f_Conferral_Waiting` / `05g_Conferral_Window` | 司令部授階任務頁；授階軍官在集合場等候；主持軍官與受階者鎖定的典禮視窗 |
+| `05_FloatMenu_Promote_Roster` / `05_FloatMenu_Promote` | 集合場的晉升名單、選定軍人後的晉升選單（含阻礙原因） |
+| `06_FloatMenu_Support` | 呼叫支援選單（有授予支援且可用時） |
+| `07_FloatMenu_RadioComms` | 通訊背包的通訊對象選單（通訊背包與面具袋同在腰帶層，所以背包給中士、面具袋給少尉） |
+| `08_Dialog_DischargeConfirm_Roster` / `08_Dialog_DischargeConfirm` | 集合場的解除軍籍名單、確認對話 |
+| `09_DMC_1..5_*` | 國防動員司令部畫面五個分頁：戰況、合作、命令、捐獻、人事 |
+| `10_DMC_Enlist` | 入伍名單視窗 |
+| `11_DMC_Broadcast` / `12_DMC_DeadChannel` | 接觸前的招募廣播、崩潰後的死頻道 |
+| `13_Alert_FrontCritical` | 戰線危急警示 |
+| `14_MaskPouch_Deployed` | 面具展開後的人物與切換鈕 |
+| `15_MusterSpot` | 集合點的指令（需 Ideology） |
+| `16_Insignia_AllRanks` | 全部軍階的軍銜章（harness 自帶的展示視窗，以 `ROCAInsignia.Draw` 繪製） |
+| `17_Quest_*` | 每個能在開局條件下生成的 ROCA 任務，在任務分頁中的樣子 |
+
+新增 UI 時，在 `AutoTest.cs` 的 `Script()` 加一段：開啟 UI → `foreach (int w in Shot("名稱")) yield return w;` → 關閉。每個 `yield return N` 會等 N 個畫面，讓視窗先畫出來再截圖。

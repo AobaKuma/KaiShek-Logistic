@@ -1,0 +1,9 @@
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\1.7\Assemblies\ROCA.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ROCALogistic.csproj.AssemblyReference.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ROCALogistic.GeneratedMSBuildEditorConfig.editorconfig
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ROCALogistic.AssemblyInfoInputs.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ROCALogistic.AssemblyInfo.cs
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ROCALogistic.csproj.CoreCompileInputs.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ROCA.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\refint\ROCA.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCALogistic\obj\Release\ref\ROCA.dll

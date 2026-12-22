@@ -1,0 +1,161 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace ROCALogistic
+{
+    /// <summary>Front-line situation bands (戰況分段), from best to worst.</summary>
+    public enum DMCFrontBand
+    {
+        Advantage,
+        Stalemate,
+        Disadvantage,
+        Critical,
+        Collapsed,
+    }
+
+    /// <summary>
+    /// Global tuning for the Defense Mobilization Command (singleton: ROCA_DMC_Settings).
+    /// See DESIGN_DefenseMobilizationCommand.md §4.
+    /// </summary>
+    public class ROCA_DMCSettingsDef : Def
+    {
+        public float frontMax = 1000f;
+        public float frontInitial = 500f;
+
+        /// <summary>Length of one "operational month" in days.</summary>
+        public float decayPeriodDays = 15f;
+
+        /// <summary>Base front loss per operational month. Replaced by cooperation levels in phase B.</summary>
+        public float monthlyDecay = 40f;
+
+        /// <summary>Decay multiplier by storyteller threat scale. Null = 1.</summary>
+        public SimpleCurve decayByThreatScale;
+
+        public float bandAdvantage = 750f;
+        public float bandStalemate = 400f;
+        public float bandDisadvantage = 150f;
+
+        /// <summary>Support-call cooldown multipliers by front band (stalemate and disadvantage use 1).</summary>
+        public float supportCooldownAdvantage = 0.8f;
+        public float supportCooldownCritical = 1.5f;
+
+        /// <summary>Front events rolled each operational month (DESIGN §4.3).</summary>
+        public float eventOffensiveChance = 0.2f;
+        public FloatRange eventOffensiveLoss = new FloatRange(60f, 120f);
+        public float eventCounterChance = 0.1f;
+        public float eventCounterChanceAdvantage = 0.2f;
+        public FloatRange eventCounterGain = new FloatRange(40f, 80f);
+        public float eventSupplyChance = 0.1f;
+        public float eventSupplyDecayFactor = 1.3f;
+        public float eventSupplyDonationFactor = 1.5f;
+
+        /// <summary>Mission reward multipliers when the front is in disadvantage / critical (DESIGN §4.2).</summary>
+        public float missionRewardDisadvantage = 1.25f;
+        public float missionRewardCritical = 1.5f;
+
+        /// <summary>The reward choices every mission offers; the first is the standard one.</summary>
+        public List<DMCRewardOption> missionRewardOptions = new List<DMCRewardOption>
+        {
+            new DMCRewardOption(),
+            new DMCRewardOption { front = 0.5f, merit = 1.5f },
+            new DMCRewardOption { front = 0.6f, merit = 0.5f, supplies = true },
+        };
+
+        /// <summary>
+        /// Rewards and penalties to the front are told to the player in words only: below the first value "slight",
+        /// then "partial", "considerable" and "massive".
+        /// </summary>
+        public List<float> frontDegreeThresholds = new List<float> { 25f, 80f, 150f };
+
+        /// <summary>The word for a front gain or loss of this size (the sign does not matter).</summary>
+        public static string FrontDegree(float amount)
+        {
+            ROCA_DMCSettingsDef settings = Settings;
+            float size = Mathf.Round(Mathf.Abs(amount));
+            int degree = settings.frontDegreeThresholds.Count(t => size >= t);
+            return ("ROCA_DMC_FrontDegree" + Mathf.Min(degree, 3)).Translate();
+        }
+
+        /// <summary>Market value of the supplies paid for each point of front or merit given up.</summary>
+        public float missionRewardSilverPerPoint = 20f;
+
+        /// <summary>Donations (DESIGN §7.4): points = market value × category × quality ÷ divisor.</summary>
+        public float donationDivisor = 25f;
+        public float donationFactorRanged = 1f;
+        public float donationFactorMelee = 0.6f;
+        public float donationFactorApparel = 0.8f;
+        public float donationFactorAmmo = 0.5f;
+        public float donationFactorGrenade = 0.7f;
+
+        /// <summary>Donated points per month count in full up to (monthly attrition × this factor)...</summary>
+        public float donationThresholdFactor = 1f;
+
+        /// <summary>...and at this efficiency beyond it.</summary>
+        public float donationOverflowEfficiency = 0.35f;
+
+        /// <summary>PLAN raid points on player maps by front band (DESIGN §4.2, §4.4); off via mod settings.</summary>
+        public float planRaidFactorDisadvantage = 1.1f;
+        public float planRaidFactorCritical = 1.15f;
+        public float planRaidFactorCollapsed = 1.2f;
+
+        /// <summary>Merit multiplier when a colonist soldier died on the mission's map.</summary>
+        public float meritCasualtyFactor = 0.8f;
+
+        /// <summary>Apparel counts as armour from these ratings. Combat Extended uses other units (mm RHA / MPa) and patches them.</summary>
+        public float donationApparelMinArmorSharp = 0.2f;
+        public float donationApparelMinArmorBlunt = 0.2f;
+
+        /// <summary>If false the front never drops below 1 and the DMC cannot be destroyed.</summary>
+        public bool collapseEnabled = true;
+
+        public static ROCA_DMCSettingsDef Settings => ROCA_DMC_DefOf.ROCA_DMC_Settings;
+
+        public float DifficultyFactor
+        {
+            get
+            {
+                if (decayByThreatScale == null || Find.Storyteller?.difficulty == null)
+                {
+                    return 1f;
+                }
+                return decayByThreatScale.Evaluate(Find.Storyteller.difficulty.threatScale);
+            }
+        }
+
+        public DMCFrontBand BandFor(float front)
+        {
+            if (front <= 0f)
+            {
+                return DMCFrontBand.Collapsed;
+            }
+            if (front >= bandAdvantage)
+            {
+                return DMCFrontBand.Advantage;
+            }
+            if (front >= bandStalemate)
+            {
+                return DMCFrontBand.Stalemate;
+            }
+            if (front >= bandDisadvantage)
+            {
+                return DMCFrontBand.Disadvantage;
+            }
+            return DMCFrontBand.Critical;
+        }
+    }
+
+    [DefOf]
+    public static class ROCA_DMC_DefOf
+    {
+        public static FactionDef ROCA_DefenseMobilization;
+        public static ROCA_DMCSettingsDef ROCA_DMC_Settings;
+
+        static ROCA_DMC_DefOf()
+        {
+            DefOfHelper.EnsureInitializedInCtor(typeof(ROCA_DMC_DefOf));
+        }
+    }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_DMC_E1_EmergencyRelief.modExtensions.0.label>紧急救援</ROCA_DMC_E1_EmergencyRelief.modExtensions.0.label>
+  <ROCA_DMC_E2_StabilizeLine.modExtensions.0.label>稳定战线</ROCA_DMC_E2_StabilizeLine.modExtensions.0.label>
+  <ROCA_DMC_M10_Decapitation.modExtensions.0.label>斩首作战</ROCA_DMC_M10_Decapitation.modExtensions.0.label>
+  <ROCA_DMC_M1_DelayingAction.modExtensions.0.label>迟滞作战</ROCA_DMC_M1_DelayingAction.modExtensions.0.label>
+  <ROCA_DMC_M3_Casualties.modExtensions.0.label>收容伤患</ROCA_DMC_M3_Casualties.modExtensions.0.label>
+  <ROCA_DMC_M5_IntelRecovery.modExtensions.0.label>情报回收</ROCA_DMC_M5_IntelRecovery.modExtensions.0.label>
+  <ROCA_DMC_M6_PersonnelLoan.modExtensions.0.label>人员派遣</ROCA_DMC_M6_PersonnelLoan.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage.modExtensions.0.label>长期仓储</ROCA_DMC_M7_LongStorage.modExtensions.0.label>
+  <ROCA_DMC_M8_StrongholdAssault.modExtensions.0.label>据点突击</ROCA_DMC_M8_StrongholdAssault.modExtensions.0.label>
+  <ROCA_DMC_M9_HoldLine.modExtensions.0.label>防线支撑</ROCA_DMC_M9_HoldLine.modExtensions.0.label>
+  <ROCA_PLANOutpostAssault.modExtensions.0.label>突袭前哨</ROCA_PLANOutpostAssault.modExtensions.0.label>
+  <ROCA_SupplyChain.modExtensions.0.label>补给运输</ROCA_SupplyChain.modExtensions.0.label>
+</LanguageData>

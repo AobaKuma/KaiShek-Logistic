@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: grenadier -->
+  <ROCA_Grenadier.label>擲彈兵</ROCA_Grenadier.label>
+  
+  <!-- EN: Liangshan special forces sapper -->
+  <ROCA_LiangshanSapper.label>涼山部隊工兵</ROCA_LiangshanSapper.label>
+  
+  <!-- EN: Liangshan special forces sniper -->
+  <ROCA_LiangshanSniper.label>涼山部隊狙擊手</ROCA_LiangshanSniper.label>
+  
+  <!-- EN: Liangshan special forces trooper -->
+  <ROCA_LiangshanTrooper.label>涼山部隊突擊兵</ROCA_LiangshanTrooper.label>
+  
+  <!-- EN: military police rifleman -->
+  <ROCA_MilitaryPolice.label>憲兵特遣隊步槍手</ROCA_MilitaryPolice.label>
+  
+  <!-- EN: military police sapper -->
+  <ROCA_MilitaryPoliceSapper.label>憲兵特遣隊爆破手</ROCA_MilitaryPoliceSapper.label>
+  
+  <!-- EN: military police sniper -->
+  <ROCA_MilitaryPoliceSniper.label>憲兵特遣隊狙擊手</ROCA_MilitaryPoliceSniper.label>
+  
+  <!-- EN: support gunner -->
+  <ROCA_SupportGunner.label>支援機槍手</ROCA_SupportGunner.label>
+  
+  <!-- EN: trooper -->
+  <ROCA_Trooper.label>步兵</ROCA_Trooper.label>
+  
+</LanguageData>

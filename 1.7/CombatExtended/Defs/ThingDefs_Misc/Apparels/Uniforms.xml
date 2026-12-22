@@ -1,0 +1,103 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 野戰軍裝 (field uniform) — 制式戰鬥服，耐磨但悶熱。非染色(迷彩)。 -->
+  <ThingDef ParentName="ROCABDUBase">
+    <defName>ROCA_Apparel_FieldUniform</defName>
+    <label>field uniform</label>
+    <description>Issue camouflage fatigues and trousers - the regulation combat dress. Hard-wearing and covered in pockets, but stifling to wear under a hot sun.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/BDUASID/Apparel_Male_south</texPath>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToMake>3600</WorkToMake>
+    </statBases>
+    <equippedStatOffsets>
+      <AimingDelayFactor>-0.1</AimingDelayFactor>
+      <PainShockThreshold>0.05</PainShockThreshold>
+      <SocialImpact>-0.10</SocialImpact>
+      <ComfyTemperatureMax>-3</ComfyTemperatureMax>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/BDUASID/Apparel</wornGraphicPath>
+      <tags>
+        <li>ROCA_Infantry</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 軍便服 (甲式, dyeable) — 勤務制服，顏色分軍種。 -->
+  <ThingDef ParentName="ROCABDUBase">
+    <defName>ROCA_Apparel_ServiceDress</defName>
+    <label>service dress (type A)</label>
+    <description>A duty uniform worn out of combat. Its colour marks the wearer's branch of service.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_StandardApparel" />
+    <equippedStatOffsets>
+      <SocialImpact>0.05</SocialImpact>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
+      <tags>
+        <li>ROCA_MilitaryPolice</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 維修士連身服 (mechanic coverall) — 多口袋，加速工作。一件式含腿部。 -->
+  <ThingDef ParentName="ROCABDUBase">
+    <defName>ROCA_Apparel_MechanicCoverall</defName>
+    <label>mechanic coverall</label>
+    <description>A one-piece coverall worn by mechanics and flight-line ground crew, with pockets for every tool and oddment.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>3600</WorkToMake>
+    </statBases>
+    <equippedStatOffsets>
+      <WorkSpeedGlobal>0.08</WorkSpeedGlobal>
+      <FixBrokenDownBuildingSuccessChance>0.10</FixBrokenDownBuildingSuccessChance>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
+      <tags>
+        <li>ROCA_Infantry</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 軍官服 (甲式, dyeable) — 正式場合，較華麗。 -->
+  <ThingDef ParentName="ROCABDUBase">
+    <defName>ROCA_Apparel_OfficerDress</defName>
+    <label>officer dress (type A)</label>
+    <description>A more ornate service uniform worn by commissioned officers on formal occasions. Its colour marks the wearer's branch of service.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>6000</WorkToMake>
+    </statBases>
+    <colorGenerator Class="ColorGenerator_StandardApparel" />
+    <equippedStatOffsets>
+      <SocialImpact>0.20</SocialImpact>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
+      <tags>
+        <li>ROCA_MilitaryPolice</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+</Defs>

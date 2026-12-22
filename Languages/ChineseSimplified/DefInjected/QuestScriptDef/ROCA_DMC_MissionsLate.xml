@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_DMC_E1_EmergencyRelief.questNameRules.rulesStrings>
+    <li>questName->紧急：解救防线</li>
+    <li>questName->紧急：吸引火力</li>
+  </ROCA_DMC_E1_EmergencyRelief.questNameRules.rulesStrings>
+
+  <ROCA_DMC_E1_EmergencyRelief.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部急电：防线正在崩溃，司令部需要我们立刻把无人军团从前线引开。\n\n接受后，我们的位置会在公开频道上曝光，[delayMin]～[delayMax] 天内会有一支无人军团部队进攻[map_definite]。请把他们击退。\n\n这是紧急求援。若失败、或放着不回应让它过期，战线都会后退：[frontLoss]。</li>
+  </ROCA_DMC_E1_EmergencyRelief.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_E2_StabilizeLine.questNameRules.rulesStrings>
+    <li>questName->稳定防线</li>
+    <li>questName->挫败攻势</li>
+  </ROCA_DMC_E2_StabilizeLine.questNameRules.rulesStrings>
+
+  <ROCA_DMC_E2_StabilizeLine.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：无人军团攻势已把防线往后推。司令部需要一场牵制来止血。\n\n接受后，[delayMin]～[delayMax] 天内会有一支无人军团部队被引到[map_definite]。击退敌军，司令部就能收回部分失地。</li>
+  </ROCA_DMC_E2_StabilizeLine.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M6_PersonnelLoan.questNameRules.rulesStrings>
+    <li>questName->外派任务</li>
+    <li>questName->人员借调</li>
+  </ROCA_DMC_M6_PersonnelLoan.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M6_PersonnelLoan.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：一支前线部队缺乏有经验的士兵，司令部点名借调 [loanedPawns]，外派约 [loanDays] 天。\n\n接受后，穿梭机会立刻来接人。外派结束后用空投舱送回，很可能带伤。\n\n全员归建即完成命令。若有人殉职，命令算失败，战线后退：[frontLoss]。</li>
+  </ROCA_DMC_M6_PersonnelLoan.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M8_StrongholdAssault.questNameRules.rulesStrings>
+    <li>questName->据点突击</li>
+    <li>questName->强攻掩体</li>
+  </ROCA_DMC_M8_StrongholdAssault.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M8_StrongholdAssault.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：一座无人军团大型据点撑住了本区的敌方防线，由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守，并接有会呼叫迫炮与快速反应部队的警戒网络。\n\n司令部命令突击须由军官带队。据点陷落时若我方没有任何军官在场，战线与战功只记 [noOfficerPercent]。\n\n坐标的有效期限还有 [siteTimeout]。进入地图后，据点会在倒数结束时呼叫增援。</li>
+  </ROCA_DMC_M8_StrongholdAssault.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M9_HoldLine.questNameRules.rulesStrings>
+    <li>questName->防线支撑</li>
+    <li>questName->防区防御</li>
+  </ROCA_DMC_M9_HoldLine.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M9_HoldLine.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：在一支被打散的部队于后方重整期间，我们的殖民地要守住一段防线 [holdDays] 天。\n\n接受后，无人军团会反复进攻[map_definite]，一波比一波重。期满并击退最后一波，命令即完成。\n\n若殖民地失守，命令失败，战线后退：[frontLoss]。</li>
+  </ROCA_DMC_M9_HoldLine.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M10_Decapitation.questNameRules.rulesStrings>
+    <li>questName->斩首作战</li>
+    <li>questName->切断首脑</li>
+  </ROCA_DMC_M10_Decapitation.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M10_Decapitation.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部最高优先作战命令：通信情报已定位指挥本战区整个攻势的无人军团区域指挥节点。它由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守，由重装甲的[commanderLabel]坐镇指挥，警戒网络全开。\n\n我们的任务是摧毁它。司令部预期伤亡惨重。\n\n坐标的有效期限还有 [siteTimeout]。进入地图后，节点会在倒数结束时呼叫增援。</li>
+  </ROCA_DMC_M10_Decapitation.questDescriptionRules.rulesStrings>
+
+</LanguageData>

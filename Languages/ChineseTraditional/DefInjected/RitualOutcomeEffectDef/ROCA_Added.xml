@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_AttendedMuster.comps.0.label>{PAWN_labelShort}的社交影響</ROCA_AttendedMuster.comps.0.label>
+  <ROCA_AttendedMuster.comps.0.labelAbstract>值星官的社交影響</ROCA_AttendedMuster.comps.0.labelAbstract>
+  <ROCA_AttendedMuster.comps.1.label>出席人數</ROCA_AttendedMuster.comps.1.label>
+  <ROCA_AttendedMuster.description>依儀式品質，參與者會獲得{MINMOOD}到{MAXMOOD}的心情，持續{MOODDAYS}天。</ROCA_AttendedMuster.description>
+  <ROCA_AttendedMuster.outcomeChances.0.label>亂七八糟</ROCA_AttendedMuster.outcomeChances.0.label>
+  <ROCA_AttendedMuster.outcomeChances.1.label>散漫</ROCA_AttendedMuster.outcomeChances.1.label>
+  <ROCA_AttendedMuster.outcomeChances.2.label>井然有序</ROCA_AttendedMuster.outcomeChances.2.label>
+  <ROCA_AttendedMuster.outcomeChances.3.label>閱兵等級</ROCA_AttendedMuster.outcomeChances.3.label>
+</LanguageData>

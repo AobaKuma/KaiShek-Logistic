@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Mech_Robot.label>机器人形</ROCA_Mech_Robot.label>
+  <ROCA_Mech_Robot.description>一种能够使用人类武器的机器人，是古老地球时代的联合国在立法规范杀手机器人失败后普及的军用产品，具备大功率电机来做到与人类相同的越野能力。其透过优秀的性价比运行城市巷战与爆破物处理等危险性极高的任务。\n\n能使用任何人类可用的武器。</ROCA_Mech_Robot.description>
+  <ROCA_Mech_Robot.tools.head.label>头部</ROCA_Mech_Robot.tools.head.label>
+  <ROCA_Mech_Robot.tools.left_fist.label>左拳</ROCA_Mech_Robot.tools.left_fist.label>
+  <ROCA_Mech_Robot.tools.right_fist.label>右拳</ROCA_Mech_Robot.tools.right_fist.label>
+
+  <ROCA_Drone_LightDogge.label>轻型机器狗</ROCA_Drone_LightDogge.label>
+  <ROCA_Drone_LightDogge.description>一种灵活的小型遥控机器狗，透过短波无线电在近距离控制，能够搭载爆破物前出破坏敌人的机枪阵地以及发电机等重要设备，也能够实施室内作战突入。\n\n近战攻击命中时，会引爆物品栏与装备栏中所有的爆炸物并自毁。</ROCA_Drone_LightDogge.description>
+  <ROCA_Drone_LightDogge.tools.head.label>头部</ROCA_Drone_LightDogge.tools.head.label>
+
+  <ROCA_Mech_MGWalker.label>机枪步行者</ROCA_Mech_MGWalker.label>
+  <ROCA_Mech_MGWalker.description>一种能够搭载次口径步枪或一次性反坦克火箭筒的六足无人遥控平台，这类平台通常在火力持续性与稳定性优秀的同时具有更低的投影面积，在激烈的交火区内经常被大量部署来伏击敌方步兵与装甲车辆。</ROCA_Mech_MGWalker.description>
+  <ROCA_Mech_MGWalker.tools.sensor_turret.label>传感砲塔</ROCA_Mech_MGWalker.tools.sensor_turret.label>
+
+  <ROCA_Mech_MGCarrier.label>机枪运载车</ROCA_Mech_MGCarrier.label>
+  <ROCA_Mech_MGCarrier.description>一种能够搭载重机枪及反坦克制导导弹的无人履带车辆。在尺寸只有半辆小轿车大小的同时，其火力与续航力都能对战场上的大部分目标造成威胁。\n\n制导导弹发射器从车内弹舱供弹，必须装填制导导弹：选取殖民者后右键点击运载车即可装填。</ROCA_Mech_MGCarrier.description>
+  <ROCA_Mech_MGCarrier.tools.hull.label>车体</ROCA_Mech_MGCarrier.tools.hull.label>
+
+  <ROCA_Mech_ArmouredWalker.label>装甲步行者</ROCA_Mech_ArmouredWalker.label>
+  <ROCA_Mech_ArmouredWalker.description>一种具备中等装甲的步行无人机，安装了一门低压加农砲用于在两栖登陆中进行前沿排障与反工事作战，并有一门遥控轻机枪炮塔与反人员榴弹发射具用于压制试图靠近的步兵。</ROCA_Mech_ArmouredWalker.description>
+  <ROCA_Mech_ArmouredWalker.tools.left_leg.label>左腿</ROCA_Mech_ArmouredWalker.tools.left_leg.label>
+  <ROCA_Mech_ArmouredWalker.tools.right_leg.label>右腿</ROCA_Mech_ArmouredWalker.tools.right_leg.label>
+
+  <ROCA_Bullet_MechHMG.label>重机枪弹</ROCA_Bullet_MechHMG.label>
+  <ROCA_MechGun_CarrierHMG.label>车载重机枪</ROCA_MechGun_CarrierHMG.label>
+  <ROCA_MechGun_CarrierHMG.description>装在遥控武器站上的重机枪，专为机枪运载车设计。\n\n此武器专为车载设计，只有特定单位能够装备。</ROCA_MechGun_CarrierHMG.description>
+  <ROCA_Bullet_LowPressureCannon.label>低压砲弹</ROCA_Bullet_LowPressureCannon.label>
+  <ROCA_MechGun_LowPressureCannon.label>低压加农砲</ROCA_MechGun_LowPressureCannon.label>
+  <ROCA_MechGun_LowPressureCannon.description>发射高爆弹的短管低压加农砲，用于在两栖登陆的前沿排除障碍、摧毁工事。\n\n此武器专为车载设计，只有特定单位能够装备。</ROCA_MechGun_LowPressureCannon.description>
+  <ROCA_MechTurret_RemoteLMG.label>遥控轻机枪</ROCA_MechTurret_RemoteLMG.label>
+  <ROCA_MechTurret_RemoteLMG.description>装在小型遥控砲塔内的轻机枪，用来阻止步兵接近载具。\n\n此武器专为车载设计，只有特定单位能够装备。</ROCA_MechTurret_RemoteLMG.description>
+
+  <ROCA_GuidedMissile.label>制导导弹</ROCA_GuidedMissile.label>
+  <ROCA_GuidedMissile.description>装在密封发射筒中的通用反坦克制导导弹。具备导弹弹舱的无人平台（例如机枪运载车）可装填此弹药：选取殖民者后右键点击载具。</ROCA_GuidedMissile.description>
+  <ROCA_Bullet_GuidedMissile.label>制导导弹</ROCA_Bullet_GuidedMissile.label>
+  <ROCA_Bullet_MechAPGrenade.label>反人员榴弹</ROCA_Bullet_MechAPGrenade.label>
+  <ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>车载重机枪</ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>
+  <ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>低压加农炮</ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>
+  <ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>遥控轻机枪</ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>
+</LanguageData>

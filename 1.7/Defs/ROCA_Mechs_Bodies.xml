@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================================================================
+       國軍機械體用身體（全部使用原版機械部位，不依賴 DMS）。
+       人形機器人沿用 ROCA_PLAN_Synthroid.xml 的 ROCA_PLAN_SynthroidBody。
+  ==================================================================== -->
+
+  <!-- 輕型機器狗：四足、無頸，感測頭直接裝在機身前端 -->
+  <BodyDef>
+    <defName>ROCA_MechBody_LightDogge</defName>
+    <label>light quadruped</label>
+    <corePart>
+      <def>MechanicalThorax</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups>
+        <li>Torso</li>
+      </groups>
+      <parts>
+        <li>
+          <def>MechanicalHead</def>
+          <customLabel>sensor head</customLabel>
+          <coverage>0.18</coverage>
+          <groups>
+            <li>HeadAttackTool</li>
+            <li>FullHead</li>
+          </groups>
+          <parts>
+            <li>
+              <def>ArtificialBrain</def>
+              <customLabel>remote receiver</customLabel>
+              <coverage>0.15</coverage>
+              <depth>Inside</depth>
+            </li>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>camera</customLabel>
+              <coverage>0.25</coverage>
+            </li>
+            <li>
+              <def>HearingSensor</def>
+              <customLabel>radio antenna</customLabel>
+              <coverage>0.10</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>Reactor</def>
+          <customLabel>battery pack</customLabel>
+          <coverage>0.06</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left front leg</customLabel>
+          <coverage>0.12</coverage>
+          <height>Bottom</height>
+          <parts>
+            <li>
+              <def>MechanicalFoot</def>
+              <customLabel>left front foot</customLabel>
+              <coverage>0.2</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right front leg</customLabel>
+          <coverage>0.12</coverage>
+          <height>Bottom</height>
+          <parts>
+            <li>
+              <def>MechanicalFoot</def>
+              <customLabel>right front foot</customLabel>
+              <coverage>0.2</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left back leg</customLabel>
+          <coverage>0.12</coverage>
+          <height>Bottom</height>
+          <parts>
+            <li>
+              <def>MechanicalFoot</def>
+              <customLabel>left back foot</customLabel>
+              <coverage>0.2</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right back leg</customLabel>
+          <coverage>0.12</coverage>
+          <height>Bottom</height>
+          <parts>
+            <li>
+              <def>MechanicalFoot</def>
+              <customLabel>right back foot</customLabel>
+              <coverage>0.2</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>MechanicalArm</def>
+          <customLabel>explosive charge mount</customLabel>
+          <coverage>0.10</coverage>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- 機槍步行者：低矮機身、六足、背上武器座 -->
+  <BodyDef>
+    <defName>ROCA_MechBody_Hexapod</defName>
+    <label>hexapod</label>
+    <corePart>
+      <def>MechanicalThorax</def>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups>
+        <li>Torso</li>
+      </groups>
+      <parts>
+        <li>
+          <def>MechanicalHead</def>
+          <customLabel>sensor turret</customLabel>
+          <coverage>0.12</coverage>
+          <height>Top</height>
+          <groups>
+            <li>HeadAttackTool</li>
+            <li>FullHead</li>
+          </groups>
+          <parts>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>optical sight</customLabel>
+              <coverage>0.25</coverage>
+            </li>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>thermal sight</customLabel>
+              <coverage>0.15</coverage>
+            </li>
+            <li>
+              <def>HearingSensor</def>
+              <customLabel>radio antenna</customLabel>
+              <coverage>0.10</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>ArtificialBrain</def>
+          <customLabel>control unit</customLabel>
+          <coverage>0.04</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>Reactor</def>
+          <customLabel>power pack</customLabel>
+          <coverage>0.05</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left front leg</customLabel>
+          <coverage>0.08</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left middle leg</customLabel>
+          <coverage>0.08</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left back leg</customLabel>
+          <coverage>0.08</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right front leg</customLabel>
+          <coverage>0.08</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right middle leg</customLabel>
+          <coverage>0.08</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right back leg</customLabel>
+          <coverage>0.08</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalArm</def>
+          <customLabel>weapon mount</customLabel>
+          <coverage>0.12</coverage>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- 機槍運載車：履帶底盤（履帶以 MechanicalLeg 表示，提供移動能力） -->
+  <BodyDef>
+    <defName>ROCA_MechBody_Tracked</defName>
+    <label>tracked chassis</label>
+    <corePart>
+      <def>MechanicalThorax</def>
+      <customLabel>hull</customLabel>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups>
+        <li>Torso</li>
+      </groups>
+      <parts>
+        <li>
+          <def>MechanicalHead</def>
+          <customLabel>weapon station</customLabel>
+          <coverage>0.15</coverage>
+          <height>Top</height>
+          <groups>
+            <li>HeadAttackTool</li>
+            <li>FullHead</li>
+          </groups>
+          <parts>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>gun sight</customLabel>
+              <coverage>0.20</coverage>
+            </li>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>missile seeker</customLabel>
+              <coverage>0.15</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>HearingSensor</def>
+          <customLabel>radio antenna</customLabel>
+          <coverage>0.03</coverage>
+        </li>
+        <li>
+          <def>ArtificialBrain</def>
+          <customLabel>control unit</customLabel>
+          <coverage>0.04</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>Reactor</def>
+          <customLabel>engine</customLabel>
+          <coverage>0.08</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left track</customLabel>
+          <coverage>0.18</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right track</customLabel>
+          <coverage>0.18</coverage>
+          <height>Bottom</height>
+        </li>
+        <li>
+          <def>MechanicalArm</def>
+          <customLabel>weapon mount</customLabel>
+          <coverage>0.12</coverage>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+  <!-- 裝甲步行者：雙足、主砲塔、上部裝甲 -->
+  <BodyDef>
+    <defName>ROCA_MechBody_ArmouredWalker</defName>
+    <label>armoured bipedal walker</label>
+    <corePart>
+      <def>MechanicalThorax</def>
+      <customLabel>armoured hull</customLabel>
+      <height>Middle</height>
+      <depth>Outside</depth>
+      <groups>
+        <li>Torso</li>
+      </groups>
+      <parts>
+        <li>
+          <def>MechanicalHead</def>
+          <customLabel>sensor mast</customLabel>
+          <coverage>0.08</coverage>
+          <height>Top</height>
+          <groups>
+            <li>HeadAttackTool</li>
+            <li>FullHead</li>
+          </groups>
+          <parts>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>gunner sight</customLabel>
+              <coverage>0.25</coverage>
+            </li>
+            <li>
+              <def>SightSensor</def>
+              <customLabel>commander sight</customLabel>
+              <coverage>0.20</coverage>
+            </li>
+            <li>
+              <def>HearingSensor</def>
+              <customLabel>radio antenna</customLabel>
+              <coverage>0.10</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>ArtificialBrain</def>
+          <customLabel>fire-control core</customLabel>
+          <coverage>0.03</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>Reactor</def>
+          <customLabel>engine</customLabel>
+          <coverage>0.06</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>FluidReprocessor</def>
+          <customLabel>hydraulic pump</customLabel>
+          <coverage>0.04</coverage>
+          <depth>Inside</depth>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>left leg</customLabel>
+          <coverage>0.16</coverage>
+          <height>Bottom</height>
+          <groups>
+            <li>FrontLeftLeg</li>
+          </groups>
+          <parts>
+            <li>
+              <def>MechanicalFoot</def>
+              <customLabel>left foot</customLabel>
+              <coverage>0.2</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>MechanicalLeg</def>
+          <customLabel>right leg</customLabel>
+          <coverage>0.16</coverage>
+          <height>Bottom</height>
+          <groups>
+            <li>FrontRightLeg</li>
+          </groups>
+          <parts>
+            <li>
+              <def>MechanicalFoot</def>
+              <customLabel>right foot</customLabel>
+              <coverage>0.2</coverage>
+            </li>
+          </parts>
+        </li>
+        <li>
+          <def>MechanicalArm</def>
+          <customLabel>main gun mount</customLabel>
+          <coverage>0.12</coverage>
+        </li>
+      </parts>
+    </corePart>
+  </BodyDef>
+
+</Defs>

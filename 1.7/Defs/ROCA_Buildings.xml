@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 四人雙層鋁床 — 寬度 4 => 4 個睡眠位 (BedUtility: slots = size.x) -->
+  <ThingDef ParentName="BasicBedBase">
+    <defName>ROCA_BunkBed_Aluminium</defName>
+    <label>aluminium bunk bed</label>
+    <description>A four-berth aluminium barracks bunk. Cramped but space-efficient, it sleeps four soldiers in the floorspace of two ordinary beds.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Bed/DoubleBed</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(4,2.05)</drawSize>
+      <damageData>
+        <rect>(0,0.05,4,1.95)</rect>
+      </damageData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>240</MaxHitPoints>
+      <WorkToBuild>2400</WorkToBuild>
+      <Mass>70</Mass>
+      <Beauty>0</Beauty>
+      <Comfort>0.70</Comfort>
+      <BedRestEffectiveness>1</BedRestEffectiveness>
+    </statBases>
+    <size>(4,2)</size>
+    <stuffCategories Inherit="false">
+      <li>Metallic</li>
+    </stuffCategories>
+    <costStuffCount>120</costStuffCount>
+    <techLevel>Industrial</techLevel>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <building>
+      <bed_showSleeperBody>true</bed_showSleeperBody>
+      <paintable>true</paintable>
+    </building>
+  </ThingDef>
+
+  <!-- 內務櫃 — 小型儲物 (Building_Storage via StorageShelfBase) -->
+  <ThingDef ParentName="StorageShelfBase">
+    <defName>ROCA_Footlocker</defName>
+    <label>footlocker</label>
+    <description>A regulation footlocker for stowing a soldier's kit. Holds a small stack of items, keeping them tidy and protected from the weather.</description>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Shelf</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>8</Mass>
+      <WorkToBuild>400</WorkToBuild>
+    </statBases>
+    <size>(1,1)</size>
+    <costStuffCount>20</costStuffCount>
+    <stuffCategories Inherit="false">
+      <li>Metallic</li>
+    </stuffCategories>
+    <building>
+      <relatedBuildCommands Inherit="false" />
+    </building>
+  </ThingDef>
+
+  <!-- T65 十支裝武器箱 — 開箱獲得 10 把 T65（香草 Building_Crate + CompLootSpawn 原生機制） -->
+  <ThingDef ParentName="CrateBase">
+    <defName>ROCA_WeaponCrate_T65Rifle</defName>
+    <label>T65 rifle crate</label>
+    <description>A sealed shipping crate packed with ten T65 assault rifles. Open it to unpack the rifles.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T65</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>40</Mass>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <size>(1,1)</size>
+    <tradeability>All</tradeability>
+    <comps>
+      <!-- 生成時自動填入掉落表內容；開箱為香草 Building_Crate 原生行為
+           （空箱貼圖待自有美術，暫不加 CompEmptyStateGraphic） -->
+      <li Class="CompProperties_LootSpawn">
+        <contents>ROCA_T65CrateLoots</contents>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- T65 武器箱掉落表：恰好 10 把 T65 -->
+  <ThingSetMakerDef>
+    <defName>ROCA_T65CrateLoots</defName>
+    <root Class="ThingSetMaker_StackCount">
+      <fixedParams>
+        <filter>
+          <thingDefs>
+            <li>ROCA_T65AR</li>
+          </thingDefs>
+        </filter>
+        <countRange>10~10</countRange>
+      </fixedParams>
+    </root>
+  </ThingSetMakerDef>
+
+  <!-- 補給貨箱（框架 Fortified.Building_ListedContainer）
+       生成時用掉落表填滿內容並鎖定；殖民者互動一次解鎖後成為可長期儲存/取出的貨箱。
+       供「長期倉儲任務」使用的基礎容器，尺寸/掉落表可按任務需求擴充。 -->
+  <ThingDef ParentName="CrateBase">
+    <defName>ROCA_CargoContainer_Medium</defName>
+    <label>supply container</label>
+    <description>A sealed military supply container. Unlock it to access the contents, then use it for long-term storage.</description>
+    <thingClass>Fortified.Building_ListedContainer</thingClass>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T65</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <building>
+      <!-- CrateBase 預設 isInert=true；容器需可互動解鎖，顯式覆寫 -->
+      <isInert>false</isInert>
+    </building>
+    <inspectorTabs>
+      <li>Fortified.ITab_Contents</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="Fortified.CompProperties_ListedContainer">
+        <lootMaker>ROCA_CargoContainerLoots</lootMaker>
+        <ticksToActivate>180</ticksToActivate>
+        <jobString>unlock container</jobString>
+        <activateLabelString>Unlock container...</activateLabelString>
+        <activateDescString>Unlock the container to access its contents.</activateDescString>
+        <activateTexPath>UI/Icon/UBGL_icon_rifle</activateTexPath>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 補給貨箱掉落表：軍用補給品 -->
+  <ThingSetMakerDef>
+    <defName>ROCA_CargoContainerLoots</defName>
+    <root Class="ThingSetMaker_RandomOption">
+      <options>
+        <li>
+          <weight>2</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>ROCA_T65AR</li>
+                  <li>ROCA_T75K2HG</li>
+                </thingDefs>
+              </filter>
+              <countRange>2~4</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>ComponentIndustrial</li>
+                  <li>Steel</li>
+                </thingDefs>
+              </filter>
+              <countRange>10~30</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>MedicineIndustrial</li>
+                  <li>MealSurvivalPack</li>
+                </thingDefs>
+              </filter>
+              <countRange>5~15</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </root>
+  </ThingSetMakerDef>
+
+  <!-- 集合場 — 晉升、晉升典禮、解除軍籍都在此執行；殖民地有任一軍人後才出現在建造選單
+       程式：Source/ROCALogistic/Progression/AssemblyGround.cs -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ROCA_AssemblyGround</defName>
+    <label>assembly ground</label>
+    <description>A marked-out parade square where the unit's personnel orders are carried out: promotions, promotion ceremonies and discharges. Becomes available once the colony has at least one soldier.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <size>(5,5)</size>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <drawerType>MapMeshOnly</drawerType>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <repairEffect>Repair</repairEffect>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2010</uiOrder>
+    <graphicData>
+      <texPath>Things/ROCA/Building/AssemblyGround</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(5,5)</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+    </statBases>
+    <building>
+      <sowTag>SupportPlantsOnly</sowTag>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+      <ai_chillDestination>false</ai_chillDestination>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <placeWorkers>
+      <li>ROCALogistic.PlaceWorker_RequiresSoldier</li>
+    </placeWorkers>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AssemblyGround" />
+    </comps>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       ROC Garrison Command (衛戍司令部) — a humanlike, military-realistic
+       NPC faction. Independent reserve/garrison formation equipped with the
+       same ROCA hardware as the player. Neutral/variable diplomacy: random
+       starting goodwill, can drift toward ally or enemy over time
+       (no permanentEnemy / no naturalEnemy).
+       Reuses ROCA apparel & weapon tags; trades via vanilla Outlander
+       trader kinds so commerce works out of the box.
+  ==================================================================== -->
+
+  <!-- Faction name maker -->
+  <RulePackDef>
+    <defName>ROCA_GarrisonFactionNamer</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[Ordinal] [Title]</li>
+
+        <li>Ordinal->1st</li>
+        <li>Ordinal->2nd</li>
+        <li>Ordinal->3rd</li>
+        <li>Ordinal->4th</li>
+        <li>Ordinal->7th</li>
+        <li>Ordinal->9th</li>
+        <li>Ordinal->11th</li>
+        <li>Ordinal->17th</li>
+
+        <li>Title->Garrison Command</li>
+        <li>Title->Reserve Command</li>
+        <li>Title->Defense Command</li>
+        <li>Title->Area Garrison</li>
+        <li>Title->Territorial Brigade</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- Settlement name maker -->
+  <RulePackDef>
+    <defName>ROCA_GarrisonBaseNamer</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[Prefix] [Kind]</li>
+
+        <li>Prefix->Outpost</li>
+        <li>Prefix->Strongpoint</li>
+        <li>Prefix->Depot</li>
+        <li>Prefix->Garrison</li>
+        <li>Prefix->Bastion</li>
+        <li>Prefix->Firebase</li>
+
+        <li>Kind->Tiger</li>
+        <li>Kind->Anvil</li>
+        <li>Kind->Meridian</li>
+        <li>Kind->Sentinel</li>
+        <li>Kind->Vanguard</li>
+        <li>Kind->Ironclad</li>
+        <li>Kind->Redoubt</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <FactionDef ParentName="FactionBase">
+    <defName>ROCA_GarrisonCommand</defName>
+    <label>ROC garrison command</label>
+    <description>An independent territorial garrison formation of the same expeditionary army the lost squad once belonged to. Cut off from central command after the landing went wrong, these reservists and line troops hold fortified positions with standard-issue hardware. Disciplined and well-equipped, they treat strangers with cautious pragmatism — whether they become allies or rivals depends entirely on how they are approached.</description>
+    <pawnSingular>soldier</pawnSingular>
+    <pawnsPlural>soldiers</pawnsPlural>
+    <listOrderPriority>35</listOrderPriority>
+    <settlementGenerationWeight>1</settlementGenerationWeight>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <canSiege>true</canSiege>
+    <canStageAttacks>true</canStageAttacks>
+    <leaderTitle>garrison commander</leaderTitle>
+    <!-- 沒有任何 Combat 選項標 factionLeader，原版就產生不出領袖（每局報錯 "Faction leader ... is null"） -->
+    <fixedLeaderKinds>
+      <li>ROCA_Gar_Officer</li>
+    </fixedLeaderKinds>
+    <humanlikeFaction>true</humanlikeFaction>
+    <techLevel>Industrial</techLevel>
+    <categoryTag>Outlander</categoryTag>
+    <factionIconPath>World/WorldObjects/Expanding/TownRough</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <factionNameMaker>ROCA_GarrisonFactionNamer</factionNameMaker>
+    <settlementNameMaker>ROCA_GarrisonBaseNamer</settlementNameMaker>
+    <allowedCultures>
+      <li>Astropolitan</li>
+    </allowedCultures>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>ROCA_Military</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <colorSpectrum>
+      <li>(0.32, 0.39, 0.22)</li>
+      <li>(0.50, 0.55, 0.33)</li>
+    </colorSpectrum>
+    <allowedArrivalTemperatureRange>-40~45</allowedArrivalTemperatureRange>
+
+    <!-- Trading uses vanilla Outlander trader kinds so commerce works -->
+    <baseTraderKinds>
+      <li>Base_Outlander_Standard</li>
+    </baseTraderKinds>
+    <visitorTraderKinds>
+      <li>Visitor_Outlander_Standard</li>
+    </visitorTraderKinds>
+    <caravanTraderKinds>
+      <li>Caravan_Outlander_BulkGoods</li>
+      <li>Caravan_Outlander_CombatSupplier</li>
+      <li>Caravan_Outlander_Exotic</li>
+    </caravanTraderKinds>
+
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(0,    35)</li>
+        <li>(70,   50)</li>
+        <li>(700,  100)</li>
+        <li>(1300, 150)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+
+    <pawnGroupMakers>
+
+      <!-- Raids / armed groups when hostile -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <ROCA_Gar_Reservist>10</ROCA_Gar_Reservist>
+          <ROCA_Gar_Gunner>6</ROCA_Gar_Gunner>
+          <ROCA_Gar_Grenadier>3</ROCA_Gar_Grenadier>
+          <ROCA_Gar_Marksman>4</ROCA_Gar_Marksman>
+          <ROCA_Gar_Sergeant>5</ROCA_Gar_Sergeant>
+          <ROCA_Gar_Officer>2</ROCA_Gar_Officer>
+        </options>
+      </li>
+
+      <!-- Heavy assault element (no siege) -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>25</commonality>
+        <disallowedStrategies>
+          <li>Siege</li>
+        </disallowedStrategies>
+        <options>
+          <ROCA_Gar_Gunner>10</ROCA_Gar_Gunner>
+          <ROCA_Gar_Grenadier>8</ROCA_Gar_Grenadier>
+          <ROCA_Gar_Sergeant>6</ROCA_Gar_Sergeant>
+          <ROCA_Gar_Officer>3</ROCA_Gar_Officer>
+        </options>
+      </li>
+
+      <!-- Recon / marksman screen -->
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>12</commonality>
+        <options>
+          <ROCA_Gar_Marksman>10</ROCA_Gar_Marksman>
+          <ROCA_Gar_Reservist>4</ROCA_Gar_Reservist>
+        </options>
+      </li>
+
+      <!-- Peaceful visitors when neutral/allied -->
+      <li>
+        <kindDef>Peaceful</kindDef>
+        <options>
+          <ROCA_Gar_Reservist>20</ROCA_Gar_Reservist>
+          <ROCA_Gar_Sergeant>8</ROCA_Gar_Sergeant>
+          <ROCA_Gar_Officer>4</ROCA_Gar_Officer>
+        </options>
+      </li>
+
+      <!-- Trade caravans -->
+      <li>
+        <kindDef>Trader</kindDef>
+        <traders>
+          <ROCA_Gar_Quartermaster>1</ROCA_Gar_Quartermaster>
+        </traders>
+        <carriers>
+          <Muffalo>6</Muffalo>
+          <Dromedary>5</Dromedary>
+          <Alpaca>2</Alpaca>
+          <Elephant>1</Elephant>
+        </carriers>
+        <guards>
+          <ROCA_Gar_Reservist>10</ROCA_Gar_Reservist>
+          <ROCA_Gar_Gunner>5</ROCA_Gar_Gunner>
+          <ROCA_Gar_Marksman>4</ROCA_Gar_Marksman>
+          <ROCA_Gar_Sergeant>4</ROCA_Gar_Sergeant>
+        </guards>
+      </li>
+
+      <!-- Settlement defenders -->
+      <li>
+        <kindDef>Settlement</kindDef>
+        <options>
+          <ROCA_Gar_Reservist>10</ROCA_Gar_Reservist>
+          <ROCA_Gar_Gunner>6</ROCA_Gar_Gunner>
+          <ROCA_Gar_Grenadier>3</ROCA_Gar_Grenadier>
+          <ROCA_Gar_Marksman>5</ROCA_Gar_Marksman>
+          <ROCA_Gar_Sergeant>6</ROCA_Gar_Sergeant>
+          <ROCA_Gar_Officer>4</ROCA_Gar_Officer>
+        </options>
+      </li>
+
+    </pawnGroupMakers>
+  </FactionDef>
+
+</Defs>

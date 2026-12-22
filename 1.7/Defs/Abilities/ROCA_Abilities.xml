@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 技能共用基底。實際授予在晉升系統 (P5) 用 pawn.abilities.GainAbility，
+       開發測試時可用 dev 模式的 "give ability"。 -->
+  <AbilityDef Name="ROCA_AbilityBase" Abstract="True">
+    <iconPath>UI/Icon/UBGL_icon_rifle</iconPath>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <hostile>false</hostile>
+  </AbilityDef>
+
+  <!-- 戰傷救護 — 止住最大流血傷口，依醫療技能反比施加壓傷 -->
+  <AbilityDef ParentName="ROCA_AbilityBase">
+    <defName>ROCA_Ability_CombatFirstAid</defName>
+    <label>combat first aid</label>
+    <iconPath>UI/ROCA/Abilities/CombatFirstAid</iconPath>
+    <description>Slap a tourniquet on the worst bleeding wound, instantly stopping it. But field first aid is brutal: the patient takes crushing trauma that grows as the medic's Medicine skill falls - an unskilled medic can kill.</description>
+    <jobDef>CastAbilityOnThingMelee</jobDef>
+    <cooldownTicksRange>2500</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbilityTouch</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>-1</range>
+      <warmupTime>1.5</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>true</canTargetAnimals>
+        <canTargetMechs>false</canTargetMechs>
+        <neverTargetHostileFaction>true</neverTargetHostileFaction>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilityCombatFirstAid">
+        <availableWhenTargetIsWounded>true</availableWhenTargetIsWounded>
+        <minCrush>1</minCrush>
+        <maxCrush>12</maxCrush>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

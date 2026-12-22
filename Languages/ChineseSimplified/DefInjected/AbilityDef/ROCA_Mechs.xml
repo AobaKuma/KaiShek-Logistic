@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Ability_MechATGM.label>发射制导导弹</ROCA_Ability_MechATGM.label>
+  <ROCA_Ability_MechATGM.description>从载具弹舱发射一枚反坦克制导导弹，导弹会被导引至目标并必定命中。\n\n每次发射消耗弹舱中的一枚制导导弹；选取殖民者后右键点击载具即可补充。</ROCA_Ability_MechATGM.description>
+  <ROCA_Ability_MechAPGrenade.label>反人员榴弹</ROCA_Ability_MechAPGrenade.label>
+  <ROCA_Ability_MechAPGrenade.description>以车体上的反人员榴弹发射具射击逼近载具的步兵。发射具会随时间自动重新装填。</ROCA_Ability_MechAPGrenade.description>
+</LanguageData>

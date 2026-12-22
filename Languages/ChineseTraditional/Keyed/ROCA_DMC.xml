@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- 閘門 -->
+  <ROCA_Block_DMCNotContacted>尚未加入防禦動員司令部（需先由人才招募中心的招募官辦理加入）</ROCA_Block_DMCNotContacted>
+  <ROCA_Block_DMCCollapsed>防禦動員司令部已失聯</ROCA_Block_DMCCollapsed>
+  <ROCA_Support_DMCCollapsed>上級編制已失聯</ROCA_Support_DMCCollapsed>
+
+  <!-- 通訊 -->
+  <ROCA_DMC_Call>聯絡 {0}（加密軍用頻道）</ROCA_DMC_Call>
+  <ROCA_DMC_NoResponse>頻道無回應</ROCA_DMC_NoResponse>
+  <ROCA_DMC_DeadChannel>雜訊。司令部頻率上只剩下靜電聲，再也沒有人會回應了。</ROCA_DMC_DeadChannel>
+  <ROCA_DMC_SignOff>結束通訊。</ROCA_DMC_SignOff>
+  <ROCA_DMC_NotNow>暫不回應。（結束通訊）</ROCA_DMC_NotNow>
+
+  <ROCA_DMC_Contact1>「這裡是{1}人才招募中心。你正在回應動員廣播，請報上身分。」
+
+{PAWN_labelShort}報上姓名與殖民地的位置。沒有兵籍號碼可報：這裡從來沒有人當過兵。對方停頓了一下。
+
+「平民。我們要找的正是你們。請不要掛斷。」</ROCA_DMC_Contact1>
+  <ROCA_DMC_Contact1_Reply>「你們在跟誰作戰？」</ROCA_DMC_Contact1_Reply>
+  <ROCA_DMC_Contact2>「NORIMCO 機械化部隊，一支自主運作的機械大軍。它在整個防區壓著我們打，我們什麼都缺，最缺的是人。
+
+目前戰線進度 {0} / {1}。每個作戰月（{3} 天）我們大約會損失 {2}。一旦歸零，本司令部就完了。
+
+所以我們在招募當地人。只要加入，你的人就會以二等兵身分入伍：有薪餉、有訓練、有晉升管道，也會收到作戰命令與上級支援。你們替我們執行的任務能把戰線推回去，送來的武器裝備也一樣有幫助。」</ROCA_DMC_Contact2>
+  <ROCA_DMC_AcceptMobilization>「我們加入。」（將殖民者編為二等兵）</ROCA_DMC_AcceptMobilization>
+
+  <ROCA_DMC_StatusHeader>戰況報告。目前戰況：{0}。</ROCA_DMC_StatusHeader>
+  <ROCA_DMC_StatusFront>戰線進度：{0} / {1}（{2}）</ROCA_DMC_StatusFront>
+  <ROCA_DMC_StatusDecay>損耗：每作戰月（{1} 天）{0}（每日 {2}）</ROCA_DMC_StatusDecay>
+  <ROCA_DMC_StatusForecast>若沒有新的作戰，防線約在 {0} 天後崩潰。</ROCA_DMC_StatusForecast>
+  <ROCA_DMC_StatusLog>近期戰報：</ROCA_DMC_StatusLog>
+  <ROCA_DMC_EnlistPersonnel>辦理入伍（可編入 {0} 人）</ROCA_DMC_EnlistPersonnel>
+  <ROCA_DMC_NoCandidates>所有殖民者皆已入伍</ROCA_DMC_NoCandidates>
+
+  <!-- 入伍視窗 -->
+  <ROCA_DMC_EnlistTitle>向司令部報到</ROCA_DMC_EnlistTitle>
+  <ROCA_DMC_EnlistDesc>選取的殖民者將以「{0}」的軍銜編入防禦動員司令部。</ROCA_DMC_EnlistDesc>
+  <ROCA_DMC_EnlistConfirm>編入（{0} 人）</ROCA_DMC_EnlistConfirm>
+  <ROCA_DMC_Enlisted>{0} 名殖民者已編入，軍銜為{1}。</ROCA_DMC_Enlisted>
+
+  <!-- 信件 -->
+  <ROCA_DMC_HintLabel>徵兵廣播</ROCA_DMC_HintLabel>
+  <ROCA_DMC_HintText>你的無線電收到一段不斷重播的軍方廣播：防禦動員司令部的人才招募中心正在徵募當地志願者，對抗地平線彼端的一支機械大軍。招募官在這一帶巡迴，遲早會造訪你的殖民地。
+
+使用通電的通訊台（或穿著通訊背包的殖民者）回應廣播，可以請他們立刻派招募官過來。殖民地必須先加入，殖民者才能入伍與晉升。</ROCA_DMC_HintText>
+  <ROCA_DMC_MobilizedLabel>動員令</ROCA_DMC_MobilizedLabel>
+  <ROCA_DMC_MobilizedText>殖民地現已配屬於{0}。\n\n戰線進度：{1} / {2}。每個作戰月（{4} 天）約損耗 {3}。一旦歸零，司令部即告覆滅：不能再晉升、入伍或呼叫支援。\n\n執行作戰任務與捐贈武器裝備都能推進戰線。可隨時透過通訊台聯絡司令部，取得最新的戰況報告。</ROCA_DMC_MobilizedText>
+  <ROCA_DMC_MigratedLabel>指揮鏈恢復</ROCA_DMC_MigratedLabel>
+  <ROCA_DMC_MigratedText>你的軍人現已列入{0}的名冊。該司令部正在遠方戰線與 NORIMCO 機械化部隊作戰。既有軍銜全部保留。\n\n從現在起，戰線會隨時間損耗；一旦歸零，司令部即告覆滅，不再授予晉升與支援。可透過通訊台聯絡司令部，取得戰況報告。</ROCA_DMC_MigratedText>
+  <ROCA_DMC_BandLabel>戰況：{0}</ROCA_DMC_BandLabel>
+  <ROCA_DMC_BandText>防禦動員司令部回報：目前戰況為「{0}」。\n\n戰線進度：{1} / {2}。依目前損耗，防線約在 {3} 天後崩潰。</ROCA_DMC_BandText>
+  <ROCA_DMC_CollapseLabel>司令部失聯</ROCA_DMC_CollapseLabel>
+  <ROCA_DMC_CollapseText>{0}的最後一段通訊是一道斷斷續續的命令：各部撤退，以獨立單位繼續作戰。接著頻道就沉寂了。\n\n戰線已經崩潰。你的軍人保有原本的軍銜與訓練，但從此不能再晉升、入伍或呼叫支援。前線再也沒有部隊牽制無人軍團，之後的無人軍團襲擊會更猛烈。</ROCA_DMC_CollapseText>
+
+  <!-- 戰況分段 -->
+  <ROCA_DMC_Band_Advantage>優勢</ROCA_DMC_Band_Advantage>
+  <ROCA_DMC_Band_Stalemate>膠著</ROCA_DMC_Band_Stalemate>
+  <ROCA_DMC_Band_Disadvantage>劣勢</ROCA_DMC_Band_Disadvantage>
+  <ROCA_DMC_Band_Critical>危急</ROCA_DMC_Band_Critical>
+  <ROCA_DMC_Band_Collapsed>覆滅</ROCA_DMC_Band_Collapsed>
+
+  <!-- 戰報紀錄 -->
+  <ROCA_DMC_Log_Contact>取得聯繫</ROCA_DMC_Log_Contact>
+  <ROCA_DMC_Log_Migrated>指揮鏈恢復</ROCA_DMC_Log_Migrated>
+  <ROCA_DMC_Log_MonthlyAttrition>本月損耗</ROCA_DMC_Log_MonthlyAttrition>
+  <ROCA_DMC_Log_Collapse>戰線崩潰</ROCA_DMC_Log_Collapse>
+  <ROCA_DMC_Log_LevelAssigned>合作等級核定：{0}</ROCA_DMC_Log_LevelAssigned>
+  <ROCA_DMC_Log_Merit>{0}：戰功 +{1}</ROCA_DMC_Log_Merit>
+  <ROCA_DMC_Log_LevelUp>合作等級提升為 {0}</ROCA_DMC_Log_LevelUp>
+
+  <!-- 合作等級 -->
+  <ROCA_Block_Cooperation>需合作等級 {0}（目前 {1}）</ROCA_Block_Cooperation>
+  <ROCA_Record_CoopCap>合作等級 {0} 可晉升至：{1}</ROCA_Record_CoopCap>
+  <ROCA_DMC_LevelLabel>Lv.{0} {1}</ROCA_DMC_LevelLabel>
+  <ROCA_DMC_LevelMax>已是最高合作等級</ROCA_DMC_LevelMax>
+  <ROCA_DMC_LevelNeedMerit>戰功 {0} / {1}</ROCA_DMC_LevelNeedMerit>
+  <ROCA_DMC_NoCommission>不可任官</ROCA_DMC_NoCommission>
+  <ROCA_DMC_CapsText>士官兵 {0}／軍官 {1}</ROCA_DMC_CapsText>
+
+  <ROCA_DMC_StatusGrace>過渡期：還有 {0} 天損耗減半。</ROCA_DMC_StatusGrace>
+  <ROCA_DMC_StatusLevel>合作等級：{0}（{1}）</ROCA_DMC_StatusLevel>
+  <ROCA_DMC_StatusMeritNext>戰功 {0} / {1} 可申請下一級</ROCA_DMC_StatusMeritNext>
+  <ROCA_DMC_StatusMeritMax>戰功 {0}，已達最高等級</ROCA_DMC_StatusMeritMax>
+  <ROCA_DMC_StatusCaps>晉升上限：{0}</ROCA_DMC_StatusCaps>
+
+  <ROCA_DMC_RequestLevelUp>申請提升合作等級至 {0}</ROCA_DMC_RequestLevelUp>
+  <ROCA_DMC_LevelUpConfirm>「你們申請的是 {0}。」\n\n{1}\n\n晉升上限：{2} → {3}\n每月損耗：{4} → {5}\n防線約可撐：{6} → {7} 天\n\n司令部會把更大一段戰線交給你們負責。此決定無法撤回。</ROCA_DMC_LevelUpConfirm>
+  <ROCA_DMC_LevelUpAccept>「我們接下這份責任。」（提升合作等級）</ROCA_DMC_LevelUpAccept>
+  <ROCA_DMC_LevelUpBack>「還不是時候。」（返回）</ROCA_DMC_LevelUpBack>
+
+  <ROCA_DMC_LevelAssignedLabel>合作等級核定</ROCA_DMC_LevelAssignedLabel>
+  <ROCA_DMC_LevelAssignedText>依據你的軍人目前持有的軍銜，防禦動員司令部將你們的合作等級核定為 {0}。所有軍銜都不會被收回。\n\n此等級的每月戰線損耗：{1}。{2}</ROCA_DMC_LevelAssignedText>
+  <ROCA_DMC_LevelAssignedGrace>\n\n司令部調整期間，接下來 {0} 天的損耗減半。</ROCA_DMC_LevelAssignedGrace>
+  <ROCA_DMC_LevelReadyLabel>可申請更高合作等級</ROCA_DMC_LevelReadyLabel>
+  <ROCA_DMC_LevelReadyText>你們的戰功已達合作等級 {0} 的門檻。其他申請條件也符合後（見「合作」分頁），可透過通訊台向防禦動員司令部提出申請。
+
+升級會提高晉升上限，但每月戰線損耗會從 {1} 增加到 {2}，而且無法撤回。</ROCA_DMC_LevelReadyText>
+  <ROCA_DMC_LevelUpLabel>合作等級：{0}</ROCA_DMC_LevelUpLabel>
+  <ROCA_DMC_LevelUpText>防禦動員司令部現已將你們的部隊核定為 {0}。\n\n晉升上限：{1}。\n每月戰線損耗：{2}。若沒有新的作戰，防線約可撐 {3} 天。</ROCA_DMC_LevelUpText>
+
+  <!-- 司令部介面（階段 C） -->
+  <ROCA_DMC_OnTheLine>通話者：{0}</ROCA_DMC_OnTheLine>
+  <ROCA_DMC_Tab_Front>戰況</ROCA_DMC_Tab_Front>
+  <ROCA_DMC_Tab_Coop>合作</ROCA_DMC_Tab_Coop>
+  <ROCA_DMC_Tab_Orders>作戰命令</ROCA_DMC_Tab_Orders>
+  <ROCA_DMC_Tab_Donate>後勤捐贈</ROCA_DMC_Tab_Donate>
+  <ROCA_DMC_Tab_Personnel>人事</ROCA_DMC_Tab_Personnel>
+  <ROCA_DMC_OrdersPending>目前沒有作戰命令。\n司令部將在之後的更新中開始派發任務。</ROCA_DMC_OrdersPending>
+  <ROCA_DMC_DonatePending>後勤組尚未開始接收捐贈。\n此功能將在之後的更新中開放。</ROCA_DMC_DonatePending>
+  <ROCA_DMC_BandEffect_Advantage>優勢：支援呼叫冷卻縮短 20%。</ROCA_DMC_BandEffect_Advantage>
+  <ROCA_DMC_BandEffect_Stalemate>膠著：無修正。</ROCA_DMC_BandEffect_Stalemate>
+  <ROCA_DMC_BandEffect_Disadvantage>劣勢：目前尚無修正，但防線正在動搖。</ROCA_DMC_BandEffect_Disadvantage>
+  <ROCA_DMC_BandEffect_Critical>危急：支援呼叫冷卻延長 50%。</ROCA_DMC_BandEffect_Critical>
+  <ROCA_DMC_DonationStandard>捐贈收件標準：{0}</ROCA_DMC_DonationStandard>
+  <ROCA_DMC_Donation_Quality>品質「{0}」以上</ROCA_DMC_Donation_Quality>
+  <ROCA_DMC_Donation_Tech>科技等級「{0}」以上</ROCA_DMC_Donation_Tech>
+  <ROCA_DMC_Donation_HP>耐久至少 {0}</ROCA_DMC_Donation_HP>
+  <ROCA_DMC_Donation_NoTainted>不收沾染衣物</ROCA_DMC_Donation_NoTainted>
+  <ROCA_DMC_NextPreview>下一級：{0}。每月損耗 {1} → {2}；防線約可撐 {3} → {4} 天。</ROCA_DMC_NextPreview>
+  <ROCA_DMC_Col_Level>等級</ROCA_DMC_Col_Level>
+  <ROCA_DMC_Col_Merit>戰功門檻</ROCA_DMC_Col_Merit>
+  <ROCA_DMC_Col_Decay>每月損耗</ROCA_DMC_Col_Decay>
+  <ROCA_DMC_Col_Enlisted>士官兵上限</ROCA_DMC_Col_Enlisted>
+  <ROCA_DMC_Col_Officer>軍官上限</ROCA_DMC_Col_Officer>
+  <ROCA_DMC_CapNote>晉升需同時滿足兩個條件：殖民地軍人數足夠，且合作等級足夠。</ROCA_DMC_CapNote>
+  <ROCA_DMC_NotEnlisted>尚未入伍：</ROCA_DMC_NotEnlisted>
+  <ROCA_DMC_Civilian>平民</ROCA_DMC_Civilian>
+  <ROCA_DMC_JumpTo>點擊以關閉視窗並選取此殖民者。</ROCA_DMC_JumpTo>
+
+  <ROCA_DMC_AlertLabel>戰線危急</ROCA_DMC_AlertLabel>
+  <ROCA_DMC_AlertText>防禦動員司令部的戰線進度只剩 {0} / {1}。依目前損耗，防線約在 {2} 天後崩潰。\n\n一旦歸零，司令部即告覆滅：不能再晉升、入伍或呼叫支援。請以作戰任務或捐贈推進戰線。</ROCA_DMC_AlertText>
+  <ROCA_DMC_ReportLabel>戰報：{0}</ROCA_DMC_ReportLabel>
+  <ROCA_DMC_ReportText>防禦動員司令部本月戰報。\n\n戰線進度：{0} / {1}（{2}）\n本月變化：{3}（損耗 -{4}，任務與捐贈 {5}）\n\n合作等級：{6}，每月損耗 {7}。\n若沒有新的作戰，防線約在 {8} 天後崩潰。</ROCA_DMC_ReportText>
+
+  <ROCA_DMC_LevelNeedFront>戰線 {0} / {1}（需膠著以上）</ROCA_DMC_LevelNeedFront>
+  <ROCA_DMC_LevelNeedRank>需有人持有{0}或更高軍銜</ROCA_DMC_LevelNeedRank>
+  <ROCA_DMC_NextRequirements>申請條件：戰功 {0}、戰線至少 {1}，且需有人持有{2}或更高軍銜。</ROCA_DMC_NextRequirements>
+  <ROCA_DMC_ScenPartSummary>殖民者開局即以「{0}」身分在防禦動員司令部服役（合作等級 1，不需招募官）。</ROCA_DMC_ScenPartSummary>
+
+  <!-- Recruiter visit (DESIGN §3.1) -->
+  <ROCA_DMC_AnswerBroadcast>回應{0}的徵兵廣播</ROCA_DMC_AnswerBroadcast>
+  <ROCA_DMC_RequestRecruiter>「派個人過來吧，我們想多了解一點。」（招募官 1～3 天內抵達）</ROCA_DMC_RequestRecruiter>
+  <ROCA_DMC_RecruiterRequested>人才招募中心將派出招募官，預計約 {0} 天後抵達。</ROCA_DMC_RecruiterRequested>
+  <ROCA_DMC_BroadcastRecruiterHere>「我們的招募官{RECRUITER_labelShort}已經在你們那裡了。請當面跟他談，我們不在無線電上辦理入伍。」</ROCA_DMC_BroadcastRecruiterHere>
+  <ROCA_DMC_BroadcastBanned>「發生了上次那種事，招募中心不會再派人過去。{0} 天後再聯絡吧。」</ROCA_DMC_BroadcastBanned>
+  <ROCA_DMC_BroadcastOnTheWay>「招募官已經在路上了，大約 {0} 天後抵達。」</ROCA_DMC_BroadcastOnTheWay>
+  <ROCA_DMC_RecruiterArrivedLabel>招募官到訪</ROCA_DMC_RecruiterArrivedLabel>
+  <ROCA_DMC_RecruiterArrived>{1}人才招募中心的招募官{RECRUITER_labelShort}帶著少數護衛來到你的殖民地，預計停留約一天半。\n\n選取一名殖民者，對招募官按右鍵即可交談。加入後，殖民者才能取得軍銜、接受命令並呼叫支援。{2}</ROCA_DMC_RecruiterArrived>
+  <ROCA_DMC_RecruiterArrivedRequested>你向{1}請求的招募官{RECRUITER_labelShort}已帶著少數護衛抵達，預計停留約一天半。\n\n選取一名殖民者，對招募官按右鍵即可交談。加入後，殖民者才能取得軍銜、接受命令並呼叫支援。{2}</ROCA_DMC_RecruiterArrivedRequested>
+  <ROCA_DMC_RecruiterArrivedScreening>\n\n由於先前發生過攻擊招募小組的事件，這次會多一道安全審查。</ROCA_DMC_RecruiterArrivedScreening>
+  <ROCA_DMC_TalkToRecruiter>與招募官{0}交談</ROCA_DMC_TalkToRecruiter>
+  <ROCA_DMC_RecruiterIntro>{RECRUITER_labelShort}向{PAWN_labelShort}俐落地回了個禮，手上拿著一疊表格。
+
+「{2}，人才招募中心。我們在找熟悉這片土地的人，也就是像你們這樣的人。我不是來抓兵的，我是來給你們一個位置。」
+
+招募官拿著筆，等你回答。</ROCA_DMC_RecruiterIntro>
+  <ROCA_DMC_RecruiterScreening>{RECRUITER_labelShort}先把資料夾闔上。「先說清楚：我們有一個小組在這裡遇襲。司令部還是願意收你們，但每個名字都得過安全審查，這要佔用我們本來就不夠的人手。」（加入時戰線後退：部分。）</ROCA_DMC_RecruiterScreening>
+  <ROCA_DMC_RecruiterThink>「讓我們考慮一下。」（關閉；招募官停留期間可再交談）</ROCA_DMC_RecruiterThink>
+  <ROCA_DMC_RecruiterRefuse>「我們不需要軍隊。」（招募官離開；下次到訪比平常晚 30 天）</ROCA_DMC_RecruiterRefuse>
+  <ROCA_DMC_RecruiterRefused>招募官謝謝你們撥空，隨即離開。招募中心短期內不會再來。</ROCA_DMC_RecruiterRefused>
+  <ROCA_DMC_RecruiterLost>招募官已無法執行任務，這次到訪結束。招募中心之後會再派人。</ROCA_DMC_RecruiterLost>
+  <ROCA_DMC_RecruiterAttackedLabel>招募小組遇襲</ROCA_DMC_RecruiterAttackedLabel>
+  <ROCA_DMC_RecruiterAttackedText>你的殖民地對人才招募中心的小組動了武，倖存者正在撤離。\n\n招募中心 {0} 天內不會再派人，期間也無法請求招募官。之後若加入，額外的安全審查會造成戰線後退：{1}。</ROCA_DMC_RecruiterAttackedText>
+  <ROCA_DMC_Log_ScreeningPenalty>新兵安全審查</ROCA_DMC_Log_ScreeningPenalty>
+
+  <!-- Donations (DESIGN §7) -->
+  <ROCA_DMC_DonateHowTo>物品必須在通電的軌道貿易信標範圍內，由後勤穿梭機收取。捐贈會推進戰線，但不給戰功。</ROCA_DMC_DonateHowTo>
+  <ROCA_DMC_DonateNoBeacon>這張地圖上沒有通電的軌道貿易信標。後勤穿梭機只能收取信標範圍內的物品。</ROCA_DMC_DonateNoBeacon>
+  <ROCA_DMC_DonateMonth>本作戰月已捐贈：{0} / {1}（超過後效率 {2}）</ROCA_DMC_DonateMonth>
+  <ROCA_DMC_DonateSelected>已選：{0} 件，{1} 點 → 遞減後戰線 +{2}</ROCA_DMC_DonateSelected>
+  <ROCA_DMC_DonateNothing>信標範圍內沒有武器或軍用裝備。</ROCA_DMC_DonateNothing>
+  <ROCA_DMC_DonateRefresh>重新整理</ROCA_DMC_DonateRefresh>
+  <ROCA_DMC_DonateSelectAll>全選</ROCA_DMC_DonateSelectAll>
+  <ROCA_DMC_DonateConfirm>捐贈（戰線 +{0}）</ROCA_DMC_DonateConfirm>
+  <ROCA_DMC_DonateConfirmText>要把選取的 {0} 件物品交給防禦動員司令部嗎？物品不會歸還。戰線將推進 {1}。</ROCA_DMC_DonateConfirmText>
+  <ROCA_DMC_DonatePoints>+{0} 點</ROCA_DMC_DonatePoints>
+  <ROCA_DMC_Reject_NotMilitary>不是軍用裝備</ROCA_DMC_Reject_NotMilitary>
+  <ROCA_DMC_Reject_Biocoded>已生物編碼</ROCA_DMC_Reject_Biocoded>
+  <ROCA_DMC_Reject_Persona>人格武器</ROCA_DMC_Reject_Persona>
+  <ROCA_DMC_Reject_Relic>聖物</ROCA_DMC_Reject_Relic>
+  <ROCA_DMC_Reject_Quest>任務物品</ROCA_DMC_Reject_Quest>
+  <ROCA_DMC_Reject_Tech>科技等級不足：需要{0}以上（目前{1}）</ROCA_DMC_Reject_Tech>
+  <ROCA_DMC_Reject_Quality>品質不足：需要「{0}」以上（目前「{1}」）</ROCA_DMC_Reject_Quality>
+  <ROCA_DMC_Reject_HP>耐久不足：需要 {0}（目前 {1}）</ROCA_DMC_Reject_HP>
+  <ROCA_DMC_Reject_Tainted>沾染（死者穿過）</ROCA_DMC_Reject_Tainted>
+  <ROCA_DMC_DonationReceiptLabel>捐贈收據</ROCA_DMC_DonationReceiptLabel>
+  <ROCA_DMC_DonationReceiptText>後勤穿梭機已收取 {0} 件物資送往前線：
+{3}
+
+戰線 +{1}（未計本月遞減前價值 {2}）。目前戰線：{4} / {5}。
+
+捐贈不計入合作等級的戰功。</ROCA_DMC_DonationReceiptText>
+  <ROCA_DMC_Log_Donation>捐贈裝備</ROCA_DMC_Log_Donation>
+
+  <!-- Missions (DESIGN §6) -->
+  <ROCA_DMC_Mission_ROCA_DMC_M1_DelayingAction>阻滯作戰</ROCA_DMC_Mission_ROCA_DMC_M1_DelayingAction>
+  <ROCA_DMC_Mission_ROCA_DMC_M3_Casualties>傷兵收容</ROCA_DMC_Mission_ROCA_DMC_M3_Casualties>
+  <ROCA_DMC_Mission_ROCA_SupplyChain>物資運補</ROCA_DMC_Mission_ROCA_SupplyChain>
+  <ROCA_DMC_Mission_ROCA_PLANOutpostAssault>前哨拔除</ROCA_DMC_Mission_ROCA_PLANOutpostAssault>
+  <ROCA_DMC_OrdersTiming>下一份作戰命令約 {0} 天後下達。待命清單 {1} 天後更新。</ROCA_DMC_OrdersTiming>
+  <ROCA_DMC_OrdersRewardNote>目前戰況（{1}）獎勵 ×{0}；從待命清單接取的命令獎勵少 10%。目前合作等級可接的最高任務等級：T{2}。</ROCA_DMC_OrdersRewardNote>
+  <ROCA_DMC_OrdersBoard>待命命令</ROCA_DMC_OrdersBoard>
+  <ROCA_DMC_OrdersBoardEmpty>目前沒有待命命令，清單會定期更新。</ROCA_DMC_OrdersBoardEmpty>
+  <ROCA_DMC_OrdersReward>戰線推進：{0}，戰功 +{1}（失敗時戰線後退：{2}）</ROCA_DMC_OrdersReward>
+  <ROCA_DMC_OrdersRewardOwn>戰線與戰功依目標而定（失敗時戰線後退：{0}）</ROCA_DMC_OrdersRewardOwn>
+  <ROCA_DMC_OrdersTake>接取命令</ROCA_DMC_OrdersTake>
+  <ROCA_DMC_OrdersTaken>已收到命令。請到任務頁接受後開始執行。</ROCA_DMC_OrdersTaken>
+  <ROCA_DMC_OrderCannotRun>這份命令目前無法執行。</ROCA_DMC_OrderCannotRun>
+  <ROCA_DMC_OrdersActive>已下達的命令</ROCA_DMC_OrdersActive>
+  <ROCA_DMC_OrdersActiveEmpty>目前沒有已下達的命令。</ROCA_DMC_OrdersActiveEmpty>
+  <ROCA_DMC_OrdersStateOffered>待接受</ROCA_DMC_OrdersStateOffered>
+  <ROCA_DMC_OrdersStateOngoing>執行中</ROCA_DMC_OrdersStateOngoing>
+  <ROCA_DMC_OrdersView>查看任務</ROCA_DMC_OrdersView>
+  <ROCA_DMC_Log_MissionDone>任務完成：{0}</ROCA_DMC_Log_MissionDone>
+  <ROCA_DMC_Log_MissionFailed>任務失敗：{0}</ROCA_DMC_Log_MissionFailed>
+  <ROCA_DMC_MissionCredited>防禦動員司令部記上「{0}」的戰果。戰線推進：{1}，戰功 +{2}。</ROCA_DMC_MissionCredited>
+  <ROCA_DMC_MissionFailed>「{0}」失敗。戰線後退：{1}。</ROCA_DMC_MissionFailed>
+  <ROCA_DMC_M3_ArrivedLabel>傷兵抵達</ROCA_DMC_M3_ArrivedLabel>
+  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的空投艙正在殖民地附近降落。\n\n請把他們救到床上並治療。後送穿梭機 {2} 天後抵達，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_Evacuated>後送穿梭機已接走 {0} 名康復中的士兵。</ROCA_DMC_M3_Evacuated>
+
+  <!-- M5 -->
+  <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>情報回收</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
+  <ROCA_DMC_M5_Delivered>防禦動員司令部的傳令已取走無人軍團資料核心。</ROCA_DMC_M5_Delivered>
+
+  <!-- Phase F: front events and missions -->
+  <ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>緊急求援</ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>
+  <ROCA_DMC_Mission_ROCA_DMC_E2_StabilizeLine>穩定防線</ROCA_DMC_Mission_ROCA_DMC_E2_StabilizeLine>
+  <ROCA_DMC_Mission_ROCA_DMC_M6_PersonnelLoan>人員派遣</ROCA_DMC_Mission_ROCA_DMC_M6_PersonnelLoan>
+  <ROCA_DMC_Mission_ROCA_DMC_M8_StrongholdAssault>據點突擊</ROCA_DMC_Mission_ROCA_DMC_M8_StrongholdAssault>
+  <ROCA_DMC_Mission_ROCA_DMC_M9_HoldLine>防線支撐</ROCA_DMC_Mission_ROCA_DMC_M9_HoldLine>
+  <ROCA_DMC_Mission_ROCA_DMC_M10_Decapitation>斬首作戰</ROCA_DMC_Mission_ROCA_DMC_M10_Decapitation>
+  <ROCA_DMC_Log_EventOffensive>無人軍團攻勢</ROCA_DMC_Log_EventOffensive>
+  <ROCA_DMC_EventOffensiveLabel>無人軍團攻勢</ROCA_DMC_EventOffensiveLabel>
+  <ROCA_DMC_EventOffensiveText>無人軍團對防線發動大規模攻勢，防禦動員司令部被迫後撤：戰線 −{0}，目前 {1} / {2}。{3}</ROCA_DMC_EventOffensiveText>
+  <ROCA_DMC_EventOffensiveOrder>\n\n司令部已下達「穩定防線」命令，完成後可收回 {0}。</ROCA_DMC_EventOffensiveOrder>
+  <ROCA_DMC_Log_EventCounter>我軍反攻</ROCA_DMC_Log_EventCounter>
+  <ROCA_DMC_EventCounterLabel>我軍反攻</ROCA_DMC_EventCounterLabel>
+  <ROCA_DMC_EventCounterText>防禦動員司令部發起反攻，奪回失地：戰線 +{0}，目前 {1} / {2}。</ROCA_DMC_EventCounterText>
+  <ROCA_DMC_Log_EventSupply>補給中斷</ROCA_DMC_Log_EventSupply>
+  <ROCA_DMC_EventSupplyLabel>補給中斷</ROCA_DMC_EventSupplyLabel>
+  <ROCA_DMC_EventSupplyText>無人軍團襲擾部隊切斷了防禦動員司令部的補給線。本作戰月戰線損耗加快（×{0}），捐贈的武器裝備價值提高（×{1}，每月上限也提高）。</ROCA_DMC_EventSupplyText>
+  <ROCA_DMC_M9_Progress>還要再守 {0}。已擊退 {1} 波攻擊。</ROCA_DMC_M9_Progress>
+  <ROCA_DMC_M6_Unavailable>指定的士兵目前無法出發，命令撤回。</ROCA_DMC_M6_Unavailable>
+  <ROCA_DMC_M6_LeftLabel>士兵外派</ROCA_DMC_M6_LeftLabel>
+  <ROCA_DMC_M6_LeftText>防禦動員司令部的穿梭機已接走 {0}，前往前線外派約 {1} 天。</ROCA_DMC_M6_LeftText>
+  <ROCA_DMC_M6_Progress>約 {0} 後歸建。</ROCA_DMC_M6_Progress>
+  <ROCA_DMC_M6_BackLabel>外派結束</ROCA_DMC_M6_BackLabel>
+  <ROCA_DMC_M6_BackText>外派期滿，空投艙正把人送回來：{0}。</ROCA_DMC_M6_BackText>
+  <ROCA_DMC_M6_LostText>殉職：{0}。</ROCA_DMC_M6_LostText>
+
+  <!-- Phase G: mod settings, collapse aftermath, casualties -->
+  <ROCA_Settings_Category>Relics Of Combined Armageddon</ROCA_Settings_Category>
+  <ROCA_Settings_DMCHeader>防禦動員司令部</ROCA_Settings_DMCHeader>
+  <ROCA_Settings_AllowCollapse>司令部可能覆滅</ROCA_Settings_AllowCollapse>
+  <ROCA_Settings_AllowCollapseDesc>關閉後，戰線最低停在 1，防禦動員司令部不會覆滅。適合休閒玩法。</ROCA_Settings_AllowCollapseDesc>
+  <ROCA_Settings_DecayMultiplier>戰線損耗：{0}</ROCA_Settings_DecayMultiplier>
+  <ROCA_Settings_DecayMultiplierDesc>每作戰月戰線損耗的倍率，會再乘上敘事者難度。0% 為關閉損耗。</ROCA_Settings_DecayMultiplierDesc>
+  <ROCA_Settings_PlanPressure>戰線失利會加強無人軍團襲擊</ROCA_Settings_PlanPressure>
+  <ROCA_Settings_PlanPressureDesc>戰況劣勢（×1.1）、危急（×1.15）以及司令部覆滅後（×1.2），無人軍團對殖民地的襲擊點數提高。</ROCA_Settings_PlanPressureDesc>
+  <ROCA_Settings_Remnants>覆滅後的潰散殘部</ROCA_Settings_Remnants>
+  <ROCA_Settings_RemnantsDesc>司令部覆滅數天後，會有 1～3 名帶著原軍銜的士兵抵達殖民地並加入。</ROCA_Settings_RemnantsDesc>
+  <ROCA_DMC_RemnantsLabel>潰散殘部抵達</ROCA_DMC_RemnantsLabel>
+  <ROCA_DMC_RemnantsText>已經潰散的防禦動員司令部有士兵穿越戰線，來到我們的殖民地：{0}。
+
+他們的部隊已經不在了。他們保有原本的軍銜，並加入了我們。</ROCA_DMC_RemnantsText>
+  <ROCA_DMC_Log_MeritLost>{0}：戰功 −{1}（傷亡）</ROCA_DMC_Log_MeritLost>
+  <ROCA_DMC_MissionCasualtyMerit>{0}：任務中有士兵陣亡，戰功 −{1}。</ROCA_DMC_MissionCasualtyMerit>
+  <ROCA_DMC_OrdersCancelled>防禦動員司令部已經不在了，{0} 項命令隨之取消。</ROCA_DMC_OrdersCancelled>
+
+
+  <!-- 任務獎勵列中的防禦動員司令部獎勵 -->
+  <ROCA_DMC_FrontDegree0>略微</ROCA_DMC_FrontDegree0>
+  <ROCA_DMC_FrontDegree1>部分</ROCA_DMC_FrontDegree1>
+  <ROCA_DMC_FrontDegree2>許多</ROCA_DMC_FrontDegree2>
+  <ROCA_DMC_FrontDegree3>極大</ROCA_DMC_FrontDegree3>
+  <ROCA_Reward_DMCFront>戰線推進：{0}</ROCA_Reward_DMCFront>
+  <ROCA_Reward_DMCMerit>戰功 {0}</ROCA_Reward_DMCMerit>
+  <ROCA_Reward_DMCFrontTip>任務成功後，防禦動員司令部的戰線會向前推進，幅度：{0}。\n\n目前戰線進度：{1}。</ROCA_Reward_DMCFrontTip>
+  <ROCA_Reward_DMCMeritTip>任務成功後，防禦動員司令部會記上 {0} 點戰功。戰功可以提升合作等級。\n\n目前戰功：{1}。</ROCA_Reward_DMCMeritTip>
+  <ROCA_Reward_DMCNoOfficerTip>據點陷落時若沒有軍官在場，只記 {0} 的戰果。</ROCA_Reward_DMCNoOfficerTip>
+  <ROCA_Reward_DMCDescription>防禦動員司令部。戰線推進：{0}，戰功 +{1}</ROCA_Reward_DMCDescription>
+
+</LanguageData>

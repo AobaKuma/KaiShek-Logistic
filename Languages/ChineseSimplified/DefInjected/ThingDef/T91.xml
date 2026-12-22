@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: T91 Assault rifle -->
+  <ROCA_T91AR.label>T91突击步枪</ROCA_T91AR.label>
+  <!-- EN: an assault rifle with more modern features and better modification. -->
+  <ROCA_T91AR.description>改进后的T86步枪,有更多样的模块化改造选项.</ROCA_T91AR.description>
+  <!-- EN: stock -->
+  <ROCA_T91AR.tools.stock.label>枪托</ROCA_T91AR.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T91AR.tools.barrel.label>枪管</ROCA_T91AR.tools.barrel.label>
+  
+  <!-- EN: T91 Assault rifle (Bayonet) -->
+  <ROCA_T91AR_Bayonet.label>T91突击步枪(刺刀)</ROCA_T91AR_Bayonet.label>
+  <!-- EN: an assault rifle with more modern features and better modification. with bayonet attached. -->
+  <ROCA_T91AR_Bayonet.description>改进后的T86步枪,有更多样的模块化改造选项.在枪口下安装了刺刀</ROCA_T91AR_Bayonet.description>
+  <!-- EN: stock -->
+  <ROCA_T91AR_Bayonet.tools.stock.label>枪托</ROCA_T91AR_Bayonet.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T91AR_Bayonet.tools.barrel.label>枪管</ROCA_T91AR_Bayonet.tools.barrel.label>
+  <!-- EN: bayonet blade -->
+  <ROCA_T91AR_Bayonet.tools.bayonet_blade.label>刀刃</ROCA_T91AR_Bayonet.tools.bayonet_blade.label>
+  <!-- EN: bayonet point -->
+  <ROCA_T91AR_Bayonet.tools.bayonet_point.label>刀尖</ROCA_T91AR_Bayonet.tools.bayonet_point.label>
+  
+  <!-- EN: T91 Assault rifle (UBGL) -->
+  <ROCA_T91AR_UBGL.label>T91突击步枪(下挂榴弹)</ROCA_T91AR_UBGL.label>
+  <!-- EN: an assault rifle with more modern features and better modification. with underbarrel grenade launcher. -->
+  <ROCA_T91AR_UBGL.description>改进后的T86步枪,有更多样的模块化改造选项.在枪身下安装了榴弹发射器.</ROCA_T91AR_UBGL.description>
+  <!-- EN: stock -->
+  <ROCA_T91AR_UBGL.tools.stock.label>枪托</ROCA_T91AR_UBGL.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T91AR_UBGL.tools.barrel.label>枪管</ROCA_T91AR_UBGL.tools.barrel.label>
+  
+  <!-- EN: T91S Assault rifle -->
+  <ROCA_T91SAR.label>T91S增强型突击步枪</ROCA_T91SAR.label>
+  <!-- EN: an assault rifle with more modern features and better modification. with a foregrip. -->
+  <ROCA_T91SAR.description>宪兵特勤队装备的T91改型.安装了垂直握把与格斗枪口.</ROCA_T91SAR.description>
+  <!-- EN: stock -->
+  <ROCA_T91SAR.tools.stock.label>枪托</ROCA_T91SAR.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T91SAR.tools.barrel.label>枪管</ROCA_T91SAR.tools.barrel.label>
+  
+  <!-- EN: T91C SAW -->
+  <ROCA_T91SAW.label>T91C班用机枪</ROCA_T91SAW.label>
+  <!-- EN: an assault rifle with more modern features and better modification. modified into a squad automatic weapon. -->
+  <ROCA_T91SAW.description>加装了C-Mag与重型枪管,两脚架等装备的T91步枪,在没有正规班用机枪的步兵连中作为替代品存在.</ROCA_T91SAW.description>
+  <!-- EN: stock -->
+  <ROCA_T91SAW.tools.stock.label>枪托</ROCA_T91SAW.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T91SAW.tools.barrel.label>枪管</ROCA_T91SAW.tools.barrel.label>
+  
+</LanguageData>

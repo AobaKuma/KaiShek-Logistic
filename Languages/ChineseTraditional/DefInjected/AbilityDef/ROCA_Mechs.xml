@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Ability_MechATGM.label>發射制導飛彈</ROCA_Ability_MechATGM.label>
+  <ROCA_Ability_MechATGM.description>從載具彈艙發射一枚反坦克制導飛彈，飛彈會被導引至目標並必定命中。\n\n每次發射消耗彈艙中的一枚制導飛彈；選取殖民者後右鍵點擊載具即可補充。</ROCA_Ability_MechATGM.description>
+  <ROCA_Ability_MechAPGrenade.label>反人員榴彈</ROCA_Ability_MechAPGrenade.label>
+  <ROCA_Ability_MechAPGrenade.description>以車體上的反人員榴彈發射具射擊逼近載具的步兵。發射具會隨時間自動重新裝填。</ROCA_Ability_MechAPGrenade.description>
+</LanguageData>

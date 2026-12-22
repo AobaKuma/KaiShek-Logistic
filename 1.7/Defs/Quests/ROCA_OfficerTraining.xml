@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ======================= 晉升受訓（移植自 DMS 軍官訓練） =======================
+       不走隨機任務池：在晉升選單選擇掛有 ROCA_TrainingExtension 的軍階（下士、少尉任官、少校）時生成。
+       發文單位為 ROCA_GarrisonCommand；接送用 ROCA_Ship_LiaisonTransport。
+       slate 文字變數：trainee、asker、issuerFactionName、playerFactionName、newRank、courseName、courseSkill、trainingDays -->
+  <QuestScriptDef>
+    <defName>ROCA_OfficerTraining</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <expireDaysRange>3~3</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Promotion course: [trainee_nameFull]</li>
+        <li>questName->[newRank] qualification: [trainee_nameFull]</li>
+        <li>questName->Course order: [courseName]</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questAskerReason->[asker_nameFull], an instructor officer with [issuerFactionName], has radioed in a course order.</li>
+        <li>questAskerReason->The training section of [issuerFactionName] has sent a course order over the command net, signed by [asker_nameFull].</li>
+        <li>questAskerReason->A course order from [issuerFactionName] has come in, countersigned by [asker_nameFull] of the training section.</li>
+
+        <li>questTrainee->[trainee_nameFull] has been recommended for [newRank], but regulations do not allow the rank to be conferred until the candidate has passed the required course.</li>
+        <li>questTrainee->[trainee_nameFull]'s promotion to [newRank] has been approved in principle. The garrison command will confirm it once [trainee_pronoun] completes the required course.</li>
+        <li>questTrainee->The garrison command has [trainee_nameFull] on the list for [newRank]. Before the rank can be pinned on, [trainee_pronoun] has to complete the course.</li>
+
+        <li>questExplain->A liaison transport will collect [trainee_nameDef] for a [trainingDays]-day [courseName]. Rations, quarters and medical care are on the command's account.</li>
+        <li>questExplain->[asker_nameDef] will send a liaison transport to take [trainee_nameDef] to the training camp for [trainingDays] days of the [courseName].</li>
+        <li>questExplain->[trainee_nameDef] will spend [trainingDays] days at the training camp on the [courseName]. The command covers board and lodging.</li>
+
+        <li>questEndExplain->On graduation [trainee_pronoun] will be dropped back to us, quite possibly with a bad habit drilled out of [trainee_objective].</li>
+        <li>questEndExplain->Once the course is passed, [trainee_nameDef] will be returned to [playerFactionName] by drop pod.</li>
+
+        <li>questBoarding->Once we accept, [trainee_nameDef] must board the transport within two days, or the course seat goes to someone else.</li>
+
+        <li>questWarning->For the length of the course, [trainee_nameDef] is under [issuerFactionName]'s military discipline. If [playerFactionName] turns hostile to the command, the trainee will be detained.</li>
+
+        <li>questDescription->[questAskerReason] [questTrainee]\n\n[questExplain] [questEndExplain]\n\n[questBoarding]\n\n[questWarning]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCAOfficerTraining">
+      <commandFactionDef>ROCA_GarrisonCommand</commandFactionDef>
+      <transportShipDef>ROCA_Ship_LiaisonTransport</transportShipDef>
+      <askerKind>ROCA_Gar_Officer</askerKind>
+      <boardingDeadlineDays>2</boardingDeadlineDays>
+      <minFreeColonists>2</minFreeColonists>
+      <!-- 結訓隨機矯正一個負面特質。defName 延遲解析：打錯或特質不存在只會略過，不會載入報錯。 -->
+      <alsoRemoveNegativeValueTraits>true</alsoRemoveNegativeValueTraits>
+      <removableTraits>
+        <li><trait>Wimp</trait></li>
+        <li><trait>Abrasive</trait></li>
+        <li><trait>Greedy</trait></li>
+        <li><trait>Jealous</trait></li>
+        <li><trait>Pyromaniac</trait></li>
+        <li><trait>DislikesMen</trait></li>
+        <li><trait>DislikesWomen</trait></li>
+        <li><trait>AnnoyingVoice</trait></li>
+        <li><trait>CreepyBreathing</trait></li>
+        <li><trait>Undergrounder</trait></li>
+        <li><trait>Gourmand</trait></li>
+        <li><trait>Neurotic</trait></li>
+        <li><trait>Industriousness</trait><degree>-1</degree></li>
+        <li><trait>Industriousness</trait><degree>-2</degree></li>
+        <li><trait>Nerves</trait><degree>-1</degree></li>
+        <li><trait>Nerves</trait><degree>-2</degree></li>
+        <li><trait>NaturalMood</trait><degree>-1</degree></li>
+        <li><trait>NaturalMood</trait><degree>-2</degree></li>
+        <li><trait>SpeedOffset</trait><degree>-1</degree></li>
+      </removableTraits>
+    </root>
+  </QuestScriptDef>
+
+  <!-- ======================= 受訓信件（執行期解析） =======================
+       C# 注入：traineeName、issuerFactionName、askerName、playerFactionName、courseName、skillName、oldRank、newRank、traitName -->
+  <RulePackDef>
+    <defName>ROCA_OfficerTrainingLetters</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>arrivedLetterLabel->Liaison transport landed</li>
+        <li>arrivedLetterLabel->Course transport arrived</li>
+        <li>arrivedLetterText->The liaison transport sent by [askerName] has landed. [traineeName] must board it to attend the [courseName] at the [issuerFactionName] training camp.</li>
+        <li>arrivedLetterText->A liaison transport from [issuerFactionName] is on the ground and waiting for [traineeName]. The [courseName] starts as soon as [traineeName] reports aboard.</li>
+
+        <li>graduateLetterLabel->[traineeName] graduated</li>
+        <li>graduateLetterLabel->[traineeName] promoted to [newRank]</li>
+        <li>graduateLetterText->[traineeName] has passed the [courseName] and been promoted from [oldRank] to [newRank] by order of [issuerFactionName]. [traineeName] is on the way back by drop pod.\n\nThe course report notes clear progress in [skillName]. The instructors also drilled the "[traitName]" out of [traineeName].</li>
+
+        <li>graduateNoTraitLetterLabel->[traineeName] graduated</li>
+        <li>graduateNoTraitLetterLabel->[traineeName] promoted to [newRank]</li>
+        <li>graduateNoTraitLetterText->[traineeName] has passed the [courseName] and been promoted from [oldRank] to [newRank] by order of [issuerFactionName]. [traineeName] is on the way back by drop pod.\n\nThe instructors found nothing in [traineeName]'s conduct to correct and spent the extra hours on the syllabus. The course report rates [traineeName]'s [skillName] well above the standard for the rank.</li>
+
+        <li>capturedLetterLabel->Trainee detained: [traineeName]</li>
+        <li>capturedLetterLabel->[traineeName] detained by [issuerFactionName]</li>
+        <li>capturedLetterText->[playerFactionName] is now at war with [issuerFactionName], and [traineeName] was still at the training camp. The training section has handed [traineeName] over to the military police.\n\nNo transport will bring [traineeName] home. If we want [traineeName] back, we will have to get [traineeName] out ourselves.</li>
+
+        <li>abortLetterLabel->Course seat withdrawn</li>
+        <li>abortLetterText->With [issuerFactionName] now hostile, the course seat for [traineeName] has been withdrawn and the transport recalled.</li>
+
+        <li>missedLetterLabel->Transport left empty</li>
+        <li>missedLetterText->The liaison transport sent by [askerName] has left without [traineeName]. [issuerFactionName] has given the seat on the [courseName] to another candidate. The promotion will have to wait for the next course.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

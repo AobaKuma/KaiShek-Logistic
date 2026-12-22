@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===================== 晉升受訓 ===================== -->
+  <ROCA_OfficerTraining.questNameRules.rulesStrings>
+    <li>questName->晉升受訓：[trainee_nameFull]</li>
+    <li>questName->[newRank]資格訓練：[trainee_nameFull]</li>
+    <li>questName->受訓令：[courseName]</li>
+  </ROCA_OfficerTraining.questNameRules.rulesStrings>
+
+  <ROCA_OfficerTraining.questDescriptionRules.rulesStrings>
+    <li>questAskerReason->[issuerFactionName]的教官[asker_nameFull]透過無線電轉來一紙受訓令。</li>
+    <li>questAskerReason->[issuerFactionName]教育訓練組經指揮網發來受訓令，由[asker_nameFull]署名。</li>
+    <li>questAskerReason->[issuerFactionName]的受訓令送到了，由教育訓練組的[asker_nameFull]副署。</li>
+
+    <li>questTrainee->[trainee_nameFull]已獲推薦晉升[newRank]，但依規定須先完成指定班隊的訓練，才能正式授階。</li>
+    <li>questTrainee->[trainee_nameFull]晉升[newRank]一案原則上已核定，待[trainee_pronoun]完成規定的班隊後，守備司令部就會發布人令。</li>
+    <li>questTrainee->守備司令部已將[trainee_nameFull]列入[newRank]的晉升名冊。授階之前，[trainee_pronoun]得先把班隊讀完。</li>
+
+    <li>questExplain->司令部會派聯絡運輸機接[trainee_nameDef]去參加為期 [trainingDays] 天的[courseName]，期間伙食、住宿與醫療由司令部負擔。</li>
+    <li>questExplain->[asker_nameDef]會派一架聯絡運輸機，把[trainee_nameDef]送到訓練營參加 [trainingDays] 天的[courseName]。</li>
+    <li>questExplain->[trainee_nameDef]將在訓練營接受為期 [trainingDays] 天的[courseName]，食宿由司令部支應。</li>
+
+    <li>questEndExplain->結訓當天[trainee_pronoun]會空投送回，說不定連壞習慣也被操掉了。</li>
+    <li>questEndExplain->通過訓練後，[trainee_nameDef]會以空投艙送回[playerFactionName]。</li>
+
+    <li>questBoarding->接受任務後，[trainee_nameDef]須在兩天內登機，否則受訓名額會讓給別人。</li>
+
+    <li>questWarning->受訓期間，[trainee_nameDef]受[issuerFactionName]軍紀管轄。若[playerFactionName]與司令部敵對，學員將遭到扣押。</li>
+
+    <li>questDescription->[questAskerReason][questTrainee]\n\n[questExplain][questEndExplain]\n\n[questBoarding]\n\n[questWarning]</li>
+  </ROCA_OfficerTraining.questDescriptionRules.rulesStrings>
+
+  <!-- ===================== 後勤供應鏈 ===================== -->
+  <ROCA_SupplyChain.questNameRules.rulesStrings>
+    <li>questName->供應合約：[categoryLabel]</li>
+    <li>questName->補給庫請購：[categoryLabel]</li>
+    <li>questName->分期交付：[categoryLabel]</li>
+  </ROCA_SupplyChain.questNameRules.rulesStrings>
+
+  <ROCA_SupplyChain.questDescriptionRules.rulesStrings>
+    <li>questDescription->[issuerFactionName]的補給官[asker_nameFull]代[issuerUnit]向我們提出一份長期請購。他們需要分約 [totalStages] 期交付的[categoryLabel]，總量約 [approxTotalCount] 個，用來[supplyPurpose]。\n\n依[asker_possessive]估算，第一期約需 [firstCount] 個[categoryLabel]。若我們接下合約，[asker_pronoun]會[deployMethod]，讓一架補給貨運艙降落在[map_definite]。第一期須在 [deadlineDays] 天內裝貨並確認交付，才趕得上[freightWindow]。\n\n每期貨到即付款。接受合約時選定的獎勵是全勤獎金，每一期都如期送達才會發放。</li>
+
+    <li>supplyPurpose->維持前進哨所這一季的補給</li>
+    <li>supplyPurpose->補足補給庫的存量缺口</li>
+    <li>supplyPurpose->補回補給車隊遇伏損失的物資</li>
+    <li>supplyPurpose->在下次攻勢前囤積預備存量</li>
+
+    <li>deployMethod->從補給庫調撥一架貨運艙</li>
+    <li>deployMethod->從例行補給航線調一架貨運艙過來</li>
+    <li>deployMethod->向司令部運輸組排定降落時段</li>
+
+    <li>freightWindow->下一梯次補給車隊</li>
+    <li>freightWindow->補給庫排定的收貨時間</li>
+    <li>freightWindow->開往前線的運輸班次</li>
+  </ROCA_SupplyChain.questDescriptionRules.rulesStrings>
+
+  <ROCA_SupplyChain_Delivery.questNameRules.rulesStrings>
+    <li>questName->交付 [stage]/[totalStages]：[categoryLabel]</li>
+    <li>questName->交付 [stage]/[totalStages]：[targetCount] 個[categoryLabel]</li>
+  </ROCA_SupplyChain_Delivery.questNameRules.rulesStrings>
+
+  <ROCA_SupplyChain_Delivery.questDescriptionRules.rulesStrings>
+    <li>questDescription->[subOpening]\n\n在期限前將 [targetCount] 個[categoryLabel]裝進貨運艙並確認交付。\n\n若逾期或貨運艙被毀，合約即告終止。已收到的貨款歸我們所有。</li>
+
+    <li>subOpening->這是與[issuerFactionName]供應合約的第 [stage]/[totalStages] 期交付。</li>
+    <li>subOpening->[issuerUnit]排定了第 [stage]/[totalStages] 期交付：[targetCount] 個[categoryLabel]。</li>
+  </ROCA_SupplyChain_Delivery.questDescriptionRules.rulesStrings>
+
+  <!-- ===================== 司令部文書 ===================== -->
+  <ROCA_StaffPaperworkQuest.questNameRules.rulesStrings>
+    <li>questName->司令部文書：[docType]</li>
+    <li>questName->積壓公文：[docType]</li>
+    <li>questName->文書外包：[docType]</li>
+    <li>docType->補給帳冊</li>
+    <li>docType->戰鬥報告</li>
+    <li>docType->保修紀錄</li>
+    <li>docType->稽核卷宗</li>
+    <li>docType->人員異動表</li>
+    <li>docType->請購單</li>
+  </ROCA_StaffPaperworkQuest.questNameRules.rulesStrings>
+
+  <ROCA_StaffPaperworkQuest.questDescriptionRules.rulesStrings>
+    <li>questDescription->[issuerFactionName]的參謀軍官[asker_nameFull]請我們代為處理一批積壓公文。司令部參謀組[docReason]，只好把多出來的量外包給友軍單位。這批文件大多是[docContents]。\n\n接受後，文件會以空投艙送到貿易信標或殖民地中心附近。研究職的殖民者會把它們帶到研究台逐份處理。\n\n[asker_nameDef]把話說得很清楚：每一份都必須完好繳回。只要有一份損毀，合約就作廢。</li>
+
+    <li>docReason->在上一輪調職後人手短缺</li>
+    <li>docReason->自登陸時檔案庫遺失以來就一直落後</li>
+    <li>docReason->被一整季的前線報告淹沒</li>
+    <li>docReason->正趕在督導檢查前結帳</li>
+
+    <li>docContents->補給帳冊、彈藥消耗報表和車輛保修紀錄</li>
+    <li>docContents->陣亡通知和戰鬥報告，有些還帶著火藥味</li>
+    <li>docContents->限閱卷宗，處理時最好別看得太仔細</li>
+    <li>docContents->請購單、修繕單，還有幾封從沒寄出的家書</li>
+  </ROCA_StaffPaperworkQuest.questDescriptionRules.rulesStrings>
+
+
+  <!-- ===================== 司令部授階 ===================== -->
+  <ROCA_OfficerConferral.questNameRules.rulesStrings>
+    <li>questName->授階：[candidate_nameFull]</li>
+    <li>questName->[newRank]：[candidate_nameFull]</li>
+    <li>questName->晉升令：[candidate_nameFull]</li>
+  </ROCA_OfficerConferral.questNameRules.rulesStrings>
+
+  <ROCA_OfficerConferral.questDescriptionRules.rulesStrings>
+    <li>questApproved->[issuerFactionName]已核定[candidate_nameFull]由[oldRank]晉升[newRank]。</li>
+    <li>questApproved->[issuerFactionName]的晉升評審會已通過[oldRank][candidate_nameFull]晉升[newRank]一案。</li>
+
+    <li>questReason->殖民地內沒有人的官階足以授階，因此由司令部派員前來。</li>
+    <li>questReason->依規定，階級章須由上級軍官親手佩掛，而殖民地內沒有官階更高的人。</li>
+
+    <li>questVisit->[asker_nameFull]（[askerRank]）會帶 [escortCount] 名護衛搭聯絡運輸機前來，在我們的集合場主持典禮。</li>
+
+    <li>questStart->[asker_nameDef]落地後，選取[asker_objective]或集合場即可開始典禮。一行人最多停留 [stayPeriod]。</li>
+
+    <li>questWarning->一行人在此期間由我方負責保護。若殖民地對他們動手，司令部會撤回對我方戰線的支援。</li>
+
+    <li>questDescription->[questApproved][questReason]\n\n[questVisit][questStart]\n\n[questWarning]</li>
+  </ROCA_OfficerConferral.questDescriptionRules.rulesStrings>
+
+</LanguageData>

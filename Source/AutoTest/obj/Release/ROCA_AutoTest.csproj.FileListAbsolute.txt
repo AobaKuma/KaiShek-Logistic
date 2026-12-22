@@ -1,0 +1,10 @@
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ROCA_AutoTest.csproj.AssemblyReference.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ROCA_AutoTest.GeneratedMSBuildEditorConfig.editorconfig
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ROCA_AutoTest.AssemblyInfoInputs.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ROCA_AutoTest.AssemblyInfo.cs
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ROCA_AutoTest.csproj.CoreCompileInputs.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_ROCA_AutoTest\1.7\Assemblies\ROCA_AutoTest.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ROCA_AutoTest.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\refint\ROCA_AutoTest.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ref\ROCA_AutoTest.dll
+C:\Users\user\AppData\Local\Temp\claude\s\832726002381\scratchpad\hb\ROCA_AutoTest.dll

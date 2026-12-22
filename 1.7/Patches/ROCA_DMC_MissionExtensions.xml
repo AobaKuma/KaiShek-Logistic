@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+
+  <!-- 既有任務登記為防禦動員司令部任務（DESIGN §6.2）。只有經由 DMC 派令或待命清單發出的任務才會結算。 -->
+
+  <!-- M2 物資運補：供應合約 -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/QuestScriptDef[defName="ROCA_SupplyChain"]</xpath>
+    <value>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Supply run</label>
+        <tier>1</tier>
+        <frontReward>30</frontReward>
+        <meritReward>10</meritReward>
+        <frontPenaltyOnFail>10</frontPenaltyOnFail>
+        <commonality>0.8</commonality>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- M4 前哨拔除：共軍前哨突襲。任務本身已依據點種類發放戰線與戰功，這裡只登記與失敗懲罰。 -->
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/QuestScriptDef[defName="ROCA_PLANOutpostAssault"]</xpath>
+    <value>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Outpost raid</label>
+        <tier>2</tier>
+        <paysOwnReward>true</paysOwnReward>
+        <frontReward>60</frontReward>
+        <meritReward>25</meritReward>
+        <frontPenaltyOnFail>20</frontPenaltyOnFail>
+        <commonality>1.0</commonality>
+        <bandWeights>
+          <li><key>Advantage</key><value>1.2</value></li>
+          <li><key>Critical</key><value>0.6</value></li>
+        </bandWeights>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

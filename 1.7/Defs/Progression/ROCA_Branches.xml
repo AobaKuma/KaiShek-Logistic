@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    軍官兵科（任官少尉時選擇一次）。
+    連隊本身在地圖外：以 grants 中的呼叫支援與被動加成呈現。
+    grants 依 minRank 累積生效（現任官階 >= minRank）。
+  -->
+
+  <ROCALogistic.ROCA_BranchDef>
+    <defName>ROCA_Branch_Infantry</defName>
+    <label>rifle company</label>
+    <description>Infantry officer. Leads from the front; the company can send riflemen to reinforce the colony.</description>
+    <order>0</order>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>6</minLevel></li>
+      <li><skill>Melee</skill><minLevel>4</minLevel></li>
+    </skillRequirements>
+    <grants>
+      <li>
+        <minRank>ROCA_Rank_Lieutenant</minRank>
+        <statOffsets>
+          <MoveSpeed>0.15</MoveSpeed>
+          <MeleeHitChance>0.05</MeleeHitChance>
+        </statOffsets>
+      </li>
+      <li>
+        <minRank>ROCA_Rank_FirstLieutenant</minRank>
+        <supports>
+          <li>ROCA_Support_ReinforceTeam</li>
+        </supports>
+      </li>
+      <li>
+        <minRank>ROCA_Rank_Major</minRank>
+        <supports>
+          <li>ROCA_Support_ReinforceSquad</li>
+        </supports>
+        <statOffsets>
+          <MoveSpeed>0.15</MoveSpeed>
+        </statOffsets>
+      </li>
+    </grants>
+  </ROCALogistic.ROCA_BranchDef>
+
+  <ROCALogistic.ROCA_BranchDef>
+    <defName>ROCA_Branch_Weapons</defName>
+    <label>weapons company</label>
+    <description>Heavy-weapons officer (火力連). Machine guns and anti-armor; the company provides precise direct-fire support.</description>
+    <order>1</order>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>8</minLevel></li>
+    </skillRequirements>
+    <grants>
+      <li>
+        <minRank>ROCA_Rank_Lieutenant</minRank>
+        <supports>
+          <li>ROCA_Support_AntiArmor</li>
+        </supports>
+        <statOffsets>
+          <AimingDelayFactor>-0.1</AimingDelayFactor>
+        </statOffsets>
+      </li>
+      <li>
+        <minRank>ROCA_Rank_Captain</minRank>
+        <supports>
+          <li>ROCA_Support_Recoilless</li>
+        </supports>
+      </li>
+      <li>
+        <minRank>ROCA_Rank_Major</minRank>
+        <statOffsets>
+          <AimingDelayFactor>-0.1</AimingDelayFactor>
+          <ShootingAccuracyPawn>0.01</ShootingAccuracyPawn>
+        </statOffsets>
+      </li>
+    </grants>
+  </ROCALogistic.ROCA_BranchDef>
+
+  <ROCALogistic.ROCA_BranchDef>
+    <defName>ROCA_Branch_Mortar</defName>
+    <label>mortar company</label>
+    <description>Indirect-fire officer (迫砲連). Computes firing data; the company lays mortar fire and smoke on call.</description>
+    <order>2</order>
+    <skillRequirements>
+      <li><skill>Intellectual</skill><minLevel>6</minLevel></li>
+      <li><skill>Shooting</skill><minLevel>4</minLevel></li>
+    </skillRequirements>
+    <grants>
+      <li>
+        <minRank>ROCA_Rank_Lieutenant</minRank>
+        <supports>
+          <li>ROCA_Support_Mortar81</li>
+        </supports>
+        <statOffsets>
+          <ShootingAccuracyTurret>0.02</ShootingAccuracyTurret>
+        </statOffsets>
+      </li>
+      <li>
+        <minRank>ROCA_Rank_FirstLieutenant</minRank>
+        <supports>
+          <li>ROCA_Support_MortarSmoke</li>
+        </supports>
+      </li>
+      <li>
+        <minRank>ROCA_Rank_Captain</minRank>
+        <supports>
+          <li>ROCA_Support_Mortar120</li>
+        </supports>
+        <statOffsets>
+          <ShootingAccuracyTurret>0.02</ShootingAccuracyTurret>
+        </statOffsets>
+      </li>
+    </grants>
+  </ROCALogistic.ROCA_BranchDef>
+
+</Defs>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Module_WeaponRack.label>武器架（模块）</ROCA_Module_WeaponRack.label>
+  <ROCA_Module_WeaponRack.description>安装在步行框架左臂的液压武器架，可以放置一把任何种类的武器，包括步行时难以使用的重型武器。\n\n驾驶员下机时，重型武器或指定放在架上的武器会留在机体上，不会掉到地上；再次上机后会自动回到手上。驾驶员倒地时，武器会收回架上。</ROCA_Module_WeaponRack.description>
+
+  <ROCA_Apparel_WeaponRack.label>武器架</ROCA_Apparel_WeaponRack.label>
+  <ROCA_Apparel_WeaponRack.description>安装在步行框架左臂的液压武器架，可以放置一把任何种类的武器，包括步行时难以使用的重型武器。\n\n驾驶员下机时，重型武器或指定放在架上的武器会留在机体上，不会掉到地上；再次上机后会自动回到手上。驾驶员倒地时，武器会收回架上。</ROCA_Apparel_WeaponRack.description>
+</LanguageData>

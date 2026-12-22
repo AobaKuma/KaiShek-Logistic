@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Combat Extended only: these handles exist only in the CE weapon defs (loaded via 1.7/CombatExtended). -->
+<LanguageData>
+  <!-- EN: muzzle -->
+  <ROCA_T93K1SR.tools.muzzle.label>枪口</ROCA_T93K1SR.tools.muzzle.label>
+  <!-- EN: T93K1 sniper rifle -->
+  <ROCA_T93K1SR.verbs.Verb_ShootCE.label>T93K1狙击枪</ROCA_T93K1SR.verbs.Verb_ShootCE.label>
+  <!-- EN: muzzle -->
+  <ROCA_XT98SR.tools.muzzle.label>枪口</ROCA_XT98SR.tools.muzzle.label>
+  <!-- EN: XT98 sniper rifle -->
+  <ROCA_XT98SR.verbs.Verb_ShootCE.label>XT98实验型狙击步枪</ROCA_XT98SR.verbs.Verb_ShootCE.label>
+</LanguageData>

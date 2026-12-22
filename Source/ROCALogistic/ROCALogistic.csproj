@@ -1,0 +1,63 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Relics Of Combined Armageddon - mod assembly (RimWorld 1.7, .NET 10 / Waylith / Harmony 3).
+    Assembly name is ROCA; the C# namespace stays ROCALogistic because XML Class="ROCALogistic.*"
+    references and existing saves depend on it.
+    Builds to ..\..\1.7\Assemblies\ROCA.dll so it loads via the <li>1.7</li>
+    entry in LoadFolders.xml (common to both Vanilla and CE load paths).
+
+    Build:  dotnet build Source/ROCALogistic/ROCALogistic.csproj -c Release
+    References the local game install (Assembly-CSharp, UnityStubs, Waylith); set RimWorldDir
+    if the mod is not inside <RimWorld>/Mods/. The game ships Harmony, so Harmony is referenced
+    but NOT copied to output.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ROCA</AssemblyName>
+    <RootNamespace>ROCALogistic</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\..\1.7\Assemblies\</OutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <!-- The game only loads .dll files from Assemblies; no deps.json needed. -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <!-- Fortified.dll: workshop item 3498575851 first, else the local _Fortified-Framework mod folder. -->
+    <FortifiedDll>$(MSBuildThisFileDirectory)..\..\..\..\..\..\workshop\content\294100\3498575851\1.7\Assemblies\Fortified.dll</FortifiedDll>
+    <FortifiedDll Condition="!Exists('$(FortifiedDll)')">$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\1.7\Assemblies\Fortified.dll</FortifiedDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Harmony: reference only, matches the 0Harmony.dll the Harmony mod ships for 1.7. -->
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" PrivateAssets="all" ExcludeAssets="runtime" />
+
+    <!-- RimWorld 1.7 game assemblies (UnityEngine.* types come from UnityStubs). -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Fortified Features Framework (AOBA.Framework). Reference only, never copied to output. -->
+    <Reference Include="Fortified" Condition="Exists('$(FortifiedDll)')">
+      <HintPath>$(FortifiedDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

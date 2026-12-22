@@ -1,0 +1,64 @@
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace ROCALogistic
+{
+    /// <summary>
+    /// "Already enlisted" start (DESIGN §3.4): the colony begins attached to the Defense Mobilization
+    /// Command at cooperation level 1, and every starting colonist holds a rank. Skips the recruiter.
+    /// Used by the Lost Squad scenario.
+    /// </summary>
+    public class ScenPart_DMCContacted : ScenPart
+    {
+        /// <summary>Rank given to every starting colonist. Null = the entry rank (private).</summary>
+        public ROCA_RankDef startingRank;
+
+        private ROCA_RankDef Rank => startingRank ?? ROCARankUtil.LowestRank;
+
+        public override string Summary(Scenario scen)
+        {
+            return "ROCA_DMC_ScenPartSummary".Translate(Rank?.label ?? "-");
+        }
+
+        public override void DoEditInterface(Listing_ScenEdit listing)
+        {
+            Rect rect = listing.GetScenPartRect(this, RowHeight);
+            if (Widgets.ButtonText(rect, Rank?.LabelCap ?? "-"))
+            {
+                FloatMenuUtility.MakeMenu(ROCARankUtil.RanksAscending, r => r.LabelCap, r => () => startingRank = r);
+            }
+        }
+
+        public override void PostGameStart()
+        {
+            base.PostGameStart();
+            WorldComponent_DMC c = WorldComponent_DMC.Get;
+            if (c == null)
+            {
+                return;
+            }
+            c.StartContact(sendLetter: false);
+            ROCA_RankDef rank = Rank;
+            if (rank == null)
+            {
+                return;
+            }
+            foreach (Pawn p in PawnsFinder.AllMaps_FreeColonists)
+            {
+                if (p.RaceProps.Humanlike && !ROCARankUtil.IsSoldier(p))
+                {
+                    ROCARankUtil.SetRank(p, rank, null);
+                }
+            }
+        }
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Defs.Look(ref startingRank, "startingRank");
+        }
+
+        public override int GetHashCode() => base.GetHashCode() ^ (startingRank?.shortHash ?? 0);
+    }
+}

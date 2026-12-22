@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_PLAN_SensorMast.label>無人軍團感測桿</ROCA_PLAN_SensorMast.label>
+  <ROCA_PLAN_SensorMast.description>架設在無人軍團陣地周邊、監看接近路線的無人感測桿，自帶電池與太陽能板。一發現入侵者就會提高據點的警戒值，並把接觸目標回報給中繼站。它不靠據點供電：用 EMP 癱瘓或直接擊倒才能讓它失明。</ROCA_PLAN_SensorMast.description>
+
+  <ROCA_PLAN_Camera.label>無人軍團監視攝影機</ROCA_PLAN_Camera.label>
+  <ROCA_PLAN_Camera.description>掛在牆上的攝影機，監看正前方一條細長的區域。接在據點的警戒網路與發電機上。看不穿煙霧，也認不出偽裝的入侵者。切斷電源或用 EMP 可以讓它失效。</ROCA_PLAN_Camera.description>
+
+  <ROCA_PLAN_FireSupportUplink.label>無人軍團火力支援中繼站</ROCA_PLAN_FireSupportUplink.label>
+  <ROCA_PLAN_FireSupportUplink.description>接在據點警戒網路上的測距球罩。警戒值升高後，它會鎖定入侵者的位置，把射擊任務轉給地圖外的迫砲陣地，讓高爆彈一路打到目標身上。只要有電、空曠處有目標，它就會不斷呼叫；厚岩頂可以擋住砲彈。摧毀據點的發電機或用 EMP 打它，就能讓它閉嘴。</ROCA_PLAN_FireSupportUplink.description>
+
+  <ROCA_PLAN_ReinforcementUplink.label>無人軍團增援呼叫中繼站</ROCA_PLAN_ReinforcementUplink.label>
+  <ROCA_PLAN_ReinforcementUplink.description>接在據點警戒網路上的裝甲發報機。警戒值過半後，它會呼叫本區的快速反應部隊，部隊隨即以空投艙抵達、掃蕩周邊。發報機呼叫一次就會燒毀。在警報升高前摧毀據點的發電機或用 EMP 打它，就能阻止這次呼叫。</ROCA_PLAN_ReinforcementUplink.description>
+
+  <ROCA_PLAN_FieldGenerator.label>無人軍團野戰發電機</ROCA_PLAN_FieldGenerator.label>
+  <ROCA_PLAN_FieldGenerator.description>為無人軍團據點的攝影機與中繼站供電的密封式野戰發電機，不需補充燃料。摧毀它，攝影機會失明、中繼站會失聯；自帶電源的感測桿則照常運作。</ROCA_PLAN_FieldGenerator.description>
+
+  <ROCA_PLAN_SupplyContainer.label>無人軍團補給貨櫃</ROCA_PLAN_SupplyContainer.label>
+  <ROCA_PLAN_SupplyContainer.description>密封的無人軍團後勤貨櫃，裝著守備機兵用的備料、燃料電池與存貨。解鎖後才能取出內容物。</ROCA_PLAN_SupplyContainer.description>
+  <ROCA_PLAN_SupplyContainer.comps.0.jobString>解鎖貨櫃</ROCA_PLAN_SupplyContainer.comps.0.jobString>
+  <ROCA_PLAN_SupplyContainer.comps.0.activateLabelString>解鎖貨櫃……</ROCA_PLAN_SupplyContainer.comps.0.activateLabelString>
+  <ROCA_PLAN_SupplyContainer.comps.0.activateDescString>解鎖貨櫃以取出內容物。</ROCA_PLAN_SupplyContainer.comps.0.activateDescString>
+
+</LanguageData>

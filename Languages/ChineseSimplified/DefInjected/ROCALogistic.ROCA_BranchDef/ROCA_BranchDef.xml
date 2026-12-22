@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Branch_Infantry.label>步兵连</ROCA_Branch_Infantry.label>
+  <ROCA_Branch_Infantry.description>步兵军官，身先士卒；连队可派遣步枪兵增援殖民地。</ROCA_Branch_Infantry.description>
+  <ROCA_Branch_Weapons.label>火力连</ROCA_Branch_Weapons.label>
+  <ROCA_Branch_Weapons.description>重兵器军官。机枪与反装甲武器；连队提供精准的直射火力支援。</ROCA_Branch_Weapons.description>
+  <ROCA_Branch_Mortar.label>迫炮连</ROCA_Branch_Mortar.label>
+  <ROCA_Branch_Mortar.description>曲射火力军官，负责计算射击诸元；连队可依令实施迫炮射击与烟幕。</ROCA_Branch_Mortar.description>
+</LanguageData>

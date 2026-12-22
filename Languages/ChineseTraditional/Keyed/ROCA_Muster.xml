@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_MusterTriggerDesc>每天早上約 {0} 時於點名場舉行。</ROCA_MusterTriggerDesc>
+  <ROCA_MusterStarted>{0} 已下令早點名,守備隊正在集合列隊。</ROCA_MusterStarted>
+  <ROCA_MusterAutoToggle>自動點名</ROCA_MusterAutoToggle>
+  <ROCA_MusterAutoToggleDesc>啟用後,每天到設定時刻自動開始早點名;停用則改為發出通知,由你手動開始。</ROCA_MusterAutoToggleDesc>
+  <ROCA_MusterNow>立即點名</ROCA_MusterNow>
+  <ROCA_MusterNowDesc>立刻在此點名場召集一次臨時點名。</ROCA_MusterNowDesc>
+  <ROCA_MusterNoPrecept>需要在你的意識形態中加入「早點名」儀式。</ROCA_MusterNoPrecept>
+  <ROCA_MusterModeAuto>點名模式:自動</ROCA_MusterModeAuto>
+  <ROCA_MusterModeManual>點名模式:手動</ROCA_MusterModeManual>
+</LanguageData>

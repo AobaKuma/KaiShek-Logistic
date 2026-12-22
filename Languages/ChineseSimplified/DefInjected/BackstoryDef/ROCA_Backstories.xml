@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== 取自背景表 ===== -->
+
+  <ROCA_BS_LostRecruit.title>迷茫的新兵</ROCA_BS_LostRecruit.title>
+  <ROCA_BS_LostRecruit.titleShort>新兵</ROCA_BS_LostRecruit.titleShort>
+  <ROCA_BS_LostRecruit.description>在某大学机械系毕业之后因为经济因素加入国军成为新兵，不过经常因为天兵行为被骂。但是意外地会制作一些小东西应付奇怪的故障，只是有时候东西会坏掉，因而需要把它藏起来。</ROCA_BS_LostRecruit.description>
+
+  <ROCA_BS_Corpsman.title>卫生兵</ROCA_BS_Corpsman.title>
+  <ROCA_BS_Corpsman.titleShort>卫生兵</ROCA_BS_Corpsman.titleShort>
+  <ROCA_BS_Corpsman.description>由于家里不断逼迫考上医学院，但因为分数只到了国防医学院的水准而只能从军。不过对[PAWN_objective]来说，军队总比家里那让人窒息的气氛好；在军中，[PAWN_pronoun]学会了如何与不同的人相处。由于工作缘故，[PAWN_pronoun]并不害怕尸体。</ROCA_BS_Corpsman.description>
+
+  <ROCA_BS_Reservist.title>教召人员</ROCA_BS_Reservist.title>
+  <ROCA_BS_Reservist.titleShort>教召兵</ROCA_BS_Reservist.titleShort>
+  <ROCA_BS_Reservist.description>曾经在军队中服役数年，退伍后在餐厅当厨师，却因为政策改变而被越来越频繁地教召。[PAWN_nameDef]因为烹饪专长而被分发到地面特遣队当中。</ROCA_BS_Reservist.description>
+
+  <ROCA_BS_TransferredNCO.title>调职的士官</ROCA_BS_TransferredNCO.title>
+  <ROCA_BS_TransferredNCO.titleShort>士官</ROCA_BS_TransferredNCO.titleShort>
+  <ROCA_BS_TransferredNCO.description>从士官学校毕业后分发调往后勤部队任职，由于上头长官滥用职权，而不得不背一个大黑锅。经由宪兵队及调查局调查后，便被调往地面站点，担任招募人员的助手。</ROCA_BS_TransferredNCO.description>
+
+  <ROCA_BS_GreenSurgeon.title>菜鸟医官</ROCA_BS_GreenSurgeon.title>
+  <ROCA_BS_GreenSurgeon.titleShort>医官</ROCA_BS_GreenSurgeon.titleShort>
+  <ROCA_BS_GreenSurgeon.description>从军官学院医学系毕业后分发调往殖民舰队任职，到任后才发现[PAWN_pronoun]是舰上唯一合格正经的医师。</ROCA_BS_GreenSurgeon.description>
+
+  <ROCA_BS_VolunteerSoldier.title>志愿役士兵</ROCA_BS_VolunteerSoldier.title>
+  <ROCA_BS_VolunteerSoldier.titleShort>志愿役</ROCA_BS_VolunteerSoldier.titleShort>
+  <ROCA_BS_VolunteerSoldier.description>高中时期受国军人才招募中心的招募文宣吸引，毕业后以社会青年身份成为志愿役士兵。然而新训后对部队内的生活大失所望，因此也对未来感到一片迷茫。</ROCA_BS_VolunteerSoldier.description>
+
+  <ROCA_BS_SlackerHazed.title>茫茫兵</ROCA_BS_SlackerHazed.title>
+  <ROCA_BS_SlackerHazed.titleShort>士兵</ROCA_BS_SlackerHazed.titleShort>
+  <ROCA_BS_SlackerHazed.description>[PAWN_nameDef]把摸鱼打混练成了一门艺术。点名、出公差、站哨——任何苦差事[PAWN_pronoun]都能凭空消失，直到开饭时才又现身。推、拖、闪、躲、漂，这五门功夫[PAWN_pronoun]样样精通，唯独缺了「好好做事」这一门。</ROCA_BS_SlackerHazed.description>
+
+  <ROCA_BS_CushySoldier.title>悠哉的士兵</ROCA_BS_CushySoldier.title>
+  <ROCA_BS_CushySoldier.titleShort>爽兵</ROCA_BS_CushySoldier.titleShort>
+  <ROCA_BS_CushySoldier.description>[PAWN_nameDef]对爽缺有着天生的嗅觉。每一处阴凉的角落、每一份轻松的肥差、每一个纳凉的位子，最后总会落到[PAWN_possessive]头上，而苦活则全留给了别人。</ROCA_BS_CushySoldier.description>
+
+  <ROCA_BS_VeteranCook.title>老练伙房兵</ROCA_BS_VeteranCook.title>
+  <ROCA_BS_VeteranCook.titleShort>伙房兵</ROCA_BS_VeteranCook.titleShort>
+  <ROCA_BS_VeteranCook.description>因为在校成绩不理想、无法正常毕业而找不到工作，只好加入国军。分发部队后因没有任何专长，被丢到伙房里打杂；几年下来从伙房中学到不少好手艺，完全能准时出菜——而饭菜只要吃不死人就好。</ROCA_BS_VeteranCook.description>
+
+  <ROCA_BS_OldHandNCO.title>老油条士官</ROCA_BS_OldHandNCO.title>
+  <ROCA_BS_OldHandNCO.titleShort>士官</ROCA_BS_OldHandNCO.titleShort>
+  <ROCA_BS_OldHandNCO.description>军中极品——老油条。什么技能都会，各种良肥爽差都有[PAWN_possessive]一份，但就是从不做事，只会在旁边监督、出一张嘴；出事先切割烙跑，有好处全往自己捞。</ROCA_BS_OldHandNCO.description>
+
+  <ROCA_BS_StrangeDeserter.title>奇怪的逃兵</ROCA_BS_StrangeDeserter.title>
+  <ROCA_BS_StrangeDeserter.titleShort>逃兵</ROCA_BS_StrangeDeserter.titleShort>
+  <ROCA_BS_StrangeDeserter.description>每次只要遭遇战事，[PAWN_pronoun]总是借故离开。神奇的是，大家都接受了，也都不怎么在乎。就这样，[PAWN_pronoun]安全地度过了许多场战争，并记录下许多只有生还者才能看到的景象。</ROCA_BS_StrangeDeserter.description>
+
+  <ROCA_BS_WarSurvivor.title>大战生还者</ROCA_BS_WarSurvivor.title>
+  <ROCA_BS_WarSurvivor.titleShort>生还者</ROCA_BS_WarSurvivor.titleShort>
+  <ROCA_BS_WarSurvivor.description>在经历双方伤亡无数的残酷科技战争后，[PAWN_pronoun]唯一能做的就是为了活下去而不惜代价：学会了狩猎、为自己煮饭与制作救生工具，但也因此导致个性变得古怪。</ROCA_BS_WarSurvivor.description>
+
+  <ROCA_BS_Recruiter.title>国军招募员</ROCA_BS_Recruiter.title>
+  <ROCA_BS_Recruiter.titleShort>招募员</ROCA_BS_Recruiter.titleShort>
+  <ROCA_BS_Recruiter.description>[PAWN_nameDef]穿着笔挺的制服，不拿武器，而是带着厚厚的招募传单，专门锁定前来殖民地的访客或新来者，向他们推销军旅生活。[PAWN_possessive]口中满是「荣誉、稳定与保障」，试图说服任何路过的对象加入国军行列。</ROCA_BS_Recruiter.description>
+
+  <ROCA_BS_DrillInstructor.title>军校教官</ROCA_BS_DrillInstructor.title>
+  <ROCA_BS_DrillInstructor.titleShort>教官</ROCA_BS_DrillInstructor.titleShort>
+  <ROCA_BS_DrillInstructor.description>[PAWN_nameDef]是个严肃的教官，负责训练新兵，言语严厉、作风规律。[PAWN_pronoun]不仅能口头说服，还会亲自示范战斗及战场急救的技巧，让学员们在汗水与恐惧中成长。</ROCA_BS_DrillInstructor.description>
+
+  <ROCA_BS_LiangshanGhost.title>凉山特勤队</ROCA_BS_LiangshanGhost.title>
+  <ROCA_BS_LiangshanGhost.titleShort>凉山鬼</ROCA_BS_LiangshanGhost.titleShort>
+  <ROCA_BS_LiangshanGhost.description>[PAWN_nameDef]来自山地特战单位，训练严苛，善于丛林、山岳与极端环境作战。[PAWN_pronoun]行动迅速、纪律严明，常被派遣执行高风险的斩首或突击任务。在殖民地的传说中，凉山的队员往往是悄然来去的身影，少数与[PAWN_objective]打过照面的人，往往久久难以忘怀。</ROCA_BS_LiangshanGhost.description>
+
+  <ROCA_BS_OfficerCadet.title>军校预官</ROCA_BS_OfficerCadet.title>
+  <ROCA_BS_OfficerCadet.titleShort>预校生</ROCA_BS_OfficerCadet.titleShort>
+  <ROCA_BS_OfficerCadet.description>年轻的军校预备生，刚踏入军旅道路。[PAWN_pronoun]充满热血与理想，但经验尚浅，泰半还在摸索纪律与专业。在殖民地，[PAWN_possessive]枪法青涩、动作生硬，却有着想要证明自己价值的强烈意志。</ROCA_BS_OfficerCadet.description>
+
+  <ROCA_BS_CombatEngineer.title>战斗工兵</ROCA_BS_CombatEngineer.title>
+  <ROCA_BS_CombatEngineer.titleShort>工兵</ROCA_BS_CombatEngineer.titleShort>
+  <ROCA_BS_CombatEngineer.description>[PAWN_nameDef]是个兼具建设与战斗能力的工兵，常被派往前线筑垒与爆破。[PAWN_pronoun]能迅速修缮设施，也能在枪火中提供支援。在殖民地，[PAWN_pronoun]是少数能同时打造工事与拿起武器的人。</ROCA_BS_CombatEngineer.description>
+
+  <ROCA_BS_NervousQuartermaster.title>紧张的补给兵</ROCA_BS_NervousQuartermaster.title>
+  <ROCA_BS_NervousQuartermaster.titleShort>补给兵</ROCA_BS_NervousQuartermaster.titleShort>
+  <ROCA_BS_NervousQuartermaster.description>被征招入伍的新兵，却由于过度紧张而被丢去医疗单位停役过，也被检查出具有高度的心灵敏感度。但由于有想保卫家乡的决心，最后还是被收编到后勤部门，并想方设法帮助大伙们。</ROCA_BS_NervousQuartermaster.description>
+
+  <ROCA_BS_ResearchIntern.title>科研实习生</ROCA_BS_ResearchIntern.title>
+  <ROCA_BS_ResearchIntern.titleShort>研究员</ROCA_BS_ResearchIntern.titleShort>
+  <ROCA_BS_ResearchIntern.description>[PAWN_nameDef]是受过高等教育并长期参与军事科技研发的专业人员，熟悉数据分析、理论推导与新技术实验，主要专注于研究与知识的累积。</ROCA_BS_ResearchIntern.description>
+
+  <ROCA_BS_Sniper.title>特战狙击手</ROCA_BS_Sniper.title>
+  <ROCA_BS_Sniper.titleShort>狙击手</ROCA_BS_Sniper.titleShort>
+  <ROCA_BS_Sniper.description>[PAWN_nameDef]隶属特种部队，精于远距离精确射击与隐蔽渗透，能在战场上提供致命的火力支援，但近身格斗等技能相对不足。</ROCA_BS_Sniper.description>
+
+  <!-- ===== 新增 10 个 ===== -->
+
+  <ROCA_BS_VillageKid.title>眷村囝仔</ROCA_BS_VillageKid.title>
+  <ROCA_BS_VillageKid.titleShort>眷村童</ROCA_BS_VillageKid.titleShort>
+  <ROCA_BS_VillageKid.description>在拥挤的眷村里长大，从小听着老兵讲述沙场往事，吃着大锅饭。[PAWN_pronoun]学会了用一张嘴化解麻烦，也懂得把一份配给变出一桌菜。</ROCA_BS_VillageKid.description>
+
+  <ROCA_BS_ScoutTroop.title>童军团员</ROCA_BS_ScoutTroop.title>
+  <ROCA_BS_ScoutTroop.titleShort>童军</ROCA_BS_ScoutTroop.titleShort>
+  <ROCA_BS_ScoutTroop.description>童年的每个周末都奉献给了童军团——绳结、野营、生火与急救样样都来。[PAWN_pronoun]总是那个知道哪边是北方、哪种野果不能吃的人。</ROCA_BS_ScoutTroop.description>
+
+  <ROCA_BS_PrepSchool.title>国防幼校生</ROCA_BS_PrepSchool.title>
+  <ROCA_BS_PrepSchool.titleShort>幼校生</ROCA_BS_PrepSchool.titleShort>
+  <ROCA_BS_PrepSchool.description>年幼便被送进军事幼年班，学生时代是在操场与靶场上度过，而非游乐场。纪律来得很早，对陌生人的戒心也是。</ROCA_BS_PrepSchool.description>
+
+  <ROCA_BS_FishingBoy.title>渔村少年</ROCA_BS_FishingBoy.title>
+  <ROCA_BS_FishingBoy.titleShort>渔家囝</ROCA_BS_FishingBoy.titleShort>
+  <ROCA_BS_FishingBoy.description>在风浪拍打的海岸边长大，天未亮就拉网捕鱼，学会看天象、潮汐与绳索。书本知识没记住多少，但[PAWN_possessive]双手知道怎么让船不沉。</ROCA_BS_FishingBoy.description>
+
+  <ROCA_BS_SignalsOperator.title>通信兵</ROCA_BS_SignalsOperator.title>
+  <ROCA_BS_SignalsOperator.titleShort>通信兵</ROCA_BS_SignalsOperator.titleShort>
+  <ROCA_BS_SignalsOperator.description>无线电到哪，[PAWN_pronoun]就到哪。[PAWN_pronoun]维系着通信网，在枪林弹雨中接续断掉的电缆，把被杂讯淹没的电台救回来，而四周的人都在吼着要一条干净的频道。</ROCA_BS_SignalsOperator.description>
+
+  <ROCA_BS_TankDriver.title>战车驾驶兵</ROCA_BS_TankDriver.title>
+  <ROCA_BS_TankDriver.titleShort>战车兵</ROCA_BS_TankDriver.titleShort>
+  <ROCA_BS_TankDriver.description>浑身机油的装甲兵驾驶，能哄着故障的变速箱驶过崎岖地形，少了车壳包覆反而浑身不对劲。狭窄的空间与轰隆作响的引擎，就是[PAWN_possessive]家。</ROCA_BS_TankDriver.description>
+
+  <ROCA_BS_PoliticalOfficer.title>政战官</ROCA_BS_PoliticalOfficer.title>
+  <ROCA_BS_PoliticalOfficer.titleShort>政战官</ROCA_BS_PoliticalOfficer.titleShort>
+  <ROCA_BS_PoliticalOfficer.description>士气、文宣，以及盯着那些盯哨的人——这就是[PAWN_possessive]本行。[PAWN_pronoun]能用一席话激励动摇的部队，也能在谣言扩散前将其埋葬，只是枪握在[PAWN_possessive]手里总显得有些别扭。</ROCA_BS_PoliticalOfficer.description>
+
+  <ROCA_BS_Quartermaster.title>后勤补保士</ROCA_BS_Quartermaster.title>
+  <ROCA_BS_Quartermaster.titleShort>补保士</ROCA_BS_Quartermaster.titleShort>
+  <ROCA_BS_Quartermaster.description>每一颗子弹、每一双靴子、每一份口粮，都在[PAWN_possessive]清册底下。[PAWN_pronoun]是补给链的脊梁——不起眼、严谨，也是前线从不断粮的原因。惹恼了[PAWN_objective]的人，往往得等上好一阵子才领得到新袜子。</ROCA_BS_Quartermaster.description>
+
+  <ROCA_BS_Airborne.title>伞兵突击员</ROCA_BS_Airborne.title>
+  <ROCA_BS_Airborne.titleShort>伞兵</ROCA_BS_Airborne.titleShort>
+  <ROCA_BS_Airborne.description>[PAWN_pronoun]靠着从完好的飞机上往下跳维生。受过积极近战突击的训练，抢占阵地的动作俐落，打得狠又移动得快——总是踏上最险恶地形的第一双靴子。</ROCA_BS_Airborne.description>
+
+  <ROCA_BS_GrizzledVeteran.title>退役老兵</ROCA_BS_GrizzledVeteran.title>
+  <ROCA_BS_GrizzledVeteran.titleShort>老兵</ROCA_BS_GrizzledVeteran.titleShort>
+  <ROCA_BS_GrizzledVeteran.description>在军中待了数十年，什么样的战争[PAWN_pronoun]都见过。如今行动慢了，脾气也更慢，却稳如磐石——在炮弹开始落下时，安抚年轻人的那道沉稳嗓音。</ROCA_BS_GrizzledVeteran.description>
+
+</LanguageData>

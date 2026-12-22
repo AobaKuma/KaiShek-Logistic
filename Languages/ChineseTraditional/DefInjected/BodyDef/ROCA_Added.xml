@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_hearing_sensor.customLabel>左聽覺感測器</ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_hearing_sensor.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_sight_sensor.customLabel>左視覺感測器</ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_sight_sensor.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_fluid_reprocessor.customLabel>左流體再處理器</ROCA_PLAN_SynthroidBody.corePart.parts.left_fluid_reprocessor.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_leg.customLabel>左腿</ROCA_PLAN_SynthroidBody.corePart.parts.left_leg.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_leg.parts.left_foot.customLabel>左腳</ROCA_PLAN_SynthroidBody.corePart.parts.left_leg.parts.left_foot.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.customLabel>左機械肩</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.customLabel>左臂</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.customLabel>左手</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_index_finger.customLabel>左食指</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_index_finger.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_middle_finger.customLabel>左中指</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_middle_finger.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_pinky.customLabel>左小指</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_pinky.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_ring_finger.customLabel>左無名指</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_ring_finger.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_thumb.customLabel>左拇指</ROCA_PLAN_SynthroidBody.corePart.parts.left_mechanical_shoulder.parts.left_arm.parts.left_hand.parts.left_thumb.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.right_hearing_sensor.customLabel>右聽覺感測器</ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.right_hearing_sensor.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.right_sight_sensor.customLabel>右視覺感測器</ROCA_PLAN_SynthroidBody.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.right_sight_sensor.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_fluid_reprocessor.customLabel>右流體再處理器</ROCA_PLAN_SynthroidBody.corePart.parts.right_fluid_reprocessor.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_leg.customLabel>右腿</ROCA_PLAN_SynthroidBody.corePart.parts.right_leg.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_leg.parts.right_foot.customLabel>右腳</ROCA_PLAN_SynthroidBody.corePart.parts.right_leg.parts.right_foot.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.customLabel>右機械肩</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.customLabel>右臂</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.customLabel>右手</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_index_finger.customLabel>右食指</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_index_finger.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_middle_finger.customLabel>右中指</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_middle_finger.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_pinky.customLabel>右小指</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_pinky.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_ring_finger.customLabel>右無名指</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_ring_finger.customLabel>
+  <ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_thumb.customLabel>右拇指</ROCA_PLAN_SynthroidBody.corePart.parts.right_mechanical_shoulder.parts.right_arm.parts.right_hand.parts.right_thumb.customLabel>
+</LanguageData>

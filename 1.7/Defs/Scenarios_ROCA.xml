@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ScenarioDef>
+		<defName>ROCA_Scenario</defName>
+		<label>Brothers in distress</label>
+		<description>Army combat platoons left behind when their mothership was attacked,had to stay on the planet to survive themselves.</description>
+		<scenario>
+			<name>brothers in distress</name>
+			<summary>Army combat platoons left behind when their mothership was attacked,had to stay on the planet to survive themselves.</summary>
+			<description>
+Unfortunately, the armies that were chasing us along the way attacked the mothership in orbit waiting for ground supplies
+Because the orbital attack was too sudden and heavy, the mothership command resolutely issued the order to launch the Johnson-Tanaka Drive after recovering crews in orbit, which means that they will leave the system and leave those who collect supplies on the planetry ground.
+
+After losing track of the mothership and contact with the headquarters, there was some conflict between the soldiers and officers who were all been left behind.
+But in the end the platoon leader decided to stay here for a long time until the mothership returned...
+just after one night, entire platoon was half missing.
+
+All we have now are our gears, a dog from nowhere, change in pockets and supplies that don't last long
+
+Luckily we found an abandoned heavy equipment nearby.
+
+A weeder
+</description>
+			<playerFaction>
+				<def>PlayerFaction</def>
+				<factionDef>ROCA_PlayerColony</factionDef>
+			</playerFaction>
+			<!-- 1.6 需要顯式 surfaceLayer；Defs XML 不走 Scribe，不會自動補上，故手動定義 -->
+			<surfaceLayer>
+				<def>SurfaceLayerFixed</def>
+				<tag>Surface</tag>
+				<layer>Surface</layer>
+				<settingsDef>Surface</settingsDef>
+				<hide>true</hide>
+				<connections>
+					<Orbit MayRequire="Ludeon.RimWorld.Odyssey">
+						<zoomMode>ZoomOut</zoomMode>
+					</Orbit>
+				</connections>
+			</surfaceLayer>
+			<parts>
+				<!-- Odyssey 軌道層（啟用 Odyssey 時才需要） -->
+				<li MayRequire="Ludeon.RimWorld.Odyssey" Class="ScenPart_PlanetLayer">
+					<def>PlanetLayer</def>
+					<tag>Orbit</tag>
+					<layer>Orbit</layer>
+					<settingsDef>Orbit</settingsDef>
+					<hide>true</hide>
+					<connections>
+						<Surface>
+							<zoomMode>ZoomIn</zoomMode>
+						</Surface>
+					</connections>
+				</li>
+				<li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
+					<def>ConfigPage_ConfigureStartingPawns</def>
+					<pawnCount>5</pawnCount>
+					<pawnChoiceCount>10</pawnChoiceCount>
+				</li>
+				<li Class="ScenPart_PlayerPawnsArriveMethod">
+					<def>PlayerPawnsArriveMethod</def>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Silver</thingDef>
+					<count>1450</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>MealSurvivalPack</thingDef>
+					<count>30</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>MedicineIndustrial</thingDef>
+					<count>10</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ComponentIndustrial</thingDef>
+					<count>5</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_Weeder</thingDef>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_SapperShowel</thingDef>
+					<stuff>Steel</stuff>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_Apparel_ProtectiveVestBlack</thingDef>
+				</li>
+				<li Class="ScenPart_StartingAnimal">
+					<def>StartingAnimal</def>
+					<animalKind>Husky</animalKind>
+					<count>1</count>
+					<bondToRandomPlayerPawnChance>1</bondToRandomPlayerPawnChance>
+				</li>
+				<li Class="ScenPart_GameStartDialog">
+					<def>GameStartDialog</def>
+					<text>"Forget about that lawnmower, and tidy up at least so we don't have to sleep on the ground tonight..."</text>
+					<textKey>GameStartDialog</textKey>
+					<closeSound>GameStartSting</closeSound>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>Cloth</thingDef>
+					<count>300</count>
+				</li>
+				<!-- 已在籍開局：開局殖民者直接是防禦動員司令部的二等兵，不經招募官 -->
+				<li Class="ROCALogistic.ScenPart_DMCContacted">
+					<def>ROCA_DMCContacted</def>
+				</li>
+			</parts>
+		</scenario>
+	</ScenarioDef>
+
+</Defs>

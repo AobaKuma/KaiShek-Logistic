@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef ParentName="ApparelCarryGearBase" Name="ROCATacVestBase" Abstract="true">
+		<graphicData>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<thingCategories>
+			<li>ApparelArmor</li>
+		</thingCategories>
+		<statBases>
+			<ArmorRating_Sharp>10</ArmorRating_Sharp>
+			<ArmorRating_Blunt>15</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.36</ArmorRating_Heat>
+			<MaxHitPoints>120</MaxHitPoints>
+			<WorkToMake>8000</WorkToMake>
+			<Mass>3</Mass>
+			<Bulk>10</Bulk>
+			<WornBulk>5</WornBulk>
+			<EquipDelay>3.5</EquipDelay>
+		</statBases>
+		<equippedStatOffsets>
+			<CarryBulk>30</CarryBulk>
+			<ReloadSpeed>0.1</ReloadSpeed>
+		</equippedStatOffsets>
+		<costList>
+            <Steel>45</Steel>
+			<Cloth>60</Cloth>
+		</costList>
+		<apparel>
+			<careIfWornByCorpse>false</careIfWornByCorpse>
+			<bodyPartGroups>
+				<li>Torso</li>
+			</bodyPartGroups>
+			<layers>
+				<li>Middle</li>
+				<li>Webbing</li>
+			</layers>
+			<tags>
+				<li>IndustrialMilitaryBasic</li>
+			</tags>
+			<defaultOutfitTags>
+				<li>Soldier</li>
+			</defaultOutfitTags>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef ParentName="ROCATacVestBase">
+		<defName>ROCA_Apparel_TacVestASID</defName>
+		<label>tactical vest (ASID)</label>
+		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
+		<graphicData>
+			<texPath>Things/ROCA/Apparel/TacticalVestASID/Apparel_Male_south</texPath>
+		</graphicData>
+		<recipeMaker>
+			<researchPrerequisite>ROCA_VestGear</researchPrerequisite>
+		</recipeMaker>
+		<apparel>
+			<wornGraphicPath>Things/ROCA/Apparel/TacticalVestASID/Apparel</wornGraphicPath>
+			<tags>
+				<li>ROCA_Infantry</li>
+			</tags>
+		</apparel>
+	</ThingDef>
+
+	<ThingDef ParentName="ROCATacVestBase">
+		<defName>ROCA_Apparel_TacVestBlack</defName>
+		<label>tactical vest</label>
+		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
+		<graphicData>
+			<texPath>Things/ROCA/Apparel/TacticalVestBlack/Apparel_Male_south</texPath>
+		</graphicData>
+		<recipeMaker>
+			<researchPrerequisite>ROCA_VestGear</researchPrerequisite>
+		</recipeMaker>
+		<apparel>
+			<wornGraphicPath>Things/ROCA/Apparel/TacticalVestBlack/Apparel</wornGraphicPath>
+			<tags>
+				<li>ROCA_MilitaryPolice</li>
+			</tags>
+		</apparel>
+	</ThingDef>
+	
+	<ThingDef ParentName="ROCATacVestBase">
+		<defName>ROCA_Apparel_ProtectiveVestBlack</defName>
+		<label>protective tactical vest</label>
+		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
+		<graphicData>
+			<texPath>Things/ROCA/Apparel/ProtectiveVestBlack/Apparel_Male_south</texPath>
+		</graphicData>
+		<statBases>
+			<ArmorRating_Sharp>18</ArmorRating_Sharp>
+			<ArmorRating_Blunt>22</ArmorRating_Blunt>
+			<ArmorRating_Heat>0.36</ArmorRating_Heat>
+			<MaxHitPoints>120</MaxHitPoints>
+			<WorkToMake>10000</WorkToMake>
+			<Mass>5</Mass>
+			<Bulk>10</Bulk>
+			<WornBulk>5</WornBulk>
+			<EquipDelay>3.5</EquipDelay>
+		</statBases>
+
+		<recipeMaker>
+			<researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
+		</recipeMaker>
+		<equippedStatOffsets>
+			<CarryBulk>30</CarryBulk>
+			<ReloadSpeed>0.15</ReloadSpeed>
+		</equippedStatOffsets>
+		<costList>
+			<DevilstrandCloth>20</DevilstrandCloth>
+            <Steel>45</Steel>
+			<Cloth>60</Cloth>
+		</costList>
+		<apparel>
+			<bodyPartGroups>
+				<li>Torso</li>
+				<li>Neck</li>
+				<li>Shoulders</li>
+				<li>Arms</li>
+				<li>Legs</li>
+			</bodyPartGroups>	
+			<wornGraphicPath>Things/ROCA/Apparel/ProtectiveVestBlack/Apparel</wornGraphicPath>
+			<tags>
+				<li>ROCA_SpecialForce</li>
+			</tags>
+		</apparel>
+		<comps>
+			<!-- Fortified Framework：可補充防彈板（用鋼鐵補充耐久） -->
+			<li Class="Fortified.CompProperties_BulletproofPlate">
+				<armorRating>0.3</armorRating>
+				<maxDurability>150</maxDurability>
+				<plateThing>Steel</plateThing>
+				<durabilityRestorePerMaterial>10</durabilityRestorePerMaterial>
+			</li>
+		</comps>
+	</ThingDef>
+	
+</Defs>

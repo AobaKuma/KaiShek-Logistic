@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_Storage_Cond_Roofed>Fully roofed</ROCA_Storage_Cond_Roofed>
+  <ROCA_Storage_Cond_Indoors>Inside an enclosed room</ROCA_Storage_Cond_Indoors>
+  <ROCA_Storage_Cond_Temperature>Temperature between {0} and {1}</ROCA_Storage_Cond_Temperature>
+  <ROCA_Storage_Cond_Pallet>Every cell on cargo pallet deck</ROCA_Storage_Cond_Pallet>
+  <ROCA_Storage_Cond_Clean>Room cleanliness at least 0</ROCA_Storage_Cond_Clean>
+  <ROCA_Storage_Viol_NotInstalled>not installed</ROCA_Storage_Viol_NotInstalled>
+  <ROCA_Storage_Integrity>Cargo integrity: {0}</ROCA_Storage_Integrity>
+  <ROCA_Storage_Inactive>order closed</ROCA_Storage_Inactive>
+  <ROCA_Storage_AllMet>Storage standard: met</ROCA_Storage_AllMet>
+  <ROCA_Storage_Unmet>Storage standard NOT met: {0}</ROCA_Storage_Unmet>
+  <ROCA_Storage_Standard_Basic>basic</ROCA_Storage_Standard_Basic>
+  <ROCA_Storage_Standard_Standard>standard</ROCA_Storage_Standard_Standard>
+  <ROCA_Storage_Standard_Strict>strict</ROCA_Storage_Standard_Strict>
+  <ROCA_Storage_DescStoring>Storage period remaining: {0}.</ROCA_Storage_DescStoring>
+  <ROCA_Storage_DescPickup>Hand the cargo over to the lifter within {0}.</ROCA_Storage_DescPickup>
+  <ROCA_Storage_DescIntegrity>Average cargo integrity: {0} (needs {1}).</ROCA_Storage_DescIntegrity>
+  <ROCA_Storage_ArrivedLabel>Cargo for storage</ROCA_Storage_ArrivedLabel>
+  <ROCA_Storage_ArrivedText>{6} has dropped {0}x {1} near the colony for long-term storage. They arrive uninstalled: reinstall them in a store that meets the {3} standard and keep them there for {2} days.\n\n{4}\n\nIntegrity drops every hour a crate is not installed to standard. {6} will reject the cargo if average integrity is below {5}.</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_Warning>Stored cargo no longer meets its storage standard and is losing integrity.</ROCA_Storage_Warning>
+  <ROCA_Storage_PickupLabel>Cargo lifter for stored cargo</ROCA_Storage_PickupLabel>
+  <ROCA_Storage_PickupText>The storage period is over. A cargo lifter has landed to collect {0}x {1}.\n\nGet the cargo aboard and confirm the handover within {2} days. The lifter's "Auto-load cargo" button has haulers carry the crates aboard; if it landed on our loading dock, crates set down on the dock's apron are loaded by the dock crew.</ROCA_Storage_PickupText>
+  <ROCA_Storage_RaidLabel>Raid on the depot</ROCA_Storage_RaidLabel>
+  <ROCA_Storage_RaidText>NORIMCO has learned that the colony is holding war stocks for {0}. A raiding party is moving in to destroy them.</ROCA_Storage_RaidText>
+  <ROCA_Storage_Delivered>Stored cargo handed over at {0} integrity.</ROCA_Storage_Delivered>
+  <ROCA_Storage_FailLabel>Storage order failed</ROCA_Storage_FailLabel>
+  <ROCA_Storage_FailLost>Some of the stored cargo was destroyed or taken off the map. The storage order has failed.</ROCA_Storage_FailLost>
+  <ROCA_Storage_FailSpoiled>Stored cargo has completely spoiled. The storage order has failed.</ROCA_Storage_FailSpoiled>
+  <ROCA_Storage_FailLifter>The cargo lifter was destroyed before the handover. The storage order has failed.</ROCA_Storage_FailLifter>
+  <ROCA_Storage_FailDeadline>The cargo was not handed over in time. The lifter has left and the storage order has failed.</ROCA_Storage_FailDeadline>
+  <ROCA_Storage_FailRejected>{2} rejected the cargo: average integrity {0}, below the required {1}. The storage order has failed.</ROCA_Storage_FailRejected>
+
+
+  <ROCA_Storage_CargoRaidLabel>Cargo raid</ROCA_Storage_CargoRaidLabel>
+  <ROCA_Storage_CargoRaidText>A {0} strike team is moving in. They are not after the colony: they are going straight for the stored cargo, and will pull back once they have wrecked enough of it.\n\nIf a container is destroyed, the storage order fails.</ROCA_Storage_CargoRaidText>
+  <ROCA_Storage_InspectionLabel>Depot inspection</ROCA_Storage_InspectionLabel>
+  <ROCA_Storage_InspectionText>{5} has sent {0} to inspect the stored cargo. The inspector will stay by the cargo for {1} days.\n\nIf the cargo is installed to standard for at least {2} of the hours the inspector is here, the store will be certified and each container regains {3} integrity. Otherwise each container loses {4}.\n\nKeep the inspector safe: if the inspector is killed, the storage order fails.</ROCA_Storage_InspectionText>
+  <ROCA_Storage_InspectionPassLabel>Inspection passed</ROCA_Storage_InspectionPassLabel>
+  <ROCA_Storage_InspectionPassText>The inspector found the cargo stored to standard for {0} of the inspection (required: {1}). Each container regains {2} integrity. Average integrity is now {3}.</ROCA_Storage_InspectionPassText>
+  <ROCA_Storage_InspectionFailLabel>Inspection failed</ROCA_Storage_InspectionFailLabel>
+  <ROCA_Storage_InspectionFailText>The inspector found the cargo stored to standard for only {0} of the inspection (required: {1}). Each container loses {2} integrity. Average integrity is now {3}.</ROCA_Storage_InspectionFailText>
+  <ROCA_Storage_FailInspector>The inspector from {0} was killed at our depot. The storage order has failed.</ROCA_Storage_FailInspector>
+
+  <!-- 扛箱搬運 -->
+  <ROCA_Carry_StatPart>Carrying a storage crate</ROCA_Carry_StatPart>
+  <ROCA_Carry_Move>Move crate</ROCA_Carry_Move>
+  <ROCA_Carry_MoveDesc>Pick a spot to move this crate to. A hauler will shoulder it whole and carry it there; heavy crates slow the carrier down. If the job is interrupted, the crate is set down where the carrier stands.</ROCA_Carry_MoveDesc>
+  <ROCA_Carry_Cancel>Cancel move</ROCA_Carry_Cancel>
+  <ROCA_Carry_CancelDesc>Cancel the order to move this crate.</ROCA_Carry_CancelDesc>
+  <ROCA_Carry_Blocked>The crate does not fit there.</ROCA_Carry_Blocked>
+  <ROCA_Carry_Pending>Waiting to be carried to a new spot.</ROCA_Carry_Pending>
+  <ROCA_Carry_PendingLifter>Waiting to be carried aboard the cargo lifter.</ROCA_Carry_PendingLifter>
+  <ROCA_SupplyPod_CarryMarked>The stored crates will be carried aboard by haulers.</ROCA_SupplyPod_CarryMarked>
+  <ROCA_Storage_FallbackIssuer>the command</ROCA_Storage_FallbackIssuer>
+
+  <!-- 裝卸場 -->
+  <ROCA_Dock_PadImpassable>part of the pad cannot be walked on</ROCA_Dock_PadImpassable>
+  <ROCA_Dock_PadRoofed>part of the pad is roofed</ROCA_Dock_PadRoofed>
+  <ROCA_Dock_PadOccupied>{0} is in the way</ROCA_Dock_PadOccupied>
+  <ROCA_Dock_PadClear>Landing pad clear: supply lifters will land here.</ROCA_Dock_PadClear>
+  <ROCA_Dock_PadBlocked>Landing pad blocked: {0}.</ROCA_Dock_PadBlocked>
+  <ROCA_Dock_Loading>Lifter on the pad: {0} / {1} {2} aboard. The dock crew loads requested cargo from the apron.</ROCA_Dock_Loading>
+  <ROCA_Dock_Loaded>Loaded: {0}</ROCA_Dock_Loaded>
+  <ROCA_Dock_PadOffMap>The landing pad would be off the map.</ROCA_Dock_PadOffMap>
+</LanguageData>

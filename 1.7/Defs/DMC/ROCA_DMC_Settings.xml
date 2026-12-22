@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    防禦動員司令部的全域參數（單例，defName 固定為 ROCA_DMC_Settings）。
+    - frontMax / frontInitial：戰線進度上限與首次接觸時的值。
+    - decayPeriodDays：一個「作戰月」的天數（預設 15 = 一季）。
+    - monthlyDecay：每作戰月的基礎損耗。只在沒有合作等級時使用（實際值由 ROCA_DMC_CooperationLevels.xml 提供）。
+    - supportCooldown*：優勢／危急時的支援冷卻倍率（膠著、劣勢 = 1）。
+    - decayByThreatScale：依敘事者難度 threatScale 縮放損耗。
+    - band*：戰況分段門檻（>= 該值即屬該段）。
+    - collapseEnabled：false 時戰線停在 1，DMC 不會覆滅。
+    - event*：每作戰月結算時擲一次的戰線事件（§4.3）：共軍攻勢／我軍反攻／補給中斷，其餘為平靜。
+    - missionReward*：劣勢／危急時的任務獎勵倍率（§4.2）。
+    - missionRewardOptions：每個任務在原版獎勵列提供的選項（玩家接受時選一個）。front / merit 是標準戰線／戰功的倍率；
+      supplies 為 true 時，少拿的戰線與戰功改發物資，每點折 missionRewardSilverPerPoint 市價。第一項是標準獎勵。
+    - frontDegreeThresholds：戰線獎懲只以程度詞告知玩家。小於第一個值為「略微」，之後依序為「部分」「許多」「極大」。
+    - planRaidFactor*：劣勢／危急／覆滅時，共軍對玩家據點襲擊的點數倍率（§4.2、§4.4；模組設定可關閉）。
+    - meritCasualtyFactor：任務地圖上有殖民地士兵陣亡時的戰功倍率。
+    - donationApparelMinArmor*：服裝算作防具的護甲門檻（Combat Extended 單位不同，由 1.7/CombatExtended/Patches/ROCA_DMC_CE.xml 改寫）。
+    - donation*：捐贈（§7.4）。點數 = 市價 × 類別倍率 × 品質倍率 ÷ donationDivisor；
+      每作戰月捐贈超過「本月損耗 × donationThresholdFactor」後，超出部分只算 donationOverflowEfficiency。
+  -->
+  <ROCALogistic.ROCA_DMCSettingsDef>
+    <defName>ROCA_DMC_Settings</defName>
+    <frontMax>1000</frontMax>
+    <frontInitial>500</frontInitial>
+    <decayPeriodDays>15</decayPeriodDays>
+    <monthlyDecay>40</monthlyDecay>
+    <decayByThreatScale>
+      <points>
+        <li>(0.0, 0.6)</li>
+        <li>(0.6, 0.8)</li>
+        <li>(1.0, 1.0)</li>
+        <li>(1.6, 1.25)</li>
+        <li>(2.2, 1.5)</li>
+      </points>
+    </decayByThreatScale>
+    <bandAdvantage>750</bandAdvantage>
+    <bandStalemate>400</bandStalemate>
+    <bandDisadvantage>150</bandDisadvantage>
+    <supportCooldownAdvantage>0.8</supportCooldownAdvantage>
+    <supportCooldownCritical>1.5</supportCooldownCritical>
+    <collapseEnabled>true</collapseEnabled>
+    <eventOffensiveChance>0.2</eventOffensiveChance>
+    <eventOffensiveLoss>60~120</eventOffensiveLoss>
+    <eventCounterChance>0.1</eventCounterChance>
+    <eventCounterChanceAdvantage>0.2</eventCounterChanceAdvantage>
+    <eventCounterGain>40~80</eventCounterGain>
+    <eventSupplyChance>0.1</eventSupplyChance>
+    <eventSupplyDecayFactor>1.3</eventSupplyDecayFactor>
+    <eventSupplyDonationFactor>1.5</eventSupplyDonationFactor>
+    <missionRewardDisadvantage>1.25</missionRewardDisadvantage>
+    <missionRewardCritical>1.5</missionRewardCritical>
+    <missionRewardOptions>
+      <li>
+        <front>1</front>
+        <merit>1</merit>
+      </li>
+      <li>
+        <front>0.5</front>
+        <merit>1.5</merit>
+      </li>
+      <li>
+        <front>0.6</front>
+        <merit>0.5</merit>
+        <supplies>true</supplies>
+      </li>
+    </missionRewardOptions>
+    <missionRewardSilverPerPoint>20</missionRewardSilverPerPoint>
+    <frontDegreeThresholds>
+      <li>25</li>
+      <li>80</li>
+      <li>150</li>
+    </frontDegreeThresholds>
+    <donationDivisor>25</donationDivisor>
+    <donationFactorRanged>1.0</donationFactorRanged>
+    <donationFactorMelee>0.6</donationFactorMelee>
+    <donationFactorApparel>0.8</donationFactorApparel>
+    <donationFactorAmmo>0.5</donationFactorAmmo>
+    <donationFactorGrenade>0.7</donationFactorGrenade>
+    <donationThresholdFactor>1.0</donationThresholdFactor>
+    <donationOverflowEfficiency>0.35</donationOverflowEfficiency>
+    <donationApparelMinArmorSharp>0.2</donationApparelMinArmorSharp>
+    <donationApparelMinArmorBlunt>0.2</donationApparelMinArmorBlunt>
+    <planRaidFactorDisadvantage>1.1</planRaidFactorDisadvantage>
+    <planRaidFactorCritical>1.15</planRaidFactorCritical>
+    <planRaidFactorCollapsed>1.2</planRaidFactorCollapsed>
+    <meritCasualtyFactor>0.8</meritCasualtyFactor>
+  </ROCALogistic.ROCA_DMCSettingsDef>
+
+</Defs>

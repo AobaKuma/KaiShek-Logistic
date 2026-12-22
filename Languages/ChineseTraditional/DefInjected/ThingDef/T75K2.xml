@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: T75K2 pistol -->
+  <ROCA_T75K2HG.label>T75K2手槍</ROCA_T75K2HG.label>
+  <!-- EN: autopistol designed and produced by the 205th Armory. -->
+  <ROCA_T75K2HG.description>由聯勤205廠設計與生產的制式自動手槍</ROCA_T75K2HG.description>
+  <!-- EN: grip -->
+  <ROCA_T75K2HG.tools.grip.label>槍托</ROCA_T75K2HG.tools.grip.label>
+  
+</LanguageData>

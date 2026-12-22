@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Thought_PromotionCeremony.stages.0.label>在全體官兵前受階</ROCA_Thought_PromotionCeremony.stages.0.label>
+  <ROCA_Thought_PromotionCeremony.stages.0.description>長官在全體官兵面前親手為我佩上新階級。</ROCA_Thought_PromotionCeremony.stages.0.description>
+  <ROCA_Thought_PromotedBy.stages.0.label>為我授階</ROCA_Thought_PromotedBy.stages.0.label>
+  <ROCA_Thought_AttendedPromotion.stages.0.label>參加晉升典禮</ROCA_Thought_AttendedPromotion.stages.0.label>
+  <ROCA_Thought_AttendedPromotion.stages.0.description>今天弟兄又升了一階，這對部隊是好事。</ROCA_Thought_AttendedPromotion.stages.0.description>
+  <ROCA_Thought_MentorDied.stages.0.label>我的上級 {0} 陣亡了</ROCA_Thought_MentorDied.stages.0.label>
+  <ROCA_Thought_MentorDied.stages.0.description>親手為我佩上階級的長官走了。</ROCA_Thought_MentorDied.stages.0.description>
+  <ROCA_Thought_ProtegeDied.stages.0.label>我的下級 {0} 陣亡了</ROCA_Thought_ProtegeDied.stages.0.label>
+  <ROCA_Thought_ProtegeDied.stages.0.description>是我親手提拔他的。我本該讓他活下來。</ROCA_Thought_ProtegeDied.stages.0.description>
+</LanguageData>

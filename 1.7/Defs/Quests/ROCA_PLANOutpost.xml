@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ============================================================
+       PLAN forward outposts (ported and adapted from DMS's legacy installations).
+
+       One random quest rolls one of three installations by raid points. FFF's timed hostile site root does the
+       world site, the expiry, the entry countdown (reinforcements after a while on the map) and the cleared
+       letter; ROCALogistic.QuestNode_Root_ROCAPLANOutpost adds the Defense Mobilization Command payout
+       (front progress + merit) when the garrison is wiped out.
+
+       Map: Fortified.Structures.GenStep_FFFGarrisonedStructure picks a layout by tag
+       (ROCA_PLANOutpost_Layouts.xml, generated from ASCII by Source/Tools/gen_plan_layouts.py), spawns a PLAN
+       combat group from the site's threat points to defend it, scatters loot and debris, and rings it with
+       sensor pickets.
+
+       Alarm chain (FFF alert system): sensor masts and wall cameras raise the map's alert level; the fire
+       support uplink calls an off-map mortar battery on intruders, the reinforcement uplink calls a
+       quick-reaction force once. Uplinks and cameras run off the field generator: destroy it, or hit things
+       with EMP, to blind and silence the post. Sensor masts are self-powered.
+       ============================================================ -->
+
+  <!-- ==================== Alarm buildings ==================== -->
+
+  <ThingDef Name="ROCA_PLAN_AlertBuildingBase" ParentName="BuildingBase" Abstract="True">
+    <category>Building</category>
+    <pathCost>50</pathCost>
+    <useHitPoints>true</useHitPoints>
+    <selectable>true</selectable>
+    <tickerType>Normal</tickerType>
+    <receivesSignals>true</receivesSignals>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <fillPercent>0.4</fillPercent>
+    <costList>
+      <Steel>50</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <building>
+      <claimable>false</claimable>
+      <isInert>false</isInert>
+    </building>
+    <comps>
+      <li Class="CompProperties_Stunnable">
+        <affectedDamageDefs>
+          <li>EMP</li>
+          <li>Stun</li>
+        </affectedDamageDefs>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
+    <defName>ROCA_PLAN_SensorMast</defName>
+    <label>NORIMCO sensor mast</label>
+    <description>An unmanned sensor mast with its own battery and solar panel, planted around NORIMCO positions to watch the approaches. When it sees an intruder it raises the post's alert level and passes the contact to the uplinks. It runs on its own power: hit it with EMP or knock it down to blind it.</description>
+    <graphicData>
+      <texPath>Things/ROCA/PLAN/ROCA_PLAN_SensorMast</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <uiIconScale>0.5</uiIconScale>
+    <statBases>
+      <MaxHitPoints>180</MaxHitPoints>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_AlertScanner">
+        <radius>7.9</radius>
+        <requireLOS>true</requireLOS>
+        <checkInterval>250</checkInterval>
+        <rearmInterval>1800</rearmInterval>
+        <attackTriggerChance>0.7</attackTriggerChance>
+        <triggerCountdown>0</triggerCountdown>
+        <alertIncrement>15</alertIncrement>
+        <watchingEffecter>FFF_Scanner_Idle</watchingEffecter>
+        <detectionEffecter>FFF_Scanner_Alert</detectionEffecter>
+        <triggerEffector>FFF_Scanner_Trigger</triggerEffector>
+        <signalString>FFF_AlertScanner_Triggered</signalString>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
+    <defName>ROCA_PLAN_Camera</defName>
+    <label>NORIMCO surveillance camera</label>
+    <description>A wall-mounted camera covering a long, narrow strip in front of it. Wired into the post's alert network and its generator. It cannot see through smoke or spot camouflaged intruders. Cut the power or hit it with EMP to disable it.</description>
+    <graphicData>
+      <texPath>Things/ROCA/PLAN/ROCA_PLAN_Camera</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(1.5,1.5)</drawSize>
+      <drawOffsetNorth>(0,0,0.5)</drawOffsetNorth>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <passability>Standable</passability>
+    <fillPercent>0</fillPercent>
+    <pathCost>0</pathCost>
+    <blockWind>false</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+    </building>
+    <placeWorkers>
+      <li>Placeworker_AttachedToWall</li>
+      <li>Fortified.PlaceWorker_AlertScanner</li>
+    </placeWorkers>
+    <terrainAffordanceNeeded IsNull="True" />
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <shortCircuitInRain>false</shortCircuitInRain>
+        <basePowerConsumption>60</basePowerConsumption>
+      </li>
+      <li Class="Fortified.CompProperties_AlertScanner">
+        <scanWidth>5</scanWidth>
+        <scanHeight>19</scanHeight>
+        <requireLOS>true</requireLOS>
+        <scanRotationOffset>2</scanRotationOffset>
+        <checkInterval>250</checkInterval>
+        <rearmInterval>2500</rearmInterval>
+        <attackTriggerChance>0.6</attackTriggerChance>
+        <triggerCountdown>60</triggerCountdown>
+        <alertIncrement>20</alertIncrement>
+        <watchingEffecter>FFF_Scanner_Idle</watchingEffecter>
+        <detectionEffecter>FFF_Scanner_Alert</detectionEffecter>
+        <triggerEffector>FFF_Scanner_Trigger</triggerEffector>
+        <signalString>FFF_AlertScanner_Triggered</signalString>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
+    <defName>ROCA_PLAN_FireSupportUplink</defName>
+    <label>NORIMCO fire support uplink</label>
+    <description>A ranging dome tied into the post's alert network. Once the alert runs high, it fixes an intruder's position and relays fire missions to an off-map mortar battery, which walks high-explosive rounds onto the target. It keeps calling as long as it has power and a target in the open; a thick roof stops the shells. Destroy the post's generator or hit the dome with EMP to silence it.</description>
+    <graphicData>
+      <texPath>Things/ROCA/PLAN/ROCA_PLAN_FireSupportUplink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconScale>0.8</uiIconScale>
+    <fillPercent>0.5</fillPercent>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="Fortified.CompProperties_AlertEffector_AirSupport">
+        <listenSignal>FFF_AlertScanner_Triggered</listenSignal>
+        <triggerChance>0.6</triggerChance>
+        <minAlertLevel>0.6</minAlertLevel>
+        <oneShot>false</oneShot>
+        <airSupportDef>ROCA_AirSupport_PLANMortar</airSupportDef>
+        <targetSearchRadius>34</targetSearchRadius>
+        <fallbackFactionDef>ROCA_PLAN</fallbackFactionDef>
+        <messageKey>ROCA_PLANUplink_FireMission</messageKey>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
+    <defName>ROCA_PLAN_ReinforcementUplink</defName>
+    <label>NORIMCO reinforcement uplink</label>
+    <description>An armored transmitter tied into the post's alert network. Once the alert climbs past half, it calls the sector's quick-reaction force, which arrives by drop pod shortly after to sweep the area. The transmitter burns out after one call. Destroy the post's generator or hit it with EMP before the alarm climbs to stop the call.</description>
+    <graphicData>
+      <texPath>Things/ROCA/PLAN/ROCA_PLAN_ReinforcementUplink</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <uiIconScale>0.6</uiIconScale>
+    <fillPercent>0.5</fillPercent>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>100</basePowerConsumption>
+        <shortCircuitInRain>false</shortCircuitInRain>
+      </li>
+      <li Class="Fortified.CompProperties_AlertEffector_RaidWave">
+        <listenSignal>FFF_AlertScanner_Triggered</listenSignal>
+        <triggerChance>0.5</triggerChance>
+        <minAlertLevel>0.5</minAlertLevel>
+        <oneShot>true</oneShot>
+        <raidWaveDef>ROCA_RaidWave_PLANQuickReaction</raidWaveDef>
+        <respectCooldown>false</respectCooldown>
+        <fallbackFactionDef>ROCA_PLAN</fallbackFactionDef>
+        <messageKey>ROCA_PLANUplink_QuickReaction</messageKey>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== Field generator and stores ==================== -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>ROCA_PLAN_FieldGenerator</defName>
+    <label>NORIMCO field generator</label>
+    <description>A sealed field generator that powers a NORIMCO post's cameras and uplinks. It needs no refuelling. Destroying it blinds the cameras and silences the uplinks; the self-powered sensor masts keep watching.</description>
+    <thingClass>Building</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Power/ChemfuelPoweredGenerator</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(1.93,1,1.69)</volume>
+        <offset>(-0.03,0,-0.1)</offset>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.9</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>false</castEdgeShadows>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <tickerType>Normal</tickerType>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Flammability>0.5</Flammability>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <building>
+      <claimable>false</claimable>
+    </building>
+    <comps>
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerPlant</compClass>
+        <basePowerConsumption>-1200</basePowerConsumption>
+        <transmitsPower>true</transmitsPower>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>5</glowRadius>
+        <glowColor>(217,112,33,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="CrateBase">
+    <defName>ROCA_PLAN_SupplyContainer</defName>
+    <label>NORIMCO supply container</label>
+    <description>A sealed NORIMCO logistics container: spare parts, fuel cells and stores for the machines holding the post. Unlock it to get at the contents.</description>
+    <thingClass>Fortified.Building_ListedContainer</thingClass>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter_Pod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <Mass>60</Mass>
+      <Flammability>0.3</Flammability>
+    </statBases>
+    <building>
+      <isInert>false</isInert>
+    </building>
+    <inspectorTabs>
+      <li>Fortified.ITab_Contents</li>
+    </inspectorTabs>
+    <comps>
+      <li Class="Fortified.CompProperties_ListedContainer">
+        <lootMaker>ROCA_PLAN_SupplyContainerLoot</lootMaker>
+        <ticksToActivate>240</ticksToActivate>
+        <jobString>unlock container</jobString>
+        <activateLabelString>Unlock container...</activateLabelString>
+        <activateDescString>Unlock the container to get at its contents.</activateDescString>
+        <activateTexPath>UI/Icon/UBGL_icon_rifle</activateTexPath>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingSetMakerDef>
+    <defName>ROCA_PLAN_SupplyContainerLoot</defName>
+    <root Class="ThingSetMaker_RandomOption">
+      <options>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>Steel</li>
+                  <li>Plasteel</li>
+                </thingDefs>
+              </filter>
+              <countRange>30~90</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>3</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>ComponentIndustrial</li>
+                </thingDefs>
+              </filter>
+              <countRange>4~10</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>2</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>Chemfuel</li>
+                </thingDefs>
+              </filter>
+              <countRange>40~120</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+        <li>
+          <weight>1</weight>
+          <thingSetMaker Class="ThingSetMaker_StackCount">
+            <fixedParams>
+              <filter>
+                <thingDefs>
+                  <li>ComponentSpacer</li>
+                </thingDefs>
+              </filter>
+              <countRange>1~2</countRange>
+            </fixedParams>
+          </thingSetMaker>
+        </li>
+      </options>
+    </root>
+  </ThingSetMakerDef>
+
+  <!-- ==================== Fire mission and quick-reaction force ==================== -->
+
+  <!-- Off-map PLAN mortar battery: rounds come in from a random map edge, scattered round the target. -->
+  <Fortified.AirSupportDef>
+    <defName>ROCA_AirSupport_PLANMortar</defName>
+    <label>NORIMCO mortar fire mission</label>
+    <comps>
+      <li Class="Fortified.AirSupportComp_SetOriginRandomEdge" />
+      <li Class="Fortified.AirSupportComp_Bombard">
+        <ProjectileDef>Bullet_Shell_HighExplosive</ProjectileDef>
+        <spreadRadius>6</spreadRadius>
+        <burstCount>3~5</burstCount>
+        <burstInterval>40~90</burstInterval>
+        <delayRange>240~360</delayRange>
+        <delayRangeSound>40~50</delayRangeSound>
+        <soundDef>Mortar_LaunchA</soundDef>
+      </li>
+    </comps>
+  </Fortified.AirSupportDef>
+
+  <!-- The sector's quick-reaction force. Escalates with every call in this game; repeats randomly from wave 3. -->
+  <Fortified.RaidWaveDef>
+    <defName>ROCA_RaidWave_PLANQuickReaction</defName>
+    <label>NORIMCO quick-reaction force</label>
+    <factionDef>ROCA_PLAN</factionDef>
+    <repeatWaveStartIndex>2</repeatWaveStartIndex>
+    <waves>
+      <li>
+        <pawns>
+          <Mech_Scyther>2</Mech_Scyther>
+          <Mech_Lancer>1</Mech_Lancer>
+        </pawns>
+      </li>
+      <li>
+        <pawns>
+          <Mech_Lancer>2</Mech_Lancer>
+          <Mech_Pikeman>2</Mech_Pikeman>
+        </pawns>
+      </li>
+      <li>
+        <pawns>
+          <Mech_CentipedeBlaster>1</Mech_CentipedeBlaster>
+          <Mech_Lancer>2</Mech_Lancer>
+          <Mech_Scyther>2</Mech_Scyther>
+        </pawns>
+      </li>
+      <li>
+        <pawns>
+          <ROCA_Mech_Type59Tank>1</ROCA_Mech_Type59Tank>
+          <Mech_Lancer>2</Mech_Lancer>
+          <Mech_Pikeman>2</Mech_Pikeman>
+        </pawns>
+      </li>
+    </waves>
+  </Fortified.RaidWaveDef>
+
+  <!-- ==================== Site parts ==================== -->
+
+  <SitePartDef Name="ROCA_PLANOutpostSiteBase" Abstract="True">
+    <workerClass>Fortified.SitePartWorker_FFF_TimedHostileSite</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Mechanoids</expandingIconTexture>
+    <applyFactionColorToSiteTexture>true</applyFactionColorToSiteTexture>
+    <showFactionInInspectString>true</showFactionInInspectString>
+    <requiresFaction>true</requiresFaction>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <considerEnteringAsAttack>true</considerEnteringAsAttack>
+    <disallowsAutomaticDetectionTimerStart>true</disallowsAutomaticDetectionTimerStart>
+    <approachOrderString>Assault {0}</approachOrderString>
+    <approachingReportString>Assaulting {0}.</approachingReportString>
+    <arrivedLetterDef>NegativeEvent</arrivedLetterDef>
+  </SitePartDef>
+
+  <SitePartDef ParentName="ROCA_PLANOutpostSiteBase">
+    <defName>ROCA_PLANObservationPostSite</defName>
+    <label>NORIMCO observation post</label>
+    <description>A small NORIMCO observation post: a sandbagged or barricaded position with a sensor mast and a fire support uplink, ringed with razor wire.</description>
+    <modExtensions>
+      <li Class="Fortified.FFF_TimedSiteExtension">
+        <baseEntryHours>24</baseEntryHours>
+        <minEntryHours>6</minEntryHours>
+        <maxEntryHours>48</maxEntryHours>
+        <entryLetterLabelKey>ROCA_PLANOutpost_EntryCountdownLabel</entryLetterLabelKey>
+        <entryLetterTextKey>ROCA_PLANOutpost_EntryCountdownText</entryLetterTextKey>
+      </li>
+    </modExtensions>
+    <minThreatPoints>200</minThreatPoints>
+    <arrivedLetter>You have reached the NORIMCO observation post. Sensor masts watch the approaches, and the fire support uplink will bring mortar rounds down on anything it can see once the alarm runs high. Knock out the generator to silence the uplink, then clear the garrison.</arrivedLetter>
+  </SitePartDef>
+
+  <SitePartDef ParentName="ROCA_PLANOutpostSiteBase">
+    <defName>ROCA_PLANSupplyDepotSite</defName>
+    <label>NORIMCO supply depot</label>
+    <description>A NORIMCO forward supply depot: a wired-in yard and warehouse full of stores for the machines at the front, watched by cameras and sensor masts and backed by both a fire support and a reinforcement uplink.</description>
+    <modExtensions>
+      <li Class="Fortified.FFF_TimedSiteExtension">
+        <baseEntryHours>32</baseEntryHours>
+        <minEntryHours>8</minEntryHours>
+        <maxEntryHours>64</maxEntryHours>
+        <entryLetterLabelKey>ROCA_PLANOutpost_EntryCountdownLabel</entryLetterLabelKey>
+        <entryLetterTextKey>ROCA_PLANOutpost_EntryCountdownText</entryLetterTextKey>
+      </li>
+    </modExtensions>
+    <minThreatPoints>400</minThreatPoints>
+    <arrivedLetter>You have reached the NORIMCO supply depot. Cameras on the warehouse and sensor masts at the corners feed two uplinks: one calls mortar fire, the other a quick-reaction force. The containers in the yard and the warehouse hold the depot's stores.</arrivedLetter>
+  </SitePartDef>
+
+  <SitePartDef ParentName="ROCA_PLANOutpostSiteBase">
+    <defName>ROCA_PLANCommandNodeSite</defName>
+    <label>NORIMCO forward command node</label>
+    <description>A NORIMCO forward command node: a walled bunker that coordinates the machines in the sector, with cameras on every face, sensor masts on the perimeter and both uplinks dug in out front.</description>
+    <modExtensions>
+      <li Class="Fortified.FFF_TimedSiteExtension">
+        <baseEntryHours>40</baseEntryHours>
+        <minEntryHours>10</minEntryHours>
+        <maxEntryHours>72</maxEntryHours>
+        <entryLetterLabelKey>ROCA_PLANOutpost_EntryCountdownLabel</entryLetterLabelKey>
+        <entryLetterTextKey>ROCA_PLANOutpost_EntryCountdownText</entryLetterTextKey>
+      </li>
+    </modExtensions>
+    <minThreatPoints>600</minThreatPoints>
+    <arrivedLetter>You have reached the NORIMCO forward command node. The bunker is covered by cameras on every face and sensor masts on the perimeter; the uplinks out front will call mortar fire and a quick-reaction force once the alarm builds. The field generator beside them powers the whole network.</arrivedLetter>
+  </SitePartDef>
+
+  <!-- ==================== Map generation ==================== -->
+
+  <GenStepDef Name="ROCA_PLANOutpostLayoutBase" Abstract="True">
+    <order>400</order>
+  </GenStepDef>
+
+  <GenStepDef ParentName="ROCA_PLANOutpostLayoutBase">
+    <defName>ROCA_PLANObservationPostLayout</defName>
+    <linkWithSite>ROCA_PLANObservationPostSite</linkWithSite>
+    <genStep Class="Fortified.Structures.GenStep_FFFGarrisonedStructure">
+      <useTag>ROCA_PLANOutpost_ObservationPost</useTag>
+      <forcedFaction>ROCA_PLAN</forcedFaction>
+      <randomOffset>0~3</randomOffset>
+      <filthTypes>
+        <li>Filth_RubbleBuilding</li>
+        <li>Filth_MachineBits</li>
+      </filthTypes>
+      <debrisDef>ChunkSlagSteel</debrisDef>
+      <debrisCount>4~8</debrisCount>
+      <scatterRadius>22</scatterRadius>
+      <spawnDefenders>true</spawnDefenders>
+      <defendRadius>12</defendRadius>
+      <satelliteScatter>
+        <li>
+          <tag>ROCA_PLANPicket</tag>
+          <count>2~3</count>
+          <radiusPct>0.16</radiusPct>
+          <minRadius>22</minRadius>
+          <minSpacing>6</minSpacing>
+        </li>
+      </satelliteScatter>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef ParentName="ROCA_PLANOutpostLayoutBase">
+    <defName>ROCA_PLANSupplyDepotLayout</defName>
+    <linkWithSite>ROCA_PLANSupplyDepotSite</linkWithSite>
+    <genStep Class="Fortified.Structures.GenStep_FFFGarrisonedStructure">
+      <useTag>ROCA_PLANOutpost_SupplyDepot</useTag>
+      <forcedFaction>ROCA_PLAN</forcedFaction>
+      <randomOffset>0~3</randomOffset>
+      <filthTypes>
+        <li>Filth_RubbleBuilding</li>
+        <li>Filth_MachineBits</li>
+        <li>Filth_Fuel</li>
+      </filthTypes>
+      <debrisDef>ChunkSlagSteel</debrisDef>
+      <debrisCount>6~10</debrisCount>
+      <scatterRadius>26</scatterRadius>
+      <lootMaker>MapGen_DefaultStockpile</lootMaker>
+      <spawnDefenders>true</spawnDefenders>
+      <defendRadius>12</defendRadius>
+      <satelliteScatter>
+        <li>
+          <tag>ROCA_PLANPicket</tag>
+          <count>3~4</count>
+          <radiusPct>0.2</radiusPct>
+          <minRadius>28</minRadius>
+          <minSpacing>6</minSpacing>
+        </li>
+      </satelliteScatter>
+    </genStep>
+  </GenStepDef>
+
+  <GenStepDef ParentName="ROCA_PLANOutpostLayoutBase">
+    <defName>ROCA_PLANCommandNodeLayout</defName>
+    <linkWithSite>ROCA_PLANCommandNodeSite</linkWithSite>
+    <genStep Class="Fortified.Structures.GenStep_FFFGarrisonedStructure">
+      <useTag>ROCA_PLANOutpost_CommandNode</useTag>
+      <forcedFaction>ROCA_PLAN</forcedFaction>
+      <randomOffset>0~3</randomOffset>
+      <filthTypes>
+        <li>Filth_RubbleBuilding</li>
+        <li>Filth_MachineBits</li>
+      </filthTypes>
+      <debrisDef>ChunkSlagSteel</debrisDef>
+      <debrisCount>8~12</debrisCount>
+      <scatterRadius>28</scatterRadius>
+      <lootMaker>MapGen_DefaultStockpile</lootMaker>
+      <spawnDefenders>true</spawnDefenders>
+      <defendRadius>12</defendRadius>
+      <satelliteScatter>
+        <li>
+          <tag>ROCA_PLANPicket</tag>
+          <count>4~5</count>
+          <radiusPct>0.22</radiusPct>
+          <minRadius>30</minRadius>
+          <minSpacing>6</minSpacing>
+        </li>
+      </satelliteScatter>
+    </genStep>
+  </GenStepDef>
+
+  <!-- ==================== Quest ==================== -->
+
+  <QuestScriptDef>
+    <defName>ROCA_PLANOutpostAssault</defName>
+    <rootSelectionWeight>0.8</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <expireDaysRange>4~8</expireDaysRange>
+    <sendAvailableLetter>true</sendAvailableLetter>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName(installation==ROCA_PLANObservationPostSite)->Raid on a NORIMCO observation post</li>
+        <li>questName(installation==ROCA_PLANObservationPostSite)->Blind the [op]</li>
+        <li>op->NORIMCO observation post</li>
+        <li>op->forward spotters</li>
+        <li>questName(installation==ROCA_PLANSupplyDepotSite)->Raid on a NORIMCO supply depot</li>
+        <li>questName(installation==ROCA_PLANSupplyDepotSite)->Strike the [depot]</li>
+        <li>depot->forward supply depot</li>
+        <li>depot->NORIMCO fuel dump</li>
+        <li>questName(installation==ROCA_PLANCommandNodeSite)->Assault on a NORIMCO command node</li>
+        <li>questName(installation==ROCA_PLANCommandNodeSite)->Decapitate the [node]</li>
+        <li>node->forward command node</li>
+        <li>node->sector command bunker</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questInstallation(installation==ROCA_PLANObservationPostSite)->Signals intelligence has fixed a NORIMCO observation post nearby. It spots for the mortar batteries shelling our lines: a sandbagged position with a sensor mast and a fire support uplink, held by (*Threat)[enemiesCount] [enemiesLabel](/Threat).</li>
+        <li>questInstallation(installation==ROCA_PLANSupplyDepotSite)->Signals intelligence has fixed a NORIMCO forward supply depot nearby. The machines at the front draw their fuel and spare parts from it. The yard and warehouse are held by (*Threat)[enemiesCount] [enemiesLabel](/Threat), and the stores are still in their containers.</li>
+        <li>questInstallation(installation==ROCA_PLANCommandNodeSite)->Signals intelligence has fixed a NORIMCO forward command node nearby: the bunker that coordinates the machines in this sector. It is held by (*Threat)[enemiesCount] [enemiesLabel](/Threat).</li>
+        <li>questAlarm->The post is wired into an alert network. Sensor masts and cameras raise the alarm; once it runs high, the uplinks call mortar fire and, at the larger posts, a quick-reaction force. Cut the field generator or use EMP to blind them.</li>
+        <li>questReward(dmcActive==True)->Destroying the garrison will be credited to us by the Defense Mobilization Command.</li>
+        <li>questReward(dmcActive==False)->Wiping out the garrison will hurt the NORIMCO advance in this sector.</li>
+        <li>questDescription->[questInstallation]\n\n[questAlarm]\n\n[questReward]\n\nThe position fix holds for [siteTimeout]. Once you are on the map, the post will call in reinforcements after a countdown.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCAPLANOutpost">
+      <showCampLoot>true</showCampLoot>
+      <factionDef>ROCA_PLAN</factionDef>
+      <adjustPointsForDistantFight>true</adjustPointsForDistantFight>
+      <baseTimeoutDays>12</baseTimeoutDays>
+      <minTimeoutDays>4</minTimeoutDays>
+      <maxTimeoutDays>24</maxTimeoutDays>
+      <installations>
+        <li>
+          <sitePartDef>ROCA_PLANObservationPostSite</sitePartDef>
+          <weight>1.2</weight>
+          <minPoints>300</minPoints>
+          <expiredLetterLabelKey>ROCA_PLANOutpost_ExpiredLabel</expiredLetterLabelKey>
+          <expiredLetterTextKey>ROCA_PLANOutpost_ExpiredText</expiredLetterTextKey>
+          <clearedLetterLabelKey>ROCA_PLANOutpost_ClearedLabel</clearedLetterLabelKey>
+          <clearedLetterTextKey>ROCA_PLANOutpost_ClearedText_ObservationPost</clearedLetterTextKey>
+          <frontGain>25</frontGain>
+          <merit>40</merit>
+        </li>
+        <li>
+          <sitePartDef>ROCA_PLANSupplyDepotSite</sitePartDef>
+          <weight>1</weight>
+          <minPoints>700</minPoints>
+          <expiredLetterLabelKey>ROCA_PLANOutpost_ExpiredLabel</expiredLetterLabelKey>
+          <expiredLetterTextKey>ROCA_PLANOutpost_ExpiredText</expiredLetterTextKey>
+          <clearedLetterLabelKey>ROCA_PLANOutpost_ClearedLabel</clearedLetterLabelKey>
+          <clearedLetterTextKey>ROCA_PLANOutpost_ClearedText_SupplyDepot</clearedLetterTextKey>
+          <frontGain>40</frontGain>
+          <merit>70</merit>
+        </li>
+        <li>
+          <sitePartDef>ROCA_PLANCommandNodeSite</sitePartDef>
+          <weight>0.8</weight>
+          <minPoints>1200</minPoints>
+          <expiredLetterLabelKey>ROCA_PLANOutpost_ExpiredLabel</expiredLetterLabelKey>
+          <expiredLetterTextKey>ROCA_PLANOutpost_ExpiredText</expiredLetterTextKey>
+          <clearedLetterLabelKey>ROCA_PLANOutpost_ClearedLabel</clearedLetterLabelKey>
+          <clearedLetterTextKey>ROCA_PLANOutpost_ClearedText_CommandNode</clearedLetterTextKey>
+          <frontGain>60</frontGain>
+          <merit>120</merit>
+        </li>
+      </installations>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

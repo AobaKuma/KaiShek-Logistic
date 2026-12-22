@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ============================ 軟帽 (cloth caps) ============================ -->
+  <ThingDef ParentName="ApparelMakeableBase" Name="ROCACapBase" Abstract="true">
+    <recipeMaker>
+      <researchPrerequisite>ROCA_BDU</researchPrerequisite>
+    </recipeMaker>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.2</uiIconScale>
+    <costList>
+      <Cloth>20</Cloth>
+    </costList>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>1500</WorkToMake>
+      <Mass>0.15</Mass>
+      <Bulk>0.5</Bulk>
+      <WornBulk>0.5</WornBulk>
+      <Flammability>1.0</Flammability>
+      <ArmorRating_Sharp>0.10</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.05</ArmorRating_Heat>
+      <Insulation_Cold>1.5</Insulation_Cold>
+      <EquipDelay>0.8</EquipDelay>
+    </statBases>
+    <burnableByRecipe>true</burnableByRecipe>
+    <apparel>
+      <bodyPartGroups>
+        <li>UpperHead</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Overhead</li>
+      </layers>
+      <tags>
+        <li>IndustrialMilitaryBasic</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 野戰小帽 (field cap) -->
+  <ThingDef ParentName="ROCACapBase">
+    <defName>ROCA_Apparel_FieldCap</defName>
+    <label>field cap</label>
+    <description>A soft camouflage cap worn around camp. It offers no real protection but its brim shades the eyes and eases the heat of a blazing sun.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/EMBH105Helmet/Apparel_south</texPath>
+    </graphicData>
+    <equippedStatOffsets>
+      <ComfyTemperatureMax>3</ComfyTemperatureMax>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/Apparel</wornGraphicPath>
+      <tags>
+        <li>ROCA_Infantry</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 軍便帽 (garrison cap, dyeable) -->
+  <ThingDef ParentName="ROCACapBase">
+    <defName>ROCA_Apparel_GarrisonCap</defName>
+    <label>garrison cap</label>
+    <description>A service cap worn off the battlefield. Its colour marks the wearer's branch of service.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelCover_south</texPath>
+    </graphicData>
+    <colorGenerator Class="ColorGenerator_StandardApparel" />
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelCover</wornGraphicPath>
+      <tags>
+        <li>ROCA_MilitaryPolice</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 軍官便帽 (officer cap, dyeable) -->
+  <ThingDef ParentName="ROCACapBase">
+    <defName>ROCA_Apparel_OfficerCap</defName>
+    <label>officer cap</label>
+    <description>An ornate service cap worn by commissioned officers on formal occasions. Its colour marks the wearer's branch of service.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover_south</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>3000</WorkToMake>
+    </statBases>
+    <colorGenerator Class="ColorGenerator_StandardApparel" />
+    <equippedStatOffsets>
+      <SocialImpact>0.10</SocialImpact>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover</wornGraphicPath>
+      <tags>
+        <li>ROCA_MilitaryPolice</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- ============================ 鋼盔 (helmets) ============================ -->
+
+  <!-- 野戰鋼盔 M1 (dyeable) -->
+  <ThingDef ParentName="ROCAHelmetBase">
+    <defName>ROCA_Apparel_M1Helmet</defName>
+    <label>M1 field helmet</label>
+    <description>A mass-produced steel helmet of an obsolete pattern. No longer manufactured, but vast stockpiles keep it in service as basic protection for trainees.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/EMBH105HelmetASID/Apparel_south</texPath>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_BDU</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>3</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>4000</WorkToMake>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1.4</Mass>
+      <Bulk>3</Bulk>
+      <ArmorRating_Sharp>5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+    </statBases>
+    <costList inherit="false">
+      <Steel>35</Steel>
+    </costList>
+    <colorGenerator Class="ColorGenerator_StandardApparel" />
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/Apparel</wornGraphicPath>
+      <tags>
+        <li>ROCA_Infantry</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 治安戰頭盔 PASGT (dyeable) -->
+  <ThingDef ParentName="ROCAHelmetBase">
+    <defName>ROCA_Apparel_HelmetPASGT</defName>
+    <label>PASGT helmet</label>
+    <description>A transitional composite helmet. Using newer materials, it offers better stability and frontal protection than plain steel at a similar weight.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelCover_south</texPath>
+    </graphicData>
+    <statBases>
+      <WorkToMake>7000</WorkToMake>
+      <Mass>1.3</Mass>
+      <Bulk>3.5</Bulk>
+      <ArmorRating_Sharp>6.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>10</ArmorRating_Blunt>
+    </statBases>
+    <costList inherit="false">
+      <Steel>30</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <colorGenerator Class="ColorGenerator_StandardApparel" />
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelCover</wornGraphicPath>
+      <tags>
+        <li>ROCA_MilitaryPolice</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+</Defs>

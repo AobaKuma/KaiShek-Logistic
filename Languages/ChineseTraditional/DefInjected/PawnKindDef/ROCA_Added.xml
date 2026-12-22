@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Gar_Grenadier.label>衛戍榴彈兵</ROCA_Gar_Grenadier.label>
+  <ROCA_Gar_Gunner.label>衛戍機槍手</ROCA_Gar_Gunner.label>
+  <ROCA_Gar_Marksman.label>衛戍精確射手</ROCA_Gar_Marksman.label>
+  <ROCA_Gar_Officer.label>衛戍軍官</ROCA_Gar_Officer.label>
+  <ROCA_Gar_Quartermaster.label>衛戍軍需官</ROCA_Gar_Quartermaster.label>
+  <ROCA_Gar_Reservist.label>衛戍後備役士兵</ROCA_Gar_Reservist.label>
+  <ROCA_Gar_Sergeant.label>衛戍士官</ROCA_Gar_Sergeant.label>
+  <ROCA_Mech_Type59Tank.label>59式突擊機甲</ROCA_Mech_Type59Tank.label>
+</LanguageData>

@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ======================= 司令部文書（移植自 DMS 艦隊文書任務） =======================
+       守備司令部把積壓的參謀文書外包給殖民地：文件空投落地，研究職的殖民者帶到研究台逐份處理。
+       任一份文件損毀即任務失敗；全部處理完畢後發放報酬。
+       貼圖為佔位：Things/ROCA/Logistics/ROCA_Document（暫用 DMS Schematic）。 -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>ROCA_QuestDocument</defName>
+    <label>staff document</label>
+    <description>A sealed folder of garrison-command paperwork. It must be processed at a research bench and may not be lost or destroyed.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Logistics/ROCA_Document</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>50</MaxHitPoints>
+      <MarketValue>10</MarketValue>
+      <Mass>0.1</Mass>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <stackLimit>1</stackLimit>
+    <tradeability>None</tradeability>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCAQuestDocument">
+        <!-- 預設工作量（tick，研究速度 100%）；任務會以 QuestNode_ROCASetDocWork 覆寫 -->
+        <workAmount>5000</workAmount>
+        <contexts>
+          <li>supply</li>
+          <li>combat</li>
+          <li>personnel</li>
+          <li>training</li>
+        </contexts>
+      </li>
+    </comps>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+  </ThingDef>
+
+  <JobDef>
+    <defName>ROCA_ProcessQuestDocument</defName>
+    <driverClass>ROCALogistic.JobDriver_ROCAProcessDocument</driverClass>
+    <reportString>processing TargetA.</reportString>
+    <casualInterruptible>true</casualInterruptible>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>ROCA_ProcessQuestDocument</defName>
+    <label>process staff documents</label>
+    <giverClass>ROCALogistic.WorkGiver_ROCAProcessDocument</giverClass>
+    <workType>Research</workType>
+    <!-- 與原版 StudyArchotechStructures 相同：研究類別內排在一般研究前；JobDriver 每 4000 tick 分段，避免佔滿日程 -->
+    <priorityInType>110</priorityInType>
+    <verb>process</verb>
+    <gerund>processing</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+    <prioritizeSustains>true</prioritizeSustains>
+  </WorkGiverDef>
+
+  <!-- ========== 文件名稱與摘要（依 context 分類） ========== -->
+  <RulePackDef>
+    <defName>ROCA_QuestDocumentRules</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>docName->[prefix] [subject] [doc_type]</li>
+        <li>docDesc->A [doc_type] concerning [subject] matters, [details]</li>
+
+        <li>prefix->Garrison</li>
+        <li>prefix->Command</li>
+        <li>prefix->Battalion</li>
+        <li>prefix->Restricted</li>
+
+        <li>subject(context==supply)->supply</li>
+        <li>subject(context==supply)->ammunition</li>
+        <li>subject(context==supply)->fuel</li>
+        <li>doc_type(context==supply)->ledger</li>
+        <li>doc_type(context==supply)->requisition file</li>
+        <li>details(context==supply)->listing every round drawn and expended by the forward companies last quarter.</li>
+        <li>details(context==supply)->reconciling depot stock counts against what was actually signed out.</li>
+        <li>details(context==supply)->requesting resupply for outposts that have been short for weeks.</li>
+
+        <li>subject(context==combat)->operations</li>
+        <li>subject(context==combat)->casualty</li>
+        <li>subject(context==combat)->equipment</li>
+        <li>doc_type(context==combat)->after-action report</li>
+        <li>doc_type(context==combat)->classified summary</li>
+        <li>details(context==combat)->assessing losses from a recent engagement and the repairs needed.</li>
+        <li>details(context==combat)->proposing new fire positions along the perimeter.</li>
+        <li>details(context==combat)->logging the hull numbers of enemy mechs confirmed destroyed.</li>
+
+        <li>subject(context==personnel)->personnel</li>
+        <li>subject(context==personnel)->service record</li>
+        <li>doc_type(context==personnel)->transfer order</li>
+        <li>doc_type(context==personnel)->sealed dossier</li>
+        <li>details(context==personnel)->updating the strength returns of units cut off since the landing.</li>
+        <li>details(context==personnel)->summarising leave, discipline and promotion cases awaiting review.</li>
+        <li>details(context==personnel)->tracing next of kin for soldiers listed as missing.</li>
+
+        <li>subject(context==training)->training</li>
+        <li>subject(context==training)->readiness</li>
+        <li>doc_type(context==training)->evaluation sheet</li>
+        <li>doc_type(context==training)->course roster</li>
+        <li>details(context==training)->grading the last round of live-fire qualification.</li>
+        <li>details(context==training)->scheduling recruits for the next basic training cycle.</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- ======================= 任務 ======================= -->
+  <QuestScriptDef>
+    <defName>ROCA_StaffPaperworkQuest</defName>
+    <rootSelectionWeight>0.6</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <expireDaysRange>4~8</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Staff paperwork: [docType]</li>
+        <li>questName->Records backlog: [docType]</li>
+        <li>questName->Clerical contract: [docType]</li>
+        <li>docType->supply ledgers</li>
+        <li>docType->after-action reports</li>
+        <li>docType->maintenance logs</li>
+        <li>docType->audit files</li>
+        <li>docType->personnel returns</li>
+        <li>docType->requisition forms</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <!-- 段1：[asker] 轉交積壓文書、原因、內容；段2：送達方式與處理方式；段3：條件與報酬 -->
+        <li>questDescription->[asker_nameFull], a staff officer with [issuerFactionName], has asked us to take on a backlog of paperwork. The command's staff section is [docReason], so the overflow is being farmed out to friendly units. Most of the batch is [docContents].\n\nIf we accept, the documents will arrive by drop pod near our trade beacons or the colony centre. Colonists assigned to research will take them to a research bench and work through them one by one.\n\n[asker_nameDef] made one condition clear: every document must come back intact. If a single one is destroyed, the contract is void.</li>
+
+        <li>docReason->short of clerks after the last round of transfers</li>
+        <li>docReason->months behind since the archive was lost in the landing</li>
+        <li>docReason->buried in a season's worth of reports from the front</li>
+        <li>docReason->racing to close the books before an inspection</li>
+
+        <li>docContents->supply ledgers, ammunition returns and vehicle maintenance logs</li>
+        <li>docContents->casualty notices and after-action reports, some still smelling of cordite</li>
+        <li>docContents->restricted files we are expected to process without reading too closely</li>
+        <li>docContents->requisition forms, repair orders and letters home that were never posted</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_GetMap" />
+        <!-- 守備司令部須存在且非敵對；並設定 issuerFactionName 供描述使用 -->
+        <li Class="ROCALogistic.QuestNode_ROCARequireFaction">
+          <factionDef>ROCA_GarrisonCommand</factionDef>
+        </li>
+        <li Class="QuestNode_GeneratePawn">
+          <kindDef>ROCA_Gar_Officer</kindDef>
+          <storeAs>asker</storeAs>
+          <faction>$issuerFaction</faction>
+          <allowPregnant>false</allowPregnant>
+        </li>
+        <li Class="QuestNode_EvaluateSimpleCurve">
+          <value>$points</value>
+          <storeAs>documentCount</storeAs>
+          <curve>
+            <points>
+              <li>300, 2</li>
+              <li>10000, 30</li>
+            </points>
+          </curve>
+          <roundRandom>true</roundRandom>
+        </li>
+        <!-- 每顆星 ≈ 3 天處理量：研究速度 100% 的人員每天約半天在做 → 3 × 60000 × 0.5 = 90000 -->
+        <li Class="ROCALogistic.QuestNode_ROCADocWorkload">
+          <documentCount>$documentCount</documentCount>
+          <workPerStar>90000</workPerStar>
+          <storeAs>docWork</storeAs>
+          <pointsToChallengeRatingCurve>
+            <points>
+              <li>(100, 1)</li>
+              <li>(1200, 1)</li>
+              <li>(1800, 2)</li>
+              <li>(4000, 2)</li>
+              <li>(5000, 3)</li>
+            </points>
+          </pointsToChallengeRatingCurve>
+        </li>
+        <li Class="QuestNode_Set">
+          <name>rewardValue</name>
+          <!-- 報酬依星級：每顆星（≈3 天處理量）1000 -->
+          <value>$($challengeRating * 1000)</value>
+        </li>
+        <li Class="QuestNode_LoopCount">
+          <loopCount>$documentCount</loopCount>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_GenerateThing">
+                <def>ROCA_QuestDocument</def>
+                <storeAs>tempDoc</storeAs>
+              </li>
+              <li Class="ROCALogistic.QuestNode_ROCASetDocWork">
+                <thing>$tempDoc</thing>
+                <workAmount>$docWork</workAmount>
+              </li>
+              <li Class="QuestNode_AddToList">
+                <name>docs</name>
+                <value>$tempDoc</value>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <!-- 一次空投全部文件：分開空投會挑到同一落點，後落的空投艙會把先落地的文件抹除 -->
+        <li Class="QuestNode_DropPods">
+          <contents>$docs</contents>
+          <joinPlayer>true</joinPlayer>
+          <useTradeDropSpot>true</useTradeDropSpot>
+          <sendStandardLetter>false</sendStandardLetter>
+        </li>
+        <li Class="QuestNode_AddTag">
+          <targets>$docs</targets>
+          <tag>ROCA_DocTarget</tag>
+        </li>
+        <li Class="ROCALogistic.QuestNode_ROCARandomLetter">
+          <labelKey>ROCA_DocQuest_ArrivedLabel</labelKey>
+          <textKeys>
+            <li>ROCA_DocQuest_ArrivedText1</li>
+            <li>ROCA_DocQuest_ArrivedText2</li>
+            <li>ROCA_DocQuest_ArrivedText3</li>
+          </textKeys>
+          <letterDef>PositiveEvent</letterDef>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>ROCA_DocTarget.Destroyed</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="ROCALogistic.QuestNode_ROCARandomLetter">
+                <labelKey>ROCA_DocQuest_DestroyedLabel</labelKey>
+                <textKeys>
+                  <li>ROCA_DocQuest_DestroyedText1</li>
+                  <li>ROCA_DocQuest_DestroyedText2</li>
+                  <li>ROCA_DocQuest_DestroyedText3</li>
+                </textKeys>
+                <letterDef>NegativeEvent</letterDef>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="ROCALogistic.QuestNode_ROCATrackDoc">
+          <inSignalProcess>ROCA_DocTarget.Processed</inSignalProcess>
+          <outSignalComplete>AllDocsProcessed</outSignalComplete>
+          <targetCount>$documentCount</targetCount>
+        </li>
+        <li Class="QuestNode_GiveRewards">
+          <inSignal>AllDocsProcessed</inSignal>
+          <parms>
+            <allowGoodwill>true</allowGoodwill>
+            <allowRoyalFavor>false</allowRoyalFavor>
+          </parms>
+          <useDifficultyFactor>true</useDifficultyFactor>
+        </li>
+        <li Class="QuestNode_Signal">
+          <inSignal>AllDocsProcessed</inSignal>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="ROCALogistic.QuestNode_ROCARandomLetter">
+                <labelKey>ROCA_DocQuest_CompleteLabel</labelKey>
+                <textKeys>
+                  <li>ROCA_DocQuest_CompleteText1</li>
+                  <li>ROCA_DocQuest_CompleteText2</li>
+                  <li>ROCA_DocQuest_CompleteText3</li>
+                </textKeys>
+                <letterDef>PositiveEvent</letterDef>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Success</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+      </nodes>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

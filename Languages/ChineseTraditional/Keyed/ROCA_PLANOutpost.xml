@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 共軍前進據點 -->
+  <ROCA_PLANOutpost_MissionReason>摧毀{0}</ROCA_PLANOutpost_MissionReason>
+  <ROCA_PLANOutpost_MissionCredited>防禦動員司令部：{0}。戰線推進：{1}，戰功 +{2}。</ROCA_PLANOutpost_MissionCredited>
+  <ROCA_PLANOutpost_NoOfficer>據點陷落時沒有軍官在場：司令部只記 {0} 的戰果。</ROCA_PLANOutpost_NoOfficer>
+
+  <ROCA_PLANOutpost_EntryCountdownLabel>無人軍團警戒</ROCA_PLANOutpost_EntryCountdownLabel>
+  <ROCA_PLANOutpost_EntryCountdownText>據點的例行回報將在 {0} 內發現我們。屆時無人軍團增援會陸續抵達，直到我們撤離為止。</ROCA_PLANOutpost_EntryCountdownText>
+
+  <ROCA_PLANOutpost_ExpiredLabel>無人軍團據點已轉移</ROCA_PLANOutpost_ExpiredLabel>
+  <ROCA_PLANOutpost_ExpiredText>無人軍團據點已經拔營轉移，原本的座標失效，突襲的機會錯過了。</ROCA_PLANOutpost_ExpiredText>
+
+  <ROCA_PLANOutpost_ClearedLabel>無人軍團據點已摧毀</ROCA_PLANOutpost_ClearedLabel>
+  <ROCA_PLANOutpost_ClearedText_ObservationPost>觀測所守軍已全數殲滅。仰賴它觀測的無人軍團迫砲陣地，暫時只能盲目射擊。</ROCA_PLANOutpost_ClearedText_ObservationPost>
+  <ROCA_PLANOutpost_ClearedText_SupplyDepot>補給站守軍已全數殲滅。前線的無人軍團機兵會有一陣子缺油缺料，站內的存貨就歸我們了。</ROCA_PLANOutpost_ClearedText_SupplyDepot>
+  <ROCA_PLANOutpost_ClearedText_CommandNode>前進指揮所守軍已全數殲滅。失去指揮所後，這個區域的無人軍團機兵已無法協同作戰。</ROCA_PLANOutpost_ClearedText_CommandNode>
+
+  <ROCA_PLANUplink_FireMission>{0}已呼叫迫砲射擊！</ROCA_PLANUplink_FireMission>
+  <ROCA_PLANUplink_QuickReaction>{0}已呼叫無人軍團快速反應部隊！</ROCA_PLANUplink_QuickReaction>
+
+</LanguageData>

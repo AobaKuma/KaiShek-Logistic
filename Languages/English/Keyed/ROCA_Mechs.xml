@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_MissileMagazine_LoadHint>To reload, select a colonist and right-click the vehicle; each launch uses one {0}.</ROCA_MissileMagazine_LoadHint>
+  <ROCA_MissileMagazine_Empty>The missile magazine is empty. Select a colonist and right-click the vehicle to load guided missiles.</ROCA_MissileMagazine_Empty>
+  <ROCA_MissileMagazine_Load>Load {0} ({1}/{2})</ROCA_MissileMagazine_Load>
+  <ROCA_MissileMagazine_Full>magazine full</ROCA_MissileMagazine_Full>
+  <ROCA_MissileMagazine_NoAmmo>no reachable {0}</ROCA_MissileMagazine_NoAmmo>
+</LanguageData>

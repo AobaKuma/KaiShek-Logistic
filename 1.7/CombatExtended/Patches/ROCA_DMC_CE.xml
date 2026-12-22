@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 防禦動員司令部捐贈：CE 的護甲單位是 mm RHA（銳器）與 MPa（鈍器），原版 0.2 的門檻在 CE 下會把一般衣物也算成防具。
+       CE 的防彈背心約數 mm 以上，一般外套遠低於 1 mm。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_DMCSettingsDef[defName="ROCA_DMC_Settings"]/donationApparelMinArmorSharp</xpath>
+    <value>
+      <donationApparelMinArmorSharp>1</donationApparelMinArmorSharp>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_DMCSettingsDef[defName="ROCA_DMC_Settings"]/donationApparelMinArmorBlunt</xpath>
+    <value>
+      <donationApparelMinArmorBlunt>2</donationApparelMinArmorBlunt>
+    </value>
+  </Operation>
+
+</Patch>

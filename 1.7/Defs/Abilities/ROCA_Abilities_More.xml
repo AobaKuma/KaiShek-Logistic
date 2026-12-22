@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 快反射擊 (self, needs ROCA_Gun) -->
+  <AbilityDef ParentName="ROCA_AbilityBase">
+    <defName>ROCA_Ability_QuickFire</defName>
+    <label>quick-reaction fire</label>
+    <iconPath>UI/ROCA/Abilities/QuickFire</iconPath>
+    <description>For a short time, aim and reload at a frantic pace. The rough handling costs the weapon some durability. Requires a ROCA firearm.</description>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <cooldownTicksRange>300000</cooldownTicksRange>
+    <showWhenDrafted>true</showWhenDrafted>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>1</range>
+      <warmupTime>0.5</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilityQuickFire">
+        <hediffDef>ROCA_Hediff_QuickFire</hediffDef>
+        <durationTicks>600</durationTicks>
+        <weaponHpCost>10</weaponHpCost>
+        <requiredWeaponTag>ROCA_Gun</requiredWeaponTag>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 火力援護 (squad AoE) -->
+  <AbilityDef ParentName="ROCA_AbilityBase">
+    <defName>ROCA_Ability_FireSupport</defName>
+    <label>fire support</label>
+    <iconPath>UI/ROCA/Abilities/FireSupport</iconPath>
+    <description>Order nearby soldiers to lay down concentrated fire. They shoot far faster but are rooted in place for the duration. Requires squadmates nearby.</description>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <cooldownTicksRange>600000</cooldownTicksRange>
+    <showWhenDrafted>true</showWhenDrafted>
+    <statBases>
+      <Ability_EffectRadius>9.9</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>9.9</range>
+      <warmupTime>0.5</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilitySquadBuff">
+        <hediffDef>ROCA_Hediff_FireSupport</hediffDef>
+        <radius>9.9</radius>
+        <durationTicks>10000</durationTicks>
+        <includeCaster>true</includeCaster>
+        <requireSquadmate>true</requireSquadmate>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 衝鋒前進 (squad AoE) -->
+  <AbilityDef ParentName="ROCA_AbilityBase">
+    <defName>ROCA_Ability_Charge</defName>
+    <label>charge forward</label>
+    <iconPath>UI/ROCA/Abilities/Charge</iconPath>
+    <description>Order nearby soldiers to charge. They move far faster for a short time. Requires squadmates nearby.</description>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <cooldownTicksRange>600000</cooldownTicksRange>
+    <showWhenDrafted>true</showWhenDrafted>
+    <statBases>
+      <Ability_EffectRadius>9.9</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>9.9</range>
+      <warmupTime>0.5</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilitySquadBuff">
+        <hediffDef>ROCA_Hediff_Charge</hediffDef>
+        <radius>9.9</radius>
+        <durationTicks>3000</durationTicks>
+        <includeCaster>true</includeCaster>
+        <requireSquadmate>true</requireSquadmate>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- 心戰喊話 (self AoE, outnumber enemy) -->
+  <AbilityDef ParentName="ROCA_AbilityBase">
+    <defName>ROCA_Ability_Surrender</defName>
+    <label>psy-war broadcast</label>
+    <iconPath>UI/ROCA/Abilities/Surrender</iconPath>
+    <description>Call on the enemy to lay down their arms. Usable only when your force on the map outnumbers theirs. Hostiles nearby may break and flee, dropping their weapons - more likely if they are wounded and the speaker is persuasive.</description>
+    <jobDef>CastAbilityOnThing</jobDef>
+    <cooldownTicksRange>900000</cooldownTicksRange>
+    <showWhenDrafted>true</showWhenDrafted>
+    <statBases>
+      <Ability_EffectRadius>12</Ability_EffectRadius>
+    </statBases>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <drawAimPie>false</drawAimPie>
+      <range>12</range>
+      <warmupTime>2.0</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetAnimals>false</canTargetAnimals>
+        <canTargetHumans>false</canTargetHumans>
+        <canTargetMechs>false</canTargetMechs>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilitySurrender">
+        <radius>12</radius>
+        <baseChance>0.6</baseChance>
+      </li>
+    </comps>
+  </AbilityDef>
+
+</Defs>

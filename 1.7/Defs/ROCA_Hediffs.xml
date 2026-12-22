@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 由面具攜行袋 (CompMaskPouch) 部署時施加：渲染面具於頭部 + 提供毒氣防護。 -->
+  <HediffDef>
+    <defName>ROCA_Hediff_MaskDeployed</defName>
+    <label>protective mask</label>
+    <description>A quick-don protective mask has been deployed from a carried pouch, sealing the face against gas.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <statOffsets>
+          <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ToxicResistance>0.5</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+    <renderNodeProperties>
+      <li>
+        <debugLabel>ROCA deployed mask</debugLabel>
+        <workerClass>PawnRenderNodeWorker_Hediff</workerClass>
+        <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelGasMask</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <drawSize>1</drawSize>
+        <drawData>
+          <defaultData>
+            <layer>56</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+</Defs>

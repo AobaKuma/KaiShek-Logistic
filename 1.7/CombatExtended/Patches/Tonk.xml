@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+	<Operation Class="PatchOperationFindMod">
+		<success>Always</success>
+		<mods>
+			<li>PLA Steel Torrent</li>
+		</mods>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs</xpath>
+					<value>
+						<ThingDef ParentName="PLA_EnableAmmo">
+							<defName>ROCA_Enable105mmHWT</defName>
+							<comps>
+								<li Class="CombatExtended.CompProperties_AmmoUser">
+									<magazineSize>40</magazineSize>
+									<reloadTime>9.2</reloadTime>
+									<ammoSet>AmmoSet_105mmHowitzerShell_directfire</ammoSet>
+								</li>
+							</comps>
+						</ThingDef>
+					</value>
+				</li>
+
+				<!--Maingun-->
+				<li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+					<defName>ROCA_M48HTurret</defName>
+					<statBases>
+						<Mass>200</Mass>
+						<RangedWeapon_Cooldown>3</RangedWeapon_Cooldown>
+						<SightsEfficiency>2.3</SightsEfficiency>
+						<ShotSpread>0.01</ShotSpread>
+						<SwayFactor>1.3</SwayFactor>
+						<Bulk>100</Bulk>
+					</statBases>
+					<Properties>
+						<recoilAmount>0.6</recoilAmount>
+						<verbClass>PLA.CE.Vehicle.Verb_ShootVehicleCE</verbClass>
+						<hasStandardCommand>true</hasStandardCommand>
+						<defaultProjectile>Bullet_105mmHowitzerShell_HEAT_directfire</defaultProjectile>
+						<warmupTime>4</warmupTime>
+						<range>75</range>
+						<soundCast>PLA_Shot125mmCannon</soundCast>
+						<soundCastTail>GunTail_Heavy</soundCastTail>
+						<targetParams>
+							<canTargetLocations>true</canTargetLocations>
+						</targetParams>
+						<muzzleFlashScale>15</muzzleFlashScale>
+						<recoilPattern>Mounted</recoilPattern>
+					</Properties>
+					<FireModes>
+						<aiUseBurstMode>TRUE</aiUseBurstMode>
+						<aiAimMode>AimedShot</aiAimMode>
+					</FireModes>
+				</li>
+
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HTurret"]/comps</xpath>
+					<value>
+						<li Class="PLA.CE.Vehicle.CompProperties_AmmoUserVehicle">
+							<ammoSet>AmmoSet_105mmHowitzerShell_directfire</ammoSet>
+							<magazineSize>22</magazineSize>
+							<reloadTime>24</reloadTime>
+						</li>
+					</value>
+				</li>
+
+				<li Class="PatchOperationRemove">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HTurret"]/comps/li[mainWeaponLabel="use main gun"]</xpath>
+				</li>
+
+				<!--No coaxial in CE for now, reload issues, awaiting issac-->
+				<!--
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HTurret"]/comps/li[mainWeaponLabel="use main gun"]</xpath>
+					<value>
+						<li Class="ROCALogistic.CE.CompProperties_SecondaryAmmo">
+							<secondaryAmmoProps>
+								<magazineSize>1</magazineSize>
+								<reloadTime>2.2</reloadTime>
+								<ammoSet>AmmoSet_40x46mmGrenade</ammoSet>
+							</secondaryAmmoProps>
+							<secondaryVerb>
+								<verbClass>PLA.CE.Vehicle.Verb_ShootVehicleCE</verbClass>
+								<hasStandardCommand>true</hasStandardCommand>
+								<defaultProjectile>Bullet_40x46mmGrenade_HE</defaultProjectile>
+								<warmupTime>1.1</warmupTime>
+								<range>44</range>
+								<minRange>5</minRange>
+								<soundCast>InfernoCannon_Fire</soundCast>
+								<soundCastTail>GunTail_Medium</soundCastTail>
+								<muzzleFlashScale>9</muzzleFlashScale>
+							</secondaryVerb>
+							<mainWeaponLabel>use rifle</mainWeaponLabel>
+							<secondaryWeaponLabel>use grenade launcher</secondaryWeaponLabel>
+							<description>switch between rifle and grenade launcher</description>
+							<mainCommandIcon>UI/UI_MainAmmo</mainCommandIcon>
+							<secondaryCommandIcon>UI/UI_SecondaryAmmo</secondaryCommandIcon>
+						</li>
+					</value>
+				</li>
+				-->
+				<li Class="PatchOperationReplace">
+					<xpath>
+						/Defs/ThingDef[defName="ROCA_M48HTurret"]/tools
+					</xpath>
+					<value>
+						<tools>
+							<li Class="CombatExtended.ToolCE">
+								<label>point</label>
+								<capacities>
+									<li>Stab</li>
+								</capacities>
+								<power>80</power>
+								<cooldownTime>1.1</cooldownTime>
+								<chanceFactor>1.5</chanceFactor>
+								<armorPenetrationSharp>2.4</armorPenetrationSharp>
+								<linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
+							</li>
+						</tools>
+					</value>
+				</li>
+
+				<!--Tonk-->
+
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HMBT"]/statBases</xpath>
+					<value>
+						<CarryBulk>60</CarryBulk>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HMBT"]/statBases</xpath>
+					<value>
+						<CarryWeight>50</CarryWeight>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HMBT"]/statBases/ArmorRating_Sharp</xpath>
+					<value>
+						<ArmorRating_Sharp>80</ArmorRating_Sharp>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HMBT"]/statBases/ArmorRating_Blunt</xpath>
+					<value>
+						<ArmorRating_Blunt>650</ArmorRating_Blunt>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HMBT"]/race/baseHealthScale</xpath>
+					<value>
+						<baseHealthScale>5</baseHealthScale>
+					</value>
+				</li>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/ThingDef[defName="ROCA_M48HMBT"]/tools</xpath>
+					<value>
+						<tools>
+							<li Class="CombatExtended.ToolCE">
+								<label>head</label>
+								<capacities>
+									<li>Blunt</li>
+								</capacities>
+								<power>49</power>
+								<cooldownTime>3.51</cooldownTime>
+								<linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+								<armorPenetrationSharp>0</armorPenetrationSharp>
+								<armorPenetrationBlunt>85</armorPenetrationBlunt>
+								<alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+							</li>
+						</tools>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

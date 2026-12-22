@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: M7L bayonet -->
+  <ROCA_M7LBayonet.label>M7L刺刀</ROCA_M7LBayonet.label>
+  <!-- EN: A bayonet without a gun, or a knife. -->
+  <ROCA_M7LBayonet.description>部队制式装备,能安装在步枪上使用.</ROCA_M7LBayonet.description>
+  <!-- EN: handle -->
+  <ROCA_M7LBayonet.tools.handle.label>握把</ROCA_M7LBayonet.tools.handle.label>
+  <!-- EN: blade -->
+  <ROCA_M7LBayonet.tools.blade.label>刀刃</ROCA_M7LBayonet.tools.blade.label>
+  <!-- EN: point -->
+  <ROCA_M7LBayonet.tools.point.label>刀尖</ROCA_M7LBayonet.tools.point.label>
+  
+  <!-- EN: sapper showel -->
+  <ROCA_SapperShowel.label>工兵铲</ROCA_SapperShowel.label>
+  <!-- EN: A showel, good at removing dirt, wall, or head. -->
+  <ROCA_SapperShowel.description>一个制式轻量化折叠铲,从设计之初就没有太多改变了.</ROCA_SapperShowel.description>
+  <!-- EN: handle -->
+  <ROCA_SapperShowel.tools.handle.label>握把</ROCA_SapperShowel.tools.handle.label>
+  <!-- EN: head -->
+  <ROCA_SapperShowel.tools.head.label>铲面</ROCA_SapperShowel.tools.head.label>
+  <!-- EN: edge -->
+  <ROCA_SapperShowel.tools.edge.label>铲刃</ROCA_SapperShowel.tools.edge.label>
+  
+    <!-- EN: sapper showel -->
+  <ROCA_Weeder.label>割草机</ROCA_Weeder.label>
+  <!-- EN: A showel, good at removing dirt, wall, or head. -->
+  <ROCA_Weeder.description>国军序列中使用频率仅次于扫把的制式装备.</ROCA_Weeder.description>
+  <!-- EN: handle -->
+  <ROCA_Weeder.tools.handle.label>握把</ROCA_Weeder.tools.handle.label>
+  <!-- EN: edge -->
+  <ROCA_Weeder.tools.edge.label>锋刃</ROCA_Weeder.tools.edge.label>
+  
+</LanguageData>

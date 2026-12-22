@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- PLAN 人形合成機兵的專屬武器標籤，掛到原版槍械上（見 ROCA_PLAN_Synthroid.xml 的兵種）。
+       用專屬標籤而非 IndustrialGunAdvanced 等通用標籤，免得共軍機兵抽到國軍制式槍。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Gun_AssaultRifle" or defName="Gun_HeavySMG"]/weaponTags</xpath>
+    <value>
+      <li>ROCA_PLANSynthroid_Rifle</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Gun_LMG"]/weaponTags</xpath>
+    <value>
+      <li>ROCA_PLANSynthroid_LMG</li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="Gun_SniperRifle"]/weaponTags</xpath>
+    <value>
+      <li>ROCA_PLANSynthroid_DMR</li>
+    </value>
+  </Operation>
+
+</Patch>

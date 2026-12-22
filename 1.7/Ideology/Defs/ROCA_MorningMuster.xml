@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ============================================================
+       早點名 (Morning Muster) — Ideology ritual, fires daily at a
+       set hour on the muster spot. Auto-start handled by
+       ROCALogistic.RitualObligationTrigger_MorningMuster.
+       ============================================================ -->
+
+  <!-- 點名場 — modelled on vanilla RitualSpot, plus CompMusterControl -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ROCA_MusterSpot</defName>
+    <label>muster spot</label>
+    <description>A marked assembly point for the morning muster. Each day at the set hour, soldiers form up here for roll call and the day's orders. Use the toggle on this spot to enable or disable automatic muster.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <passability>Standable</passability>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <rotatable>false</rotatable>
+    <drawerType>MapMeshOnly</drawerType>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <leaveResourcesWhenKilled>true</leaveResourcesWhenKilled>
+    <filthLeaving>Filth_RubbleBuilding</filthLeaving>
+    <repairEffect>Repair</repairEffect>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Ideology</designationCategory>
+    <uiOrder>2010</uiOrder>
+    <graphicData>
+      <texPath>Things/Building/Misc/RitualSpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <WorkToBuild>300</WorkToBuild>
+      <SellPriceFactor>0.7</SellPriceFactor>
+    </statBases>
+    <building>
+      <sowTag>SupportPlantsOnly</sowTag>
+      <canPlaceOverImpassablePlant>false</canPlaceOverImpassablePlant>
+      <ai_chillDestination>false</ai_chillDestination>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+      <buildingTags>
+        <li>RitualFocus</li>
+      </buildingTags>
+    </building>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_MusterControl" />
+    </comps>
+  </ThingDef>
+
+  <!-- 儀式目標過濾 — 只認點名場 -->
+  <RitualObligationTargetFilterDef>
+    <defName>ROCA_MusterSpotTarget</defName>
+    <workerClass>ROCALogistic.RitualObligationTargetWorker_MusterSpot</workerClass>
+  </RitualObligationTargetFilterDef>
+
+  <!-- 儀式行為 — 集合列隊,值星官訓話 -->
+  <RitualBehaviorDef>
+    <defName>ROCA_MorningMuster</defName>
+    <durationTicks>1250</durationTicks>
+    <letterTitle>{RITUAL_labelCap}</letterTitle>
+    <letterText>{SPEAKER_labelShort} has called the morning muster. Soldiers are forming up for roll call.</letterText>
+    <roles>
+      <li Class="RitualRoleColonist">
+        <label>duty officer</label>
+        <id>speaker</id>
+        <usedStat>SocialImpact</usedStat>
+        <required>True</required>
+        <maxCount>1</maxCount>
+        <countsAsParticipant>False</countsAsParticipant>
+        <allowChild>false</allowChild>
+        <mustBeAbleToReachTarget>True</mustBeAbleToReachTarget>
+      </li>
+    </roles>
+    <stages>
+      <li>
+        <defaultDuty>Spectate</defaultDuty>
+        <allowedSpectateSidesOverride>Vertical</allowedSpectateSidesOverride>
+        <spectateDistanceOverride>2</spectateDistanceOverride>
+        <spectatorsRequired>true</spectatorsRequired>
+        <endTriggers>
+          <li Class="StageEndTrigger_DurationPercentage">
+            <percentage>1</percentage>
+          </li>
+        </endTriggers>
+        <roleBehaviors>
+          <li>
+            <roleId>speaker</roleId>
+            <dutyDef>SpeakOnCell_Leader</dutyDef>
+            <speakerInteraction>Speech_Leader</speakerInteraction>
+            <customPositions>
+              <li Class="RitualPosition_BesideThing"></li>
+            </customPositions>
+          </li>
+        </roleBehaviors>
+        <visualEffectDef>Speech</visualEffectDef>
+      </li>
+    </stages>
+  </RitualBehaviorDef>
+
+  <!-- 結算 — 出席率/值星官口才決定品質;正面結果 10% 機率獲得 work focus -->
+  <RitualOutcomeEffectDef>
+    <defName>ROCA_AttendedMuster</defName>
+    <description>Depending on ritual quality, participants will get between {MINMOOD} and {MAXMOOD} mood for {MOODDAYS} days.</description>
+    <workerClass>RitualOutcomeEffectWorker_DanceParty</workerClass>
+    <comps>
+      <li Class="RitualOutcomeComp_PawnStatScaled">
+        <label>{PAWN_labelShort}'s social impact</label>
+        <labelAbstract>duty officer's social impact</labelAbstract>
+        <roleId>speaker</roleId>
+        <statDef>SocialImpact</statDef>
+        <curve>
+          <points>
+            <li>(0.2, 0.0)</li>
+            <li>(0.6, 0.2)</li>
+            <li>(1.0, 0.3)</li>
+            <li>(1.5, 0.4)</li>
+          </points>
+        </curve>
+      </li>
+      <li Class="RitualOutcomeComp_ParticipantCount">
+        <label>attendance</label>
+        <curve>
+          <points>
+            <li>(1,  0.1)</li>
+            <li>(4,  0.3)</li>
+            <li>(8,  0.45)</li>
+            <li>(12, 0.6)</li>
+          </points>
+        </curve>
+      </li>
+    </comps>
+    <outcomeChances>
+      <li>
+        <label>Shambolic</label>
+        <chance>0.05</chance>
+        <memory>ROCA_Thought_MusterShambolic</memory>
+        <positivityIndex>-2</positivityIndex>
+      </li>
+      <li>
+        <label>Sloppy</label>
+        <chance>0.15</chance>
+        <memory>ROCA_Thought_MusterSloppy</memory>
+        <positivityIndex>-1</positivityIndex>
+      </li>
+      <li>
+        <label>Orderly</label>
+        <chance>0.6</chance>
+        <memory>ROCA_Thought_MusterOrderly</memory>
+        <positivityIndex>1</positivityIndex>
+      </li>
+      <li>
+        <label>Parade-perfect</label>
+        <chance>0.2</chance>
+        <memory>ROCA_Thought_MusterPerfect</memory>
+        <positivityIndex>2</positivityIndex>
+      </li>
+    </outcomeChances>
+  </RitualOutcomeEffectDef>
+
+  <!-- 心情記憶 — 每日儀式,持續時間短、數值小 -->
+  <ThoughtDef>
+    <defName>ROCA_Thought_MusterShambolic</defName>
+    <thoughtClass>Thought_AttendedRitual</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>shambolic muster</label>
+        <description>That muster was an embarrassment. No discipline at all.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>ROCA_Thought_MusterSloppy</defName>
+    <thoughtClass>Thought_AttendedRitual</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>sloppy muster</label>
+        <description>Roll call dragged on and half the line was out of step.</description>
+        <baseMoodEffect>-1</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>ROCA_Thought_MusterOrderly</defName>
+    <thoughtClass>Thought_AttendedRitual</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>orderly muster</label>
+        <description>A crisp roll call and clear orders. Good start to the day.</description>
+        <baseMoodEffect>2</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>ROCA_Thought_MusterPerfect</defName>
+    <thoughtClass>Thought_AttendedRitual</thoughtClass>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>parade-perfect muster</label>
+        <description>Every soldier in line, every boot polished. We could take on the world.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 儀式模板 -->
+  <RitualPatternDef>
+    <defName>ROCA_MorningMuster</defName>
+    <ritualBehavior>ROCA_MorningMuster</ritualBehavior>
+    <ritualObligationTargetFilter>ROCA_MusterSpotTarget</ritualObligationTargetFilter>
+    <ritualOutcomeEffect>ROCA_AttendedMuster</ritualOutcomeEffect>
+    <ritualOnlyForIdeoMembers>false</ritualOnlyForIdeoMembers>
+    <playsIdeoMusic>false</playsIdeoMusic>
+    <canStartAnytime>false</canStartAnytime>
+    <mergeGizmosForObligations>false</mergeGizmosForObligations>
+    <ritualExpectedDesc>{RITUAL_label} is held each morning: the garrison forms up at the muster spot for roll call and the day's orders.</ritualExpectedDesc>
+    <ritualExplanation>Held every morning at the muster spot. A duty officer calls the roll while the garrison stands in formation. A well-run muster steadies morale for the day; a shambolic one damages it.</ritualExplanation>
+    <ritualObligationTriggers>
+      <li Class="ROCALogistic.RitualObligationTrigger_MorningMusterProperties">
+        <triggerHour>6</triggerHour>
+        <mustBePlayerIdeo>true</mustBePlayerIdeo>
+      </li>
+    </ritualObligationTriggers>
+  </RitualPatternDef>
+
+  <!-- 教義 — 玩家可在編輯意識形態時加入 -->
+  <PreceptDef>
+    <defName>ROCA_Ritual_MorningMuster</defName>
+    <label>morning muster</label>
+    <description>Each morning the garrison forms up for roll call, inspection and the day's orders. Military discipline made routine.</description>
+    <issue>Ritual</issue>
+    <preceptClass>Precept_Ritual</preceptClass>
+    <ritualPatternBase>ROCA_MorningMuster</ritualPatternBase>
+    <visible>true</visible>
+    <selectionWeight>0.2</selectionWeight>
+    <countsTowardsPreceptLimit>false</countsTowardsPreceptLimit>
+    <ignoreNameUniqueness>true</ignoreNameUniqueness>
+    <iconPath>UI/Abilities/LeaderSpeech</iconPath>
+    <iconIgnoresIdeoColor>true</iconIgnoresIdeoColor>
+  </PreceptDef>
+
+</Defs>

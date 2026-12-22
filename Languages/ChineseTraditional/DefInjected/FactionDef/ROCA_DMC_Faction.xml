@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <ROCA_DefenseMobilization.label>防禦動員司令部</ROCA_DefenseMobilization.label>
+  <ROCA_DefenseMobilization.description>仍在地平線彼端作戰的上級指揮機構。防禦動員司令部正在正面抵擋無人軍團機械化部隊的攻勢，並為響應徵召的軍人授予軍銜。</ROCA_DefenseMobilization.description>
+  <ROCA_DefenseMobilization.pawnSingular>軍人</ROCA_DefenseMobilization.pawnSingular>
+  <ROCA_DefenseMobilization.pawnsPlural>軍人</ROCA_DefenseMobilization.pawnsPlural>
+  <ROCA_DefenseMobilization.leaderTitle>司令官</ROCA_DefenseMobilization.leaderTitle>
+  <ROCA_DefenseMobilization.fixedName>防禦動員司令部</ROCA_DefenseMobilization.fixedName>
+</LanguageData>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Radio_OpenComms>開啟通訊</ROCA_Radio_OpenComms>
+  <ROCA_Radio_OpenCommsDesc>使用此電台呼叫各派系與貿易船。</ROCA_Radio_OpenCommsDesc>
+  <ROCA_Radio_NoSignal>此處沒有訊號。</ROCA_Radio_NoSignal>
+  <ROCA_Radio_Jammed>通訊遭到敵方電子干擾。</ROCA_Radio_Jammed>
+  <ROCA_Radio_CannotTalk>{0} 無法說話。</ROCA_Radio_CannotTalk>
+  <ROCA_Radio_NoTargets>無人回應通訊。</ROCA_Radio_NoTargets>
+</LanguageData>

@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    國軍無人機械體（ROCA_Mechs.xml / ROCA_Mechs_Weapons.xml）的 CE 相容。
+    本資料夾只在 Combat Extended 啟用時載入。
+    - 車載重機槍：.50 BMG；低壓加農砲：90mm 戰車砲彈（HE）。兩者用 CE 彈匣，敵方 PawnKind 以 LoadoutPropertiesExtension 帶彈。
+    - 遙控輕機槍子砲塔：不掛 CE 彈匣，改由 FortifiedCE.CompProperties_TurretProjectileCE 從機體背包扣 7.62 NATO。
+    - 飛彈技能與榴彈技能沿用原版投射物（Bomb 爆炸由 CE 接手處理）。
+-->
+<Patch>
+
+  <Operation Class="PatchOperationSequence">
+    <operations>
+
+      <!-- ===================== 種族共用 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[@Name="ROCA_BaseCombatMech"]/inspectorTabs/li[.="ITab_Pawn_Gear"]</xpath>
+        <value>
+          <li>CombatExtended.ITab_Inventory</li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[@Name="ROCA_BaseCombatMech"]/statBases</xpath>
+        <value>
+          <CarryWeight>60</CarryWeight>
+          <CarryBulk>35</CarryBulk>
+          <AimingAccuracy>0.80</AimingAccuracy>
+          <MeleeDodgeChance>0.05</MeleeDodgeChance>
+          <MeleeCritChance>0.10</MeleeCritChance>
+          <MeleeParryChance>0.05</MeleeParryChance>
+          <SmokeSensitivity>0</SmokeSensitivity>
+          <NightVisionEfficiency>0.55</NightVisionEfficiency>
+        </value>
+      </li>
+
+      <!-- ===================== 機器人形 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>7</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>18</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/statBases/ArmorRating_Heat</xpath>
+        <value><ArmorRating_Heat>0.15</ArmorRating_Heat></value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>Humanoid</bodyShape>
+          </li>
+        </value>
+      </li>
+
+      <!-- ===================== 輕型機器狗 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>3</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>6</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/statBases/ArmorRating_Heat</xpath>
+        <value><ArmorRating_Heat>0.05</ArmorRating_Heat></value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>QuadrupedLow</bodyShape>
+          </li>
+        </value>
+      </li>
+
+      <!-- ===================== 機槍步行者 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>8</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>18</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/statBases/ArmorRating_Heat</xpath>
+        <value><ArmorRating_Heat>0.10</ArmorRating_Heat></value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>QuadrupedLow</bodyShape>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/modExtensions/li[@Class="Fortified.MechWeaponExtension"]/UsableWeaponTags</xpath>
+        <value>
+          <li>CE_AI_AR</li>
+        </value>
+      </li>
+
+      <!-- ===================== 機槍運載車 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>14</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>30</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]/statBases/ArmorRating_Heat</xpath>
+        <value><ArmorRating_Heat>0.15</ArmorRating_Heat></value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>QuadrupedLow</bodyShape>
+          </li>
+        </value>
+      </li>
+
+      <!-- ===================== 裝甲步行者 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>25</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>55</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/statBases/ArmorRating_Heat</xpath>
+        <value><ArmorRating_Heat>0.25</ArmorRating_Heat></value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/statBases</xpath>
+        <value>
+          <CarryWeight>150</CarryWeight>
+          <CarryBulk>80</CarryBulk>
+        </value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>Quadruped</bodyShape>
+          </li>
+        </value>
+      </li>
+
+      <!-- ===================== 車載重機槍 (.50 BMG) ===================== -->
+      <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+        <defName>ROCA_MechGun_CarrierHMG</defName>
+        <statBases>
+          <Mass>0</Mass>
+          <Bulk>0</Bulk>
+          <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+          <SightsEfficiency>1.5</SightsEfficiency>
+          <ShotSpread>0.05</ShotSpread>
+          <SwayFactor>1.0</SwayFactor>
+        </statBases>
+        <Properties>
+          <recoilAmount>1.6</recoilAmount>
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <defaultProjectile>Bullet_50BMG_FMJ</defaultProjectile>
+          <warmupTime>1.4</warmupTime>
+          <range>75</range>
+          <burstShotCount>10</burstShotCount>
+          <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+          <soundCast>Shot_Autocannon</soundCast>
+          <soundCastTail>GunTail_Heavy</soundCastTail>
+          <muzzleFlashScale>10</muzzleFlashScale>
+          <recoilPattern>Mounted</recoilPattern>
+        </Properties>
+        <AmmoUser>
+          <magazineSize>100</magazineSize>
+          <reloadTime>7.8</reloadTime>
+          <ammoSet>AmmoSet_50BMG</ammoSet>
+        </AmmoUser>
+        <FireModes>
+          <aimedBurstShotCount>5</aimedBurstShotCount>
+          <aiUseBurstMode>TRUE</aiUseBurstMode>
+          <aiAimMode>SuppressFire</aiAimMode>
+        </FireModes>
+        <weaponTags>
+          <li>ROCA_MechMountedHMG</li>
+        </weaponTags>
+      </li>
+
+      <!-- ===================== 低壓加農砲 (90mm) ===================== -->
+      <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+        <defName>ROCA_MechGun_LowPressureCannon</defName>
+        <statBases>
+          <Mass>0</Mass>
+          <Bulk>0</Bulk>
+          <RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
+          <SightsEfficiency>2.0</SightsEfficiency>
+          <ShotSpread>0.02</ShotSpread>
+          <SwayFactor>1.0</SwayFactor>
+        </statBases>
+        <Properties>
+          <recoilAmount>2.0</recoilAmount>
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <defaultProjectile>Bullet_90mmCannonShell_HE</defaultProjectile>
+          <warmupTime>2.5</warmupTime>
+          <range>62</range>
+          <minRange>3.9</minRange>
+          <burstShotCount>1</burstShotCount>
+          <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+          <soundCast>Shot_TurretSniper</soundCast>
+          <soundCastTail>GunTail_Heavy</soundCastTail>
+          <muzzleFlashScale>16</muzzleFlashScale>
+          <recoilPattern>Mounted</recoilPattern>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+        </Properties>
+        <AmmoUser>
+          <magazineSize>1</magazineSize>
+          <reloadTime>4.5</reloadTime>
+          <ammoSet>AmmoSet_90mmCannonShell</ammoSet>
+        </AmmoUser>
+        <FireModes>
+          <aiAimMode>AimedShot</aiAimMode>
+        </FireModes>
+        <weaponTags>
+          <li>ROCA_MechMountedCannon</li>
+        </weaponTags>
+      </li>
+
+      <!-- ===================== 遙控輕機槍子砲塔 (7.62 NATO，背包供彈) ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_MechTurret_RemoteLMG"]/verbs</xpath>
+        <value>
+          <verbs>
+            <li Class="CombatExtended.VerbPropertiesCE">
+              <recoilAmount>1.4</recoilAmount>
+              <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+              <hasStandardCommand>true</hasStandardCommand>
+              <defaultProjectile>Bullet_762x51mmNATO_FMJ</defaultProjectile>
+              <warmupTime>1.0</warmupTime>
+              <range>55</range>
+              <burstShotCount>10</burstShotCount>
+              <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
+              <soundCast>Shot_AssaultRifle</soundCast>
+              <soundCastTail>GunTail_Medium</soundCastTail>
+              <muzzleFlashScale>9</muzzleFlashScale>
+              <recoilPattern>Mounted</recoilPattern>
+            </li>
+          </verbs>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_MechTurret_RemoteLMG"]/statBases</xpath>
+        <value>
+          <SightsEfficiency>1.2</SightsEfficiency>
+          <ShotSpread>0.06</ShotSpread>
+          <SwayFactor>1.0</SwayFactor>
+          <Bulk>0</Bulk>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_MechTurret_RemoteLMG"]</xpath>
+        <value>
+          <comps>
+            <li Class="FortifiedCE.CompProperties_TurretProjectileCE">
+              <ammoSet>AmmoSet_762x51mmNATO</ammoSet>
+              <defaultAmmoPickUp>150</defaultAmmoPickUp>
+              <startingAmmoRange>75~150</startingAmmoRange>
+            </li>
+          </comps>
+        </value>
+      </li>
+
+      <!-- ===================== 敵方生成時攜帶彈藥 ===================== -->
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/PawnKindDef[defName="ROCA_Mech_MGCarrier" or defName="ROCA_Mech_ArmouredWalker" or defName="ROCA_Mech_MGWalker" or defName="ROCA_Mech_Robot"]</xpath>
+        <value>
+          <li Class="CombatExtended.LoadoutPropertiesExtension">
+            <primaryMagazineCount>
+              <min>3</min>
+              <max>5</max>
+            </primaryMagazineCount>
+          </li>
+        </value>
+      </li>
+
+    </operations>
+  </Operation>
+
+</Patch>

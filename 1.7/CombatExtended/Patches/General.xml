@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/StatDef[defName = "Mass"]/parts</xpath>
+		<value>
+			<li Class="ROCALogistic.CE.StatPart_LoadedSecondaryAmmo" />
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/StatDef[defName = "MagazineCapacity"]/parts</xpath>
+		<value>
+			<li Class="ROCALogistic.CE.StatPart_SecondaryMagazineCapacity" />
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/StatDef[defName = "ReloadTime"]/parts</xpath>
+		<value>
+			<li Class="ROCALogistic.CE.StatPart_SecondaryReloadTime" />
+		</value>
+	</Operation>
+</Patch>

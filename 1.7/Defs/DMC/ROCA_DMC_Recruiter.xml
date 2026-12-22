@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 人才招募中心招募官（DESIGN §3.2）：未加入前登門辦理入伍。
+       ROCA_GarBase 在 Vanilla 與 CombatExtended 兩個變體資料夾都有定義，這裡共用。 -->
+  <PawnKindDef ParentName="ROCA_GarBase">
+    <defName>ROCA_DMC_Recruiter</defName>
+    <label>recruiter</label>
+    <defaultFactionType>ROCA_DefenseMobilization</defaultFactionType>
+    <combatPower>40</combatPower>
+    <factionLeader>false</factionLeader>
+    <weaponMoney>200~400</weaponMoney>
+    <weaponTags>
+      <li>SimpleGun</li>
+    </weaponTags>
+    <apparelMoney>1500~3000</apparelMoney>
+    <!-- ROCA_BDUPants 只存在於 Vanilla 變體（CE 版 BDU 是連身、已蓋住腿腳），
+         由 Vanilla/Patches/ROCA_DMC_Recruiter_Vanilla.xml 補上。 -->
+    <apparelRequired>
+      <li>ROCA_Apparel_BDUASID</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_Infantry</li>
+    </apparelTags>
+    <apparelAllowHeadgearChance>0.3</apparelAllowHeadgearChance>
+    <initialResistanceRange>10~20</initialResistanceRange>
+    <initialWillRange>8~15</initialWillRange>
+    <skills>
+      <li>
+        <skill>Social</skill>
+        <range>8~14</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <JobDef>
+    <defName>ROCA_TalkToRecruiter</defName>
+    <driverClass>ROCALogistic.JobDriver_TalkToRecruiter</driverClass>
+    <reportString>talking to TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+</Defs>

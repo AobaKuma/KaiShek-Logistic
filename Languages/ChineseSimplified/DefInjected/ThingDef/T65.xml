@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: T65 Assault rifle -->
+  <ROCA_T65AR.label>T65突击步枪</ROCA_T65AR.label>
+  <!-- EN: an assault rifle developed and manufactured by the Combined Logistics Command. -->
+  <ROCA_T65AR.description>TODO</ROCA_T65AR.description>
+  <!-- EN: stock -->
+  <ROCA_T65AR.tools.stock.label>枪杔</ROCA_T65AR.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T65AR.tools.barrel.label>枪管</ROCA_T65AR.tools.barrel.label>
+  
+  <!-- EN: T65 Assault rifle (Bayonet) -->
+  <ROCA_T65AR_Bayonet.label>T65突击步枪(刺刀)</ROCA_T65AR_Bayonet.label>
+  <!-- EN: an assault rifle developed and manufactured by the Combined Logistics Command. with a bayonet in case you run out of ammo. -->
+  <ROCA_T65AR_Bayonet.description>TODO</ROCA_T65AR_Bayonet.description>
+  <!-- EN: stock -->
+  <ROCA_T65AR_Bayonet.tools.stock.label>枪杔</ROCA_T65AR_Bayonet.tools.stock.label>
+  <!-- EN: barrel -->
+  <ROCA_T65AR_Bayonet.tools.barrel.label>枪管</ROCA_T65AR_Bayonet.tools.barrel.label>
+  <!-- EN: bayonet blade -->
+  <ROCA_T65AR_Bayonet.tools.bayonet_blade.label>刀刃</ROCA_T65AR_Bayonet.tools.bayonet_blade.label>
+  <!-- EN: bayonet point -->
+  <ROCA_T65AR_Bayonet.tools.bayonet_point.label>刀尖</ROCA_T65AR_Bayonet.tools.bayonet_point.label>
+  
+</LanguageData>

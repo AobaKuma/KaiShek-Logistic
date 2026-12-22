@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>[ROCA] Auto test harness</name>
+  <author>AOBA</author>
+  <packageId>AOBA.ROCA.Armory.AutoTest</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>Development only. Starts the ROCA scenario, opens every UI the mod adds, screenshots each one, runs checks and quits when the game is launched with -rocaautotest. Does nothing otherwise. Do not enable in a normal game.</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+    </li>
+    <li>
+      <packageId>AOBA.ROCA.Armory</packageId>
+      <displayName>Relics Of Combined Armageddon</displayName>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>AOBA.ROCA.Armory</li>
+  </loadAfter>
+</ModMetaData>

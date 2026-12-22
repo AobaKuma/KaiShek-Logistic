@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+	<!-- 下掛榴彈發射器 — 1.5+ Reloadable Equipment Ability。
+	     由武器上的 CompProperties_EquippableAbilityReloadable 授予，發射
+	     ROCA_Bullet_UBGL，發射後須用鋼鐵重新裝填（maxCharges = 1）。
+	     僅在「未啟用 CE」時載入，因 ROCA_Bullet_UBGL 為 Vanilla 變體專用。 -->
+	<AbilityDef>
+		<defName>ROCA_Ability_UBGL</defName>
+		<label>fire underbarrel grenade</label>
+		<description>Fire the attached underbarrel grenade launcher, lobbing a 40mm grenade that explodes on impact. Once fired, it must be reloaded using steel.</description>
+		<iconPath>UI/Icon/UBGL_icon_grenade</iconPath>
+		<aiCanUse>true</aiCanUse>
+		<verbProperties>
+			<verbClass>Verb_CastAbility</verbClass>
+			<ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+			<range>37.2</range>
+			<warmupTime>1.8</warmupTime>
+			<forcedMissRadius>1.5</forcedMissRadius>
+			<soundCast>InfernoCannon_Fire</soundCast>
+			<soundCastTail>GunTail_Medium</soundCastTail>
+			<targetParams>
+				<canTargetLocations>true</canTargetLocations>
+			</targetParams>
+		</verbProperties>
+		<comps>
+			<li Class="CompProperties_AbilityLaunchProjectile">
+				<projectileDef>ROCA_Bullet_UBGL</projectileDef>
+			</li>
+		</comps>
+	</AbilityDef>
+
+</Defs>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Promote>Promote</ROCA_Promote>
+  <ROCA_PromoteDesc>Choose a soldier on this map to promote. ★ marks soldiers who qualify now.\n\nPromotion requires: enough soldiers in the colony, time in rank, skills, and a free billet. Officers choose a branch when commissioned.</ROCA_PromoteDesc>
+  <ROCA_Promote_Max>No further promotion available.</ROCA_Promote_Max>
+  <ROCA_Discharge>Discharge</ROCA_Discharge>
+  <ROCA_DischargeDesc>Choose a soldier on this map to discharge, removing their rank, branch and military abilities.</ROCA_DischargeDesc>
+  <ROCA_DischargeConfirm>Discharge {0}? Their rank and service record will be lost.</ROCA_DischargeConfirm>
+  <ROCA_RankLabelWithBranch>{0} ({1})</ROCA_RankLabelWithBranch>
+  <ROCA_Tip_TimeInRank>Time in rank: {0} years</ROCA_Tip_TimeInRank>
+  <ROCA_PromotedMessage>{0} has been promoted to {1}.</ROCA_PromotedMessage>
+
+  <ROCA_Block_Soldiers>needs {0} soldiers in colony (now {1})</ROCA_Block_Soldiers>
+  <ROCA_Block_TimeInRank>time in rank {0}/{1} years</ROCA_Block_TimeInRank>
+  <ROCA_Block_Skill>{0} {1} required (now {2})</ROCA_Block_Skill>
+  <ROCA_Block_Billet>billet full ({0}/{1})</ROCA_Block_Billet>
+  <ROCA_Block_Incapable>incapacitated</ROCA_Block_Incapable>
+
+  <ROCA_ServiceRecord>Service record</ROCA_ServiceRecord>
+  <ROCA_Record_Soldiers>Soldiers in colony: {0}</ROCA_Record_Soldiers>
+  <ROCA_Record_MaxRank>Highest rank allowed by strength: enlisted {0} / officer {1}</ROCA_Record_MaxRank>
+
+  <ROCA_CallSupport>Call support</ROCA_CallSupport>
+  <ROCA_CallSupportDesc>Request off-map support from the unit this officer belongs to. Requires a radio (radio backpack on the caller or a nearby ally) or a powered comms console.</ROCA_CallSupportDesc>
+  <ROCA_Support_NoneReady>No support call is available right now.</ROCA_Support_NoneReady>
+  <ROCA_Support_Cooldown>ready in {0}</ROCA_Support_Cooldown>
+  <ROCA_Support_NoRadio>no radio in range</ROCA_Support_NoRadio>
+  <ROCA_Support_Jammed>communications jammed</ROCA_Support_Jammed>
+  <ROCA_Support_CooldownInfo>Cooldown: {0} days</ROCA_Support_CooldownInfo>
+  <ROCA_Support_TargetFogged>Cannot target unexplored area.</ROCA_Support_TargetFogged>
+  <ROCA_Support_TargetThickRoof>Rounds cannot reach under overhead mountain.</ROCA_Support_TargetThickRoof>
+  <ROCA_Support_TargetBadDrop>Cannot drop there.</ROCA_Support_TargetBadDrop>
+  <ROCA_Support_RoundsIncoming>{0}: rounds inbound, impact in about {1} seconds.</ROCA_Support_RoundsIncoming>
+  <ROCA_Support_SupplyInbound>{0} inbound.</ROCA_Support_SupplyInbound>
+  <ROCA_Support_NoFriendlyFaction>{0} is unavailable or hostile</ROCA_Support_NoFriendlyFaction>
+
+  <ROCA_TabService>Service</ROCA_TabService>
+  <ROCA_Tab_TrackEnlisted>Enlisted / NCO</ROCA_Tab_TrackEnlisted>
+  <ROCA_Tab_TrackOfficer>Officer</ROCA_Tab_TrackOfficer>
+  <ROCA_Tab_Promotion>Promotion</ROCA_Tab_Promotion>
+  <ROCA_Tab_Eligible>Eligible</ROCA_Tab_Eligible>
+  <ROCA_Tab_Strength>Unit strength</ROCA_Tab_Strength>
+  <ROCA_Tab_RowSoldiers>Soldiers</ROCA_Tab_RowSoldiers>
+  <ROCA_Tab_RowStrengthCap>Strength cap</ROCA_Tab_RowStrengthCap>
+  <ROCA_Tab_RowNextRank>Next rank</ROCA_Tab_RowNextRank>
+  <ROCA_Tab_RowCoop>Cooperation</ROCA_Tab_RowCoop>
+  <ROCA_Tab_RowCoopCap>Coop. cap</ROCA_Tab_RowCoopCap>
+  <ROCA_Tab_NextRankValue>{0} (at {1} soldiers)</ROCA_Tab_NextRankValue>
+  <ROCA_Tab_Career>Career</ROCA_Tab_Career>
+  <ROCA_Tab_Abilities>Abilities</ROCA_Tab_Abilities>
+  <ROCA_Tab_Supports>Support calls</ROCA_Tab_Supports>
+  <ROCA_Tab_Passive>Passive effects</ROCA_Tab_Passive>
+  <ROCA_Tab_Ready>Ready</ROCA_Tab_Ready>
+  <ROCA_Tab_None>None</ROCA_Tab_None>
+  <ROCA_ServiceRecordDesc>Open the Service tab: insignia, career, promotion paths and support calls.</ROCA_ServiceRecordDesc>
+  <ROCA_Tab_EligibleDesc>Give the promotion order at the assembly ground.</ROCA_Tab_EligibleDesc>
+  <ROCA_Assembly_NoSoldiers>There are no soldiers on this map.</ROCA_Assembly_NoSoldiers>
+  <ROCA_Assembly_RosterEntry>{0}: {1}</ROCA_Assembly_RosterEntry>
+</LanguageData>

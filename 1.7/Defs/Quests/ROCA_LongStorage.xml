@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ======================= 長期倉儲（DESIGN_LogisticsQuest.md；DMC 任務 M7） =======================
+       接受後封存貨箱以「未安裝」狀態空投；玩家重新安裝到符合儲存標準的倉庫，守護一段時間。
+       不符標準的每小時扣貨物完整度（CompROCAStoredCargo，由 QuestPart_ROCALongStorage 驅動）。
+       變體 A（督察來訪評分）與 B（劫貨襲擊）由 QuestPart_ROCALongStorage 隨機觸發。
+       期滿補給貨運艙降落：把貨箱拆下、裝艙、按「確認交付」。平均完整度不足則拒收（失敗）。
+       貼圖為佔位：貨箱暫用 ROCA_SupplyLifter_Pod，貨盤地板暫用原版木地板貼圖。 -->
+
+  <!-- ========== 貨盤地板（嚴格標準要求貨箱整個落在上面） ========== -->
+  <TerrainDef ParentName="FloorBase">
+    <defName>ROCA_PalletFloor</defName>
+    <label>cargo pallet deck</label>
+    <description>Rows of sturdy wooden cargo pallets laid edge to edge. Keeps stored crates off the ground, which strict military storage standards require.</description>
+    <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
+    <color>(150,120,80)</color>
+    <renderPrecedence>251</renderPrecedence>
+    <burnedDef>BurnedWoodPlankFloor</burnedDef>
+    <statBases>
+      <WorkToBuild>120</WorkToBuild>
+      <Flammability>0.22</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <costList>
+      <WoodLog>4</WoodLog>
+    </costList>
+    <constructEffect>ConstructWood</constructEffect>
+    <uiOrder>2001</uiOrder>
+  </TerrainDef>
+
+  <!-- ========== 封存貨箱 ========== -->
+  <ThingDef Name="ROCA_StorageCrateBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter_Pod</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shadowData>
+        <volume>(0.9, 0.6, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>Impassable</passability>
+    <fillPercent>0.9</fillPercent>
+    <blockWind>true</blockWind>
+    <castEdgeShadows>true</castEdgeShadows>
+    <rotatable>true</rotatable>
+    <selectable>true</selectable>
+    <useHitPoints>true</useHitPoints>
+    <tradeability>None</tradeability>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <statBases>
+      <WorkToBuild>600</WorkToBuild>
+      <Flammability>0.4</Flammability>
+      <Beauty>-2</Beauty>
+    </statBases>
+    <costList>
+      <Steel>20</Steel>
+    </costList>
+    <building>
+      <claimable>false</claimable>
+    </building>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCAStoredCargo" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateBase">
+    <defName>ROCA_StorageCrate_Small</defName>
+    <label>sealed cargo crate</label>
+    <description>A sealed military crate in long-term storage. It must be kept installed in a store that meets its storage standard until its owner collects it. Uninstall it to move or hand it over; destroying it fails the storage order.</description>
+    <size>(1,2)</size>
+    <graphicData>
+      <drawSize>(1.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>35</Mass>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateBase">
+    <defName>ROCA_StorageCrate_Medium</defName>
+    <label>sealed cargo container</label>
+    <description>A sealed military container in long-term storage. It must be kept installed in a store that meets its storage standard until its owner collects it. Uninstall it to move or hand it over; destroying it fails the storage order.</description>
+    <size>(2,2)</size>
+    <graphicData>
+      <drawSize>(2.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Mass>60</Mass>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateBase">
+    <defName>ROCA_StorageCrate_Large</defName>
+    <label>sealed freight container</label>
+    <description>A large sealed military freight container in long-term storage. It must be kept installed in a store that meets its storage standard until its owner collects it. Uninstall it to move or hand it over; destroying it fails the storage order.</description>
+    <size>(3,2)</size>
+    <graphicData>
+      <drawSize>(3.2,2.2)</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Mass>90</Mass>
+      <WorkToBuild>900</WorkToBuild>
+    </statBases>
+  </ThingDef>
+
+  <!-- ========== M7 長期倉儲 ========== -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M7_LongStorage</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>4~6</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Long-term storage</li>
+        <li>questName->Forward depot</li>
+        <li>questName->Sealed cargo</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: the rear depots are full, and command needs somewhere safe to hold war stocks close to the front. It asks us to store [containerCount] [containerLabel] for [storageDays] days.\n\nIf we accept, the cargo is dropped by pod near [map_definite], uninstalled. Install it in a store that meets the [storageStandard] standard:\n[storageConditions]\n\nEvery hour the cargo is not installed to standard, its integrity drops. NORIMCO may learn of the depot and raid it; some raiders will go straight for the cargo. Command may also send an inspector to check the store: keep the inspector safe and the cargo to standard while they are here.\n\nWhen the storage period ends, a cargo lifter lands. Uninstall the cargo, load it aboard and confirm the handover within [deliveryDays] days. Average integrity must be at least [minIntegrity].\n\nIf any of the cargo is destroyed or lost, spoils completely, misses the lifter, or is rejected for low integrity, the order fails and the front suffers a [frontLoss] setback.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCALongStorage">
+      <containerDefs>
+        <li>ROCA_StorageCrate_Small</li>
+        <li>ROCA_StorageCrate_Medium</li>
+        <li>ROCA_StorageCrate_Large</li>
+      </containerDefs>
+      <containerCount>1~3</containerCount>
+      <storageDays>15~30</storageDays>
+      <deliveryDays>3</deliveryDays>
+      <integrityLossPerHour>0.01</integrityLossPerHour>
+      <minIntegrity>0.5</minIntegrity>
+      <raidCount>0~2</raidCount>
+      <raidPointsFactor>0.8</raidPointsFactor>
+      <!-- 變體 B：劫貨襲擊。部分襲擊直衝貨箱（原版 LordJob_AssaultThings），對貨箱造成 40% 耐久傷害後撤離。 -->
+      <cargoRaidChance>0.5</cargoRaidChance>
+      <cargoRaidDamageFraction>0.4</cargoRaidDamageFraction>
+      <!-- 變體 A：NPC 檢查。動員司令部派督察與護衛來看貨 1 天，每小時記錄是否全數合乎標準。
+           合格（≥75% 的時數）每箱完整度 +10%，不合格 −15%；督察死亡則任務失敗。 -->
+      <inspectionChance>0.5</inspectionChance>
+      <inspectionDays>1</inspectionDays>
+      <inspectionPassRatio>0.75</inspectionPassRatio>
+      <inspectionBonus>0.1</inspectionBonus>
+      <inspectionPenalty>0.15</inspectionPenalty>
+      <inspectorKind>ROCA_Gar_Officer</inspectorKind>
+      <escortKind>ROCA_Gar_Sergeant</escortKind>
+      <palletTerrain>ROCA_PalletFloor</palletTerrain>
+      <lifterDef>ROCA_SupplyLifter</lifterDef>
+      <lifterSkyfaller>ROCA_SupplyLifterIncoming</lifterSkyfaller>
+      <standards>
+        <li>
+          <key>Basic</key>
+          <minPoints>0</minPoints>
+          <roofed>true</roofed>
+        </li>
+        <li>
+          <key>Standard</key>
+          <minPoints>800</minPoints>
+          <roofed>true</roofed>
+          <indoors>true</indoors>
+          <temperature>true</temperature>
+          <temperatureRange>-10~40</temperatureRange>
+        </li>
+        <li>
+          <key>Strict</key>
+          <minPoints>2000</minPoints>
+          <roofed>true</roofed>
+          <indoors>true</indoors>
+          <temperature>true</temperature>
+          <temperatureRange>0~30</temperatureRange>
+          <pallet>true</pallet>
+          <clean>true</clean>
+        </li>
+      </standards>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Long-term storage</label>
+        <tier>3</tier>
+        <frontReward>90</frontReward>
+        <meritReward>45</meritReward>
+        <frontPenaltyOnFail>40</frontPenaltyOnFail>
+        <commonality>0.7</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- ========== 駐軍版長期倉儲（非動員司令部任務；一般任務池） ========== -->
+  <QuestScriptDef>
+    <defName>ROCA_Garrison_LongStorage</defName>
+    <rootSelectionWeight>0.4</rootSelectionWeight>
+    <rootMinPoints>300</rootMinPoints>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>4~6</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Depot overflow</li>
+        <li>questName->Garrison stores</li>
+        <li>questName->Sealed cargo for the garrison</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->[asker_nameFull], a quartermaster with [issuerFactionName], is short of depot space and needs somewhere safe to keep [storageReason]. [asker_pronoun] asks us to store [containerCount] [containerLabel] for [storageDays] days.\n\nIf we accept, the cargo is dropped by pod near [map_definite], uninstalled. Install it in a store that meets the [storageStandard] standard:\n[storageConditions]\n\nEvery hour the cargo is not installed to standard, its integrity drops. NORIMCO may learn of the depot and raid it; some raiders will go straight for the cargo. The garrison may also send an inspector to check the store: keep the inspector safe and the cargo to standard while they are here.\n\nWhen the storage period ends, a cargo lifter lands. Uninstall the cargo, load it aboard and confirm the handover within [deliveryDays] days. Average integrity must be at least [minIntegrity].\n\nIf any of the cargo is destroyed or lost, spoils completely, misses the lifter, or is rejected for low integrity, the order fails and [issuerFactionName] will think less of us (goodwill -[goodwillOnFail]).</li>
+        <li>storageReason->spare ammunition for the garrison</li>
+        <li>storageReason->replacement parts for the motor pool</li>
+        <li>storageReason->field rations set aside for the winter</li>
+        <li>storageReason->medical stores waiting for the next convoy</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCALongStorage">
+      <containerDefs>
+        <li>ROCA_StorageCrate_Small</li>
+        <li>ROCA_StorageCrate_Medium</li>
+        <li>ROCA_StorageCrate_Large</li>
+      </containerDefs>
+      <containerCount>1~2</containerCount>
+      <storageDays>10~20</storageDays>
+      <deliveryDays>3</deliveryDays>
+      <integrityLossPerHour>0.01</integrityLossPerHour>
+      <minIntegrity>0.5</minIntegrity>
+      <raidCount>0~2</raidCount>
+      <raidPointsFactor>0.8</raidPointsFactor>
+      <!-- 變體 B：劫貨襲擊。部分襲擊直衝貨箱（原版 LordJob_AssaultThings），對貨箱造成 40% 耐久傷害後撤離。 -->
+      <cargoRaidChance>0.5</cargoRaidChance>
+      <cargoRaidDamageFraction>0.4</cargoRaidDamageFraction>
+      <!-- 變體 A：NPC 檢查。動員司令部派督察與護衛來看貨 1 天，每小時記錄是否全數合乎標準。
+           合格（≥75% 的時數）每箱完整度 +10%，不合格 −15%；督察死亡則任務失敗。 -->
+      <inspectionChance>0.5</inspectionChance>
+      <inspectionDays>1</inspectionDays>
+      <inspectionPassRatio>0.75</inspectionPassRatio>
+      <inspectionBonus>0.1</inspectionBonus>
+      <inspectionPenalty>0.15</inspectionPenalty>
+      <inspectorKind>ROCA_Gar_Officer</inspectorKind>
+      <escortKind>ROCA_Gar_Sergeant</escortKind>
+      <!-- 駐軍版：由駐軍指揮部的軍需官發出；成功給獎勵選擇，失敗扣好感。 -->
+      <giverFactionDef>ROCA_GarrisonCommand</giverFactionDef>
+      <askerKind>ROCA_Gar_Quartermaster</askerKind>
+      <rewardValuePerContainerDay>12</rewardValuePerContainerDay>
+      <goodwillOnFail>-15</goodwillOnFail>
+      <palletTerrain>ROCA_PalletFloor</palletTerrain>
+      <lifterDef>ROCA_SupplyLifter</lifterDef>
+      <lifterSkyfaller>ROCA_SupplyLifterIncoming</lifterSkyfaller>
+      <standards>
+        <li>
+          <key>Basic</key>
+          <rewardFactor>1</rewardFactor>
+          <minPoints>0</minPoints>
+          <roofed>true</roofed>
+        </li>
+        <li>
+          <key>Standard</key>
+          <rewardFactor>1.4</rewardFactor>
+          <minPoints>800</minPoints>
+          <roofed>true</roofed>
+          <indoors>true</indoors>
+          <temperature>true</temperature>
+          <temperatureRange>-10~40</temperatureRange>
+        </li>
+        <li>
+          <key>Strict</key>
+          <rewardFactor>2</rewardFactor>
+          <minPoints>2000</minPoints>
+          <roofed>true</roofed>
+          <indoors>true</indoors>
+          <temperature>true</temperature>
+          <temperatureRange>0~30</temperatureRange>
+          <pallet>true</pallet>
+          <clean>true</clean>
+        </li>
+      </standards>
+    </root>
+  </QuestScriptDef>
+
+  <!-- ========== 扛箱搬運（CrateCarry.cs；DESIGN_LogisticsQuest.md §3.4） ==========
+       貨箱上的「搬移貨箱」指令指定目標位置（或補給貨運艙），搬運工作的殖民者整箱扛過去。
+       扛箱時移速依貨箱重量與體型下降（StatPart_ROCACarriedCargo，由 Patches/ROCA_CarryCrate.xml 掛到 MoveSpeed）。
+       工作中斷時，貨箱在原地附近重新放下成建築。 -->
+  <JobDef>
+    <defName>ROCA_CarryCrate</defName>
+    <driverClass>ROCALogistic.JobDriver_ROCACarryCrate</driverClass>
+    <reportString>carrying TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <WorkGiverDef>
+    <defName>ROCA_CarryCrate</defName>
+    <label>carry storage crates</label>
+    <giverClass>ROCALogistic.WorkGiver_ROCACarryCrate</giverClass>
+    <workType>Hauling</workType>
+    <priorityInType>60</priorityInType>
+    <verb>carry</verb>
+    <gerund>carrying</gerund>
+    <requiredCapacities>
+      <li>Manipulation</li>
+    </requiredCapacities>
+  </WorkGiverDef>
+
+</Defs>

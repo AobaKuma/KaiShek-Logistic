@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <ROCA_PlayerBase.rulePack.rulesStrings>
+  <li>name->臨時駐地</li>
+  </ROCA_PlayerBase.rulePack.rulesStrings>
+
+  <ROCA_PlayerFaction.rulePack.rulesStrings>
+    <li>r_name->[BrigadeType]第[BrigadeNum0][BrigadeNum1][BrigadeNum2]旅 [Name0][Name1]部隊</li>
+	
+	<li>BrigadeType->步兵</li>
+	<li>BrigadeType->機械化</li>
+	<li>BrigadeType->工兵</li>
+	<li>BrigadeType->砲兵</li>
+	<li>BrigadeType->裝甲</li>
+	
+    <li>BrigadeNum0->一</li>
+    <li>BrigadeNum0->二</li>
+    <li>BrigadeNum0->三</li>
+    <li>BrigadeNum0->四</li>
+    <li>BrigadeNum0->五</li>
+    <li>BrigadeNum0->六</li>
+    <li>BrigadeNum0->七</li>
+    <li>BrigadeNum0->八</li>
+    <li>BrigadeNum0->九</li>
+
+	<li>BrigadeNum1->〇</li>	
+	<li>BrigadeNum1->一</li>
+    <li>BrigadeNum1->二</li>
+    <li>BrigadeNum1->三</li>
+    <li>BrigadeNum1->四</li>
+    <li>BrigadeNum1->五</li>
+    <li>BrigadeNum1->六</li>
+    <li>BrigadeNum1->七</li>
+    <li>BrigadeNum1->八</li>
+    <li>BrigadeNum1->九</li>
+
+	<li>BrigadeNum2->〇</li>	
+	<li>BrigadeNum2->一</li>
+    <li>BrigadeNum2->二</li>
+    <li>BrigadeNum2->三</li>
+    <li>BrigadeNum2->四</li>
+    <li>BrigadeNum2->五</li>
+    <li>BrigadeNum2->六</li>
+    <li>BrigadeNum2->七</li>
+    <li>BrigadeNum2->八</li>
+    <li>BrigadeNum2->九</li>
+	
+    <li>Name0->前</li>
+    <li>Name0->金</li>
+    <li>Name0->龍</li>
+    <li>Name0->虎</li>
+    <li>Name0->黃</li>
+    <li>Name0->雄</li>
+    <li>Name0->迅</li>
+    <li>Name0->登</li>
+    <li>Name0->翔</li>
+    <li>Name0->威</li>
+    <li>Name0->崑</li>
+    <li>Name0->光</li>
+    <li>Name0->擎</li>
+    <li>Name0->鍾</li>
+    <li>Name0->常</li>
+    <li>Name0->軍</li>
+    <li>Name0->干</li>
+    <li>Name0->天</li>
+    <li>Name0->神</li>
+    <li>Name0->埔</li>
+    <li>Name0->少</li>
+    <li>Name0->實</li>
+    <li>Name0->海</li>
+    <li>Name0->鎮</li>
+    <li>Name0->甲</li>
+	
+    <li>Name1->龍</li>
+    <li>Name1->鷹</li>
+    <li>Name1->獅</li>
+    <li>Name1->鵬</li>
+    <li>Name1->翔</li>
+    <li>Name1->漢</li>
+    <li>Name1->義</li>
+    <li>Name1->天</li>
+    <li>Name1->光</li>
+    <li>Name1->台</li>
+    <li>Name1->實</li>
+    <li>Name1->軍</li>
+    <li>Name1->斧</li>
+    <li>Name1->武</li>
+    <li>Name1->疆</li>
+    <li>Name1->東</li>
+    <li>Name1->鋒</li>
+	<li>Name1->華</li>
+    <li>Name1->騰</li>
+    <li>Name1->嘯</li>
+    <li>Name1->雷</li>
+    <li>Name1->步</li>
+    <li>Name1->躍</li>
+    <li>Name1->城</li>
+    <li>Name1->崙</li>
+    <li>Name1->隆</li>
+    <li>Name1->山</li>
+    <li>Name1->魂</li>
+    <li>Name1->威</li>
+    <li>Name1->踐</li>	
+    <li>Name1->甲</li>
+	
+  </ROCA_PlayerFaction.rulePack.rulesStrings>
+  
+</LanguageData>

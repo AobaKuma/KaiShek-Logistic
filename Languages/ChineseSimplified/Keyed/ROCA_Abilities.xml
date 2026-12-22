@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_FirstAid_Done>{0} 为 {1} 实施战伤救护。</ROCA_FirstAid_Done>
+  <ROCA_FirstAid_NoBleed>{0} 没有流血。</ROCA_FirstAid_NoBleed>
+  <ROCA_SecondaryAmmo_NotInUse>另一具发射器的弹药与弹匣，切换发射器后才会使用。</ROCA_SecondaryAmmo_NotInUse>
+</LanguageData>

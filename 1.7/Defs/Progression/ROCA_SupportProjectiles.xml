@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    呼叫支援的砲彈：由 SupportWorker_Barrage 從地圖邊緣（呼叫者背後方向）發射，飛越地形後落在目標區。
+    數值即原本 ROCA_SupportDef 上的爆炸參數。
+    CE 啟用時，迫砲／榴砲類支援會由 1.7/CombatExtended/Patches/ROCA_Supports_CE.xml 改用 CE 本身的砲彈；
+    反裝甲飛彈與無後座力砲在兩種模式都用這裡的定義。
+  -->
+
+  <ThingDef Name="ROCA_SupportShellBase" ParentName="BaseBullet" Abstract="True">
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <shaderType>TransparentPostLight</shaderType>
+      <texPath>Things/Projectile/ShellHighExplosive</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <flyOverhead>true</flyOverhead>
+      <soundHitThickRoof>Artillery_HitThickRoof</soundHitThickRoof>
+      <soundExplode>MortarBomb_Explode</soundExplode>
+      <soundImpactAnticipate>MortarRound_PreImpact</soundImpactAnticipate>
+      <soundAmbient>MortarRound_Ambient</soundAmbient>
+      <preExplosionSpawnSingleThingDef>Filth_BlastMark</preExplosionSpawnSingleThingDef>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupportShellBase">
+    <defName>ROCA_SupportShell_81mm_HE</defName>
+    <label>81mm mortar shell</label>
+    <projectile>
+      <speed>90</speed>
+      <explosionRadius>2.4</explosionRadius>
+      <damageAmountBase>35</damageAmountBase>
+      <armorPenetrationBase>0.2</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupportShellBase">
+    <defName>ROCA_SupportShell_81mm_Smoke</defName>
+    <label>81mm smoke shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellSmoke</texPath>
+    </graphicData>
+    <projectile>
+      <damageDef>Smoke</damageDef>
+      <speed>90</speed>
+      <explosionRadius>3</explosionRadius>
+      <soundExplode>Explosion_Smoke</soundExplode>
+      <postExplosionGasType>BlindSmoke</postExplosionGasType>
+      <preExplosionSpawnSingleThingDef IsNull="True" />
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupportShellBase">
+    <defName>ROCA_SupportShell_120mm_HE</defName>
+    <label>120mm mortar shell</label>
+    <projectile>
+      <speed>90</speed>
+      <explosionRadius>3.5</explosionRadius>
+      <damageAmountBase>60</damageAmountBase>
+      <armorPenetrationBase>0.4</armorPenetrationBase>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupportShellBase">
+    <defName>ROCA_SupportShell_155mm_HE</defName>
+    <label>155mm howitzer shell</label>
+    <projectile>
+      <speed>110</speed>
+      <explosionRadius>4.5</explosionRadius>
+      <damageAmountBase>80</damageAmountBase>
+      <armorPenetrationBase>0.6</armorPenetrationBase>
+      <explosionChanceToStartFire>0.1</explosionChanceToStartFire>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupportShellBase">
+    <defName>ROCA_SupportShell_106mm_HEAT</defName>
+    <label>106mm recoilless round</label>
+    <projectile>
+      <speed>120</speed>
+      <explosionRadius>2.2</explosionRadius>
+      <damageAmountBase>55</damageAmountBase>
+      <armorPenetrationBase>0.5</armorPenetrationBase>
+      <soundImpactAnticipate IsNull="True" />
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupportShellBase">
+    <defName>ROCA_SupportMissile_AntiArmor</defName>
+    <label>anti-armor missile</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Big</texPath>
+    </graphicData>
+    <projectile>
+      <speed>140</speed>
+      <explosionRadius>1.5</explosionRadius>
+      <damageAmountBase>120</damageAmountBase>
+      <armorPenetrationBase>0.9</armorPenetrationBase>
+      <soundImpactAnticipate IsNull="True" />
+      <soundAmbient IsNull="True" />
+    </projectile>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Radio_OpenComms>Open comms</ROCA_Radio_OpenComms>
+  <ROCA_Radio_OpenCommsDesc>Hail factions and trade ships using this radio set.</ROCA_Radio_OpenCommsDesc>
+  <ROCA_Radio_NoSignal>No signal here.</ROCA_Radio_NoSignal>
+  <ROCA_Radio_Jammed>Communications are jammed by enemy electronic warfare.</ROCA_Radio_Jammed>
+  <ROCA_Radio_CannotTalk>{0} is incapable of talking.</ROCA_Radio_CannotTalk>
+  <ROCA_Radio_NoTargets>No one is answering the radio.</ROCA_Radio_NoTargets>
+</LanguageData>

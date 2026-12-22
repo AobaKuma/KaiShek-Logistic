@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <PawnKindDef Name="ROCABase" Abstract="True">
+    <race>Human</race>
+    <defaultFactionType>OutlanderCivil</defaultFactionType>
+    <maxGenerationAge>55</maxGenerationAge>
+    <backstoryCryptosleepCommonality>1.0</backstoryCryptosleepCommonality>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>ROCA_Military</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <styleItemTags>
+      <li>
+        <tag>Soldier</tag>
+        <baseWeight>1</baseWeight>
+        <weightFactor>1</weightFactor>
+      </li>
+    </styleItemTags>
+    <chemicalAddictionChance>0.1</chemicalAddictionChance>
+    <combatEnhancingDrugsChance>0.15</combatEnhancingDrugsChance>
+    <combatEnhancingDrugsCount>0~2</combatEnhancingDrugsCount>
+    <invNutrition>2.55</invNutrition>
+    <weaponMoney>1100~2500</weaponMoney>
+    <apparelAllowHeadgearChance>0.5</apparelAllowHeadgearChance>
+    <apparelMoney>1250~2500</apparelMoney>
+    <apparelDisallowTags>
+      <li>Western</li>
+    </apparelDisallowTags>
+    <techHediffsChance>0.3</techHediffsChance>
+    <techHediffsMoney>1000~1500</techHediffsMoney>
+    <biocodeWeaponChance>0.01</biocodeWeaponChance>
+    <disallowedTraits>
+      <li>BodyPurist</li>
+    </disallowedTraits>
+  </PawnKindDef>
+
+  <!-- Trooper -->
+
+  <PawnKindDef Name="ROCAInfantryBase" Abstract="True" ParentName="ROCABase">
+    <combatPower>65</combatPower>
+    <apparelMoney>5000~8000</apparelMoney>
+    <apparelRequired>
+      <li>ROCA_Apparel_BDUASID</li>
+      <li>ROCA_Apparel_TacVestASID</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_Infantry</li>
+    </apparelTags>
+    <initialResistanceRange>1~5</initialResistanceRange>
+    <initialWillRange>2~4</initialWillRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCAInfantryBase">
+    <defName>ROCA_SupportGunner</defName>
+	<label>support gunner</label>
+    <weaponTags>
+      <li>ROCA_InfantrySupport</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+  
+    <PawnKindDef ParentName="ROCAInfantryBase">
+    <defName>ROCA_Trooper</defName>
+	<label>trooper</label>
+    <weaponTags>
+      <li>ROCA_Infantry</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+  
+    <PawnKindDef ParentName="ROCAInfantryBase">
+    <defName>ROCA_Grenadier</defName>
+	<label>grenadier</label>
+    <canBeSapper>true</canBeSapper>
+    <isGoodBreacher>true</isGoodBreacher>
+    <combatPower>100</combatPower>
+    <weaponTags>
+      <li>ROCA_InfantryGL</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+
+  <PawnKindDef Name="ROCAMilitaryPoliceBase" Abstract="True" ParentName="ROCABase">
+    <combatPower>100</combatPower>
+    <apparelMoney>10000~12000</apparelMoney>
+    <apparelTags>
+      <li>ROCA_MilitaryPolice</li>
+    </apparelTags>
+    <apparelRequired>
+      <li>ROCA_Apparel_BDUBlack</li>
+      <li>ROCA_Apparel_TacVestBlack</li>
+    </apparelRequired>
+    <initialWillRange>5~10</initialWillRange>
+  </PawnKindDef>
+  
+  <PawnKindDef ParentName="ROCAMilitaryPoliceBase">
+    <defName>ROCA_MilitaryPolice</defName>
+	<label>military police rifleman</label>
+    <weaponTags>
+      <li>ROCA_MilitaryPolice</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <initialResistanceRange>15~24</initialResistanceRange>
+  </PawnKindDef>
+  
+  <PawnKindDef ParentName="ROCAMilitaryPoliceBase">
+    <defName>ROCA_MilitaryPoliceSniper</defName>
+	<label>military police sniper</label>
+    <weaponTags>
+      <li>ROCA_MilitaryPoliceSR</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~15</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <initialResistanceRange>15~24</initialResistanceRange>
+  </PawnKindDef>
+  
+  <PawnKindDef ParentName="ROCAMilitaryPoliceBase">
+    <defName>ROCA_MilitaryPoliceSapper</defName>
+	<label>military police sapper</label>
+    <weaponTags>
+      <li>ROCA_MilitaryPoliceGL</li>
+      <li MayRequire="CETeam.CombatExtended">CE_GrenadeFlashbang</li>
+    </weaponTags>
+    <apparelRequired>
+      <li MayRequire="CETeam.CombatExtended">CE_Apparel_BallisticShield</li>
+    </apparelRequired>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>3~5</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+    <initialResistanceRange>15~24</initialResistanceRange>  
+  </PawnKindDef>
+  
+  <PawnKindDef Name="ROCALiangshanForceBase" Abstract="True" ParentName="ROCABase">
+    <combatPower>110</combatPower>
+    <apparelMoney>10000~18000</apparelMoney>
+    <apparelRequired>
+      <li>ROCA_Apparel_BallisticMask</li>
+      <li>ROCA_Apparel_BDUBlack</li>
+      <li>ROCA_Apparel_ProtectiveVestBlack</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_MilitaryPolice</li>
+    </apparelTags>
+	<modExtensions MayRequire="CETeam.CombatExtended">
+      <li Class="CombatExtended.LoadoutPropertiesExtension">
+        <primaryMagazineCount>
+          <min>2</min>
+          <max>4</max>
+        </primaryMagazineCount>
+        <forcedSidearm>
+          <sidearmMoney>
+            <min>100</min>
+            <max>200</max>
+          </sidearmMoney>
+          <weaponTags>
+            <li>CE_OneHandedWeapon</li>
+          </weaponTags>
+        </forcedSidearm>
+        <sidearms>
+          <li>
+              <generateChance>0.2</generateChance>
+              <sidearmMoney>
+                <min>10</min>
+                <max>100</max>
+              </sidearmMoney>
+              <weaponTags>
+                <li>CE_FlareLauncher</li>
+              </weaponTags>
+              <magazineCount>
+                <min>1</min>
+                <max>2</max>
+              </magazineCount>
+          </li>
+          <li>
+            <generateChance>0.2</generateChance>
+            <sidearmMoney>
+              <min>10</min>
+              <max>100</max>
+            </sidearmMoney>
+            <weaponTags>
+              <li>GrenadeSmoke</li>
+            </weaponTags>
+            <magazineCount>
+              <min>1</min>
+              <max>2</max>
+            </magazineCount>
+          </li>
+        </sidearms>
+      </li>
+    </modExtensions>
+    <initialResistanceRange>20~30</initialResistanceRange>  
+    <initialWillRange>20~30</initialWillRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCALiangshanForceBase">
+    <defName>ROCA_LiangshanTrooper</defName>
+	<label>Liangshan special forces trooper</label>
+    <weaponTags>
+		<li>ROCA_MilitaryPolice</li>
+		<li>ROCA_SpecialForce</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~20</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+  
+  <PawnKindDef ParentName="ROCALiangshanForceBase">
+    <defName>ROCA_LiangshanSniper</defName>
+	<label>Liangshan special forces sniper</label>
+    <weaponTags>
+      <li>ROCA_SpecialForceSR</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>15~20</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCALiangshanForceBase">
+    <defName>ROCA_LiangshanSapper</defName>
+	<label>Liangshan special forces sapper</label>
+	<weaponTags>
+      <li MayRequire="CETeam.CombatExtended">CE_GrenadeFlashbang</li>
+      <li>ROCA_SpecialForceSMG</li>
+    </weaponTags>
+    <apparelRequired>
+      <li MayRequire="CETeam.CombatExtended">CE_Apparel_BallisticShield</li>
+    </apparelRequired>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>15~20</range>
+      </li>
+    </skills>
+    <disallowedTraits>
+      <li>Brawler</li>
+    </disallowedTraits>
+  </PawnKindDef>
+
+</Defs>

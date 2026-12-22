@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 背負式通訊電台 — 行動交易信標 + 通訊菜單 (Belt/utility 槽, CE bulk) -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>ROCA_Apparel_RadioBackpack</defName>
+    <label>man-pack radio</label>
+    <description>A back-mounted field radio set. Worn, it acts as a mobile orbital trade beacon - goods stacked nearby can be sold to orbital traders - and lets the operator open the comms menu from anywhere to hail factions and trade ships.\n\nOccupies the utility slot.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_A</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/ROCA/Item/RadioBackpack</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <costList>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>4.0</Mass>
+      <Bulk>6</Bulk>
+      <WornBulk>6</WornBulk>
+      <Flammability>0.4</Flammability>
+      <EquipDelay>3</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.10</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/ROCA/Apparel/TacticalVestBlack/Apparel</wornGraphicPath>
+      <!-- Vest art with body-type files: draw it on the body, not as a pack. -->
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
+      <tags>
+        <li>ROCA_MilitaryPolice</li>
+      </tags>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_RadioBackpack">
+        <tradeBeaconRadius>8</tradeBeaconRadius>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

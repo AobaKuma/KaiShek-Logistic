@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <ROCA_Scenario.label>落難弟兄</ROCA_Scenario.label>
+  <ROCA_Scenario.description>一支陸軍部隊由於母艦的失聯不得不停留在星球上想辦法歸隊.</ROCA_Scenario.description>
+  <ROCA_Scenario.scenario.description>
+可能是由於今天沒燒香，一直以來沿途追擊著我們的軍隊襲擊了在軌道上等待地面補給的母艦
+由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令
+這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。
+
+在失去母艦的踪跡和聯繫後被留下的士兵和軍官之間發生了一些衝突。
+但最終排長還是決定在這裡紮營等待，直到母艦回來……
+不過僅僅過了一個晚上，整個排就跑了一半。
+我們現在擁有的只是我們的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給。
+我們的目標是重新組建部隊並找到方法離開這顆星球歸隊。
+
+幸運的是，我們在附近發現了一台被遺棄的重設備...
+
+是個割草機
+</ROCA_Scenario.scenario.description>
+  <ROCA_Scenario.scenario.name>落難弟兄</ROCA_Scenario.scenario.name>
+  <ROCA_Scenario.scenario.parts.GameStartDialog.text>"別管那台割草機了，就地紮營好讓我們今晚不用睡在地上..."</ROCA_Scenario.scenario.parts.GameStartDialog.text>
+  <ROCA_Scenario.scenario.summary>一支被失蹤的陸軍五人小隊、一條狗和一挺割草機</ROCA_Scenario.scenario.summary>
+  
+</LanguageData>

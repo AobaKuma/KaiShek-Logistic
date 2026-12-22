@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_PLANOutpostAssault.questNameRules.rulesStrings>
+    <li>questName(installation==ROCA_PLANObservationPostSite)->突襲無人軍團觀測所</li>
+    <li>questName(installation==ROCA_PLANObservationPostSite)->拔除[op]</li>
+    <li>op->無人軍團觀測所</li>
+    <li>op->前進觀測哨</li>
+    <li>questName(installation==ROCA_PLANSupplyDepotSite)->突襲無人軍團補給站</li>
+    <li>questName(installation==ROCA_PLANSupplyDepotSite)->打擊[depot]</li>
+    <li>depot->前進補給站</li>
+    <li>depot->無人軍團油料堆積所</li>
+    <li>questName(installation==ROCA_PLANCommandNodeSite)->強攻無人軍團指揮所</li>
+    <li>questName(installation==ROCA_PLANCommandNodeSite)->斬首行動：[node]</li>
+    <li>node->前進指揮所</li>
+    <li>node->區域指揮掩體</li>
+  </ROCA_PLANOutpostAssault.questNameRules.rulesStrings>
+
+  <ROCA_PLANOutpostAssault.questDescriptionRules.rulesStrings>
+    <li>questInstallation(installation==ROCA_PLANObservationPostSite)->通信情報已在附近定位一處無人軍團觀測所。它替砲擊我軍陣地的迫砲陣地觀測彈著：沙包陣地裡設有感測桿與火力支援中繼站，由(*Threat)[enemiesCount] [enemiesLabel](/Threat)據守。</li>
+    <li>questInstallation(installation==ROCA_PLANSupplyDepotSite)->通信情報已在附近定位一處無人軍團前進補給站，前線機兵的燃料與備料都從這裡領取。堆置場與倉庫由(*Threat)[enemiesCount] [enemiesLabel](/Threat)據守，物資還封在貨櫃裡。</li>
+    <li>questInstallation(installation==ROCA_PLANCommandNodeSite)->通信情報已在附近定位一處無人軍團前進指揮所，也就是協調本區機兵行動的掩體。目前由(*Threat)[enemiesCount] [enemiesLabel](/Threat)據守。</li>
+    <li>questAlarm->據點接有警戒網路。感測桿與攝影機會拉響警報；警戒值一旦升高，中繼站就會呼叫迫砲射擊，較大的據點還會呼叫快速反應部隊。摧毀野戰發電機或使用 EMP 可以讓它們失效。</li>
+    <li>questReward(dmcActive==True)->殲滅守軍後，防禦動員司令部會記上我們的戰果。</li>
+    <li>questReward(dmcActive==False)->殲滅守軍可以拖慢無人軍團在本區的推進。</li>
+    <li>questDescription->[questInstallation]\n\n[questAlarm]\n\n[questReward]\n\n座標的有效期限還有 [siteTimeout]。我們進入地圖後，據點會在倒數結束時呼叫增援。</li>
+  </ROCA_PLANOutpostAssault.questDescriptionRules.rulesStrings>
+
+</LanguageData>

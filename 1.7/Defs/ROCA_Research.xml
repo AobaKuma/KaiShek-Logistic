@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+    <ResearchTabDef>
+        <defName>ROCA_Research</defName>
+        <label>Relics Of Combined Armageddon</label>
+    </ResearchTabDef>
+
+
+    <ResearchProjectDef>
+        <defName>ROCA_Research_A</defName>
+        <label>Combined Logistics Command</label>
+        <description>....</description>
+        <prerequisites>
+            <li>Gunsmithing</li>
+        </prerequisites>
+        <baseCost>250</baseCost>
+	  <researchViewX>0.00</researchViewX>
+	  <researchViewY>0.00</researchViewY>
+        <techLevel>Industrial</techLevel>
+        <tab>ROCA_Research</tab>
+    </ResearchProjectDef>
+	
+	<ResearchProjectDef>
+        <defName>ROCA_Research_B</defName>
+        <label>Armament Upgrade Program</label>
+        <description>....</description>
+        <prerequisites>
+            <li>ROCA_Research_A</li>
+			<li>GasOperation</li>
+        </prerequisites>
+        <baseCost>500</baseCost>
+        <researchViewX>1.7</researchViewX>
+        <researchViewY>0</researchViewY>
+        <techLevel>Industrial</techLevel>
+        <tab>ROCA_Research</tab>
+    </ResearchProjectDef>
+	
+		<ResearchProjectDef>
+        <defName>ROCA_Research_C</defName>
+        <label>Experimental production</label>
+        <description>....</description>
+        <prerequisites>
+			<li>PrecisionRifling</li>
+            <li>ROCA_Research_B</li>
+        </prerequisites>
+        <baseCost>500</baseCost>
+        <researchViewX>2.7</researchViewX>
+        <researchViewY>0</researchViewY>
+        <techLevel>Industrial</techLevel>
+        <tab>ROCA_Research</tab>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <defName>ROCA_BDU</defName>
+        <label>Battle Dress Uniform</label>
+        <description>...</description>
+        <prerequisites>
+            <li>ComplexClothing</li>
+        </prerequisites>
+        <baseCost>100</baseCost>
+		<researchViewX>0.00</researchViewX>
+		<researchViewY>1.00</researchViewY>
+        <techLevel>Industrial</techLevel>
+        <tab>ROCA_Research</tab>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <defName>ROCA_VestGear</defName>
+        <label>Tatical gears</label>
+        <description>...</description>
+        <prerequisites>
+            <li>ROCA_BDU</li>
+            <li>FlakArmor</li>
+        </prerequisites>
+        <baseCost>300</baseCost>
+		<researchViewX>1.00</researchViewX>
+		<researchViewY>1.00</researchViewY>
+        <techLevel>Industrial</techLevel>
+        <tab>ROCA_Research</tab>
+    </ResearchProjectDef>
+
+    <ResearchProjectDef>
+        <defName>ROCA_VestGearAdv</defName>
+        <label>Advanced Tatical gears</label>
+        <description>...</description>
+        <prerequisites>
+            <li>ROCA_VestGear</li>
+        </prerequisites>
+        <baseCost>300</baseCost>
+		<researchViewX>2.00</researchViewX>
+		<researchViewY>1.00</researchViewY>
+        <techLevel>Industrial</techLevel>
+        <tab>ROCA_Research</tab>
+    </ResearchProjectDef>
+
+</Defs>

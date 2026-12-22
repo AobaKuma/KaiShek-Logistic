@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    呼叫支援（地圖外的上級編制）。需要電台：呼叫者或 radioRange 內的友軍穿著通訊背包，
+    或殖民地有通電的通訊台。冷卻以呼叫者個人計算。
+    workerClass：
+      SupportWorker_Barrage       砲擊（projectileDef/shells/scatterRadius/initialDelayTicks/intervalTicks）
+      SupportWorker_SupplyDrop    補給空投（things）
+      SupportWorker_Reinforcement 增援（factionDef 須非敵對 / points）
+  -->
+
+  <!-- ===== 一般軍官 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_SupplyDrop</defName>
+    <label>supply drop</label>
+    <description>Request a resupply drop from battalion logistics: survival rations and medicine.</description>
+    <workerClass>ROCALogistic.SupportWorker_SupplyDrop</workerClass>
+    <cooldownDays>15</cooldownDays>
+    <targetingRadius>2</targetingRadius>
+    <things>
+      <MealSurvivalPack>10</MealSurvivalPack>
+      <MedicineIndustrial>6</MedicineIndustrial>
+    </things>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_Artillery155</defName>
+    <label>155mm artillery</label>
+    <description>Battalion fire mission: twelve 155mm rounds. Long flight time, wide dispersion.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>15</cooldownDays>
+    <targetingRadius>8</targetingRadius>
+    <projectileDef>ROCA_SupportShell_155mm_HE</projectileDef>
+    <shells>12</shells>
+    <scatterRadius>8</scatterRadius>
+    <initialDelayTicks>600</initialDelayTicks>
+    <intervalTicks>50</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_DivisionArtillery</defName>
+    <label>division artillery</label>
+    <description>Division-level massed fires: thirty heavy rounds over a wide area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>20</cooldownDays>
+    <targetingRadius>12</targetingRadius>
+    <projectileDef>ROCA_SupportShell_155mm_HE</projectileDef>
+    <shells>30</shells>
+    <scatterRadius>12</scatterRadius>
+    <initialDelayTicks>720</initialDelayTicks>
+    <intervalTicks>25</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 步兵連 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_ReinforceTeam</defName>
+    <label>reinforcement fire team</label>
+    <description>A fire team from the Defense Mobilization Command drops in to fight alongside the colony. Its size grows with the cooperation level.</description>
+    <workerClass>ROCALogistic.SupportWorker_Reinforcement</workerClass>
+    <cooldownDays>15</cooldownDays>
+    <targetingRadius>3</targetingRadius>
+    <factionDef>ROCA_DefenseMobilization</factionDef>
+    <points>350</points>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_ReinforceSquad</defName>
+    <label>reinforcement squad</label>
+    <description>A full rifle squad from the Defense Mobilization Command drops in to fight alongside the colony. Its size grows with the cooperation level.</description>
+    <workerClass>ROCALogistic.SupportWorker_Reinforcement</workerClass>
+    <cooldownDays>20</cooldownDays>
+    <targetingRadius>4</targetingRadius>
+    <factionDef>ROCA_DefenseMobilization</factionDef>
+    <points>900</points>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 火力連 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_AntiArmor</defName>
+    <label>anti-armor missiles</label>
+    <description>Three guided anti-armor missiles: tight grouping, high armor penetration, small blast.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>5</cooldownDays>
+    <targetingRadius>1.5</targetingRadius>
+    <projectileDef>ROCA_SupportMissile_AntiArmor</projectileDef>
+    <shells>3</shells>
+    <scatterRadius>1.5</scatterRadius>
+    <initialDelayTicks>180</initialDelayTicks>
+    <intervalTicks>60</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_Recoilless</defName>
+    <label>106mm recoilless rifle fire</label>
+    <description>Five 106mm recoilless rounds on the target area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>6</cooldownDays>
+    <targetingRadius>3</targetingRadius>
+    <projectileDef>ROCA_SupportShell_106mm_HEAT</projectileDef>
+    <shells>5</shells>
+    <scatterRadius>3</scatterRadius>
+    <initialDelayTicks>150</initialDelayTicks>
+    <intervalTicks>45</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 迫砲連 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_Mortar81</defName>
+    <label>81mm mortar fire</label>
+    <description>Eight 81mm mortar rounds on the target area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>5</cooldownDays>
+    <targetingRadius>5</targetingRadius>
+    <projectileDef>ROCA_SupportShell_81mm_HE</projectileDef>
+    <shells>8</shells>
+    <scatterRadius>5</scatterRadius>
+    <initialDelayTicks>300</initialDelayTicks>
+    <intervalTicks>40</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_MortarSmoke</defName>
+    <label>mortar smoke screen</label>
+    <description>Six smoke rounds that blind enemy fire across the target area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>3</cooldownDays>
+    <targetingRadius>4</targetingRadius>
+    <projectileDef>ROCA_SupportShell_81mm_Smoke</projectileDef>
+    <shells>6</shells>
+    <scatterRadius>4</scatterRadius>
+    <initialDelayTicks>300</initialDelayTicks>
+    <intervalTicks>30</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_Mortar120</defName>
+    <label>120mm mortar fire</label>
+    <description>Six heavy 120mm mortar rounds on the target area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>8</cooldownDays>
+    <targetingRadius>6</targetingRadius>
+    <projectileDef>ROCA_SupportShell_120mm_HE</projectileDef>
+    <shells>6</shells>
+    <scatterRadius>6</scatterRadius>
+    <initialDelayTicks>360</initialDelayTicks>
+    <intervalTicks>45</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+</Defs>

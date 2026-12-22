@@ -1,0 +1,693 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================================================================
+       國軍（ROCA）無人機械體
+         ROCA_Mech_Robot           機器人形      人形機兵，可用任何人類武器與服裝
+         ROCA_Drone_LightDogge     輕型機器狗    遙控無人機，近戰時引爆攜帶的爆炸物
+         ROCA_Mech_MGWalker        機槍步行者    六足平台，次口徑步槍／一次性反坦克火箭
+         ROCA_Mech_MGCarrier       機槍運載車    履帶車，重機槍＋反坦克制導飛彈技能（需裝填飛彈）
+         ROCA_Mech_ArmouredWalker  裝甲步行者    低壓加農砲＋遙控輕機槍砲塔＋反人員榴彈技能
+       全部只依賴原版與 FFF；貼圖 Things/ROCA/Mech/* 目前為 DMS 貼圖的佔位複本
+       （Robot←Synthroid_Female/ladyHead、LightDogge←Dogge、MGWalker←uca、
+         MGCarrier←hyrax、ArmouredWalker←Iguana）。
+       PawnKind 預設陣營為 PLAN，並已加入 ROCA_PLAN 的 Combat 群組（ROCA_EnemyFaction.xml）。
+  ==================================================================== -->
+
+  <!-- ==================== 共用基底 ==================== -->
+  <ThingDef Name="ROCA_BaseCombatMech" ParentName="BaseMechanoid" Abstract="True">
+    <thingClass>Fortified.WeaponUsableMech</thingClass>
+    <statBases>
+      <PsychicSensitivity>0</PsychicSensitivity>
+      <StaggerDurationFactor>0.5</StaggerDurationFactor>
+      <ControlTakingTime MayRequire="Ludeon.RimWorld.Biotech">5</ControlTakingTime>
+      <MechEnergyLossPerHP MayRequire="Ludeon.RimWorld.Biotech">0.2</MechEnergyLossPerHP>
+      <WorkSpeedGlobal MayRequire="Ludeon.RimWorld.Biotech">0.8</WorkSpeedGlobal>
+    </statBases>
+    <inspectorTabs Inherit="False">
+      <li>ITab_Pawn_Health</li>
+      <li>ITab_Pawn_Needs</li>
+      <li>ITab_Pawn_FormingCaravan</li>
+      <li>ITab_Pawn_Gear</li>
+      <li>ITab_Pawn_Log</li>
+    </inspectorTabs>
+    <race>
+      <intelligence>ToolUser</intelligence>
+      <thinkTreeMain>Mechanoid</thinkTreeMain>
+      <mechFixedSkillLevel>8</mechFixedSkillLevel>
+      <soundMeleeHitPawn>Pawn_Melee_MechanoidBash_HitPawn</soundMeleeHitPawn>
+      <soundMeleeHitBuilding>Pawn_Melee_MechanoidBash_HitBuilding</soundMeleeHitBuilding>
+      <soundMeleeMiss>Pawn_Melee_MechanoidBash_Miss</soundMeleeMiss>
+      <lifeStageAges>
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Pikeman_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Pikeman_Death</soundDeath>
+          <soundCall>Pawn_Mech_Pikeman_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <comps>
+      <li Class="Fortified.CompProperties_MechDeactivate" />
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+        <enableCamoSwitch>true</enableCamoSwitch>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.ModExtension_MechCapsule" />
+    </modExtensions>
+    <damageMultipliers>
+      <li>
+        <damageDef>EMP</damageDef>
+        <multiplier>0.3</multiplier>
+      </li>
+    </damageMultipliers>
+    <butcherProducts>
+      <Steel>20</Steel>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef Name="ROCA_BaseCombatMechKind" Abstract="True">
+    <defaultFactionDef>ROCA_PLAN</defaultFactionDef>
+    <aiAvoidCover>false</aiAvoidCover>
+    <allowInMechClusters>false</allowInMechClusters>
+    <isFighter>true</isFighter>
+    <destroyGearOnDrop>false</destroyGearOnDrop>
+    <canStrip>false</canStrip>
+    <factionHostileOnKill>false</factionHostileOnKill>
+    <factionHostileOnDeath>false</factionHostileOnDeath>
+    <forceNormalGearQuality>true</forceNormalGearQuality>
+    <minGenerationAge MayRequire="Ludeon.RimWorld.Biotech">0</minGenerationAge>
+    <controlGroupPortraitZoom>1.5</controlGroupPortraitZoom>
+  </PawnKindDef>
+
+  <!-- ==================== 機器人形 Robot ==================== -->
+  <ThingDef ParentName="ROCA_BaseCombatMech">
+    <defName>ROCA_Mech_Robot</defName>
+    <label>robot</label>
+    <description>A humanoid robot built to use human weapons. It became a standard military product in the old Earth era, after the United Nations failed to legislate against killer robots. High-output servomotors give it the same cross-country mobility as a human soldier, and its good cost-effectiveness makes it the usual choice for dangerous jobs such as urban street fighting and explosive ordnance disposal.\n\nIt can use any weapon a human can.</description>
+    <thingClass>Fortified.HumanlikeMech</thingClass>
+    <statBases>
+      <MoveSpeed>4.2</MoveSpeed>
+      <ArmorRating_Sharp>0.4</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.2</ArmorRating_Blunt>
+      <ArmorRating_Heat>1.5</ArmorRating_Heat>
+      <BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">3</BandwidthCost>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">1</WastepacksPerRecharge>
+    </statBases>
+    <race>
+      <body>ROCA_PLAN_SynthroidBody</body>
+      <baseBodySize>1.0</baseBodySize>
+      <baseHealthScale>1.0</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <renderTree>ROCA_HumanlikeMech</renderTree>
+      <mechEnabledWorkTypes>
+        <li>Hauling</li>
+        <li>Hunting</li>
+        <li>BasicWorker</li>
+      </mechEnabledWorkTypes>
+    </race>
+    <tools>
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>left fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+      </li>
+      <li>
+        <label>right fist</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2</cooldownTime>
+        <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <comps>
+      <li Class="Fortified.CompProperties_MechApparel" />
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.HumanlikeMechExtension">
+        <bodyTypeOverride>Female</bodyTypeOverride>
+        <headTypeOverride>Female_AveragePointy</headTypeOverride>
+        <headGraphic>
+          <texPath>Things/ROCA/Mech/RobotHead</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.4</drawSize>
+        </headGraphic>
+        <headOffset>(0,0,0)</headOffset>
+      </li>
+      <!-- 沒有武器系統限制：關閉標籤與科技等級篩選 -->
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>false</EnableWeaponFilter>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
+      </li>
+    </modExtensions>
+    <butcherProducts>
+      <Steel>20</Steel>
+      <Plasteel>5</Plasteel>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Mech_Robot</defName>
+    <label>robot</label>
+    <race>ROCA_Mech_Robot</race>
+    <combatPower>85</combatPower>
+    <canStrip>true</canStrip>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/ROCA/Mech/Robot</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.5</drawSize>
+          <shadowData>
+            <volume>(0.6, 0.8, 0.6)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <apparelTags>
+      <li>IndustrialMilitaryBasic</li>
+    </apparelTags>
+    <apparelMoney>800~1500</apparelMoney>
+    <apparelAllowHeadgearChance>0.9</apparelAllowHeadgearChance>
+    <weaponTags>
+      <li>ROCA_Infantry</li>
+      <li>IndustrialGunAdvanced</li>
+    </weaponTags>
+    <weaponMoney>1000~2500</weaponMoney>
+  </PawnKindDef>
+
+  <!-- ==================== 輕型機器狗 Light Dogge（無人機） ==================== -->
+  <!-- 無人機：FFF 的 CompDrone／FFF_DroneMain 思考樹，不需要機械師帶寬，靠電池運作。
+       近戰命中時由 Fortified.CompExplosiveOnMelee 引爆裝備欄與物品欄中所有帶 CompExplosive 的物品並自毀（同槳鳥）。 -->
+  <ThingDef ParentName="ROCA_BaseCombatMech">
+    <defName>ROCA_Drone_LightDogge</defName>
+    <label>light dogge</label>
+    <description>A nimble, small remote-controlled robot dog, steered at close range over shortwave radio. It can carry explosives forward to knock out enemy machine gun nests, generators and other key equipment, and it can lead the breach in room-clearing.\n\nWhen it lands a melee attack, it detonates every explosive it carries in its inventory and equipment slot, destroying itself.</description>
+    <statBases>
+      <MoveSpeed>6.0</MoveSpeed>
+      <ArmorRating_Sharp>0.20</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.10</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.20</ArmorRating_Heat>
+      <MarketValue>450</MarketValue>
+    </statBases>
+    <race>
+      <thinkTreeMain>FFF_DroneMain</thinkTreeMain>
+      <thinkTreeConstant>FFF_DroneConstant</thinkTreeConstant>
+      <body>ROCA_MechBody_LightDogge</body>
+      <baseBodySize>0.4</baseBodySize>
+      <baseHealthScale>0.4</baseHealthScale>
+      <mechWeightClass>Light</mechWeightClass>
+    </race>
+    <tools Inherit="False">
+      <li>
+        <label>head</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>5</power>
+        <cooldownTime>1.8</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <comps Inherit="False">
+      <li Class="CompProperties_MechRepairable" MayRequire="Ludeon.RimWorld.Biotech" />
+      <li Class="CompProperties_CanBeDormant" />
+      <li Class="CompProperties_WakeUpDormant">
+        <wakeUpOnDamage>true</wakeUpOnDamage>
+        <wakeUpCheckRadius>30</wakeUpCheckRadius>
+        <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
+      </li>
+      <li Class="Fortified.CompProperties_Drone" />
+      <li Class="Fortified.CompProperties_Recycleable">
+        <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      </li>
+      <li>
+        <compClass>Fortified.CompExplosiveOnMelee</compClass>
+      </li>
+      <li Class="CompProperties_MechPowerCell" MayRequire="Ludeon.RimWorld.Biotech">
+        <totalPowerTicks>30000</totalPowerTicks>
+      </li>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+        <enableCamoSwitch>true</enableCamoSwitch>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>true</EnableWeaponFilter>
+        <UsableWeaponTags>
+          <li>GrenadeDestructive</li>
+          <li>CE_AI_Grenade</li>
+          <li>ROCA_LightDoggeWeapon</li>
+        </UsableWeaponTags>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
+      </li>
+    </modExtensions>
+    <butcherProducts>
+      <Steel>15</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Drone_LightDogge</defName>
+    <label>light dogge</label>
+    <race>ROCA_Drone_LightDogge</race>
+    <combatPower>35</combatPower>
+    <aiAvoidCover>true</aiAvoidCover>
+    <destroyGearOnDrop>true</destroyGearOnDrop>
+    <forceNoDeathNotification>true</forceNoDeathNotification>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/ROCA/Mech/LightDogge</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.2</drawSize>
+          <shadowData>
+            <volume>(0.4, 0.4, 0.4)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <!-- 不配發武器：拿到手榴彈會改在遠處投擲，不會衝上去近戰引爆。
+         爆破任務：背高爆砲彈當炸藥包，近戰命中時由 CompExplosiveOnMelee 引爆。 -->
+    <weaponMoney>0~0</weaponMoney>
+    <inventoryOptions>
+      <skipChance>0</skipChance>
+      <thingDef>Shell_HighExplosive</thingDef>
+      <countRange>1~2</countRange>
+    </inventoryOptions>
+  </PawnKindDef>
+
+  <!-- ==================== 機槍步行者 Machinegun Walker ==================== -->
+  <ThingDef ParentName="ROCA_BaseCombatMech">
+    <defName>ROCA_Mech_MGWalker</defName>
+    <label>machinegun walker</label>
+    <description>A six-legged remote-controlled platform that mounts an intermediate-calibre rifle or a disposable anti-tank rocket launcher. Platforms like this combine sustained, stable fire with a low silhouette, and they are deployed in large numbers across heavy firefights to ambush enemy infantry and armoured vehicles.</description>
+    <statBases>
+      <MoveSpeed>3.6</MoveSpeed>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.5</ArmorRating_Heat>
+      <AimingDelayFactor>0.8</AimingDelayFactor>
+      <ShootingAccuracyPawn>1.1</ShootingAccuracyPawn>
+      <BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">2</BandwidthCost>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">2</WastepacksPerRecharge>
+    </statBases>
+    <race>
+      <body>ROCA_MechBody_Hexapod</body>
+      <baseBodySize>0.8</baseBodySize>
+      <baseHealthScale>1.0</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <mechEnabledWorkTypes>
+        <li>BasicWorker</li>
+      </mechEnabledWorkTypes>
+    </race>
+    <tools>
+      <li>
+        <label>sensor turret</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>8</power>
+        <cooldownTime>2.4</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <comps>
+      <li Class="Fortified.CompProperties_VehicleWeapon">
+        <!-- FFF 繪製砲塔時必須有 drawData，缺少會每幀 NullReferenceException -->
+        <drawData>
+          <dataNorth>
+            <offset>(0,0,0.15)</offset>
+          </dataNorth>
+          <dataSouth>
+            <offset>(0,0,0.15)</offset>
+          </dataSouth>
+          <dataEast>
+            <offset>(0,0,0.15)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(0,0,0.15)</offset>
+          </dataWest>
+        </drawData>
+        <turretRotationFollowPawn>true</turretRotationFollowPawn>
+        <rotationSmoothTime>0.1</rotationSmoothTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <!-- 次口徑（中間威力彈）步槍＋一次性反坦克火箭 -->
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>true</EnableWeaponFilter>
+        <UsableWeaponTags>
+          <li>AssaultRifle</li>
+          <li>ROCA_Infantry</li>
+          <li>ROCA_MGWalkerWeapon</li>
+        </UsableWeaponTags>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
+        <BypassUsableWeapons>
+          <li>ROCA_M72Rocket</li>
+        </BypassUsableWeapons>
+      </li>
+    </modExtensions>
+    <butcherProducts>
+      <Steel>30</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Mech_MGWalker</defName>
+    <label>machinegun walker</label>
+    <race>ROCA_Mech_MGWalker</race>
+    <combatPower>90</combatPower>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/ROCA/Mech/MGWalker</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.75</drawSize>
+          <shadowData>
+            <volume>(0.6, 0.5, 0.6)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponTags>
+      <li>ROCA_Infantry</li>
+      <li>AssaultRifle</li>
+    </weaponTags>
+    <weaponMoney>800~2000</weaponMoney>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Mech_MGWalker_AT</defName>
+    <label>machinegun walker (anti-tank)</label>
+    <race>ROCA_Mech_MGWalker</race>
+    <combatPower>110</combatPower>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/ROCA/Mech/MGWalker</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>1.75</drawSize>
+          <shadowData>
+            <volume>(0.6, 0.5, 0.6)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponTags>
+      <li>ROCA_MGWalkerAT</li>
+    </weaponTags>
+    <weaponMoney>9999~9999</weaponMoney>
+  </PawnKindDef>
+
+  <!-- ==================== 機槍運載車 Machinegun Carrier ==================== -->
+  <ThingDef ParentName="ROCA_BaseCombatMech">
+    <defName>ROCA_Mech_MGCarrier</defName>
+    <label>machinegun carrier</label>
+    <description>An unmanned tracked vehicle that mounts a heavy machine gun and anti-tank guided missiles. Although it is only about half the size of a small car, its firepower and endurance threaten most targets on the battlefield.\n\nThe guided missile launcher draws from an internal magazine that must be loaded with guided missiles: select a colonist and right-click the carrier to load it.</description>
+    <statBases>
+      <MoveSpeed>3.4</MoveSpeed>
+      <ArmorRating_Sharp>0.60</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.35</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.6</ArmorRating_Heat>
+      <StaggerDurationFactor>0.2</StaggerDurationFactor>
+      <BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">3</BandwidthCost>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">3</WastepacksPerRecharge>
+    </statBases>
+    <race>
+      <body>ROCA_MechBody_Tracked</body>
+      <baseBodySize>1.2</baseBodySize>
+      <baseHealthScale>1.6</baseHealthScale>
+      <mechWeightClass>Medium</mechWeightClass>
+      <mechEnabledWorkTypes>
+        <li>Hauling</li>
+      </mechEnabledWorkTypes>
+    </race>
+    <tools>
+      <li>
+        <label>hull</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>3</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <comps>
+      <li Class="Fortified.CompProperties_VehicleWeapon">
+        <defaultWeapon>ROCA_MechGun_CarrierHMG</defaultWeapon>
+        <!-- FFF 繪製砲塔時必須有 drawData，缺少會每幀 NullReferenceException -->
+        <!-- 位移對齊車體貼圖上的砲塔環 -->
+        <drawData>
+          <dataNorth>
+            <offset>(0,0,0.14)</offset>
+          </dataNorth>
+          <dataSouth>
+            <offset>(0,0,-0.05)</offset>
+          </dataSouth>
+          <dataEast>
+            <offset>(0.08,0,0.12)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(-0.08,0,0.12)</offset>
+          </dataWest>
+        </drawData>
+        <!-- 武器沒有另外上色時，跟著車體的塗裝與迷彩 -->
+        <inheritCarrierPaint>true</inheritCarrierPaint>
+        <turretRotationFollowPawn>false</turretRotationFollowPawn>
+        <rotationSmoothTime>0.1</rotationSmoothTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>true</EnableWeaponFilter>
+        <UsableWeaponTags>
+          <li>ROCA_MechMountedHMG</li>
+        </UsableWeaponTags>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
+      </li>
+    </modExtensions>
+    <butcherProducts>
+      <Steel>45</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Mech_MGCarrier</defName>
+    <label>machinegun carrier</label>
+    <race>ROCA_Mech_MGCarrier</race>
+    <combatPower>180</combatPower>
+    <abilities>
+      <li>ROCA_Ability_MechATGM</li>
+    </abilities>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/PLAN/Pawn/elephant</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.0</drawSize>
+          <shadowData>
+            <volume>(0.8, 0.6, 0.8)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponTags>
+      <li>ROCA_MechMountedHMG</li>
+    </weaponTags>
+    <weaponMoney>9999~9999</weaponMoney>
+  </PawnKindDef>
+
+  <!-- ==================== 裝甲步行者 Armoured Walker ==================== -->
+  <ThingDef ParentName="ROCA_BaseCombatMech">
+    <defName>ROCA_Mech_ArmouredWalker</defName>
+    <label>armoured walker</label>
+    <description>A medium-armoured walking drone. It mounts a low-pressure cannon for obstacle clearing and anti-fortification work at the front of amphibious landings, along with a remote light machine gun turret and anti-personnel grenade dischargers to suppress infantry that try to close in.</description>
+    <statBases>
+      <MoveSpeed>3.8</MoveSpeed>
+      <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.75</ArmorRating_Heat>
+      <StaggerDurationFactor>0</StaggerDurationFactor>
+      <BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">4</BandwidthCost>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">4</WastepacksPerRecharge>
+    </statBases>
+    <race>
+      <body>ROCA_MechBody_ArmouredWalker</body>
+      <baseBodySize>2.5</baseBodySize>
+      <baseHealthScale>2.75</baseHealthScale>
+      <mechWeightClass>Heavy</mechWeightClass>
+      <!-- 兩棲登陸用：涉水不減速 -->
+      <waterCellCost>1</waterCellCost>
+      <lifeStageAges Inherit="False">
+        <li>
+          <def>MechanoidFullyFormed</def>
+          <minAge>0</minAge>
+          <soundWounded>Pawn_Mech_Centipede_Wounded</soundWounded>
+          <soundDeath>Pawn_Mech_Centipede_Death</soundDeath>
+          <soundCall>Pawn_Mech_Centipede_Call</soundCall>
+        </li>
+      </lifeStageAges>
+    </race>
+    <tools>
+      <li>
+        <label>left leg</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>21</power>
+        <cooldownTime>3.5</cooldownTime>
+        <linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+      <li>
+        <label>right leg</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>21</power>
+        <cooldownTime>3.5</cooldownTime>
+        <linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <comps>
+      <!-- 主武器（低壓加農砲）位置：沿用鬣蜥的繪製偏移 -->
+      <li Class="Fortified.CompProperties_VehicleWeapon">
+        <defaultWeapon>ROCA_MechGun_LowPressureCannon</defaultWeapon>
+        <drawData>
+          <dataEast>
+            <offset>(0,0,-0.15)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(0,0,0.85)</offset>
+            <layer>-21</layer>
+          </dataWest>
+          <dataSouth>
+            <offset>(-0.8,0,0)</offset>
+          </dataSouth>
+          <dataNorth>
+            <offset>(0.8,0,0)</offset>
+          </dataNorth>
+        </drawData>
+        <turretRotationFollowPawn>true</turretRotationFollowPawn>
+        <rotationSmoothTime>0.1</rotationSmoothTime>
+      </li>
+      <!-- 遙控輕機槍砲塔 -->
+      <li Class="Fortified.CompPropertiesMultipleTurretGun">
+        <subTurrets>
+          <li>
+            <ID>remote light machine gun</ID>
+            <turret>ROCA_MechTurret_RemoteLMG</turret>
+            <autoAttack>true</autoAttack>
+            <warmingTime>3</warmingTime>
+            <angleOffset>-90</angleOffset>
+            <renderNodeProperties>
+              <li>
+                <nodeClass>Fortified.PawnRenderNode_SubTurretGun</nodeClass>
+                <workerClass>Fortified.PawnRenderNodeWorker_SubTurretGun</workerClass>
+                <parentTagDef>Body</parentTagDef>
+                <drawSize>1.5</drawSize>
+                <baseLayer>-21</baseLayer>
+                <pawnType>Any</pawnType>
+                <drawData>
+                  <defaultData>
+                    <pivot>(0.4,0.5)</pivot>
+                  </defaultData>
+                  <dataEast>
+                    <offset>(0.85,0,-0.15)</offset>
+                  </dataEast>
+                  <dataWest>
+                    <offset>(-0.85,0,-0.15)</offset>
+                    <rotationOffset>180</rotationOffset>
+                  </dataWest>
+                  <dataSouth>
+                    <offset>(0,0,-0.8)</offset>
+                  </dataSouth>
+                  <dataNorth>
+                    <offset>(0,0,0)</offset>
+                  </dataNorth>
+                </drawData>
+              </li>
+            </renderNodeProperties>
+          </li>
+        </subTurrets>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>true</EnableWeaponFilter>
+        <UsableWeaponTags>
+          <li>ROCA_MechMountedCannon</li>
+        </UsableWeaponTags>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
+      </li>
+    </modExtensions>
+    <butcherProducts>
+      <Steel>55</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Mech_ArmouredWalker</defName>
+    <label>armoured walker</label>
+    <race>ROCA_Mech_ArmouredWalker</race>
+    <combatPower>300</combatPower>
+    <maxPerGroup>6</maxPerGroup>
+    <abilities>
+      <li>ROCA_Ability_MechAPGrenade</li>
+    </abilities>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/ROCA/Mech/ArmouredWalker</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.75</drawSize>
+          <shadowData>
+            <volume>(1,1,1)</volume>
+            <offset>(0,0,-0.25)</offset>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponTags>
+      <li>ROCA_MechMountedCannon</li>
+    </weaponTags>
+    <weaponMoney>9999~9999</weaponMoney>
+  </PawnKindDef>
+
+</Defs>

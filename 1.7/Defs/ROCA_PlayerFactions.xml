@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <RulePackDef>
+    <defName>ROCA_PlayerFaction</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->[BrigadeNum0][BrigadeNum1][BrigadeNum2] [BrigadeType] [RegimentNum]-[PlatNum]-[Number]</li>
+
+        <li>BrigadeType->IR</li>
+        <li>BrigadeType->FAB</li>
+        <li>BrigadeType->ECB</li>
+        <li>BrigadeType->MB</li>
+        <li>BrigadeType->MPP</li>
+
+        <li>BrigadeNum0->1</li>
+        <li>BrigadeNum0->2</li>
+        <li>BrigadeNum0->3</li>
+        <li>BrigadeNum0->4</li>
+        <li>BrigadeNum0->5</li>
+        <li>BrigadeNum0->6</li>
+        <li>BrigadeNum0->7</li>
+        <li>BrigadeNum0->8</li>
+        <li>BrigadeNum0->9</li>
+
+        <li>BrigadeNum1->0</li>
+        <li>BrigadeNum1->1</li>
+        <li>BrigadeNum1->2</li>
+        <li>BrigadeNum1->3</li>
+        <li>BrigadeNum1->4</li>
+        <li>BrigadeNum1->5</li>
+        <li>BrigadeNum1->6</li>
+        <li>BrigadeNum1->7</li>
+        <li>BrigadeNum1->8</li>
+        <li>BrigadeNum1->9</li>
+
+        <li>BrigadeNum2->0th</li>
+        <li>BrigadeNum2->1st</li>
+        <li>BrigadeNum2->2nd</li>
+        <li>BrigadeNum2->3rd</li>
+        <li>BrigadeNum2->4th</li>
+        <li>BrigadeNum2->5th</li>
+        <li>BrigadeNum2->6th</li>
+        <li>BrigadeNum2->7th</li>
+        <li>BrigadeNum2->8th</li>
+        <li>BrigadeNum2->9th</li>
+
+        <li>RegimentNum->1</li>
+        <li>RegimentNum->2</li>
+        <li>RegimentNum->3</li>
+        <li>RegimentNum->4</li>
+
+        <li>PlatNum->1</li>
+        <li>PlatNum->2</li>
+        <li>PlatNum->3</li>
+        <li>PlatNum->4</li>
+        <li>PlatNum->5</li>
+        <li>PlatNum->6</li>
+
+        <li>Number->1</li>
+        <li>Number->2</li>
+        <li>Number->3</li>
+        <li>Number->4</li>
+        <li>Number->5</li>
+        <li>Number->6</li>
+        <li>Number->7</li>
+        <li>Number->8</li>
+
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <RulePackDef>
+    <defName>ROCA_PlayerBase</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>name->Armed Forces Recruitment Outpost</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
+  <FactionDef ParentName="PlayerFactionBase">
+    <defName>ROCA_PlayerColony</defName>
+    <label>Lost Squad</label>
+    <description>An outpost for lost soldiers, waiting for their mothership return.</description>
+    <isPlayer>true</isPlayer>
+    <colorSpectrum>
+      <li>(0.8, 0.8, 0.8)</li>
+    </colorSpectrum>
+    <basicMemberKind>ROCA_Trooper</basicMemberKind>
+    <pawnSingular>infantry</pawnSingular>
+    <pawnsPlural>infantries</pawnsPlural>
+    <leaderTitle>corporal</leaderTitle>
+    <techLevel>Industrial</techLevel>
+    <factionNameMaker>ROCA_PlayerFaction</factionNameMaker>
+    <settlementNameMaker>ROCA_PlayerBase</settlementNameMaker>
+    <allowedCultures>
+      <li>Astropolitan</li>
+    </allowedCultures>
+    <backstoryFilters>
+      <li>
+        <categories>
+          <li>Offworld</li>
+        </categories>
+      </li>
+    </backstoryFilters>
+    <factionIconPath>World/WorldObjects/Expanding/Town</factionIconPath>
+    <startingResearchTags>
+      <li>ClassicStart</li>
+    </startingResearchTags>
+    <startingTechprintsResearchTags>
+      <li>ClassicStart</li>
+      <li>ClassicStartTechprints</li>
+    </startingTechprintsResearchTags>
+  </FactionDef>
+</Defs>

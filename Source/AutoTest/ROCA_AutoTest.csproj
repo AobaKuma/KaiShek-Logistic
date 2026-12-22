@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    In-game UI test harness for Relics Of Combined Armageddon. Not part of the mod: it builds into a
+    separate mod folder, <RimWorld>/Mods/_ROCA_AutoTest, which run_autotest.ps1 enables only in an
+    isolated save-data folder. See README.md.
+  -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ROCA_AutoTest</RootNamespace>
+    <AssemblyName>ROCA_AutoTest</AssemblyName>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <TestModDir>$(RimWorldDir)Mods\_ROCA_AutoTest\</TestModDir>
+    <OutputPath>$(TestModDir)1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ROCA">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\1.7\Assemblies\ROCA.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CopyAbout" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)About.xml" DestinationFolder="$(TestModDir)About\" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

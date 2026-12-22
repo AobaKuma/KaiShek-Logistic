@@ -1,0 +1,72 @@
+ROCA auto test - UI screenshots
+Written 2026-12-22 00:35:30, 92 s after mod load, world seed "rocaautotest"
+FINISHED - 37 passed, 0 failed, 0 errors and 1 warnings logged
+
+== Arrival
+PASS  The scenario's start dialog is shown
+      Screenshot 01_StartDialog.png (PrintWindow)
+      Colonists: Max (ROCA_Rank_Trooper), Johnson (ROCA_Rank_Trooper), Lawrence (ROCA_Rank_Trooper), Zhenghao (ROCA_Rank_Trooper), Alex (ROCA_Rank_Trooper)
+PASS  At least two colonists on the map   [5]
+PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
+PASS  In contact with the Defense Mobilization Command from the start
+PASS  The DMC faction exists   [防禦動員司令部]
+
+== Officer and NCO setup
+PASS  Max is an infantry lieutenant
+PASS  Johnson is a sergeant
+PASS  Max wears ROCA_Apparel_MaskPouch
+PASS  Johnson wears ROCA_Apparel_RadioBackpack
+
+== Promotion training
+PASS  ROCA_Rank_Corporal needs a course   [上兵]
+PASS  ROCA_Rank_Lieutenant needs a course   [上士, 三等士官長, 二等士官長, 一等士官長]
+PASS  Promotion within the NCO tier needs no course
+      Garrison relation: Neutral
+PASS  下士: the promotion goes through training   [ Training]
+PASS  下士: the ceremony alert copes with a soldier who qualifies for training
+      Screenshot 06a_Training_ServiceTab_ROCA_Rank_Corporal.png (PrintWindow)
+PASS  下士: a training quest is offered and the rank is not granted yet
+PASS  下士: the quest text resolves   [受訓令：領導士官班]
+PASS  下士: a second course is refused
+      Screenshot 06b_Training_Quest_ROCA_Rank_Corporal.png (PrintWindow)
+PASS  下士: the transport lands
+      下士: course 領導士官班, 6 days
+PASS  下士: the trainee boards and leaves for the course   [Carried]
+PASS  下士: the game saves without errors during the course
+PASS  下士: no promotion before graduation
+PASS  下士: graduation confers the rank   [ROCA_Rank_Corporal]
+PASS  下士: the trainee is returned and the quest succeeds   [EndedSuccess, spawned True]
+      下士: letter: Alex結訓
+PASS  少尉: the promotion goes through training   [ Training]
+PASS  少尉: the ceremony alert copes with a soldier who qualifies for training
+      Screenshot 06a_Training_ServiceTab_ROCA_Rank_Lieutenant.png (PrintWindow)
+PASS  少尉: a training quest is offered and the rank is not granted yet
+PASS  少尉: the quest text resolves   [少尉（步兵連）資格訓練：Alex Kuhl]
+PASS  少尉: a second course is refused
+      Screenshot 06b_Training_Quest_ROCA_Rank_Lieutenant.png (PrintWindow)
+PASS  少尉: the transport lands
+      少尉: course 步兵軍官基礎班, 13 days
+PASS  少尉: the trainee boards and leaves for the course   [Carried]
+PASS  少尉: the game saves without errors during the course
+PASS  少尉: no promotion before graduation
+PASS  少尉: graduation confers the rank   [ROCA_Rank_Lieutenant]
+PASS  少尉: the trainee is returned and the quest succeeds   [EndedSuccess, spawned True]
+      少尉: letter: Alex晉升少尉（步兵連）
+
+== Translation load errors (Traditional Chinese)
+PASS  No translation load errors from this mod   [lines mentioning ROCA: 0 (see TranslationErrors.txt)]
+      Missing translations from this mod: 70 (see MissingTranslations.txt)
+PASS  Every screenshot was written   [5 taken]
+PASS  No errors from this mod   [0]
+
+== Screenshots (5) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+      01_StartDialog.png
+      06a_Training_ServiceTab_ROCA_Rank_Corporal.png
+      06b_Training_Quest_ROCA_Rank_Corporal.png
+      06a_Training_ServiceTab_ROCA_Rank_Lieutenant.png
+      06b_Training_Quest_ROCA_Rank_Lieutenant.png
+
+== Errors logged (0)
+
+== Warnings logged (1)
+      [loading mods] Translation data for language Traditional Chinese has 360 errors. Generate translation report for more info.

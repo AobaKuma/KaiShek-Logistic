@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Ceremony_MenuLabel>{0} (promotion ceremony)</ROCA_Ceremony_MenuLabel>
+  <ROCA_Ceremony_MenuDesc>Officer promotions are conferred by a superior officer. A superior officer in the colony will preside over a promotion ceremony; off-duty soldiers fall in to witness it. If nobody in the colony is senior enough, headquarters sends an officer to confer the rank instead.</ROCA_Ceremony_MenuDesc>
+  <ROCA_Ceremony_Gizmo>Promotion ceremony</ROCA_Ceremony_Gizmo>
+  <ROCA_Ceremony_GizmoDesc>Hold a promotion ceremony on this assembly ground for a soldier who qualifies for an open officer billet. A superior officer on the map presides.</ROCA_Ceremony_GizmoDesc>
+  <ROCA_Ceremony_PresidedBy>Presided by {0} ({1})</ROCA_Ceremony_PresidedBy>
+  <ROCA_Ceremony_BadSpot>The ceremony cannot be held on this assembly ground.</ROCA_Ceremony_BadSpot>
+  <ROCA_Ceremony_Unreachable>{0} cannot reach that place.</ROCA_Ceremony_Unreachable>
+  <ROCA_Ceremony_Started>{0} is holding a promotion ceremony: {1} to {2}.</ROCA_Ceremony_Started>
+  <ROCA_Ceremony_Interrupted>a participant left the ceremony</ROCA_Ceremony_Interrupted>
+  <ROCA_Ceremony_Cancelled>Promotion ceremony for {0} was cancelled: {1}.</ROCA_Ceremony_Cancelled>
+  <ROCA_Ceremony_Failed>Promotion ceremony for {0} ended without promotion: {1}.</ROCA_Ceremony_Failed>
+  <ROCA_Ceremony_LetterLabel>Promoted: {0}</ROCA_Ceremony_LetterLabel>
+  <ROCA_Ceremony_LetterText>{0} read the order and pinned the new insignia on {1}, now {2}. {3} soldiers stood in formation to witness it.
+
+From now on {0} is {1}'s superior, and {1} is {0}'s subordinate.</ROCA_Ceremony_LetterText>
+  <ROCA_Ceremony_PresiderAbsent>no superior officer present to preside</ROCA_Ceremony_PresiderAbsent>
+  <ROCA_Ceremony_CannotTalk>{0} cannot speak</ROCA_Ceremony_CannotTalk>
+  <ROCA_Ceremony_Unfit>{0} is not fit to take part</ROCA_Ceremony_Unfit>
+  <ROCA_Ceremony_Drafted>{0} is drafted</ROCA_Ceremony_Drafted>
+  <ROCA_Ceremony_Busy>{0} is already in a ceremony</ROCA_Ceremony_Busy>
+  <ROCA_Ceremony_Say_Order>Attention! Reading the order...</ROCA_Ceremony_Say_Order>
+  <ROCA_Ceremony_Say_Pin>Pinning the rank</ROCA_Ceremony_Say_Pin>
+  <ROCA_Ceremony_Say_Done>Ceremony concluded!</ROCA_Ceremony_Say_Done>
+  <ROCA_Ceremony_AlertLabel>Promotion ceremony available</ROCA_Ceremony_AlertLabel>
+  <ROCA_Ceremony_AlertDesc>These soldiers qualify for an open officer billet, and a superior officer is present to promote them:
+
+{0}
+
+Select an assembly ground and use "Promotion ceremony". If there is none, build one from the Misc tab.</ROCA_Ceremony_AlertDesc>
+  <ROCA_Ceremony_NoCandidates>No soldier on this map can be promoted by ceremony right now.</ROCA_Ceremony_NoCandidates>
+  <ROCA_Ceremony_RolePresider>presiding officer</ROCA_Ceremony_RolePresider>
+  <ROCA_Ceremony_RoleCandidate>candidate</ROCA_Ceremony_RoleCandidate>
+  <ROCA_Ceremony_RoleAttendees>In formation</ROCA_Ceremony_RoleAttendees>
+  <ROCA_Ceremony_WindowTitle>Promotion ceremony</ROCA_Ceremony_WindowTitle>
+  <ROCA_Ceremony_WindowDesc>A superior officer reads the order and pins the new rank on the candidate before the assembled ranks. The presiding officer becomes the candidate's superior from then on.</ROCA_Ceremony_WindowDesc>
+  <ROCA_Ceremony_Begin>Begin ceremony</ROCA_Ceremony_Begin>
+  <ROCA_Ceremony_PickCandidate>Drag a soldier to the candidate slot.</ROCA_Ceremony_PickCandidate>
+  <ROCA_Ceremony_PromotionOf>Promotion of {0}:</ROCA_Ceremony_PromotionOf>
+  <ROCA_Ceremony_Duration>Expected duration: {0}, once everyone is in place</ROCA_Ceremony_Duration>
+  <ROCA_Ceremony_AttendeeCount>Soldiers in formation: {0} (up to {1})</ROCA_Ceremony_AttendeeCount>
+  <ROCA_Ceremony_NoCeremonyRank>{0} has no rank conferred by ceremony next</ROCA_Ceremony_NoCeremonyRank>
+  <ROCA_Ceremony_NotSuperior>{0} does not outrank the rank being conferred</ROCA_Ceremony_NotSuperior>
+  <ROCA_Ceremony_FormationFull>the formation is full ({0} soldiers)</ROCA_Ceremony_FormationFull>
+  <ROCA_Ceremony_Occupied>{0} is resting or busy with something else</ROCA_Ceremony_Occupied>
+</LanguageData>

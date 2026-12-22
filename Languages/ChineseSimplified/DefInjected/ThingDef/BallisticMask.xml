@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: Ballistic Mask -->
+  <ROCA_Apparel_BallisticMask.label>防弹面罩</ROCA_Apparel_BallisticMask.label>
+  <!-- EN: A mask used to protect the face from fragmentation and also hides the info of the wearer. -->
+  <ROCA_Apparel_BallisticMask.description>一种用于保护面部免受弹片伤害并隐藏穿戴者身分的面罩</ROCA_Apparel_BallisticMask.description>
+  
+</LanguageData>

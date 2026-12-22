@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ======================= 司令部授階 =======================
+       不走隨機任務池：在集合場選擇軍官晉升、但殖民地內沒有人官階高於新軍階時生成。
+       動員司令部派一名更高階的軍官搭聯絡運輸機前來，在集合場主持晉升典禮。
+       程式：Source/ROCALogistic/Quests/Conferral/
+       slate 文字變數：candidate、asker、askerRank、issuerFactionName、oldRank、newRank、escortCount、stayPeriod -->
+  <QuestScriptDef>
+    <defName>ROCA_OfficerConferral</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <expireDaysRange>3~3</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Conferral of rank: [candidate_nameFull]</li>
+        <li>questName->[newRank]: [candidate_nameFull]</li>
+        <li>questName->Order of promotion: [candidate_nameFull]</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questApproved->[issuerFactionName] has approved the promotion of [candidate_nameFull] from [oldRank] to [newRank].</li>
+        <li>questApproved->The promotion board at [issuerFactionName] has cleared [candidate_nameFull], [oldRank], for the rank of [newRank].</li>
+
+        <li>questReason->Nobody in the colony is senior enough to confer the rank, so headquarters is sending someone who is.</li>
+        <li>questReason->Regulations call for a superior officer to pin the rank on, and the colony has none above it.</li>
+
+        <li>questVisit->[asker_nameFull] ([askerRank]) will fly in by liaison transport with [escortCount] escorts and preside over the ceremony on our assembly ground.</li>
+
+        <li>questStart->Once [asker_nameDef] has landed, select [asker_objective] or the assembly ground to begin. The party can stay for [stayPeriod].</li>
+
+        <li>questWarning->The party is under our protection while it is here. If the colony turns on it, headquarters will pull support from our front.</li>
+
+        <li>questDescription->[questApproved] [questReason]\n\n[questVisit] [questStart]\n\n[questWarning]</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCAConferral">
+      <transportShipDef>ROCA_Ship_LiaisonTransport</transportShipDef>
+      <officerKind>ROCA_Gar_Officer</officerKind>
+      <escortKind>ROCA_Gar_Sergeant</escortKind>
+      <escortCount>2</escortCount>
+      <stayDays>1</stayDays>
+    </root>
+  </QuestScriptDef>
+
+</Defs>

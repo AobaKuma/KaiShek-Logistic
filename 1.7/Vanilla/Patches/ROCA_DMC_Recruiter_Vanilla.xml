@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 原版（非 CE）時，招募官另外穿 BDU 褲。ROCA_BDUPants 只定義在 Vanilla 變體，
+       所以不能寫在共用的 Defs/DMC/ROCA_DMC_Recruiter.xml（CE 下會找不到而噴紅字）。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="ROCA_DMC_Recruiter"]/apparelRequired</xpath>
+    <value>
+      <li>ROCA_BDUPants</li>
+    </value>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: protective tactical vest -->
+  <ROCA_Apparel_ProtectiveVestBlack.label>增强型战术背心</ROCA_Apparel_ProtectiveVestBlack.label>
+  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. -->
+  <ROCA_Apparel_ProtectiveVestBlack.description>增加了额外防弹与护垫的战术背心与装具,一般用于特战部队.</ROCA_Apparel_ProtectiveVestBlack.description>
+  
+  <!-- EN: tactical vest (ASID) -->
+  <ROCA_Apparel_TacVestASID.label>迷彩战术背心</ROCA_Apparel_TacVestASID.label>
+  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. -->
+  <ROCA_Apparel_TacVestASID.description>常规步兵使用的迷彩战术背心</ROCA_Apparel_TacVestASID.description>
+  
+  <!-- EN: tactical vest -->
+  <ROCA_Apparel_TacVestBlack.label>战术背心</ROCA_Apparel_TacVestBlack.label>
+  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. -->
+  <ROCA_Apparel_TacVestBlack.description>宪兵与特警部队使用的黑色战术背心.</ROCA_Apparel_TacVestBlack.description>
+  
+</LanguageData>

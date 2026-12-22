@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Combat Extended only: these helmets are defined only in 1.7/CombatExtended. -->
+<LanguageData>
+  <!-- EN: EMBH105 helmet ASID (night vision) -->
+  <ROCA_Apparel_ASIDHelmetNightVision.label>迷彩模组化防弹头盔(夜视镜)</ROCA_Apparel_ASIDHelmetNightVision.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_ASIDHelmetNightVision.description>轻量化防弹头盔,附有安装模组化装备的底座,相比钢盔防御力更好但是并不耐用.</ROCA_Apparel_ASIDHelmetNightVision.description>
+  <!-- EN: EMBH105 helmet (night vision) -->
+  <ROCA_Apparel_HelmetNightVision.label>模组化防弹头盔(夜视镜)</ROCA_Apparel_HelmetNightVision.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_HelmetNightVision.description>轻量化防弹头盔,附有安装模组化装备的底座,相比钢盔防御力更好但是并不耐用.</ROCA_Apparel_HelmetNightVision.description>
+</LanguageData>

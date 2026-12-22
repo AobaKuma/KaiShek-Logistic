@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       M5 情報回收（DESIGN §6.2）：世界上的共軍墜毀點。
+       地圖 = 原版 ItemStash（只放這顆資料核心）＋ ROCA_DMC_PLANCrashGuards（共軍守備隊與殘骸）。
+       把資料核心帶回任一玩家據點地圖即完成；核心毀損或遺失即失敗；地圖生成前逾時也算失敗。
+  ==================================================================== -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>ROCA_DMC_PLANDataCore</defName>
+    <label>NORIMCO data core</label>
+    <description>The memory core of a downed NORIMCO command unit, still warm. It holds the unit's orders, unit rosters and sector maps. The Defense Mobilization Command wants it badly; once it reaches one of your settlements, a courier collects it.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/SubpersonaCoreTechprof</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.85, 0.35, 0.3)</color>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <techLevel>Ultra</techLevel>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <MarketValue>300</MarketValue>
+      <Mass>2</Mass>
+      <Flammability>0.2</Flammability>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <SitePartDef>
+    <defName>ROCA_DMC_PLANCrashGuards</defName>
+    <label>NORIMCO guard detachment</label>
+    <description>NORIMCO machines guarding the wreck of a downed command unit.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <tags>
+      <li>ROCA_DMC_PLANCrashGuards</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>ROCA_DMC_PLANCrashGuards</defName>
+    <linkWithSite>ROCA_DMC_PLANCrashGuards</linkWithSite>
+    <order>450</order>
+    <genStep Class="ROCALogistic.GenStep_DMCCrashGuards" />
+  </GenStepDef>
+
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M5_IntelRecovery</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Intelligence recovery</li>
+        <li>questName->The fallen command unit</li>
+        <li>questName->Pull the core</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: a NORIMCO command unit has gone down not far from [map_definite]. Its data core holds orders and sector maps the command needs.\n\nIf we accept, the crash site will be marked on the world map. NORIMCO machines are already guarding the wreck. Recover the NORIMCO data core and bring it back to any of our settlements; a courier will collect it there.\n\nIf the core is destroyed or lost, the order fails and the front suffers a [frontLoss] setback. The crash site will not stay unguarded for long: if we do not reach it in time, the NORIMCO will recover the core.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+        <li Class="ROCALogistic.QuestNode_DMCIntelSetup" />
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(8,15)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label>Quest expired: [resolvedQuestName]</label>
+                <text>A NORIMCO recovery team has reached the crash site and removed the data core. The quest [resolvedQuestName] has expired.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="ROCALogistic.QuestNode_DMCCoreRetrieval" />
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Intelligence recovery</label>
+        <tier>2</tier>
+        <frontReward>40</frontReward>
+        <meritReward>30</meritReward>
+        <frontPenaltyOnFail>10</frontPenaltyOnFail>
+        <commonality>0.9</commonality>
+        <bandWeights>
+          <li><key>Advantage</key><value>1.2</value></li>
+        </bandWeights>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+</Defs>

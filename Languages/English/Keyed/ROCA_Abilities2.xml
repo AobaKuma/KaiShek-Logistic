@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_QuickFire_NeedWeapon>Requires a ROCA firearm equipped.</ROCA_QuickFire_NeedWeapon>
+  <ROCA_Squad_NoMates>No squadmates are nearby.</ROCA_Squad_NoMates>
+  <ROCA_Surrender_Result>{0} enemies broke and fled.</ROCA_Surrender_Result>
+  <ROCA_Surrender_Outnumbered>Your force does not outnumber the enemy.</ROCA_Surrender_Outnumbered>
+</LanguageData>

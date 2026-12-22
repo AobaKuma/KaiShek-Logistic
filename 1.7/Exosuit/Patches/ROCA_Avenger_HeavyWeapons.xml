@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 復仇者的武器攜帶能力 2.0：可以使用體型門檻 2.0 以下的所有重武器。
+       依門檻數值比對，其他模組新增的 HeavyEquippableDef 也會涵蓋；掛載型武器（-1）不包含在內。 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/Fortified.HeavyEquippableDef[EquippableBaseBodySize &gt;= 0 and EquippableBaseBodySize &lt;= 2 and not(EquippableWithApparel)]</xpath>
+    <match Class="PatchOperationAdd">
+      <xpath>Defs/Fortified.HeavyEquippableDef[EquippableBaseBodySize &gt;= 0 and EquippableBaseBodySize &lt;= 2 and not(EquippableWithApparel)]</xpath>
+      <value>
+        <EquippableWithApparel />
+      </value>
+    </match>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/Fortified.HeavyEquippableDef[EquippableBaseBodySize &gt;= 0 and EquippableBaseBodySize &lt;= 2]/EquippableWithApparel</xpath>
+    <value>
+      <li>ROCA_Apparel_Avenger</li>
+    </value>
+  </Operation>
+</Patch>

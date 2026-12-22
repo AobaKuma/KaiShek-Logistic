@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== 晉升受訓 ===== -->
+  <ROCA_Training_MenuLabel>{0}（須受訓）</ROCA_Training_MenuLabel>
+  <ROCA_Training_MenuDesc>此軍階須完成受訓才能授階。選擇後會向守備司令部申請受訓名額：接受任務並讓候選人登上聯絡運輸機，結訓時即晉升。</ROCA_Training_MenuDesc>
+  <ROCA_Training_NoCommand>沒有可開班的守備司令部</ROCA_Training_NoCommand>
+  <ROCA_Training_CommandHostile>{0}處於敵對狀態</ROCA_Training_CommandHostile>
+  <ROCA_Training_NotAtHome>須身在本部殖民地</ROCA_Training_NotAtHome>
+  <ROCA_Training_TooFewColonists>地圖上至少要有 {0} 名殖民者</ROCA_Training_TooFewColonists>
+  <ROCA_Training_AlreadyScheduled>已有待受訓的任務</ROCA_Training_AlreadyScheduled>
+  <ROCA_Training_CannotArrange>守備司令部目前無法安排受訓。</ROCA_Training_CannotArrange>
+  <ROCA_Training_BoardDeadline>登機期限：{0}</ROCA_Training_BoardDeadline>
+  <ROCA_Training_BoardDeadlineTip>學員登上聯絡運輸機的剩餘時間。若運輸機空機離場，受訓名額即遭撤銷。</ROCA_Training_BoardDeadlineTip>
+  <ROCA_Training_CourseInfo>結訓倒數：{0}</ROCA_Training_CourseInfo>
+  <ROCA_Training_NoRank>無軍階</ROCA_Training_NoRank>
+
+  <ROCA_Course_SquadLeader>領導士官班</ROCA_Course_SquadLeader>
+  <ROCA_Course_MarksmanshipNCO>射擊教練士官班</ROCA_Course_MarksmanshipNCO>
+  <ROCA_Course_CombativesNCO>戰技教練士官班</ROCA_Course_CombativesNCO>
+  <ROCA_Course_MedicNCO>戰傷救護士官班</ROCA_Course_MedicNCO>
+  <ROCA_Course_InfantryOfficerBasic>步兵軍官基礎班</ROCA_Course_InfantryOfficerBasic>
+  <ROCA_Course_CloseCombat>近戰格鬥教官班</ROCA_Course_CloseCombat>
+  <ROCA_Course_HeavyWeapons>重兵器軍官班</ROCA_Course_HeavyWeapons>
+  <ROCA_Course_FireDirection>射擊指揮軍官班</ROCA_Course_FireDirection>
+  <ROCA_Course_OfficerCandidate>專業軍官班</ROCA_Course_OfficerCandidate>
+  <ROCA_Course_CommandStaff>指揮參謀正規班</ROCA_Course_CommandStaff>
+  <ROCA_Course_StaffPlanning>參謀作業班</ROCA_Course_StaffPlanning>
+  <ROCA_Course_AdvancedTactics>戰術研究班</ROCA_Course_AdvancedTactics>
+
+  <!-- ===== 後勤供應鏈 ===== -->
+  <ROCA_SupplyPod_Progress>交付進度：{0} / {1}（{2}）</ROCA_SupplyPod_Progress>
+  <ROCA_SupplyPod_AutoDesignate>自動裝貨</ROCA_SupplyPod_AutoDesignate>
+  <ROCA_SupplyPod_AutoDesignateDesc>將地圖上的{0}標記為搬入貨運艙，直到達到需求量。</ROCA_SupplyPod_AutoDesignateDesc>
+  <ROCA_SupplyPod_Deliver>確認交付</ROCA_SupplyPod_Deliver>
+  <ROCA_SupplyPod_DeliverDesc>交出貨運艙內的 {0} 個{1}並讓貨運艙起飛。其餘裝載物會先卸下。</ROCA_SupplyPod_DeliverDesc>
+  <ROCA_SupplyPod_NotEnough>裝載量不足：{0} / {1}</ROCA_SupplyPod_NotEnough>
+  <ROCA_SupplyPod_AlreadyDesignated>需求量已裝載或已標記待裝。</ROCA_SupplyPod_AlreadyDesignated>
+  <ROCA_SupplyPod_Designated>已標記貨物待裝載。</ROCA_SupplyPod_Designated>
+  <ROCA_SupplyPod_NoneFound>地圖上找不到可搬運的{0}。</ROCA_SupplyPod_NoneFound>
+  <ROCA_SupplyPod_UninstallMarked>已標記拆除已安裝的貨物。拆下後再按一次，即可標記裝載。</ROCA_SupplyPod_UninstallMarked>
+  <ROCA_SupplyPod_SelectLabel>貨運艙</ROCA_SupplyPod_SelectLabel>
+
+  <ROCA_SupplyChain_DeadlineTitle>交付期限</ROCA_SupplyChain_DeadlineTitle>
+  <ROCA_SupplyChain_DeadlineTip>把指定物資裝進貨運艙並確認交付的剩餘時間。</ROCA_SupplyChain_DeadlineTip>
+  <ROCA_SupplyChain_AlertLabel>補給交付即將到期</ROCA_SupplyChain_AlertLabel>
+  <ROCA_SupplyChain_AlertExplanation>須在期限前將 {0} 個{1}裝入貨運艙並確認交付，否則供應合約終止。</ROCA_SupplyChain_AlertExplanation>
+  <ROCA_SupplyChain_FallbackIssuer>守備補給庫</ROCA_SupplyChain_FallbackIssuer>
+  <ROCA_SupplyChain_BonusLetterLabel>供應合約履行完畢</ROCA_SupplyChain_BonusLetterLabel>
+  <ROCA_SupplyChain_BonusLetterText>供應合約的每一期都如期送達。補給庫依約在已付貨款之外另發了一筆獎勵。</ROCA_SupplyChain_BonusLetterText>
+  <ROCA_SupplyChain_Progress>已完成交付：{0} / {1}</ROCA_SupplyChain_Progress>
+
+  <!-- ===== 司令部文書 ===== -->
+  <ROCA_Document_Progress>處理進度</ROCA_Document_Progress>
+  <ROCA_Document_Completed>處理完畢</ROCA_Document_Completed>
+  <ROCA_Document_QuestProgress>已處理文書：{0} / {1}</ROCA_Document_QuestProgress>
+
+  <!-- {0} = 參謀軍官全名 -->
+  <ROCA_DocQuest_ArrivedLabel>司令部文書送達</ROCA_DocQuest_ArrivedLabel>
+  <ROCA_DocQuest_ArrivedText1>{0} 送來的文書已由空投艙送達貿易信標或殖民地中心附近。司令部要求每一份都完好繳回。</ROCA_DocQuest_ArrivedText1>
+  <ROCA_DocQuest_ArrivedText2>彌封的公文箱已降落在貿易信標附近。附件簽名是 {0}：「處理、用印、繳回，一份不能少。」</ROCA_DocQuest_ArrivedText2>
+  <ROCA_DocQuest_ArrivedText3>守備司令部的積壓公文送到了。{0} 請我們儘快開工：參謀組的進度早已落後。</ROCA_DocQuest_ArrivedText3>
+
+  <ROCA_DocQuest_DestroyedLabel>司令部文書損毀</ROCA_DocQuest_DestroyedLabel>
+  <ROCA_DocQuest_DestroyedText1>守備司令部託付的文書遭到損毀。依照約定，合約作廢。</ROCA_DocQuest_DestroyedText1>
+  <ROCA_DocQuest_DestroyedText2>部分司令部公文已無法挽回，這批文書不可能完整繳回，合約作廢。</ROCA_DocQuest_DestroyedText2>
+  <ROCA_DocQuest_DestroyedText3>司令部的文書在我們手上遺失了。{0} 已接獲通報，合約作廢。</ROCA_DocQuest_DestroyedText3>
+
+  <ROCA_DocQuest_CompleteLabel>司令部文書處理完畢</ROCA_DocQuest_CompleteLabel>
+  <ROCA_DocQuest_CompleteText1>所有文書均已處理並清點完畢。報酬依約發出。</ROCA_DocQuest_CompleteText1>
+  <ROCA_DocQuest_CompleteText2>最後一份卷宗已核對完畢並裝箱待運。{0} 確認合約履行完成，報酬正在路上。</ROCA_DocQuest_CompleteText2>
+  <ROCA_DocQuest_CompleteText3>司令部的公文全數如期處理完畢。{0} 表示參謀組下次會優先找我們。</ROCA_DocQuest_CompleteText3>
+
+
+  <!-- officer conferral -->
+  <ROCA_Conferral_MenuLabel>{0}（司令部授階）</ROCA_Conferral_MenuLabel>
+  <ROCA_Conferral_MenuDesc>殖民地內沒有人的官階高於此軍階，無人能夠授階。選擇後會請防禦動員司令部派一名上級軍官前來：接受任務，待軍官抵達後在集合場舉行典禮。</ROCA_Conferral_MenuDesc>
+  <ROCA_Conferral_CannotArrange>司令部目前無法派員前來。</ROCA_Conferral_CannotArrange>
+  <ROCA_Conferral_NoGround>此地圖上需有集合場</ROCA_Conferral_NoGround>
+  <ROCA_Conferral_AlreadyScheduled>已安排授階</ROCA_Conferral_AlreadyScheduled>
+  <ROCA_Conferral_OtherOngoing>司令部已有另一名軍官在此</ROCA_Conferral_OtherOngoing>
+  <ROCA_Conferral_CandidateAway>{0} 不在此地圖上</ROCA_Conferral_CandidateAway>
+  <ROCA_Conferral_RoleFixed>此職務由司令部的命令指定</ROCA_Conferral_RoleFixed>
+  <ROCA_Conferral_Begin>開始授階典禮：{0}</ROCA_Conferral_Begin>
+  <ROCA_Conferral_BeginDesc>由司令部派來的 {0} 在集合場主持典禮，授予 {1} {2}軍階。可選擇由誰列隊觀禮。</ROCA_Conferral_BeginDesc>
+  <ROCA_Conferral_AlertLabel>授階軍官等候中</ROCA_Conferral_AlertLabel>
+  <ROCA_Conferral_AlertDesc>{0} 奉司令部之命前來為 {1} 授階，正在集合場等候。\n\n選取 {0} 或集合場即可開始典禮。剩餘時間：{2}。</ROCA_Conferral_AlertDesc>
+  <ROCA_Conferral_ArrivingLabel>授階軍官即將抵達</ROCA_Conferral_ArrivingLabel>
+  <ROCA_Conferral_ArrivingText>載著 {0}（{1}）的聯絡運輸機正在降落。{0} 會前往集合場等候 {2}。\n\n選取 {0} 或集合場即可開始典禮。一行人最多停留 {3}。</ROCA_Conferral_ArrivingText>
+  <ROCA_Conferral_FailLabel>授階取消：{0}</ROCA_Conferral_FailLabel>
+  <ROCA_Conferral_FailCandidate>{0} 已無法受階。司令部一行人即將返回。</ROCA_Conferral_FailCandidate>
+  <ROCA_Conferral_FailOfficer>{0} 已無法主持典禮，授階取消。可在集合場重新申請派員。</ROCA_Conferral_FailOfficer>
+  <ROCA_Conferral_FailExpired>{0} 無法再等下去，未替 {1} 授階就啟程返回了。可在集合場重新申請派員。</ROCA_Conferral_FailExpired>
+  <ROCA_Conferral_FailAttacked>我方對 {0} 與護衛動手。授階取消，司令部也撤回了對我方戰線的支援（戰線後退：{1}）。</ROCA_Conferral_FailAttacked>
+  <ROCA_Conferral_LogAttacked>攻擊授階軍官</ROCA_Conferral_LogAttacked>
+
+  <!-- quest reward row -->
+  <ROCA_Reward_Promotion>晉升{0}</ROCA_Reward_Promotion>
+  <ROCA_Reward_PromotionTip>{0}晉升為{1}。</ROCA_Reward_PromotionTip>
+  <ROCA_Reward_SkillXp>{0} +{1} 經驗</ROCA_Reward_SkillXp>
+  <ROCA_Reward_SkillXpTip>{0}在課程中獲得 {2} 點{1}經驗。</ROCA_Reward_SkillXpTip>
+  <ROCA_Reward_Payment>貨款 約 {0}</ROCA_Reward_Payment>
+  <ROCA_Reward_PaymentTip>補給庫簽收後以空投艙送達。{0} 是合約估算，實際金額依交付物資的市價計算。</ROCA_Reward_PaymentTip>
+</LanguageData>

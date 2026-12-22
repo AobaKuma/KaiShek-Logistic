@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <ROCA_Coop_1.label>動員編入</ROCA_Coop_1.label>
+  <ROCA_Coop_1.description>剛完成編入。司令部只信任你們守住自己的陣地。</ROCA_Coop_1.description>
+  <ROCA_Coop_2.label>編成部隊</ROCA_Coop_2.label>
+  <ROCA_Coop_2.description>被承認為擁有自己士官的正式班隊，司令部開始交付實際任務。</ROCA_Coop_2.description>
+  <ROCA_Coop_3.label>協同作戰</ROCA_Coop_3.label>
+  <ROCA_Coop_3.description>你們的部隊與第一線部隊協同作戰，現在可以任官了。</ROCA_Coop_3.description>
+  <ROCA_Coop_4.label>配屬單位</ROCA_Coop_4.label>
+  <ROCA_Coop_4.description>正式配屬於前線指揮部，並負責一段屬於自己的防區。</ROCA_Coop_4.description>
+  <ROCA_Coop_5.label>戰區指揮</ROCA_Coop_5.label>
+  <ROCA_Coop_5.description>你們的軍官在戰區中指揮作戰。NORIMCO 已經記住你們的番號，並對你們的防區施加最大的壓力。</ROCA_Coop_5.description>
+  <ROCA_Coop_6.label>統合作戰</ROCA_Coop_6.label>
+  <ROCA_Coop_6.description>你們就是司令部的一部分。所有軍銜都已開放，整條戰線都仰賴你們。</ROCA_Coop_6.description>
+</LanguageData>

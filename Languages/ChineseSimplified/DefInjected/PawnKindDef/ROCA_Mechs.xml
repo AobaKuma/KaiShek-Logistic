@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Mech_Robot.label>机器人形</ROCA_Mech_Robot.label>
+  <ROCA_Drone_LightDogge.label>轻型机器狗</ROCA_Drone_LightDogge.label>
+  <ROCA_Mech_MGWalker.label>机枪步行者</ROCA_Mech_MGWalker.label>
+  <ROCA_Mech_MGWalker_AT.label>机枪步行者（反坦克）</ROCA_Mech_MGWalker_AT.label>
+  <ROCA_Mech_MGCarrier.label>机枪运载车</ROCA_Mech_MGCarrier.label>
+  <ROCA_Mech_ArmouredWalker.label>装甲步行者</ROCA_Mech_ArmouredWalker.label>
+</LanguageData>

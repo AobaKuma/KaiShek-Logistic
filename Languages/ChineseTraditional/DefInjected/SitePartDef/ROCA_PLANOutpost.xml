@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_PLANObservationPostSite.label>無人軍團觀測所</ROCA_PLANObservationPostSite.label>
+  <ROCA_PLANObservationPostSite.description>小型無人軍團觀測所：以沙包或拒馬圍成的陣地，設有感測桿與火力支援中繼站，外圍拉著蛇腹鐵絲網。</ROCA_PLANObservationPostSite.description>
+  <ROCA_PLANObservationPostSite.approachOrderString>突擊{0}</ROCA_PLANObservationPostSite.approachOrderString>
+  <ROCA_PLANObservationPostSite.approachingReportString>正在突擊{0}。</ROCA_PLANObservationPostSite.approachingReportString>
+  <ROCA_PLANObservationPostSite.arrivedLetter>我們已抵達無人軍團觀測所。感測桿監看著每條接近路線；警戒值一旦升高，火力支援中繼站就會把迫砲彈打到它看得見的任何目標上。先摧毀發電機讓中繼站失聯，再清除守軍。</ROCA_PLANObservationPostSite.arrivedLetter>
+
+  <ROCA_PLANSupplyDepotSite.label>無人軍團前進補給站</ROCA_PLANSupplyDepotSite.label>
+  <ROCA_PLANSupplyDepotSite.description>無人軍團前進補給站：鐵絲網圍起的堆置場與倉庫，存放供應前線機兵的物資。由攝影機與感測桿監視，並有火力支援與增援呼叫兩座中繼站。</ROCA_PLANSupplyDepotSite.description>
+  <ROCA_PLANSupplyDepotSite.approachOrderString>突擊{0}</ROCA_PLANSupplyDepotSite.approachOrderString>
+  <ROCA_PLANSupplyDepotSite.approachingReportString>正在突擊{0}。</ROCA_PLANSupplyDepotSite.approachingReportString>
+  <ROCA_PLANSupplyDepotSite.arrivedLetter>我們已抵達無人軍團前進補給站。倉庫上的攝影機與四角的感測桿連著兩座中繼站：一座呼叫迫砲射擊，另一座呼叫快速反應部隊。堆置場與倉庫裡的貨櫃存放著補給站的物資。</ROCA_PLANSupplyDepotSite.arrivedLetter>
+
+  <ROCA_PLANCommandNodeSite.label>無人軍團前進指揮所</ROCA_PLANCommandNodeSite.label>
+  <ROCA_PLANCommandNodeSite.description>無人軍團前進指揮所：協調本區機兵行動的圍牆掩體。每一面牆都有攝影機，外圍布設感測桿，正前方掘壕設置兩座中繼站。</ROCA_PLANCommandNodeSite.description>
+  <ROCA_PLANCommandNodeSite.approachOrderString>突擊{0}</ROCA_PLANCommandNodeSite.approachOrderString>
+  <ROCA_PLANCommandNodeSite.approachingReportString>正在突擊{0}。</ROCA_PLANCommandNodeSite.approachingReportString>
+  <ROCA_PLANCommandNodeSite.arrivedLetter>我們已抵達無人軍團前進指揮所。掩體的每一面都有攝影機，外圍布滿感測桿；警報一旦累積，正前方的中繼站就會呼叫迫砲射擊與快速反應部隊。中繼站旁的野戰發電機供應整個警戒網路的電力。</ROCA_PLANCommandNodeSite.arrivedLetter>
+
+</LanguageData>

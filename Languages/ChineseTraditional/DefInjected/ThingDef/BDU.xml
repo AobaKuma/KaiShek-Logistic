@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  
+  <!-- EN: EMBH105 helmet ASID -->
+  <ROCA_Apparel_ASIDHelmet.label>迷彩模組化防彈頭盔</ROCA_Apparel_ASIDHelmet.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_ASIDHelmet.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_ASIDHelmet.description>
+  
+  <!-- EN: EMBH105 helmet ASID (covered) -->
+  <ROCA_Apparel_ASIDHelmetCover.label>迷彩模組化防彈頭盔(覆面)</ROCA_Apparel_ASIDHelmetCover.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_ASIDHelmetCover.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_ASIDHelmetCover.description>
+  
+  <!-- EN: EMBH105 helmet ASID (sun glasses) -->
+  <ROCA_Apparel_ASIDHelmetEyeCover.label>迷彩模組化防彈頭盔(目鏡)</ROCA_Apparel_ASIDHelmetEyeCover.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_ASIDHelmetEyeCover.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_ASIDHelmetEyeCover.description>
+  
+  <!-- EN: EMBH105 helmet ASID (gas mask) -->
+  <ROCA_Apparel_ASIDHelmetGasMask.label>迷彩模組化防彈頭盔(防毒面具)</ROCA_Apparel_ASIDHelmetGasMask.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_ASIDHelmetGasMask.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_ASIDHelmetGasMask.description>
+  
+  
+  <!-- EN: BDU (ASID) -->
+  <ROCA_Apparel_BDUASID.label>迷彩作戰制服</ROCA_Apparel_BDUASID.label>
+  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. -->
+  <ROCA_Apparel_BDUASID.description>制式森林迷彩作戰制服.</ROCA_Apparel_BDUASID.description>
+  
+  <ROCA_BDUPants.label>作戰制服褲</ROCA_BDUPants.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_BDUPants.description>制式作戰制服褲,上面有護具以及攜帶裝備用的裝具.</ROCA_BDUPants.description>
+  
+  <!-- EN: BDU -->
+  <ROCA_Apparel_BDUBlack.label>作戰制服</ROCA_Apparel_BDUBlack.label>
+  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. -->
+  <ROCA_Apparel_BDUBlack.description>用於部分特戰與憲兵部隊的黑色款式.</ROCA_Apparel_BDUBlack.description>
+  
+  <!-- EN: EMBH105 helmet -->
+  <ROCA_Apparel_Helmet.label>模組化防彈頭盔</ROCA_Apparel_Helmet.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_Helmet.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_Helmet.description>
+  
+  <!-- EN: EMBH105 helmet (covered) -->
+  <ROCA_Apparel_HelmetCover.label>模組化防彈頭盔(覆面)</ROCA_Apparel_HelmetCover.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_HelmetCover.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetCover.description>
+  
+  <!-- EN: EMBH105 helmet (sun glasses) -->
+  <ROCA_Apparel_HelmetEyeCover.label>模組化防彈頭盔(目鏡)</ROCA_Apparel_HelmetEyeCover.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_HelmetEyeCover.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetEyeCover.description>
+  
+  <!-- EN: EMBH105 helmet (gas mask) -->
+  <ROCA_Apparel_HelmetGasMask.label>模組化防彈頭盔(防毒面具)</ROCA_Apparel_HelmetGasMask.label>
+  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
+  <ROCA_Apparel_HelmetGasMask.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetGasMask.description>
+  
+  
+</LanguageData>

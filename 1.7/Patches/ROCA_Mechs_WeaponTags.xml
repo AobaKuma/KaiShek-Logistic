@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 讓反坦克型機槍步行者（ROCA_Mech_MGWalker_AT）生成時抽到 66mm 一次性火箭（Vanilla／CE 版 defName 相同）。 -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_M72Rocket"]/weaponTags</xpath>
+    <value>
+      <li>ROCA_MGWalkerAT</li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_LiaisonTransport.label>聯絡運輸機</ROCA_LiaisonTransport.label>
+  <ROCA_LiaisonTransport.description>守備司令部的通用運輸機，用來在各據點之間接送傳令、參謀軍官與受訓學員。機組只聽命於司令部，殖民地無法佔用或駕駛。</ROCA_LiaisonTransport.description>
+  <ROCA_LiaisonTransportIncoming.label>聯絡運輸機（降落中）</ROCA_LiaisonTransportIncoming.label>
+  <ROCA_LiaisonTransportLeaving.label>聯絡運輸機（起飛中）</ROCA_LiaisonTransportLeaving.label>
+
+  <ROCA_SupplyLifter.label>補給貨運艙</ROCA_SupplyLifter.label>
+  <ROCA_SupplyLifter.description>守備司令部補給庫投放的可重複使用貨運艙。在期限前裝入指定物資並確認交付，貨艙就會升空離開，只留下著陸底座。</ROCA_SupplyLifter.description>
+  <ROCA_SupplyLifterPlatform.label>貨運艙底座</ROCA_SupplyLifterPlatform.label>
+  <ROCA_SupplyLifterPlatform.description>補給貨運艙升空後留下的著陸底座。補給庫不打算回收，可以拆除取回材料。</ROCA_SupplyLifterPlatform.description>
+  <ROCA_SupplyLifterIncoming.label>補給貨運艙（降落中）</ROCA_SupplyLifterIncoming.label>
+  <ROCA_SupplyLifterLeaving.label>補給貨運艙（起飛中）</ROCA_SupplyLifterLeaving.label>
+
+  <ROCA_QuestDocument.label>司令部文書</ROCA_QuestDocument.label>
+  <ROCA_QuestDocument.description>一袋彌封的守備司令部公文。須在研究台處理，不得遺失或損毀。</ROCA_QuestDocument.description>
+
+</LanguageData>

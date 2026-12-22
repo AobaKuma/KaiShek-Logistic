@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 載入 PLA-Armory（IssacZhuang.PLA.Armory）時，PLAN 人形合成機兵改用 PLA 制式武器。
+       （PLA-Armory 的服裝幾乎沒有 apparel tag，服裝維持兵種指定的原版防彈裝。）
+       未載入時沿用 ROCA_PLANSynthroid_Weapons.xml 掛在原版槍上的專屬標籤。 -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>PLA-Armory</li>
+    </mods>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/PawnKindDef[defName="ROCA_Mech_PLANSynthroid_Rifle"]/weaponTags</xpath>
+          <value>
+            <weaponTags>
+              <li>PLA_AssaultRifle</li>
+              <li>PLA_MordenAssaultRifle</li>
+            </weaponTags>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/PawnKindDef[defName="ROCA_Mech_PLANSynthroid_LMG"]/weaponTags</xpath>
+          <value>
+            <weaponTags>
+              <li>PLA_LMG</li>
+              <li>PLA_AdvancedLMG</li>
+            </weaponTags>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/PawnKindDef[defName="ROCA_Mech_PLANSynthroid_DMR"]/weaponTags</xpath>
+          <value>
+            <weaponTags>
+              <li>PLA_DMR</li>
+              <li>PLA_Sniper</li>
+            </weaponTags>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+
+</Patch>

@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+		<defName>ROCA_M7LBayonet</defName>
+		<label>M7L bayonet</label>
+		<techLevel>Neolithic</techLevel>
+		<description>A bayonet without a gun, or a knife.</description>
+		<graphicData>
+			<texPath>Things/ROCA/Guns/Melee_M7LBayonet</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<weaponTags>
+			<li>MedievalMeleeBasic</li>
+			<li>NeolithicMeleeBasic</li>
+		</weaponTags>
+		<statBases>
+			<WorkToMake>1800</WorkToMake>
+			<Mass>0.5</Mass>
+			<Bulk>1</Bulk>
+			<MeleeCounterParryBonus>0.15</MeleeCounterParryBonus>
+		</statBases>
+		<equippedStatOffsets>
+			<MeleeCritChance>0.5</MeleeCritChance>
+			<MeleeParryChance>0.15</MeleeParryChance>
+			<MeleeDodgeChance>0.05</MeleeDodgeChance>
+		</equippedStatOffsets>
+		<equippedAngleOffset>-65</equippedAngleOffset>
+		<costList>
+			<Steel>30</Steel>
+		</costList>
+		<burnableByRecipe>false</burnableByRecipe>
+		<tools>
+			<li Class="CombatExtended.ToolCE">
+				<label>handle</label>
+				<capacities>
+					<li>Poke</li>
+				</capacities>
+				<power>1</power>
+				<cooldownTime>1.26</cooldownTime>
+				<armorPenetrationBlunt>0.250</armorPenetrationBlunt>
+				<linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
+			</li>
+			<li Class="CombatExtended.ToolCE">
+				<label>blade</label>
+				<capacities>
+					<li>Cut</li>
+				</capacities>
+				<power>10</power>
+				<cooldownTime>1.18</cooldownTime>
+				<armorPenetrationBlunt>0.36</armorPenetrationBlunt>
+				<armorPenetrationSharp>0.32</armorPenetrationSharp>
+				<linkedBodyPartsGroup>Blade</linkedBodyPartsGroup>
+			</li>
+			<li Class="CombatExtended.ToolCE">
+				<label>point</label>
+				<capacities>
+					<li>Stab</li>
+				</capacities>
+				<power>11</power>
+				<cooldownTime>1.2</cooldownTime>
+				<chanceFactor>1.33</chanceFactor>
+				<armorPenetrationBlunt>0.25</armorPenetrationBlunt>
+				<armorPenetrationSharp>0.42</armorPenetrationSharp>
+				<linkedBodyPartsGroup>Point</linkedBodyPartsGroup>
+			</li>
+		</tools>
+		<recipeMaker>
+			<researchPrerequisite>Smithing</researchPrerequisite>
+		</recipeMaker>
+	</ThingDef>
+
+	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+		<defName>ROCA_SapperShowel</defName>
+		<label>sapper showel</label>
+		<techLevel>Neolithic</techLevel>
+		<description>A showel, good at removing dirt, wall, or head.</description>
+		<graphicData>
+			<texPath>Things/ROCA/Guns/Melee_SapperShovel</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<weaponTags>
+			<li>NeolithicMeleeDestructive</li>
+		</weaponTags>
+		<costStuffCount>50</costStuffCount>
+		<statBases>
+			<WorkToMake>5000</WorkToMake>
+			<Mass>1.1</Mass>
+			<Bulk>9.5</Bulk>
+			<MeleeCounterParryBonus>0.20</MeleeCounterParryBonus>
+		</statBases>
+		<equippedStatOffsets>
+			<MeleeCritChance>0.04</MeleeCritChance>
+			<MeleeParryChance>0.15</MeleeParryChance>
+			<MeleeDodgeChance>0.30</MeleeDodgeChance>
+		</equippedStatOffsets>
+		<equippedAngleOffset>-65</equippedAngleOffset>
+		<stuffCategories>
+			<li>Metallic</li>
+		</stuffCategories>
+		<burnableByRecipe>false</burnableByRecipe>
+		<tools>
+			<li Class="CombatExtended.ToolCE">
+				<label>handle</label>
+				<capacities>
+					<li>Poke</li>
+				</capacities>
+				<power>5</power>
+				<cooldownTime>1.97</cooldownTime>
+				<chanceFactor>0.30</chanceFactor>
+				<armorPenetrationBlunt>1.500</armorPenetrationBlunt>
+				<linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
+			</li>
+			<li Class="CombatExtended.ToolCE">
+				<label>head</label>
+				<capacities>
+					<li>Demolish</li>
+				</capacities>
+				<power>17</power>
+				<cooldownTime>2.65</cooldownTime>
+				<chanceFactor>0.30</chanceFactor>
+				<armorPenetrationBlunt>3.375</armorPenetrationBlunt>
+				<linkedBodyPartsGroup>Head</linkedBodyPartsGroup>
+			</li>
+			<li Class="CombatExtended.ToolCE">
+				<label>edge</label>
+				<capacities>
+					<li>Cut</li>
+				</capacities>
+				<power>18</power>
+				<cooldownTime>1.56</cooldownTime>
+				<chanceFactor>0.80</chanceFactor>
+				<armorPenetrationBlunt>2.592</armorPenetrationBlunt>
+				<armorPenetrationSharp>0.62</armorPenetrationSharp>
+				<linkedBodyPartsGroup>Edge</linkedBodyPartsGroup>
+			</li>
+		</tools>
+		<recipeMaker>
+			<researchPrerequisite>Smithing</researchPrerequisite>
+			<skillRequirements>
+				<Crafting>3</Crafting>
+			</skillRequirements>
+		</recipeMaker>
+	</ThingDef>
+
+<ThingDef ParentName="BaseMeleeWeapon">
+    <defName>ROCA_Weeder</defName>
+    <label>weeder</label>
+    <description>The most commonly used equipment after broom to ROCA soldiers.</description>
+    <graphicData>
+      <texPath>Things/ROCA/weeder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconScale>1.2</uiIconScale>
+    <techLevel>Industrial</techLevel>
+		<equippedStatOffsets>
+			<PlantWorkSpeed>2</PlantWorkSpeed>		
+			<PlantHarvestYield>-0.25</PlantHarvestYield>	
+			<MeleeCritChance>0.04</MeleeCritChance>
+			<MeleeParryChance>0.15</MeleeParryChance>
+			<MeleeDodgeChance>0.30</MeleeDodgeChance>
+		</equippedStatOffsets>
+    <statBases>
+		<WorkToMake>12000</WorkToMake>
+		<Bulk>11.5</Bulk>
+		<Mass>2.2</Mass>
+    </statBases>
+	<costList>
+		<Steel>60</Steel>
+		<ComponentIndustrial>7</ComponentIndustrial>
+	</costList>
+    <relicChance>0</relicChance>
+    <equippedAngleOffset>-45</equippedAngleOffset>
+		<tools>
+			<li Class="CombatExtended.ToolCE">
+				<label>handle</label>
+				<capacities>
+					<li>Poke</li>
+				</capacities>
+				<power>3</power>
+				<cooldownTime>0.5</cooldownTime>
+				<chanceFactor>0.30</chanceFactor>
+				<armorPenetrationBlunt>0.7500</armorPenetrationBlunt>
+				<linkedBodyPartsGroup>Handle</linkedBodyPartsGroup>
+			</li>
+			<li Class="CombatExtended.ToolCE">
+				<label>edge</label>
+				<capacities>
+					<li>Blunt</li>
+				</capacities>
+				<power>3</power>
+				<cooldownTime>0.1</cooldownTime>
+				<chanceFactor>0.80</chanceFactor>
+				<armorPenetrationBlunt>0.992</armorPenetrationBlunt>
+				<armorPenetrationSharp>0.82</armorPenetrationSharp>
+				<linkedBodyPartsGroup>Edge</linkedBodyPartsGroup>
+			</li>
+		</tools>
+  </ThingDef>
+</Defs>

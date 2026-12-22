@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_PLAN.label>無人軍團</ROCA_PLAN.label>
+  <ROCA_PLAN.description>是一支進攻聯合後勤司令部部隊的自主機械化大軍，由大量無人操作且遠端智慧化的軍用機器組成。</ROCA_PLAN.description>
+  <ROCA_PLAN.pawnSingular>機兵</ROCA_PLAN.pawnSingular>
+  <ROCA_PLAN.pawnsPlural>機兵</ROCA_PLAN.pawnsPlural>
+
+</LanguageData>

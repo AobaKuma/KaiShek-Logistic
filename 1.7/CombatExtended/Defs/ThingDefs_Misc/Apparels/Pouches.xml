@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 攜行裝具基底 (Belt 層, CE bulk) -->
+  <ThingDef ParentName="ApparelMakeableBase" Name="ROCAPouchBase" Abstract="true">
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_VestGear</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>4</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <costList>
+      <Cloth>20</Cloth>
+      <Steel>10</Steel>
+    </costList>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <WorkToMake>3000</WorkToMake>
+      <Mass>1.0</Mass>
+      <Bulk>2</Bulk>
+      <WornBulk>2</WornBulk>
+      <Flammability>0.6</Flammability>
+      <EquipDelay>1.5</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <defaultOutfitTags>
+        <li>Soldier</li>
+      </defaultOutfitTags>
+    </apparel>
+  </ThingDef>
+
+  <!-- 面具攜行袋 T3-75 -->
+  <ThingDef ParentName="ROCAPouchBase">
+    <defName>ROCA_Apparel_MaskPouch</defName>
+    <label>mask pouch T3-75</label>
+    <description>A carried protective-mask pouch. The infantryman can draw and don the mask within nine seconds and shed it once the filter is spent. Only basic protection, but enough for the gas threats common on the rim.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Item/MaskPouch</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/ProtectiveVestBlack/Apparel</wornGraphicPath>
+      <!-- Vest art with body-type files: draw it on the body, not as a pack. -->
+      <wornGraphicData>
+        <renderUtilityAsPack>false</renderUtilityAsPack>
+      </wornGraphicData>
+      <tags>
+        <li>ROCA_Infantry</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_MaskPouch">
+        <hediffDef>ROCA_Hediff_MaskDeployed</hediffDef>
+        <deploySeconds>9</deploySeconds>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 夜視鏡攜行袋 TS-83A2 -->
+  <ThingDef ParentName="ROCAPouchBase">
+    <defName>ROCA_Apparel_NVGPouch</defName>
+    <label>NVG pouch TS-83A2</label>
+    <description>A carried pouch holding a quick-mount binocular night-vision device. Improves the speed and accuracy of shooting while its battery lasts.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelNightVision_south</texPath>
+    </graphicData>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <costList>
+      <Cloth>20</Cloth>
+      <Steel>10</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <equippedStatOffsets>
+      <ShootingAccuracyPawn>0.5</ShootingAccuracyPawn>
+      <AimingDelayFactor>-0.05</AimingDelayFactor>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelNightVision</wornGraphicPath>
+      <tags>
+        <li>ROCA_Infantry</li>
+      </tags>
+    </apparel>
+  </ThingDef>
+
+</Defs>

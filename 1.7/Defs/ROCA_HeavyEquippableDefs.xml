@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 重武器限制階梯（Fortified Features Framework 的 HeavyEquippableDef）。
+       規則：體型 >= 1.2 才可裝備；未達標者需有義肢/強化基因/動力裝甲等豁免條件之一。
+       掛載方式：武器 ThingDef 加
+       <modExtensions><li Class="Fortified.HeavyEquippableExtension"><EquippableDef>ROCA_HeavySupportWeapon</EquippableDef></li></modExtensions> -->
+  <Fortified.HeavyEquippableDef>
+    <defName>ROCA_HeavySupportWeapon</defName>
+    <label>heavy support weapon</label>
+    <EquippableBaseBodySize>1.2</EquippableBaseBodySize>
+    <EquippableByRace/>
+    <EquippableWithHediff>
+      <li>BionicArm</li>
+      <li>ArchotechArm</li>
+    </EquippableWithHediff>
+    <EquippableWithApparel>
+      <!-- Apparel_PowerArmor 即原版「海軍陸戰隊裝甲」（marine armor）；其餘為 Royalty 的同級動力裝甲 -->
+      <li>Apparel_PowerArmor</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Apparel_ArmorMarinePrestige</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Apparel_ArmorMarineGrenadier</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Apparel_ArmorCataphract</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Apparel_ArmorCataphractPrestige</li>
+      <li MayRequire="Ludeon.RimWorld.Royalty">Apparel_ArmorCataphractPhoenix</li>
+    </EquippableWithApparel>
+    <EquippableWithGene>
+      <li MayRequire="Ludeon.RimWorld.Biotech">Robust</li>
+    </EquippableWithGene>
+  </Fortified.HeavyEquippableDef>
+
+</Defs>

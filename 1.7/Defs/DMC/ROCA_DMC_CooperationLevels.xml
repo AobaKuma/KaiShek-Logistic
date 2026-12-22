@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    防禦動員司令部的合作等級（DESIGN_DefenseMobilizationCommand.md §5）。
+    - meritRequired：累計戰功達此值才能「申請」這一級；升級需玩家確認且不可逆。
+    - minFrontToRequest：申請時戰線須至少此值（400 = 膠著以上）。
+    - requiredRankHeld：申請時殖民地須有人持有此軍銜或同軌道更高軍銜（證明上一級開放的編制已用到）。
+    - monthlyDecay：此等級下每作戰月的戰線損耗（再乘敘事者難度係數）。
+    - enlistedRankCap / officerRankCap：可晉升到的最高軍銜；留空 = 該軌道不可晉升（軍官即不可任官）。
+      已持有的軍銜不受影響，只限制「晉升」。
+    - donation：可捐贈裝備的標準（階段 D 使用）。
+    - reinforcementPointsFactor：DMC 增援支援的兵力點數倍率。
+    - missionTier：可接到的最高任務等級（階段 E 使用）。
+  -->
+
+  <ROCALogistic.ROCA_CooperationLevelDef>
+    <defName>ROCA_Coop_1</defName>
+    <label>mobilized</label>
+    <description>Freshly enrolled. The command trusts you with little more than holding your own ground.</description>
+    <level>1</level>
+    <meritRequired>0</meritRequired>
+    <monthlyDecay>40</monthlyDecay>
+    <enlistedRankCap>ROCA_Rank_PFC</enlistedRankCap>
+    <donation>
+      <minQuality>Awful</minQuality>
+      <minTechLevel>Medieval</minTechLevel>
+      <minHitPointsPct>0</minHitPointsPct>
+      <allowTainted>true</allowTainted>
+    </donation>
+    <reinforcementPointsFactor>1.0</reinforcementPointsFactor>
+    <missionTier>1</missionTier>
+  </ROCALogistic.ROCA_CooperationLevelDef>
+
+  <ROCALogistic.ROCA_CooperationLevelDef>
+    <defName>ROCA_Coop_2</defName>
+    <label>formed unit</label>
+    <description>Recognised as a formed squad with its own NCOs. The command starts sending you real tasks.</description>
+    <level>2</level>
+    <meritRequired>100</meritRequired>
+    <minFrontToRequest>400</minFrontToRequest>
+    <requiredRankHeld>ROCA_Rank_PFC</requiredRankHeld>
+    <monthlyDecay>60</monthlyDecay>
+    <enlistedRankCap>ROCA_Rank_Sergeant</enlistedRankCap>
+    <donation>
+      <minQuality>Normal</minQuality>
+      <minTechLevel>Industrial</minTechLevel>
+      <minHitPointsPct>0.3</minHitPointsPct>
+      <allowTainted>false</allowTainted>
+    </donation>
+    <reinforcementPointsFactor>1.1</reinforcementPointsFactor>
+    <missionTier>2</missionTier>
+  </ROCALogistic.ROCA_CooperationLevelDef>
+
+  <ROCALogistic.ROCA_CooperationLevelDef>
+    <defName>ROCA_Coop_3</defName>
+    <label>joint operations</label>
+    <description>Your unit operates alongside line formations. Officers may now be commissioned.</description>
+    <level>3</level>
+    <meritRequired>300</meritRequired>
+    <minFrontToRequest>400</minFrontToRequest>
+    <requiredRankHeld>ROCA_Rank_Sergeant</requiredRankHeld>
+    <monthlyDecay>90</monthlyDecay>
+    <enlistedRankCap>ROCA_Rank_SFC</enlistedRankCap>
+    <officerRankCap>ROCA_Rank_FirstLieutenant</officerRankCap>
+    <donation>
+      <minQuality>Normal</minQuality>
+      <minTechLevel>Industrial</minTechLevel>
+      <minHitPointsPct>0.5</minHitPointsPct>
+      <allowTainted>false</allowTainted>
+    </donation>
+    <reinforcementPointsFactor>1.25</reinforcementPointsFactor>
+    <missionTier>3</missionTier>
+  </ROCALogistic.ROCA_CooperationLevelDef>
+
+  <ROCALogistic.ROCA_CooperationLevelDef>
+    <defName>ROCA_Coop_4</defName>
+    <label>attached unit</label>
+    <description>Formally attached to a front-line command, with a sector of your own to answer for.</description>
+    <level>4</level>
+    <meritRequired>700</meritRequired>
+    <minFrontToRequest>400</minFrontToRequest>
+    <requiredRankHeld>ROCA_Rank_Lieutenant</requiredRankHeld>
+    <monthlyDecay>130</monthlyDecay>
+    <enlistedRankCap>ROCA_Rank_SergeantMajor</enlistedRankCap>
+    <officerRankCap>ROCA_Rank_Major</officerRankCap>
+    <donation>
+      <minQuality>Good</minQuality>
+      <minTechLevel>Industrial</minTechLevel>
+      <minHitPointsPct>0.6</minHitPointsPct>
+      <allowTainted>false</allowTainted>
+    </donation>
+    <reinforcementPointsFactor>1.4</reinforcementPointsFactor>
+    <missionTier>4</missionTier>
+  </ROCALogistic.ROCA_CooperationLevelDef>
+
+  <ROCALogistic.ROCA_CooperationLevelDef>
+    <defName>ROCA_Coop_5</defName>
+    <label>theater command</label>
+    <description>Your officers command in the theater. The NORIMCO knows your name and hits your sector hardest.</description>
+    <level>5</level>
+    <meritRequired>1400</meritRequired>
+    <minFrontToRequest>400</minFrontToRequest>
+    <requiredRankHeld>ROCA_Rank_Major</requiredRankHeld>
+    <monthlyDecay>180</monthlyDecay>
+    <enlistedRankCap>ROCA_Rank_SergeantMajor</enlistedRankCap>
+    <officerRankCap>ROCA_Rank_Colonel</officerRankCap>
+    <donation>
+      <minQuality>Good</minQuality>
+      <minTechLevel>Spacer</minTechLevel>
+      <minHitPointsPct>0.7</minHitPointsPct>
+      <allowTainted>false</allowTainted>
+    </donation>
+    <reinforcementPointsFactor>1.6</reinforcementPointsFactor>
+    <missionTier>5</missionTier>
+  </ROCALogistic.ROCA_CooperationLevelDef>
+
+  <ROCALogistic.ROCA_CooperationLevelDef>
+    <defName>ROCA_Coop_6</defName>
+    <label>joint command</label>
+    <description>You are part of the command itself. Every rank is open, and the whole front leans on you.</description>
+    <level>6</level>
+    <meritRequired>2500</meritRequired>
+    <minFrontToRequest>400</minFrontToRequest>
+    <requiredRankHeld>ROCA_Rank_Colonel</requiredRankHeld>
+    <monthlyDecay>240</monthlyDecay>
+    <enlistedRankCap>ROCA_Rank_SergeantMajor</enlistedRankCap>
+    <officerRankCap>ROCA_Rank_GeneralFirstClass</officerRankCap>
+    <donation>
+      <minQuality>Excellent</minQuality>
+      <minTechLevel>Spacer</minTechLevel>
+      <minHitPointsPct>0.8</minHitPointsPct>
+      <allowTainted>false</allowTainted>
+    </donation>
+    <reinforcementPointsFactor>1.8</reinforcementPointsFactor>
+    <missionTier>6</missionTier>
+  </ROCALogistic.ROCA_CooperationLevelDef>
+
+</Defs>

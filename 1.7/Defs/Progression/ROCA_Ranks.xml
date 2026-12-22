@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    ROCA 官階系統（獨立於 Royalty）
+    - requiredColonySoldiers：殖民地軍人總數門檻，決定全殖民地能晉升到的最高官階。
+    - minYearsInPreviousRank：停年（在前一階待滿的遊戲年數，1 年 = 60 天）。士官兵由一兵、軍官由少尉各從 0.25 年（15 天）起，每階加 0.25 年。
+    - skillRequirements：個人技能門檻；軍官另外套用所選兵科（ROCA_BranchDef）的技能門檻。
+    - billetSoldiersPer / billetMin / billetMax：編制員額。同一軌道（士兵/軍官）中「此階或更高」的人數上限
+      = clamp(max(billetMin, 軍人數 / billetSoldiersPer), billetMax)。0 = 不限。
+    - abilities / supports：曾任此階即永久保有（依實際經歷）；statOffsets/statFactors 只在現任此階時生效。
+    - 兵／士／官之間的晉升（上兵→下士、士官→少尉）與少校須先受訓：在軍階掛 ROCA_TrainingExtension。
+    - 理論上地圖上只會有一個班；排以上的編制以「呼叫支援」的形式存在（見 ROCA_Supports.xml）。
+    - insignia：軍銜章。可用 texPath 指定貼圖；否則依 stars/blossoms/chevrons/rockers/bars 程序繪製。
+    - 保留舊 defName（Trooper/Corporal/Sergeant/Lieutenant）以相容舊存檔。
+  -->
+
+  <!-- 軍籍 Hediff：存軍階、兵科、經歷、停年與支援冷卻 -->
+  <HediffDef>
+    <defName>ROCA_Hediff_SoldierRank</defName>
+    <label>enlisted</label>
+    <description>This colonist is a soldier of the Combined Logistics Command. Their rank and branch are recorded here.</description>
+    <hediffClass>ROCALogistic.Hediff_ROCARank</hediffClass>
+    <isBad>false</isBad>
+    <initialSeverity>1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <everCurableByItem>false</everCurableByItem>
+    <makesSickThought>false</makesSickThought>
+  </HediffDef>
+
+  <ThoughtDef>
+    <defName>ROCA_Thought_Promoted</defName>
+    <durationDays>6</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>promoted</label>
+        <description>I've been promoted. My service is recognized.</description>
+        <baseMoodEffect>6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- ===================== 士兵 / 士官 ===================== -->
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Trooper</defName>
+    <label>private</label>
+    <labelShort>PVT</labelShort>
+    <description>Entry rank of a new recruit.</description>
+    <rankOrder>0</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <bars>1</bars>
+    </insignia>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Private</defName>
+    <label>senior private</label>
+    <labelShort>SPV</labelShort>
+    <description>A soldier who has finished basic training.</description>
+    <rankOrder>1</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <bars>2</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Trooper</li>
+    </promoteFrom>
+    <requiredColonySoldiers>1</requiredColonySoldiers>
+    <minYearsInPreviousRank>0.25</minYearsInPreviousRank>
+    <abilities>
+      <li>ROCA_Ability_QuickFire</li>
+    </abilities>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_PFC</defName>
+    <label>private first class</label>
+    <labelShort>PFC</labelShort>
+    <description>A senior private, trusted with combat first aid.</description>
+    <rankOrder>2</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <bars>3</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Private</li>
+    </promoteFrom>
+    <requiredColonySoldiers>2</requiredColonySoldiers>
+    <minYearsInPreviousRank>0.5</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>3</minLevel></li>
+    </skillRequirements>
+    <abilities>
+      <li>ROCA_Ability_CombatFirstAid</li>
+    </abilities>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Corporal</defName>
+    <label>corporal</label>
+    <labelShort>CPL</labelShort>
+    <description>Junior NCO. Leads a fire team (伍).</description>
+    <rankOrder>3</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <chevrons>1</chevrons>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_PFC</li>
+    </promoteFrom>
+    <requiredColonySoldiers>3</requiredColonySoldiers>
+    <minYearsInPreviousRank>0.75</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>5</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>3</billetSoldiersPer>
+    <abilities>
+      <li>ROCA_Ability_Charge</li>
+    </abilities>
+    <statOffsets>
+      <MentalBreakThreshold>-0.02</MentalBreakThreshold>
+    </statOffsets>
+    <!-- 兵升士須先受訓：結訓後才授階（見 Quests/ROCA_OfficerTraining.xml） -->
+    <modExtensions>
+      <li Class="ROCALogistic.ROCA_TrainingExtension">
+        <trainingDaysRange>5~8</trainingDaysRange>
+        <skillXp>12000</skillXp>
+        <passionUpgradeChance>0.15</passionUpgradeChance>
+        <noTraitBonusXpFactor>0.5</noTraitBonusXpFactor>
+        <courses>
+          <li><skill>Social</skill><labelKey>ROCA_Course_SquadLeader</labelKey><weight>1.5</weight></li>
+          <li><skill>Shooting</skill><labelKey>ROCA_Course_MarksmanshipNCO</labelKey><weight>1.2</weight></li>
+          <li><skill>Melee</skill><labelKey>ROCA_Course_CombativesNCO</labelKey><weight>0.6</weight></li>
+          <li><skill>Medicine</skill><labelKey>ROCA_Course_MedicNCO</labelKey><weight>0.6</weight></li>
+        </courses>
+      </li>
+    </modExtensions>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Sergeant</defName>
+    <label>sergeant</label>
+    <labelShort>SGT</labelShort>
+    <description>Squad leader (班長). Directs the squad's fire.</description>
+    <rankOrder>4</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <chevrons>2</chevrons>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Corporal</li>
+    </promoteFrom>
+    <requiredColonySoldiers>5</requiredColonySoldiers>
+    <minYearsInPreviousRank>1</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>6</minLevel></li>
+      <li><skill>Social</skill><minLevel>3</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>4</billetSoldiersPer>
+    <abilities>
+      <li>ROCA_Ability_FireSupport</li>
+    </abilities>
+    <statOffsets>
+      <MentalBreakThreshold>-0.03</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_StaffSergeant</defName>
+    <label>staff sergeant</label>
+    <labelShort>SSG</labelShort>
+    <description>Senior squad leader or platoon sergeant.</description>
+    <rankOrder>5</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <chevrons>3</chevrons>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Sergeant</li>
+    </promoteFrom>
+    <requiredColonySoldiers>7</requiredColonySoldiers>
+    <minYearsInPreviousRank>1.25</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>7</minLevel></li>
+      <li><skill>Social</skill><minLevel>4</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>6</billetSoldiersPer>
+    <statOffsets>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_SFC</defName>
+    <label>sergeant first class</label>
+    <labelShort>SFC</labelShort>
+    <description>Third-class sergeant major (三等士官長). Senior NCO of a platoon.</description>
+    <rankOrder>6</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <chevrons>3</chevrons>
+      <rockers>1</rockers>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_StaffSergeant</li>
+    </promoteFrom>
+    <requiredColonySoldiers>9</requiredColonySoldiers>
+    <minYearsInPreviousRank>1.5</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>7</minLevel></li>
+      <li><skill>Social</skill><minLevel>5</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>8</billetSoldiersPer>
+    <statOffsets>
+      <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+      <SocialImpact>0.05</SocialImpact>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_MasterSergeant</defName>
+    <label>master sergeant</label>
+    <labelShort>MSG</labelShort>
+    <description>Second-class sergeant major (二等士官長). Senior NCO of a company.</description>
+    <rankOrder>7</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <chevrons>3</chevrons>
+      <rockers>2</rockers>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_SFC</li>
+    </promoteFrom>
+    <requiredColonySoldiers>11</requiredColonySoldiers>
+    <minYearsInPreviousRank>1.75</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>8</minLevel></li>
+      <li><skill>Social</skill><minLevel>6</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>10</billetSoldiersPer>
+    <statOffsets>
+      <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+      <SocialImpact>0.08</SocialImpact>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_SergeantMajor</defName>
+    <label>sergeant major</label>
+    <labelShort>SGM</labelShort>
+    <description>First-class sergeant major (一等士官長). The unit's most senior NCO.</description>
+    <rankOrder>8</rankOrder>
+    <track>Enlisted</track>
+    <insignia>
+      <chevrons>3</chevrons>
+      <rockers>3</rockers>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_MasterSergeant</li>
+    </promoteFrom>
+    <requiredColonySoldiers>14</requiredColonySoldiers>
+    <minYearsInPreviousRank>2</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Shooting</skill><minLevel>8</minLevel></li>
+      <li><skill>Social</skill><minLevel>7</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>4</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>14</billetSoldiersPer>
+    <statOffsets>
+      <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+      <SocialImpact>0.1</SocialImpact>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <!-- ===================== 軍官（少尉起選兵科） ===================== -->
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Lieutenant</defName>
+    <label>second lieutenant</label>
+    <labelShort>2LT</labelShort>
+    <description>Commissioned officer. On commission the officer chooses a branch; the company it represents supports the colony from off-map.</description>
+    <rankOrder>10</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <blossoms>1</blossoms>
+      <bars>1</bars>
+    </insignia>
+    <requiresBranch>true</requiresBranch>
+    <promoteFrom>
+      <li>ROCA_Rank_StaffSergeant</li>
+      <li>ROCA_Rank_SFC</li>
+      <li>ROCA_Rank_MasterSergeant</li>
+      <li>ROCA_Rank_SergeantMajor</li>
+    </promoteFrom>
+    <requiredColonySoldiers>6</requiredColonySoldiers>
+    <minYearsInPreviousRank>0.25</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>5</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>5</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>5</billetSoldiersPer>
+    <abilities>
+      <li>ROCA_Ability_Surrender</li>
+    </abilities>
+    <supports>
+      <li>ROCA_Support_SupplyDrop</li>
+    </supports>
+    <statOffsets>
+      <SocialImpact>0.1</SocialImpact>
+      <MentalBreakThreshold>-0.03</MentalBreakThreshold>
+    </statOffsets>
+    <!-- 任官須先受訓：晉升選單改為發出「晉升受訓」任務，結訓後才授階（見 Quests/ROCA_OfficerTraining.xml） -->
+    <modExtensions>
+      <li Class="ROCALogistic.ROCA_TrainingExtension">
+        <trainingDaysRange>10~14</trainingDaysRange>
+        <skillXp>25000</skillXp>
+        <passionUpgradeChance>0.25</passionUpgradeChance>
+        <noTraitBonusXpFactor>0.5</noTraitBonusXpFactor>
+        <courses>
+          <li><skill>Shooting</skill><labelKey>ROCA_Course_InfantryOfficerBasic</labelKey><branch>ROCA_Branch_Infantry</branch><weight>1.5</weight></li>
+          <li><skill>Melee</skill><labelKey>ROCA_Course_CloseCombat</labelKey><branch>ROCA_Branch_Infantry</branch><weight>0.6</weight></li>
+          <li><skill>Shooting</skill><labelKey>ROCA_Course_HeavyWeapons</labelKey><branch>ROCA_Branch_Weapons</branch><weight>1.5</weight></li>
+          <li><skill>Intellectual</skill><labelKey>ROCA_Course_FireDirection</labelKey><branch>ROCA_Branch_Mortar</branch><weight>1.5</weight></li>
+          <li><skill>Social</skill><labelKey>ROCA_Course_OfficerCandidate</labelKey><weight>1</weight></li>
+        </courses>
+      </li>
+    </modExtensions>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_FirstLieutenant</defName>
+    <label>first lieutenant</label>
+    <labelShort>1LT</labelShort>
+    <description>Platoon leader (排長).</description>
+    <rankOrder>11</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <blossoms>2</blossoms>
+      <bars>1</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Lieutenant</li>
+    </promoteFrom>
+    <requiredColonySoldiers>8</requiredColonySoldiers>
+    <minYearsInPreviousRank>0.5</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>6</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>6</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>6</billetSoldiersPer>
+    <statOffsets>
+      <SocialImpact>0.12</SocialImpact>
+      <MentalBreakThreshold>-0.04</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Captain</defName>
+    <label>captain</label>
+    <labelShort>CPT</labelShort>
+    <description>Company commander (連長).</description>
+    <rankOrder>12</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <blossoms>3</blossoms>
+      <bars>1</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_FirstLieutenant</li>
+    </promoteFrom>
+    <requiredColonySoldiers>10</requiredColonySoldiers>
+    <minYearsInPreviousRank>0.75</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>7</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>6</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>8</billetSoldiersPer>
+    <statOffsets>
+      <SocialImpact>0.15</SocialImpact>
+      <MentalBreakThreshold>-0.05</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Major</defName>
+    <label>major</label>
+    <labelShort>MAJ</labelShort>
+    <description>Field-grade officer; battalion executive or staff officer.</description>
+    <rankOrder>13</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <blossoms>1</blossoms>
+      <bars>2</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Captain</li>
+    </promoteFrom>
+    <requiredColonySoldiers>13</requiredColonySoldiers>
+    <minYearsInPreviousRank>1</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>8</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>7</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>12</billetSoldiersPer>
+    <statOffsets>
+      <SocialImpact>0.2</SocialImpact>
+      <MentalBreakThreshold>-0.06</MentalBreakThreshold>
+    </statOffsets>
+    <!-- 校級軍官須完成指參教育才能晉升（見 Quests/ROCA_OfficerTraining.xml） -->
+    <modExtensions>
+      <li Class="ROCALogistic.ROCA_TrainingExtension">
+        <trainingDaysRange>15~20</trainingDaysRange>
+        <skillXp>35000</skillXp>
+        <passionUpgradeChance>0.25</passionUpgradeChance>
+        <noTraitBonusXpFactor>0.5</noTraitBonusXpFactor>
+        <courses>
+          <li><skill>Social</skill><labelKey>ROCA_Course_CommandStaff</labelKey><weight>1.5</weight></li>
+          <li><skill>Intellectual</skill><labelKey>ROCA_Course_StaffPlanning</labelKey><weight>1.2</weight></li>
+          <li><skill>Shooting</skill><labelKey>ROCA_Course_AdvancedTactics</labelKey><weight>0.8</weight></li>
+        </courses>
+      </li>
+    </modExtensions>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_LtColonel</defName>
+    <label>lieutenant colonel</label>
+    <labelShort>LTC</labelShort>
+    <description>Battalion commander (營長). Can request battalion artillery.</description>
+    <rankOrder>14</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <blossoms>2</blossoms>
+      <bars>2</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Major</li>
+    </promoteFrom>
+    <requiredColonySoldiers>16</requiredColonySoldiers>
+    <minYearsInPreviousRank>1.25</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>9</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>8</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>15</billetSoldiersPer>
+    <supports>
+      <li>ROCA_Support_Artillery155</li>
+    </supports>
+    <statOffsets>
+      <SocialImpact>0.22</SocialImpact>
+      <MentalBreakThreshold>-0.07</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_Colonel</defName>
+    <label>colonel</label>
+    <labelShort>COL</labelShort>
+    <description>Brigade or regiment commander (旅長).</description>
+    <rankOrder>15</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <blossoms>3</blossoms>
+      <bars>2</bars>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_LtColonel</li>
+    </promoteFrom>
+    <requiredColonySoldiers>20</requiredColonySoldiers>
+    <minYearsInPreviousRank>1.5</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>10</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>9</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>20</billetSoldiersPer>
+    <statOffsets>
+      <SocialImpact>0.25</SocialImpact>
+      <MentalBreakThreshold>-0.08</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <!-- ===================== 將官（終局目標，員額 1） ===================== -->
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_MajorGeneral</defName>
+    <label>major general</label>
+    <labelShort>MG</labelShort>
+    <description>General officer; division commander (師長). Commands division artillery.</description>
+    <rankOrder>16</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <stars>1</stars>
+      <boardColor>(0.38, 0.12, 0.10)</boardColor>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_Colonel</li>
+    </promoteFrom>
+    <requiredColonySoldiers>25</requiredColonySoldiers>
+    <minYearsInPreviousRank>1.75</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>11</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>10</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>25</billetSoldiersPer>
+    <billetMax>1</billetMax>
+    <supports>
+      <li>ROCA_Support_DivisionArtillery</li>
+    </supports>
+    <statOffsets>
+      <SocialImpact>0.3</SocialImpact>
+      <MentalBreakThreshold>-0.1</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_LtGeneral</defName>
+    <label>lieutenant general</label>
+    <labelShort>LTG</labelShort>
+    <description>Corps commander (軍團指揮官).</description>
+    <rankOrder>17</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <stars>2</stars>
+      <boardColor>(0.38, 0.12, 0.10)</boardColor>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_MajorGeneral</li>
+    </promoteFrom>
+    <requiredColonySoldiers>30</requiredColonySoldiers>
+    <minYearsInPreviousRank>2</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>12</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>11</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>30</billetSoldiersPer>
+    <billetMax>1</billetMax>
+    <statOffsets>
+      <SocialImpact>0.35</SocialImpact>
+      <MentalBreakThreshold>-0.1</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_General</defName>
+    <label>general</label>
+    <labelShort>GEN</labelShort>
+    <description>Second-class general (二級上將). Army-level command.</description>
+    <rankOrder>18</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <stars>3</stars>
+      <boardColor>(0.38, 0.12, 0.10)</boardColor>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_LtGeneral</li>
+    </promoteFrom>
+    <requiredColonySoldiers>40</requiredColonySoldiers>
+    <minYearsInPreviousRank>2.25</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>13</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>12</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>40</billetSoldiersPer>
+    <billetMax>1</billetMax>
+    <statOffsets>
+      <SocialImpact>0.4</SocialImpact>
+      <MentalBreakThreshold>-0.12</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+  <ROCALogistic.ROCA_RankDef>
+    <defName>ROCA_Rank_GeneralFirstClass</defName>
+    <label>general first class</label>
+    <labelShort>GEN1</labelShort>
+    <description>First-class general (一級上將). The highest rank of the armed forces.</description>
+    <rankOrder>19</rankOrder>
+    <track>Officer</track>
+    <insignia>
+      <stars>4</stars>
+      <boardColor>(0.38, 0.12, 0.10)</boardColor>
+    </insignia>
+    <promoteFrom>
+      <li>ROCA_Rank_General</li>
+    </promoteFrom>
+    <requiredColonySoldiers>50</requiredColonySoldiers>
+    <minYearsInPreviousRank>2.5</minYearsInPreviousRank>
+    <skillRequirements>
+      <li><skill>Social</skill><minLevel>14</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>13</minLevel></li>
+    </skillRequirements>
+    <billetSoldiersPer>50</billetSoldiersPer>
+    <billetMax>1</billetMax>
+    <statOffsets>
+      <SocialImpact>0.5</SocialImpact>
+      <MentalBreakThreshold>-0.15</MentalBreakThreshold>
+    </statOffsets>
+  </ROCALogistic.ROCA_RankDef>
+
+</Defs>

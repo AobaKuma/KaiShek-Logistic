@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_GarrisonFactionNamer.rulePack.rulesStrings>
+    <li>r_name-&gt;第[Ordinal][Title]</li>
+    <li>Ordinal-&gt;1</li>
+    <li>Ordinal-&gt;2</li>
+    <li>Ordinal-&gt;3</li>
+    <li>Ordinal-&gt;4</li>
+    <li>Ordinal-&gt;7</li>
+    <li>Ordinal-&gt;9</li>
+    <li>Ordinal-&gt;11</li>
+    <li>Ordinal-&gt;17</li>
+    <li>Title-&gt;卫戍司令部</li>
+    <li>Title-&gt;后备司令部</li>
+    <li>Title-&gt;防卫司令部</li>
+    <li>Title-&gt;地区卫戍部队</li>
+    <li>Title-&gt;守备旅</li>
+  </ROCA_GarrisonFactionNamer.rulePack.rulesStrings>
+  <ROCA_GarrisonBaseNamer.rulePack.rulesStrings>
+    <li>r_name-&gt;[Kind][Prefix]</li>
+    <li>Prefix-&gt;前哨</li>
+    <li>Prefix-&gt;据点</li>
+    <li>Prefix-&gt;补给站</li>
+    <li>Prefix-&gt;营区</li>
+    <li>Prefix-&gt;堡垒</li>
+    <li>Prefix-&gt;火力基地</li>
+    <li>Kind-&gt;猛虎</li>
+    <li>Kind-&gt;铁砧</li>
+    <li>Kind-&gt;子午</li>
+    <li>Kind-&gt;哨兵</li>
+    <li>Kind-&gt;先锋</li>
+    <li>Kind-&gt;铁甲</li>
+    <li>Kind-&gt;碉堡</li>
+  </ROCA_GarrisonBaseNamer.rulePack.rulesStrings>
+</LanguageData>

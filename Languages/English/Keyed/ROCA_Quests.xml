@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===== Promotion training ===== -->
+  <ROCA_Training_MenuLabel>{0} (requires course)</ROCA_Training_MenuLabel>
+  <ROCA_Training_MenuDesc>This rank is only conferred after a training course. Choosing it asks the garrison command for a course seat: accept the quest, put the candidate on the liaison transport, and the promotion is granted on graduation.</ROCA_Training_MenuDesc>
+  <ROCA_Training_NoCommand>no garrison command to run the course</ROCA_Training_NoCommand>
+  <ROCA_Training_CommandHostile>{0} is hostile</ROCA_Training_CommandHostile>
+  <ROCA_Training_NotAtHome>must be at the home colony</ROCA_Training_NotAtHome>
+  <ROCA_Training_TooFewColonists>the colony needs at least {0} colonists on the map</ROCA_Training_TooFewColonists>
+  <ROCA_Training_AlreadyScheduled>already has a course pending</ROCA_Training_AlreadyScheduled>
+  <ROCA_Training_CannotArrange>The garrison command cannot arrange a course right now.</ROCA_Training_CannotArrange>
+  <ROCA_Training_BoardDeadline>Boarding deadline: {0}</ROCA_Training_BoardDeadline>
+  <ROCA_Training_BoardDeadlineTip>Time left for the trainee to board the liaison transport. If it leaves empty, the course seat is withdrawn.</ROCA_Training_BoardDeadlineTip>
+  <ROCA_Training_CourseInfo>Course ends in: {0}</ROCA_Training_CourseInfo>
+  <ROCA_Training_NoRank>no rank</ROCA_Training_NoRank>
+
+  <ROCA_Course_SquadLeader>squad leader course</ROCA_Course_SquadLeader>
+  <ROCA_Course_MarksmanshipNCO>marksmanship instructor course</ROCA_Course_MarksmanshipNCO>
+  <ROCA_Course_CombativesNCO>combatives instructor course</ROCA_Course_CombativesNCO>
+  <ROCA_Course_MedicNCO>combat medic NCO course</ROCA_Course_MedicNCO>
+  <ROCA_Course_InfantryOfficerBasic>infantry officer basic course</ROCA_Course_InfantryOfficerBasic>
+  <ROCA_Course_CloseCombat>close-quarters combat instructor course</ROCA_Course_CloseCombat>
+  <ROCA_Course_HeavyWeapons>heavy weapons officer course</ROCA_Course_HeavyWeapons>
+  <ROCA_Course_FireDirection>fire direction officer course</ROCA_Course_FireDirection>
+  <ROCA_Course_OfficerCandidate>officer candidate course</ROCA_Course_OfficerCandidate>
+  <ROCA_Course_CommandStaff>command and general staff course</ROCA_Course_CommandStaff>
+  <ROCA_Course_StaffPlanning>staff planning course</ROCA_Course_StaffPlanning>
+  <ROCA_Course_AdvancedTactics>advanced tactics course</ROCA_Course_AdvancedTactics>
+
+  <!-- ===== Supply chain ===== -->
+  <ROCA_SupplyPod_Progress>Delivery progress: {0} / {1} ({2})</ROCA_SupplyPod_Progress>
+  <ROCA_SupplyPod_AutoDesignate>Auto-load cargo</ROCA_SupplyPod_AutoDesignate>
+  <ROCA_SupplyPod_AutoDesignateDesc>Mark {0} on this map to be hauled into the lifter, up to the requested amount.</ROCA_SupplyPod_AutoDesignateDesc>
+  <ROCA_SupplyPod_Deliver>Confirm delivery</ROCA_SupplyPod_Deliver>
+  <ROCA_SupplyPod_DeliverDesc>Hand over {0}x {1} from this lifter and send it off. Anything else on board is unloaded first.</ROCA_SupplyPod_DeliverDesc>
+  <ROCA_SupplyPod_NotEnough>Not enough loaded: {0} / {1}</ROCA_SupplyPod_NotEnough>
+  <ROCA_SupplyPod_AlreadyDesignated>The requested amount is already loaded or marked for loading.</ROCA_SupplyPod_AlreadyDesignated>
+  <ROCA_SupplyPod_Designated>Cargo marked for loading.</ROCA_SupplyPod_Designated>
+  <ROCA_SupplyPod_NoneFound>No haulable {0} found on this map.</ROCA_SupplyPod_NoneFound>
+  <ROCA_SupplyPod_UninstallMarked>Installed cargo marked for uninstalling. Press again once it is uninstalled to mark it for loading.</ROCA_SupplyPod_UninstallMarked>
+  <ROCA_SupplyPod_SelectLabel>cargo lifter</ROCA_SupplyPod_SelectLabel>
+
+  <ROCA_SupplyChain_DeadlineTitle>Delivery deadline</ROCA_SupplyChain_DeadlineTitle>
+  <ROCA_SupplyChain_DeadlineTip>Time left to load the requested goods into the cargo lifter and confirm the delivery.</ROCA_SupplyChain_DeadlineTip>
+  <ROCA_SupplyChain_AlertLabel>Supply delivery due</ROCA_SupplyChain_AlertLabel>
+  <ROCA_SupplyChain_AlertExplanation>Load {0}x {1} into the cargo lifter and confirm the delivery before the deadline, or the supply contract ends.</ROCA_SupplyChain_AlertExplanation>
+  <ROCA_SupplyChain_FallbackIssuer>the garrison supply depot</ROCA_SupplyChain_FallbackIssuer>
+  <ROCA_SupplyChain_BonusLetterLabel>Supply contract fulfilled</ROCA_SupplyChain_BonusLetterLabel>
+  <ROCA_SupplyChain_BonusLetterText>Every delivery under the supply contract arrived on schedule. As promised, the depot has sent a bonus on top of the payments already made.</ROCA_SupplyChain_BonusLetterText>
+  <ROCA_SupplyChain_Progress>Deliveries completed: {0} / {1}</ROCA_SupplyChain_Progress>
+
+  <!-- ===== Staff paperwork ===== -->
+  <ROCA_Document_Progress>Processing progress</ROCA_Document_Progress>
+  <ROCA_Document_Completed>Processed</ROCA_Document_Completed>
+  <ROCA_Document_QuestProgress>Documents processed: {0} / {1}</ROCA_Document_QuestProgress>
+
+  <!-- {0} = the staff officer's full name -->
+  <ROCA_DocQuest_ArrivedLabel>Staff documents arrived</ROCA_DocQuest_ArrivedLabel>
+  <ROCA_DocQuest_ArrivedText1>The paperwork from {0} has arrived by drop pod near our trade beacons or the colony centre. The command expects every document back intact.</ROCA_DocQuest_ArrivedText1>
+  <ROCA_DocQuest_ArrivedText2>Sealed document cases have landed near our trade beacons. The covering note is signed by {0}: "Process, stamp, return. All of it."</ROCA_DocQuest_ArrivedText2>
+  <ROCA_DocQuest_ArrivedText3>The garrison command's backlog has arrived. {0} asks that work begin as soon as possible: the staff section is already behind schedule.</ROCA_DocQuest_ArrivedText3>
+
+  <ROCA_DocQuest_DestroyedLabel>Staff documents destroyed</ROCA_DocQuest_DestroyedLabel>
+  <ROCA_DocQuest_DestroyedText1>Documents entrusted to us by the garrison command have been destroyed. As agreed, the contract is void.</ROCA_DocQuest_DestroyedText1>
+  <ROCA_DocQuest_DestroyedText2>Part of the command's paperwork is beyond recovery. There is no way to return the batch complete, and the contract is void.</ROCA_DocQuest_DestroyedText2>
+  <ROCA_DocQuest_DestroyedText3>The command's documents were lost in our care. {0} has been informed, and the contract is void.</ROCA_DocQuest_DestroyedText3>
+
+  <ROCA_DocQuest_CompleteLabel>Staff documents processed</ROCA_DocQuest_CompleteLabel>
+  <ROCA_DocQuest_CompleteText1>Every document has been processed and accounted for. Payment is on its way, as agreed.</ROCA_DocQuest_CompleteText1>
+  <ROCA_DocQuest_CompleteText2>The last file has been checked and boxed for return. {0} confirms the contract is fulfilled and payment is on its way.</ROCA_DocQuest_CompleteText2>
+  <ROCA_DocQuest_CompleteText3>All of the command's paperwork was processed on schedule. {0} says the staff section will think of us first next time.</ROCA_DocQuest_CompleteText3>
+
+
+  <!-- officer conferral -->
+  <ROCA_Conferral_MenuLabel>{0} (conferred by headquarters)</ROCA_Conferral_MenuLabel>
+  <ROCA_Conferral_MenuDesc>Nobody in the colony outranks this rank, so nobody here can confer it. Choosing it asks the Defense Mobilization Command to send a senior officer: accept the quest, and hold the ceremony on the assembly ground once the officer has landed.</ROCA_Conferral_MenuDesc>
+  <ROCA_Conferral_CannotArrange>Headquarters cannot send an officer right now.</ROCA_Conferral_CannotArrange>
+  <ROCA_Conferral_NoGround>needs an assembly ground on this map</ROCA_Conferral_NoGround>
+  <ROCA_Conferral_AlreadyScheduled>a conferral is already arranged</ROCA_Conferral_AlreadyScheduled>
+  <ROCA_Conferral_OtherOngoing>another officer from headquarters is already here</ROCA_Conferral_OtherOngoing>
+  <ROCA_Conferral_CandidateAway>{0} is not on this map</ROCA_Conferral_CandidateAway>
+  <ROCA_Conferral_RoleFixed>this role is set by the order from headquarters</ROCA_Conferral_RoleFixed>
+  <ROCA_Conferral_Begin>Begin conferral: {0}</ROCA_Conferral_Begin>
+  <ROCA_Conferral_BeginDesc>{0} from headquarters presides and confers the rank of {2} on {1} at the assembly ground. Choose who falls in to attend.</ROCA_Conferral_BeginDesc>
+  <ROCA_Conferral_AlertLabel>Conferring officer waiting</ROCA_Conferral_AlertLabel>
+  <ROCA_Conferral_AlertDesc>{0} has come from headquarters to promote {1} and is waiting at the assembly ground.\n\nSelect {0} or the assembly ground to begin the ceremony. Time left: {2}.</ROCA_Conferral_AlertDesc>
+  <ROCA_Conferral_ArrivingLabel>Conferring officer arriving</ROCA_Conferral_ArrivingLabel>
+  <ROCA_Conferral_ArrivingText>The liaison transport carrying {0} ({1}) is coming in to land. {0} will walk to the assembly ground and wait there for {2}.\n\nSelect {0} or the assembly ground to begin the ceremony. The party can stay for {3}.</ROCA_Conferral_ArrivingText>
+  <ROCA_Conferral_FailLabel>Conferral called off: {0}</ROCA_Conferral_FailLabel>
+  <ROCA_Conferral_FailCandidate>{0} is no longer able to receive the rank. The party from headquarters is returning.</ROCA_Conferral_FailCandidate>
+  <ROCA_Conferral_FailOfficer>{0} can no longer preside over the ceremony. The conferral is off; a new officer can be requested at the assembly ground.</ROCA_Conferral_FailOfficer>
+  <ROCA_Conferral_FailExpired>{0} could not wait any longer and is flying back without having promoted {1}. A new officer can be requested at the assembly ground.</ROCA_Conferral_FailExpired>
+  <ROCA_Conferral_FailAttacked>The colony turned on {0} and the escorts. The conferral is off, and headquarters has pulled support from our front (front setback: {1}).</ROCA_Conferral_FailAttacked>
+  <ROCA_Conferral_LogAttacked>Attacked the conferring officer</ROCA_Conferral_LogAttacked>
+
+  <!-- quest reward row -->
+  <ROCA_Reward_Promotion>Promotion: {0}</ROCA_Reward_Promotion>
+  <ROCA_Reward_PromotionTip>{0} is promoted to {1}.</ROCA_Reward_PromotionTip>
+  <ROCA_Reward_SkillXp>{0} +{1} XP</ROCA_Reward_SkillXp>
+  <ROCA_Reward_SkillXpTip>{0} gains {2} {1} experience from the course.</ROCA_Reward_SkillXpTip>
+  <ROCA_Reward_Payment>Payment ~{0}</ROCA_Reward_Payment>
+  <ROCA_Reward_PaymentTip>Sent by drop pod once the depot signs for the goods. {0} is the contract estimate; the final amount follows the market value of what we actually deliver.</ROCA_Reward_PaymentTip>
+</LanguageData>

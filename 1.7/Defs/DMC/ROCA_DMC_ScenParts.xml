@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 開局即已加入防禦動員司令部（DESIGN §3.4）：不經招募官，開局殖民者直接帶軍銜。 -->
+  <ScenPartDef>
+    <defName>ROCA_DMCContacted</defName>
+    <label>enlisted with the Defense Mobilization Command</label>
+    <category>Misc</category>
+    <scenPartClass>ROCALogistic.ScenPart_DMCContacted</scenPartClass>
+    <summaryPriority>460</summaryPriority>
+    <maxUses>1</maxUses>
+  </ScenPartDef>
+
+</Defs>

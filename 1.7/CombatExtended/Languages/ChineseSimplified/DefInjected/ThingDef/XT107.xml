@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Combat Extended only: these handles exist only in the CE weapon defs (loaded via 1.7/CombatExtended). -->
+<LanguageData>
+  <!-- EN: stock -->
+  <ROCA_XT107SMG.tools.stock.label>枪托</ROCA_XT107SMG.tools.stock.label>
+  <!-- EN: muzzle -->
+  <ROCA_XT107SMG.tools.muzzle.label>枪口</ROCA_XT107SMG.tools.muzzle.label>
+  <!-- EN: XT107 submachine gun -->
+  <ROCA_XT107SMG.verbs.Verb_ShootCE.label>XT107冲锋枪</ROCA_XT107SMG.verbs.Verb_ShootCE.label>
+</LanguageData>

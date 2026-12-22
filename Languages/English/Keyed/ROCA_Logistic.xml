@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_MaskPouch_Deploy>Deploy mask</ROCA_MaskPouch_Deploy>
+  <ROCA_MaskPouch_Stow>Stow mask</ROCA_MaskPouch_Stow>
+  <ROCA_MaskPouch_Desc>Draw and don the protective mask from the pouch. Takes a few seconds.</ROCA_MaskPouch_Desc>
+  <ROCA_MaskPouch_Donning>Donning mask... {0}s remaining.</ROCA_MaskPouch_Donning>
+  <ROCA_MaskPouch_Conflict>{0} is already wearing a face mask and cannot deploy another.</ROCA_MaskPouch_Conflict>
+</LanguageData>

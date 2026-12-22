@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       ROC Garrison Command pawnkinds (Vanilla variant).
+       Humanlike NPC soldiers reusing ROCA apparel & weapon tags.
+       defaultFactionType = ROCA_GarrisonCommand.
+  ==================================================================== -->
+
+  <PawnKindDef Name="ROCA_GarBase" Abstract="True">
+    <race>Human</race>
+    <defaultFactionType>ROCA_GarrisonCommand</defaultFactionType>
+    <maxGenerationAge>55</maxGenerationAge>
+    <backstoryCryptosleepCommonality>1.0</backstoryCryptosleepCommonality>
+    <backstoryFiltersOverride>
+      <li>
+        <categories>
+          <li>ROCA_Military</li>
+        </categories>
+      </li>
+    </backstoryFiltersOverride>
+    <styleItemTags>
+      <li>
+        <tag>Soldier</tag>
+        <baseWeight>1</baseWeight>
+        <weightFactor>1</weightFactor>
+      </li>
+    </styleItemTags>
+    <invNutrition>2.55</invNutrition>
+    <apparelAllowHeadgearChance>0.65</apparelAllowHeadgearChance>
+    <apparelDisallowTags>
+      <li>Western</li>
+    </apparelDisallowTags>
+    <techHediffsChance>0.2</techHediffsChance>
+    <techHediffsMoney>800~1500</techHediffsMoney>
+    <biocodeWeaponChance>0.02</biocodeWeaponChance>
+    <disallowedTraits>
+      <li>Brawler</li>
+      <li>Wimp</li>
+      <li>Pyromaniac</li>
+      <li>BodyPurist</li>
+    </disallowedTraits>
+    <requiredWorkTags>
+      <li>ManualDumb</li>
+      <li>ManualSkilled</li>
+      <li>Hauling</li>
+      <li>Firefighting</li>
+    </requiredWorkTags>
+  </PawnKindDef>
+
+  <!-- ===== Line infantry (infantry-grade gear) ===== -->
+
+  <PawnKindDef Name="ROCA_GarInfantryBase" Abstract="True" ParentName="ROCA_GarBase">
+    <combatPower>60</combatPower>
+    <weaponMoney>1100~2500</weaponMoney>
+    <apparelMoney>3500~6000</apparelMoney>
+    <apparelRequired>
+      <li>ROCA_Apparel_BDUASID</li>
+      <li>ROCA_Apparel_TacVestASID</li>
+      <li>ROCA_BDUPants</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_Infantry</li>
+    </apparelTags>
+    <initialResistanceRange>1~5</initialResistanceRange>
+    <initialWillRange>2~4</initialWillRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCA_GarInfantryBase">
+    <defName>ROCA_Gar_Reservist</defName>
+    <label>garrison reservist</label>
+    <weaponTags>
+      <li>ROCA_Infantry</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>3~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCA_GarInfantryBase">
+    <defName>ROCA_Gar_Gunner</defName>
+    <label>garrison support gunner</label>
+    <combatPower>80</combatPower>
+    <weaponTags>
+      <li>ROCA_InfantrySupport</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCA_GarInfantryBase">
+    <defName>ROCA_Gar_Grenadier</defName>
+    <label>garrison grenadier</label>
+    <canBeSapper>true</canBeSapper>
+    <isGoodBreacher>true</isGoodBreacher>
+    <combatPower>100</combatPower>
+    <weaponTags>
+      <li>ROCA_InfantryGL</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ===== NCOs & marksmen (military-police-grade gear) ===== -->
+
+  <PawnKindDef Name="ROCA_GarNCOBase" Abstract="True" ParentName="ROCA_GarBase">
+    <combatPower>100</combatPower>
+    <weaponMoney>1500~3000</weaponMoney>
+    <apparelMoney>8000~11000</apparelMoney>
+    <apparelRequired>
+      <li>ROCA_Apparel_BDUBlack</li>
+      <li>ROCA_Apparel_TacVestBlack</li>
+      <li>Apparel_FlakPants</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_MilitaryPolice</li>
+    </apparelTags>
+    <initialResistanceRange>8~16</initialResistanceRange>
+    <initialWillRange>5~10</initialWillRange>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCA_GarNCOBase">
+    <defName>ROCA_Gar_Sergeant</defName>
+    <label>garrison sergeant</label>
+    <weaponTags>
+      <li>ROCA_MilitaryPolice</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>6~12</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>4~8</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <PawnKindDef ParentName="ROCA_GarNCOBase">
+    <defName>ROCA_Gar_Marksman</defName>
+    <label>garrison marksman</label>
+    <combatPower>110</combatPower>
+    <weaponTags>
+      <li>ROCA_MilitaryPoliceSR</li>
+    </weaponTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~16</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ===== Officer / leader (special-forces-grade gear) ===== -->
+
+  <PawnKindDef ParentName="ROCA_GarBase">
+    <defName>ROCA_Gar_Officer</defName>
+    <label>garrison officer</label>
+    <combatPower>140</combatPower>
+    <weaponMoney>2500~4500</weaponMoney>
+    <apparelMoney>12000~18000</apparelMoney>
+    <apparelRequired>
+      <li>ROCA_Apparel_BallisticMask</li>
+      <li>ROCA_Apparel_BDUBlack</li>
+      <li>ROCA_Apparel_ProtectiveVestBlack</li>
+      <li>Apparel_FlakPants</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_MilitaryPolice</li>
+    </apparelTags>
+    <weaponTags>
+      <li>ROCA_MilitaryPolice</li>
+      <li>ROCA_SpecialForce</li>
+    </weaponTags>
+    <initialResistanceRange>20~30</initialResistanceRange>
+    <initialWillRange>20~30</initialWillRange>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>10~18</range>
+      </li>
+      <li>
+        <skill>Melee</skill>
+        <range>6~12</range>
+      </li>
+      <li>
+        <skill>Social</skill>
+        <range>4~10</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+  <!-- ===== Quartermaster (caravan trader) ===== -->
+
+  <PawnKindDef ParentName="ROCA_GarBase">
+    <defName>ROCA_Gar_Quartermaster</defName>
+    <label>garrison quartermaster</label>
+    <combatPower>90</combatPower>
+    <trader>true</trader>
+    <weaponMoney>900~1800</weaponMoney>
+    <apparelMoney>4000~7000</apparelMoney>
+    <apparelRequired>
+      <li>ROCA_Apparel_BDUASID</li>
+      <li>ROCA_Apparel_TacVestASID</li>
+      <li>ROCA_BDUPants</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_Infantry</li>
+    </apparelTags>
+    <weaponTags>
+      <li>ROCA_Infantry</li>
+    </weaponTags>
+    <initialResistanceRange>10~20</initialResistanceRange>
+    <initialWillRange>10~20</initialWillRange>
+    <skills>
+      <li>
+        <skill>Social</skill>
+        <range>8~14</range>
+      </li>
+      <li>
+        <skill>Shooting</skill>
+        <range>3~7</range>
+      </li>
+    </skills>
+  </PawnKindDef>
+
+</Defs>

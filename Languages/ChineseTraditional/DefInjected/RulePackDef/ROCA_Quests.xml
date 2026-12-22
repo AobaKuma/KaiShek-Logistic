@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- ===================== 晉升受訓信件 ===================== -->
+  <ROCA_OfficerTrainingLetters.rulePack.rulesStrings>
+    <li>arrivedLetterLabel->聯絡運輸機降落</li>
+    <li>arrivedLetterLabel->受訓接送機抵達</li>
+    <li>arrivedLetterText->[askerName]派來的聯絡運輸機已經降落。[traineeName]須登機前往[issuerFactionName]訓練營參加[courseName]。</li>
+    <li>arrivedLetterText->[issuerFactionName]的聯絡運輸機已在地面待命，等[traineeName]登機報到後，[courseName]就開訓。</li>
+
+    <li>graduateLetterLabel->[traineeName]結訓</li>
+    <li>graduateLetterLabel->[traineeName]晉升[newRank]</li>
+    <li>graduateLetterText->[traineeName]已通過[courseName]，奉[issuerFactionName]命令由[oldRank]晉升為[newRank]，正搭空投艙返回。\n\n結訓報告記載其[skillName]進步顯著，教官們也把[traineeName]「[traitName]」的毛病給操掉了。</li>
+
+    <li>graduateNoTraitLetterLabel->[traineeName]結訓</li>
+    <li>graduateNoTraitLetterLabel->[traineeName]晉升[newRank]</li>
+    <li>graduateNoTraitLetterText->[traineeName]已通過[courseName]，奉[issuerFactionName]命令由[oldRank]晉升為[newRank]，正搭空投艙返回。\n\n教官們在[traineeName]身上挑不出需要矯正的地方，便把多出來的時數全用在課程上。結訓報告評定[traineeName]的[skillName]遠高於同階標準。</li>
+
+    <li>capturedLetterLabel->學員遭扣押：[traineeName]</li>
+    <li>capturedLetterLabel->[traineeName]遭[issuerFactionName]扣押</li>
+    <li>capturedLetterText->[playerFactionName]已與[issuerFactionName]開戰，而[traineeName]還在訓練營。教育訓練組已將[traineeName]移交憲兵看管。\n\n不會有運輸機送[traineeName]回來了。要人，只能自己去救。</li>
+
+    <li>abortLetterLabel->受訓名額撤銷</li>
+    <li>abortLetterText->由於與[issuerFactionName]轉為敵對，[traineeName]的受訓名額已被撤銷，運輸機也已召回。</li>
+
+    <li>missedLetterLabel->運輸機空機離場</li>
+    <li>missedLetterText->[askerName]派來的聯絡運輸機沒等到[traineeName]就起飛了。[issuerFactionName]已把[courseName]的名額讓給其他人選，晉升只能等下一期班隊。</li>
+  </ROCA_OfficerTrainingLetters.rulePack.rulesStrings>
+
+  <!-- ===================== 供應鏈信件 ===================== -->
+  <ROCA_SupplyChainLetters.rulePack.rulesStrings>
+    <li>stageLetterLabel->補給交付 [stage]/[totalStages]</li>
+    <li>stageLetterLabel->請購到期：[categoryLabel]</li>
+    <li>stageLetterText->[stageOpen]\n\n在期限前將 [count] 個[categoryLabel]裝進貨運艙並確認交付。補給庫簽收後，貨款會以空投艙送達。</li>
+
+    <li>stageOpen->[issuerUnit]要求依供應合約進行下一期交付，貨運艙正在降落中。</li>
+    <li>stageOpen->[issuerUnit]的第 [stage]/[totalStages] 期交付到期了，貨運艙即將降落在殖民地附近。</li>
+
+    <li>paymentLetterLabel->交付款項入帳</li>
+    <li>paymentLetterLabel->收到貨款</li>
+    <li>paymentLetterText->[payOpen]</li>
+
+    <li>payOpen->[issuerUnit]已簽收貨物，貨款以空投艙送達。</li>
+    <li>payOpen->貨物已完好送抵[issuerUnit]，貨款依約以空投艙送達。</li>
+
+    <li>intervalMessage->交付已簽收。[issuerUnit]約 [days] 天後會要求下一期交付。</li>
+    <li>intervalMessage->交付已簽收。[issuerUnit]的下一架貨運艙約 [days] 天後抵達。</li>
+  </ROCA_SupplyChainLetters.rulePack.rulesStrings>
+
+  <!-- ===================== 發包單位名稱 ===================== -->
+  <ROCA_SupplyChainIssuer.rulePack.rulesStrings>
+    <li>r_name->第[ordinal][UnitAdj][UnitType][Scale]</li>
+    <li>r_name->[UnitAdj][UnitType][Scale]第[num]分遣隊</li>
+
+    <li>ordinal->一</li>
+    <li>ordinal->二</li>
+    <li>ordinal->三</li>
+    <li>ordinal->四</li>
+    <li>ordinal->五</li>
+    <li>ordinal->六</li>
+    <li>ordinal->八</li>
+    <li>ordinal->十</li>
+    <li>ordinal->十一</li>
+    <li>ordinal->十二</li>
+    <li>ordinal->二十一</li>
+    <li>ordinal->三十二</li>
+    <li>ordinal->四十三</li>
+    <li>ordinal->五十四</li>
+
+    <li>num->一</li>
+    <li>num->二</li>
+    <li>num->三</li>
+    <li>num->五</li>
+    <li>num->七</li>
+    <li>num->九</li>
+    <li>num->十二</li>
+    <li>num->十五</li>
+
+    <li>UnitAdj->前進</li>
+    <li>UnitAdj->地區</li>
+    <li>UnitAdj->野戰</li>
+    <li>UnitAdj->守備</li>
+    <li>UnitAdj->作戰區</li>
+
+    <li>UnitType->後勤</li>
+    <li>UnitType->支援</li>
+    <li>UnitType->補給</li>
+    <li>UnitType->經理</li>
+
+    <li>Scale->庫</li>
+    <li>Scale->支隊</li>
+    <li>Scale->營</li>
+    <li>Scale->連</li>
+  </ROCA_SupplyChainIssuer.rulePack.rulesStrings>
+
+  <!-- ===================== 文書名稱與摘要 ===================== -->
+  <ROCA_QuestDocumentRules.rulePack.rulesStrings>
+    <li>docName->[prefix][subject][doc_type]</li>
+    <li>docDesc->一份關於[subject]事務的[doc_type]，[details]</li>
+
+    <li>prefix->守備區</li>
+    <li>prefix->司令部</li>
+    <li>prefix->營部</li>
+    <li>prefix->限閱</li>
+
+    <li>subject(context==supply)->補給</li>
+    <li>subject(context==supply)->彈藥</li>
+    <li>subject(context==supply)->油料</li>
+    <li>doc_type(context==supply)->帳冊</li>
+    <li>doc_type(context==supply)->請購卷宗</li>
+    <li>details(context==supply)->逐筆列出各前進連隊上一季領用與消耗的彈藥。</li>
+    <li>details(context==supply)->核對補給庫帳面存量與實際簽出的數量。</li>
+    <li>details(context==supply)->替缺補已久的哨所申請補充。</li>
+
+    <li>subject(context==combat)->作戰</li>
+    <li>subject(context==combat)->傷亡</li>
+    <li>subject(context==combat)->裝備</li>
+    <li>doc_type(context==combat)->戰鬥報告</li>
+    <li>doc_type(context==combat)->機密摘要</li>
+    <li>details(context==combat)->評估近期一場交戰的損失與所需維修。</li>
+    <li>details(context==combat)->建議沿防線重新配置火力陣地。</li>
+    <li>details(context==combat)->登錄經確認擊毀的敵方機兵車號。</li>
+
+    <li>subject(context==personnel)->人事</li>
+    <li>subject(context==personnel)->兵籍</li>
+    <li>doc_type(context==personnel)->調職令</li>
+    <li>doc_type(context==personnel)->彌封卷宗</li>
+    <li>details(context==personnel)->更新登陸後失聯各單位的兵力現況。</li>
+    <li>details(context==personnel)->彙整待審的休假、懲處與晉升案。</li>
+    <li>details(context==personnel)->為列入失蹤名單的官兵查找家屬。</li>
+
+    <li>subject(context==training)->訓練</li>
+    <li>subject(context==training)->戰備</li>
+    <li>doc_type(context==training)->評鑑表</li>
+    <li>doc_type(context==training)->班隊名冊</li>
+    <li>details(context==training)->評定上一輪實彈射擊鑑測的成績。</li>
+    <li>details(context==training)->排定下一梯次新兵入伍訓練的人員。</li>
+  </ROCA_QuestDocumentRules.rulePack.rulesStrings>
+
+</LanguageData>

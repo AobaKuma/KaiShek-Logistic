@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_PLANOutpostAssault.questNameRules.rulesStrings>
+    <li>questName(installation==ROCA_PLANObservationPostSite)->突袭无人军团观测所</li>
+    <li>questName(installation==ROCA_PLANObservationPostSite)->拔除[op]</li>
+    <li>op->无人军团观测所</li>
+    <li>op->前进观测哨</li>
+    <li>questName(installation==ROCA_PLANSupplyDepotSite)->突袭无人军团补给站</li>
+    <li>questName(installation==ROCA_PLANSupplyDepotSite)->打击[depot]</li>
+    <li>depot->前进补给站</li>
+    <li>depot->无人军团油料堆积所</li>
+    <li>questName(installation==ROCA_PLANCommandNodeSite)->强攻无人军团指挥所</li>
+    <li>questName(installation==ROCA_PLANCommandNodeSite)->斩首行动：[node]</li>
+    <li>node->前进指挥所</li>
+    <li>node->区域指挥掩体</li>
+  </ROCA_PLANOutpostAssault.questNameRules.rulesStrings>
+
+  <ROCA_PLANOutpostAssault.questDescriptionRules.rulesStrings>
+    <li>questInstallation(installation==ROCA_PLANObservationPostSite)->通信情报已在附近定位一处无人军团观测所。它替砲击我军阵地的迫击炮阵地观测弹着：沙包阵地里设有传感杆与火力支持中继站，由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守。</li>
+    <li>questInstallation(installation==ROCA_PLANSupplyDepotSite)->通信情报已在附近定位一处无人军团前进补给站，前线机兵的燃料与备料都从这里领取。堆置场与仓库由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守，物资还封在集装箱里。</li>
+    <li>questInstallation(installation==ROCA_PLANCommandNodeSite)->通信情报已在附近定位一处无人军团前进指挥所，也就是协调本区机兵行动的掩体。目前由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守。</li>
+    <li>questAlarm->据点接有警戒网络。传感杆与摄像头会拉响警报；警戒值一旦升高，中继站就会调用迫击炮射击，较大的据点还会调用快速反应部队。摧毁野战发电机或使用 EMP 可以让它们失效。</li>
+    <li>questReward(dmcActive==True)->歼灭守军后，防御动员司令部会记上我们的战果。</li>
+    <li>questReward(dmcActive==False)->歼灭守军可以拖慢无人军团在本区的推进。</li>
+    <li>questDescription->[questInstallation]\n\n[questAlarm]\n\n[questReward]\n\n坐标的有效期限还有 [siteTimeout]。我们进入地图后，据点会在倒数结束时调用增援。</li>
+  </ROCA_PLANOutpostAssault.questDescriptionRules.rulesStrings>
+
+</LanguageData>

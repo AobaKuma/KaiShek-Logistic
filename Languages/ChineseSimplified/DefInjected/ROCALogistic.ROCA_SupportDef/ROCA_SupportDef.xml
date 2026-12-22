@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Support_SupplyDrop.label>补给空投</ROCA_Support_SupplyDrop.label>
+  <ROCA_Support_SupplyDrop.description>向营后勤申请补给空投：口粮与医药。</ROCA_Support_SupplyDrop.description>
+  <ROCA_Support_Artillery155.label>155毫米炮兵射击</ROCA_Support_Artillery155.label>
+  <ROCA_Support_Artillery155.description>营级射击任务：十二发 155 毫米炮弹。飞行时间长、散布大。</ROCA_Support_Artillery155.description>
+  <ROCA_Support_DivisionArtillery.label>师属炮兵</ROCA_Support_DivisionArtillery.label>
+  <ROCA_Support_DivisionArtillery.description>师级集中火力：三十发重炮弹覆盖广大区域。</ROCA_Support_DivisionArtillery.description>
+  <ROCA_Support_ReinforceTeam.label>增援伍</ROCA_Support_ReinforceTeam.label>
+  <ROCA_Support_ReinforceTeam.description>防御动员司令部空降一个伍协同殖民地作战。兵力随合作等级提升。</ROCA_Support_ReinforceTeam.description>
+  <ROCA_Support_ReinforceSquad.label>增援班</ROCA_Support_ReinforceSquad.label>
+  <ROCA_Support_ReinforceSquad.description>防御动员司令部空降一个完整步兵班协同殖民地作战。兵力随合作等级提升。</ROCA_Support_ReinforceSquad.description>
+  <ROCA_Support_AntiArmor.label>反装甲导弹</ROCA_Support_AntiArmor.label>
+  <ROCA_Support_AntiArmor.description>三枚导引反装甲导弹：弹着集中、穿甲力高、爆炸范围小。</ROCA_Support_AntiArmor.description>
+  <ROCA_Support_Recoilless.label>106毫米无后坐力炮射击</ROCA_Support_Recoilless.label>
+  <ROCA_Support_Recoilless.description>五发 106 毫米无后坐力炮弹射向目标区。</ROCA_Support_Recoilless.description>
+  <ROCA_Support_Mortar81.label>81毫米迫炮射击</ROCA_Support_Mortar81.label>
+  <ROCA_Support_Mortar81.description>八发 81 毫米迫炮弹射向目标区。</ROCA_Support_Mortar81.description>
+  <ROCA_Support_MortarSmoke.label>迫炮烟幕</ROCA_Support_MortarSmoke.label>
+  <ROCA_Support_MortarSmoke.description>六发烟幕弹，遮蔽敌方对目标区的射击。</ROCA_Support_MortarSmoke.description>
+  <ROCA_Support_Mortar120.label>120毫米迫炮射击</ROCA_Support_Mortar120.label>
+  <ROCA_Support_Mortar120.description>六发 120 毫米重迫炮弹射向目标区。</ROCA_Support_Mortar120.description>
+</LanguageData>

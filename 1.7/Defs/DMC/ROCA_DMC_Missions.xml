@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       防禦動員司令部任務（DESIGN §6）。rootSelectionWeight 0：敘事者不會自己抽，
+       只由 WorldComponent_DMCMissions 以被動派令或通訊台待命清單發出。
+       DefModExtension_DMCMission：tier = 需要的合作等級 missionTier；
+       frontReward / meritReward 會再乘上戰況分段倍率（清單接取另 ×0.9）。
+       獎勵一律顯示在任務視窗的原版獎勵列（DMCRewardChoice，選項見 ROCA_DMC_Settings 的 missionRewardOptions），
+       說明文字只寫任務內容與失敗懲罰。
+       既有任務（共軍前哨、供應合約）的 Extension 由 1.7/Patches/ROCA_DMC_MissionExtensions.xml 加上。
+  ==================================================================== -->
+
+  <!-- M1 阻滯作戰 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M1_DelayingAction</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Delaying action</li>
+        <li>questName->Draw them off</li>
+        <li>questName->Pin the machines</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: a NORIMCO assault group is massing against our sector. Command wants it pulled away from the front.\n\nIf we accept, the command will leak our position on an open channel, and within [delayMin] to [delayMax] days a NORIMCO force will march on [map_definite]. The order is complete once we beat it off.\n\nIf the colony is lost, the order fails and the front suffers a [frontLoss] setback.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_DMCDelayingAction">
+      <pointsFactor>0.9</pointsFactor>
+      <delayDays>1~3</delayDays>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Delaying action</label>
+        <tier>1</tier>
+        <frontReward>40</frontReward>
+        <meritReward>15</meritReward>
+        <frontPenaltyOnFail>20</frontPenaltyOnFail>
+        <commonality>1.0</commonality>
+        <bandWeights>
+          <li><key>Critical</key><value>1.4</value></li>
+        </bandWeights>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+  <!-- M3 傷兵收容 -->
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M3_Casualties</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>1</defaultChallengeRating>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Casualty reception</li>
+        <li>questName->Wounded from the front</li>
+        <li>questName->Field hospital</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: the forward aid stations are overflowing. Command asks us to take in [woundedCount] wounded soldiers.\n\nIf we accept, they will be dropped by pod near [map_definite]. They arrive downed and some will be bleeding: rescue them to beds and treat them. A medevac shuttle collects them after [stayDays] days.\n\nAt least [requiredCount] must still be alive then. If fewer survive, the order fails and the front suffers a [frontLoss] setback.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_DMCCasualties">
+      <count>2~4</count>
+      <stayDays>5~8</stayDays>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Casualty reception</label>
+        <tier>1</tier>
+        <frontReward>25</frontReward>
+        <meritReward>15</meritReward>
+        <frontPenaltyOnFail>15</frontPenaltyOnFail>
+        <commonality>0.8</commonality>
+        <bandWeights>
+          <li><key>Disadvantage</key><value>1.3</value></li>
+          <li><key>Critical</key><value>1.5</value></li>
+        </bandWeights>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+</Defs>

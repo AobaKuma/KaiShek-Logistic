@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       聯合勤務的長期敵對機械體勢力：無人軍團 NORIMCO（defName 保留 ROCA_PLAN 以維持存檔相容）.
+       permanentEnemy 自動使其與所有人類陣營（含玩家）敵對，
+       不需另外定義 FactionRelation。
+       目前重用核心機兵單位以確保襲擊即刻可用，Type59 為招牌單位。
+  ==================================================================== -->
+  <FactionDef ParentName="FactionBase">
+    <defName>ROCA_PLAN</defName>
+    <label>NORIMCO</label>
+    <description>NORIMCO: Non-Operated Remote Intelligent &amp; Militarized Company Overwatch. An autonomous mechanised army that hunts the stranded soldiers of the Combined Logistics Command. Coordinated, relentless, and utterly without mercy.</description>
+    <pawnSingular>machine</pawnSingular>
+    <pawnsPlural>machines</pawnsPlural>
+    <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <factionNameMaker>NamerFactionMechanoid</factionNameMaker>
+    <factionIconPath>World/WorldObjects/Expanding/Mechanoids</factionIconPath>
+    <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
+    <canStageAttacks>true</canStageAttacks>
+    <humanlikeFaction>false</humanlikeFaction>
+    <hidden>true</hidden>
+    <autoFlee>false</autoFlee>
+    <canUseAvoidGrid>false</canUseAvoidGrid>
+    <techLevel>Ultra</techLevel>
+    <permanentEnemy>true</permanentEnemy>
+    <hostileToFactionlessHumanlikes>true</hostileToFactionlessHumanlikes>
+    <earliestRaidDays>20</earliestRaidDays>
+    <colorSpectrum>
+      <li>(0.62, 0.13, 0.13)</li>
+    </colorSpectrum>
+    <maxPawnCostPerTotalPointsCurve>
+      <points>
+        <li>(400, 200)</li>
+        <li>(900, 300)</li>
+        <li>(100000, 10000)</li>
+      </points>
+    </maxPawnCostPerTotalPointsCurve>
+    <pawnGroupMakers>
+      <li>
+        <kindDef>Combat</kindDef>
+        <commonality>100</commonality>
+        <options>
+          <ROCA_Mech_Type59Tank>6</ROCA_Mech_Type59Tank>
+          <!-- 人形合成機兵（ROCA_PLAN_Synthroid.xml） -->
+          <ROCA_Mech_PLANSynthroid_Rifle>12</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_LMG>6</ROCA_Mech_PLANSynthroid_LMG>
+          <ROCA_Mech_PLANSynthroid_DMR>4</ROCA_Mech_PLANSynthroid_DMR>
+          <!-- 無人機械體（ROCA_Mechs.xml） -->
+          <ROCA_Mech_Robot>8</ROCA_Mech_Robot>
+          <ROCA_Drone_LightDogge>6</ROCA_Drone_LightDogge>
+          <ROCA_Mech_MGWalker>8</ROCA_Mech_MGWalker>
+          <ROCA_Mech_MGWalker_AT>4</ROCA_Mech_MGWalker_AT>
+          <ROCA_Mech_MGCarrier>5</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_ArmouredWalker>4</ROCA_Mech_ArmouredWalker>
+          <Mech_Scyther>10</Mech_Scyther>
+          <Mech_Pikeman>10</Mech_Pikeman>
+          <Mech_Lancer>10</Mech_Lancer>
+          <Mech_CentipedeBlaster>8</Mech_CentipedeBlaster>
+        </options>
+      </li>
+    </pawnGroupMakers>
+    <allowedArrivalTemperatureRange>-100~200</allowedArrivalTemperatureRange>
+  </FactionDef>
+
+  <!-- ===================================================================
+       Type59 — 招牌重型履帶機兵 (tank-class). 以蜈蚣為基礎（重型、履帶感）。
+       使用 Things/PLAN/Pawn/Type59Mech 貼圖 (_east/_north/_south)。
+  ==================================================================== -->
+  <ThingDef ParentName="MechCentipede">
+    <defName>ROCA_Mech_Type59Tank</defName>
+    <label>Type-59 assault mech</label>
+    <description>A tracked heavy mechanoid patterned after an ancient main battle tank. Slow but heavily armoured, it grinds forward under sustained fire and answers with a heavy charge cannon.</description>
+    <statBases>
+      <MoveSpeed>1.6</MoveSpeed>
+      <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
+      <ArmorRating_Sharp>0.80</ArmorRating_Sharp>
+    </statBases>
+    <race>
+      <baseBodySize>3.2</baseBodySize>
+      <baseHealthScale>5.0</baseHealthScale>
+    </race>
+    <comps>
+      <!-- Fortified Framework：移動時碾壓敵對可穿越建築（坦克碾壓感） -->
+      <li Class="Fortified.CompProperties_TrampleBuildings">
+        <radiusMode>BodySize</radiusMode>
+        <damageDef>Blunt</damageDef>
+        <damageAmount>25</damageAmount>
+        <armorPenetration>0.5</armorPenetration>
+        <crushItems>true</crushItems>
+        <pushItems>true</pushItems>
+      </li>
+      <!-- Fortified Framework：傷害阻擋（次數制）+ 反應裝甲（每次擋格引爆自傷） -->
+      <li Class="Fortified.CompProperties_DamageBlocker">
+        <damageThreshold>20</damageThreshold>
+        <thresholdInclusive>true</thresholdInclusive>
+        <blockCharges>8</blockCharges>
+        <consumeChargeAbove>true</consumeChargeAbove>
+        <blockAboveThreshold>true</blockAboveThreshold>
+        <eraOnConsumeCharge>true</eraOnConsumeCharge>
+        <eraEntries>
+          <li>
+            <armorStat>ArmorRating_Sharp</armorStat>
+            <requiredArmorValue>0.9</requiredArmorValue>
+            <damageDef>Blunt</damageDef>
+            <damageAmount>15</damageAmount>
+          </li>
+        </eraEntries>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="MechCentipedeBase">
+    <defName>ROCA_Mech_Type59Tank</defName>
+    <label>Type-59 assault mech</label>
+    <race>ROCA_Mech_Type59Tank</race>
+    <combatPower>440</combatPower>
+    <lifeStages Inherit="False">
+      <li MayRequire="Ludeon.RimWorld.Biotech">
+        <bodyGraphicData>
+          <texPath>Things/PLAN/Pawn/Type59Mech</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.5</drawSize>
+          <shadowData>
+            <volume>(0.7, 0.6, 0.7)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/PLAN/Pawn/Type59Mech</texPath>
+          <shaderType>Cutout</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>2.5</drawSize>
+          <shadowData>
+            <volume>(0.7, 0.6, 0.7)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponMoney>9999~9999</weaponMoney>
+    <weaponTags>
+      <li>ChargeBlasterHeavyGun</li>
+    </weaponTags>
+    <techHediffsChance>1</techHediffsChance>
+    <techHediffsMoney>9999~9999</techHediffsMoney>
+  </PawnKindDef>
+
+</Defs>

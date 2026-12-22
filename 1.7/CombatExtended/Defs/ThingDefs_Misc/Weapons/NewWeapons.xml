@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ============ T65K2 突擊步槍 (5.56) ============ -->
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_T65K2AR</defName>
+    <label>T65K2 assault rifle</label>
+    <description>The standard-issue assault rifle every rifle trainee learns on. Heavier than newer designs, but with excellent range and stability.</description>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T65</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <Mass>4.5</Mass>
+      <RangedWeapon_Cooldown>0.38</RangedWeapon_Cooldown>
+      <SightsEfficiency>1</SightsEfficiency>
+      <ShotSpread>0.07</ShotSpread>
+      <SwayFactor>1.30</SwayFactor>
+      <Bulk>11.0</Bulk>
+      <WorkToMake>32000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>55</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+      <Chemfuel>20</Chemfuel>
+    </costList>
+    <weaponTags>
+      <li>ROCA_Gun</li>
+      <li>ROCA_Infantry</li>
+      <li>CE_AI_AR</li>
+    </weaponTags>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <recoilAmount>1.70</recoilAmount>
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_556x45mmNATO_FMJ</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>55</range>
+        <burstShotCount>6</burstShotCount>
+        <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>20</magazineSize>
+        <reloadTime>4</reloadTime>
+        <ammoSet>AmmoSet_556x45mmNATO</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aimedBurstShotCount>3</aimedBurstShotCount>
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>AimedShot</aiAimMode>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_A</researchPrerequisite>
+    </recipeMaker>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>8</power>
+        <cooldownTime>1.55</cooldownTime>
+        <chanceFactor>1.5</chanceFactor>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>barrel</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>5</power>
+        <cooldownTime>2.02</cooldownTime>
+        <armorPenetrationBlunt>1.630</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>muzzle</label>
+        <capacities><li>Poke</li></capacities>
+        <power>8</power>
+        <cooldownTime>1.55</cooldownTime>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>1.2,1.2</DrawSize>
+        <DrawOffset>0,0</DrawOffset>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ============ T74 通用機槍 (7.62) ============ -->
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_T74GPMG</defName>
+    <label>T74 general-purpose machine gun</label>
+    <description>A belt-fed general-purpose machine gun firing a full-power 7.62mm round. Heavy and best fired from its bipod, it lays down a withering volume of fire.</description>
+    <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
+      </li>
+    </modExtensions>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T91MG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <Mass>11.0</Mass>
+      <RangedWeapon_Cooldown>0.7</RangedWeapon_Cooldown>
+      <SightsEfficiency>1</SightsEfficiency>
+      <ShotSpread>0.07</ShotSpread>
+      <SwayFactor>2.30</SwayFactor>
+      <Bulk>18.0</Bulk>
+      <WorkToMake>52000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>90</Steel>
+      <ComponentIndustrial>9</ComponentIndustrial>
+      <Chemfuel>25</Chemfuel>
+    </costList>
+    <weaponTags>
+      <li>ROCA_Gun</li>
+      <li>ROCA_InfantrySupport</li>
+      <li>CE_AI_AR</li>
+      <li>Bipod_LMG</li>
+    </weaponTags>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <recoilAmount>2.10</recoilAmount>
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_762x51mmNATO_FMJ</defaultProjectile>
+        <warmupTime>1.6</warmupTime>
+        <range>65</range>
+        <burstShotCount>15</burstShotCount>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>100</magazineSize>
+        <reloadTime>7</reloadTime>
+        <ammoSet>AmmoSet_762x51mmNATO</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aimedBurstShotCount>8</aimedBurstShotCount>
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>SuppressFire</aiAimMode>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>10</power>
+        <cooldownTime>1.55</cooldownTime>
+        <chanceFactor>1.5</chanceFactor>
+        <armorPenetrationBlunt>3.0</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>barrel</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>6</power>
+        <cooldownTime>2.02</cooldownTime>
+        <armorPenetrationBlunt>1.630</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>muzzle</label>
+        <capacities><li>Poke</li></capacities>
+        <power>8</power>
+        <cooldownTime>1.55</cooldownTime>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>1.25,1.25</DrawSize>
+        <DrawOffset>0,0</DrawOffset>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ============ M249 班用機槍 (5.56) ============ -->
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_M249SAW</defName>
+    <label>M249 squad automatic weapon</label>
+    <description>A belt-fed light machine gun firing 5.56mm. Lighter than a true GPMG, giving the squad a mobile base of automatic fire.</description>
+    <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
+      </li>
+    </modExtensions>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T91MG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <Mass>7.5</Mass>
+      <RangedWeapon_Cooldown>0.6</RangedWeapon_Cooldown>
+      <SightsEfficiency>1</SightsEfficiency>
+      <ShotSpread>0.07</ShotSpread>
+      <SwayFactor>1.90</SwayFactor>
+      <Bulk>15.0</Bulk>
+      <WorkToMake>46000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>75</Steel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+      <Chemfuel>20</Chemfuel>
+    </costList>
+    <weaponTags>
+      <li>ROCA_Gun</li>
+      <li>ROCA_InfantrySupport</li>
+      <li>CE_AI_AR</li>
+      <li>Bipod_LMG</li>
+    </weaponTags>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <recoilAmount>1.70</recoilAmount>
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_556x45mmNATO_FMJ</defaultProjectile>
+        <warmupTime>1.4</warmupTime>
+        <range>60</range>
+        <burstShotCount>15</burstShotCount>
+        <ticksBetweenBurstShots>2</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>10</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>200</magazineSize>
+        <reloadTime>7</reloadTime>
+        <ammoSet>AmmoSet_556x45mmNATO</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aimedBurstShotCount>8</aimedBurstShotCount>
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>SuppressFire</aiAimMode>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>1.55</cooldownTime>
+        <chanceFactor>1.5</chanceFactor>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>barrel</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>5</power>
+        <cooldownTime>2.02</cooldownTime>
+        <armorPenetrationBlunt>1.630</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>muzzle</label>
+        <capacities><li>Poke</li></capacities>
+        <power>8</power>
+        <cooldownTime>1.55</cooldownTime>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>1.25,1.25</DrawSize>
+        <DrawOffset>0,0</DrawOffset>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ============ FN MAG 通用機槍 (7.62) ============ -->
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_FNMAG</defName>
+    <label>FN MAG machine gun</label>
+    <description>A rugged belt-fed general-purpose machine gun firing full-power 7.62mm. The heaviest infantry weapon a soldier can carry, devastating in sustained fire.</description>
+    <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
+      </li>
+    </modExtensions>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T91MG</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <statBases>
+      <Mass>12.0</Mass>
+      <RangedWeapon_Cooldown>0.75</RangedWeapon_Cooldown>
+      <SightsEfficiency>1</SightsEfficiency>
+      <ShotSpread>0.065</ShotSpread>
+      <SwayFactor>2.40</SwayFactor>
+      <Bulk>19.0</Bulk>
+      <WorkToMake>58000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <Chemfuel>25</Chemfuel>
+    </costList>
+    <weaponTags>
+      <li>ROCA_Gun</li>
+      <li>ROCA_InfantrySupport</li>
+      <li>CE_AI_AR</li>
+      <li>Bipod_LMG</li>
+    </weaponTags>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <recoilAmount>2.20</recoilAmount>
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_762x51mmNATO_FMJ</defaultProjectile>
+        <warmupTime>1.7</warmupTime>
+        <range>70</range>
+        <burstShotCount>18</burstShotCount>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>100</magazineSize>
+        <reloadTime>8</reloadTime>
+        <ammoSet>AmmoSet_762x51mmNATO</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aimedBurstShotCount>10</aimedBurstShotCount>
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>SuppressFire</aiAimMode>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>stock</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>10</power>
+        <cooldownTime>1.55</cooldownTime>
+        <chanceFactor>1.5</chanceFactor>
+        <armorPenetrationBlunt>3.0</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>barrel</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>6</power>
+        <cooldownTime>2.02</cooldownTime>
+        <armorPenetrationBlunt>1.630</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+      </li>
+      <li Class="CombatExtended.ToolCE">
+        <label>muzzle</label>
+        <capacities><li>Poke</li></capacities>
+        <power>8</power>
+        <cooldownTime>1.55</cooldownTime>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Muzzle</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>1.25,1.25</DrawSize>
+        <DrawOffset>0,0</DrawOffset>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- ============ 66 火箭彈發射器 (LAW) ============
+       注意：暫用 40mm 榴彈 ammoSet 以確保 CE 下可載入可用。
+       若要真正的反裝甲 HEAT 彈，將 ammoSet/defaultProjectile 換成 CE 的火箭彈組
+       (例如 AmmoSet_RPG7Grenade / Bullet_RPG7_HEAT，需確認該版本 CE 存在)。 -->
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_M72Rocket</defName>
+    <label>66mm rocket launcher</label>
+    <description>A disposable single-shot anti-armour rocket launcher. One shot, then the tube is spent.</description>
+    <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
+      </li>
+    </modExtensions>
+    <graphicData>
+      <texPath>Things/ROCA/Guns/Gun_T85</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <soundInteract>Interact_Shotgun</soundInteract>
+    <statBases>
+      <Mass>3.5</Mass>
+      <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
+      <ShotSpread>0.10</ShotSpread>
+      <SwayFactor>1.30</SwayFactor>
+      <Bulk>8.0</Bulk>
+      <SightsEfficiency>1</SightsEfficiency>
+      <WorkToMake>22000</WorkToMake>
+    </statBases>
+    <costList>
+      <Steel>50</Steel>
+      <Chemfuel>20</Chemfuel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <weaponTags>
+      <li>ROCA_Gun</li>
+      <li>ROCA_InfantrySupport</li>
+      <li>CE_AI_BROOM</li>
+    </weaponTags>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_40x46mmGrenade_HE</defaultProjectile>
+        <warmupTime>2.0</warmupTime>
+        <range>50</range>
+        <minRange>6</minRange>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>1</magazineSize>
+        <reloadTime>3</reloadTime>
+        <ammoSet>AmmoSet_40x46mmGrenade</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aiUseBurstMode>FALSE</aiUseBurstMode>
+      </li>
+    </comps>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>tube</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2.2</cooldownTime>
+        <armorPenetrationBlunt>2.0</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+    </tools>
+    <modExtensions>
+      <li Class="CombatExtended.GunDrawExtension">
+        <DrawSize>1.2,1.2</DrawSize>
+        <DrawOffset>0,0</DrawOffset>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

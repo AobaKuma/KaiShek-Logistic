@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Combat Extended only: these handles exist only in the CE weapon defs (loaded via 1.7/CombatExtended). -->
+<LanguageData>
+  <!-- EN: muzzle -->
+  <ROCA_T91AR.tools.muzzle.label>枪口</ROCA_T91AR.tools.muzzle.label>
+  <!-- EN: T91 Assault rifle -->
+  <ROCA_T91AR.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91AR.verbs.Verb_ShootCE.label>
+  <!-- EN: muzzle -->
+  <ROCA_T91AR_Bayonet.tools.muzzle.label>枪口</ROCA_T91AR_Bayonet.tools.muzzle.label>
+  <!-- EN: T91 Assault rifle (Bayonet) -->
+  <ROCA_T91AR_Bayonet.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91AR_Bayonet.verbs.Verb_ShootCE.label>
+  <!-- EN: switch between rifle and grenade launcher -->
+  <ROCA_T91AR_UBGL.comps.CompSecondaryAmmo.description>切换使用发射器</ROCA_T91AR_UBGL.comps.CompSecondaryAmmo.description>
+  <!-- EN: use rifle -->
+  <ROCA_T91AR_UBGL.comps.CompSecondaryAmmo.mainWeaponLabel>T91步枪</ROCA_T91AR_UBGL.comps.CompSecondaryAmmo.mainWeaponLabel>
+  <!-- EN: use grenade launcher -->
+  <ROCA_T91AR_UBGL.comps.CompSecondaryAmmo.secondaryWeaponLabel>T85榴弹发射器</ROCA_T91AR_UBGL.comps.CompSecondaryAmmo.secondaryWeaponLabel>
+  <!-- EN: muzzle -->
+  <ROCA_T91AR_UBGL.tools.muzzle.label>枪口</ROCA_T91AR_UBGL.tools.muzzle.label>
+  <!-- EN: T91 Assault rifle (UBGL) -->
+  <ROCA_T91AR_UBGL.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91AR_UBGL.verbs.Verb_ShootCE.label>
+  <!-- EN: muzzle -->
+  <ROCA_T91SAR.tools.muzzle.label>格斗枪口</ROCA_T91SAR.tools.muzzle.label>
+  <!-- EN: T91S Assault rifle -->
+  <ROCA_T91SAR.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91SAR.verbs.Verb_ShootCE.label>
+  <!-- EN: muzzle -->
+  <ROCA_T91SAW.tools.muzzle.label>枪口</ROCA_T91SAW.tools.muzzle.label>
+  <!-- EN: T91C SAW -->
+  <ROCA_T91SAW.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91SAW.verbs.Verb_ShootCE.label>
+</LanguageData>

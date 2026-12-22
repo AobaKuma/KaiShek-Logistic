@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================================================================
+       復仇者步行框架（需要 Exosuit Framework；本資料夾只在框架啟用時載入）
+       - 武器攜帶能力 2.0：見 ../Patches/ROCA_Avenger_HeavyWeapons.xml
+       - 隨時上下機：MF_Cap_FieldBoarding
+       - 無人駕駛（出擊、守備、下機並交給 AI）：MF_Cap_Unmanned，不需要燃料電池
+       - 不佔用原版衣服層：apparel.layers 只有 ExosuitLayer_Core
+       - 結構值低於 80% 可能傷到駕駛員：minArmorBreakdownThreshold
+  ==================================================================== -->
+
+  <Exosuit.SlotDef>
+    <defName>ROCA_AvengerCore</defName>
+    <label>Avenger walker frame</label>
+    <description>An army-type walker frame developed in-house by the Combined Logistics Command and mass-produced for army units. Its modular design lets it take on a wide range of tasks, including field air defense, infantry support, fire suppression and cargo loading. It is often criticized, however, for an overly open, unarmored cockpit that poses a serious hazard in the complex environment of the battlefield.</description>
+    <supportedSlots>
+      <li>ArmLeft</li>
+      <li>ArmRight</li>
+      <li>MountLeft</li>
+      <li>MountRight</li>
+      <li>Attachment</li>
+    </supportedSlots>
+    <uiPriority>0</uiPriority>
+    <isCoreFrame>true</isCoreFrame>
+  </Exosuit.SlotDef>
+
+  <!-- 物品形態 -->
+  <ThingDef ParentName="ModuleItemCore">
+    <defName>ROCA_Module_Avenger</defName>
+    <label>Avenger walker frame (module)</label>
+    <description>An army-type walker frame developed in-house by the Combined Logistics Command and mass-produced for army units. Its modular design lets it take on a wide range of tasks, including field air defense, infantry support, fire suppression and cargo loading. It is often criticized, however, for an overly open, unarmored cockpit that poses a serious hazard in the complex environment of the battlefield.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_Avenger</ThingDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <Mass>110</Mass>
+    </statBases>
+    <costList>
+      <Steel>300</Steel>
+      <Plasteel>40</Plasteel>
+      <ComponentIndustrial>14</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>45000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_Avenger</EquipedThingDef>
+        <occupiedSlots>
+          <li>ROCA_AvengerCore</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only> <!-- 陸軍綠 -->
+        </li>
+        <li>
+          <only>(128, 116, 84)</only> <!-- 土褐 -->
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <!-- 穿戴形態 -->
+  <ThingDef ParentName="ModuleApparelCore">
+    <defName>ROCA_Apparel_Avenger</defName>
+    <label>Avenger walker frame</label>
+    <description>An army-type walker frame developed in-house by the Combined Logistics Command and mass-produced for army units. Its modular design lets it take on a wide range of tasks, including field air defense, infantry support, fire suppression and cargo loading. It is often criticized, however, for an overly open, unarmored cockpit that poses a serious hazard in the complex environment of the battlefield.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_Avenger</ThingDef>
+    </descriptionHyperlinks>
+    <tickerType>Normal</tickerType>
+    <uiIconPath>Things/ROCA/Exosuits/Avenger_south</uiIconPath>
+    <graphicData>
+      <texPath>Things/ROCA/Exosuits/Avenger</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2.4,2.4)</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>110</Mass>
+      <MoveSpeed>4.2</MoveSpeed>
+      <ArmorRating_Sharp>0.7</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.8</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.2</ArmorRating_Heat>
+      <Insulation_Cold>8</Insulation_Cold>
+      <Insulation_Heat>4</Insulation_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <CarryingCapacity>350</CarryingCapacity>
+      <MeleeDodgeChance>-1.5</MeleeDodgeChance>
+      <MedicalTendSpeed>-1</MedicalTendSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <useDeflectMetalEffect>true</useDeflectMetalEffect>
+      <layers Inherit="false">
+        <li>ExosuitLayer_Core</li>
+      </layers>
+      <!-- 貼圖的駕駛艙不透明，所以駕駛員的頭和身體都不畫 -->
+      <renderSkipFlags>
+        <li>Head</li>
+      </renderSkipFlags>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Avenger frame</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/ROCA/Exosuits/Avenger</texPath>
+          <drawData>
+            <defaultData>
+              <layer>20</layer>
+            </defaultData>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_Avenger</ItemDef>
+        <occupiedSlots>
+          <li>ROCA_AvengerCore</li>
+        </occupiedSlots>
+        <capabilities>
+          <li Class="Exosuit.CapabilityProps_FieldBoarding">
+            <def>MF_Cap_FieldBoarding</def>
+          </li>
+          <li Class="Exosuit.CapabilityProps_Unmanned">
+            <def>MF_Cap_Unmanned</def>
+          </li>
+        </capabilities>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Exosuit.ExosuitExt">
+        <minArmorBreakdownThreshold>0.8</minArmorBreakdownThreshold>
+      </li>
+      <li Class="Exosuit.ApparelRenderOffsets">
+        <rootData>
+          <defaultData>
+            <offset>(0,0,0.35)</offset>
+          </defaultData>
+        </rootData>
+        <equipmentOffsetData>
+          <dataEast>
+            <offset>(0.3,0,0)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(-0.3,0,0)</offset>
+          </dataWest>
+          <dataNorth>
+            <offset>(0,0,0)</offset>
+          </dataNorth>
+          <dataSouth>
+            <offset>(-0.3,0,0)</offset>
+          </dataSouth>
+        </equipmentOffsetData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Relics Of Combined Armageddon</name>
+	<author>AOBA</author>
+	<packageId>AOBA.ROCA.Armory</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<loadAfter>
+		<li>CETeam.CombatExtended</li>
+		<li>IssacZhuang.PLA.Armory</li>
+		<li>IssacZhuang.PLA.Vehicle</li>
+		<li>AOBA.Framework</li>
+		<li>Aoba.Exosuit.Framework</li>
+	</loadAfter>
+	<modDependencies>
+		<!-- Fortified Features Framework：本模組的重武器限制/防彈板/傷害阻擋/碾壓元件均引用 Fortified.dll -->
+		<li>
+			<packageId>AOBA.Framework</packageId>
+			<displayName>Fortified Features Framework</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3498575851</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<description>the personal gears and weapons of ROCA.</description>
+</ModMetaData>

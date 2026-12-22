@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_DMC_E1_EmergencyRelief.questNameRules.rulesStrings>
+    <li>questName->緊急：解救防線</li>
+    <li>questName->緊急：吸引火力</li>
+  </ROCA_DMC_E1_EmergencyRelief.questNameRules.rulesStrings>
+
+  <ROCA_DMC_E1_EmergencyRelief.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部急電：防線正在崩潰，司令部需要我們立刻把無人軍團從前線引開。\n\n接受後，我們的位置會在公開頻道上曝光，[delayMin]～[delayMax] 天內會有一支無人軍團部隊進攻[map_definite]。請把他們擊退。\n\n這是緊急求援。若失敗、或放著不回應讓它過期，戰線都會後退：[frontLoss]。</li>
+  </ROCA_DMC_E1_EmergencyRelief.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_E2_StabilizeLine.questNameRules.rulesStrings>
+    <li>questName->穩定防線</li>
+    <li>questName->挫敗攻勢</li>
+  </ROCA_DMC_E2_StabilizeLine.questNameRules.rulesStrings>
+
+  <ROCA_DMC_E2_StabilizeLine.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：無人軍團攻勢已把防線往後推。司令部需要一場牽制來止血。\n\n接受後，[delayMin]～[delayMax] 天內會有一支無人軍團部隊被引到[map_definite]。擊退敵軍，司令部就能收回部分失地。</li>
+  </ROCA_DMC_E2_StabilizeLine.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M6_PersonnelLoan.questNameRules.rulesStrings>
+    <li>questName->外派任務</li>
+    <li>questName->人員借調</li>
+  </ROCA_DMC_M6_PersonnelLoan.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M6_PersonnelLoan.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：一支前線部隊缺乏有經驗的士兵，司令部點名借調 [loanedPawns]，外派約 [loanDays] 天。\n\n接受後，穿梭機會立刻來接人。外派結束後用空投艙送回，很可能帶傷。\n\n全員歸建即完成命令。若有人殉職，命令算失敗，戰線後退：[frontLoss]。</li>
+  </ROCA_DMC_M6_PersonnelLoan.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M8_StrongholdAssault.questNameRules.rulesStrings>
+    <li>questName->據點突擊</li>
+    <li>questName->強攻掩體</li>
+  </ROCA_DMC_M8_StrongholdAssault.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M8_StrongholdAssault.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：一座無人軍團大型據點撐住了本區的敵方防線，由(*Threat)[enemiesCount] [enemiesLabel](/Threat)據守，並接有會呼叫迫砲與快速反應部隊的警戒網路。\n\n司令部命令突擊須由軍官帶隊。據點陷落時若我方沒有任何軍官在場，戰線與戰功只記 [noOfficerPercent]。\n\n座標的有效期限還有 [siteTimeout]。進入地圖後，據點會在倒數結束時呼叫增援。</li>
+  </ROCA_DMC_M8_StrongholdAssault.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M9_HoldLine.questNameRules.rulesStrings>
+    <li>questName->防線支撐</li>
+    <li>questName->防區防禦</li>
+  </ROCA_DMC_M9_HoldLine.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M9_HoldLine.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：在一支被打散的部隊於後方重整期間，我們的殖民地要守住一段防線 [holdDays] 天。\n\n接受後，無人軍團會反覆進攻[map_definite]，一波比一波重。期滿並擊退最後一波，命令即完成。\n\n若殖民地失守，命令失敗，戰線後退：[frontLoss]。</li>
+  </ROCA_DMC_M9_HoldLine.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M10_Decapitation.questNameRules.rulesStrings>
+    <li>questName->斬首作戰</li>
+    <li>questName->切斷首腦</li>
+  </ROCA_DMC_M10_Decapitation.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M10_Decapitation.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部最高優先作戰命令：通信情報已定位指揮本戰區整個攻勢的無人軍團區域指揮節點。它由(*Threat)[enemiesCount] [enemiesLabel](/Threat)據守，由重裝甲的[commanderLabel]坐鎮指揮，警戒網路全開。\n\n我們的任務是摧毀它。司令部預期傷亡慘重。\n\n座標的有效期限還有 [siteTimeout]。進入地圖後，節點會在倒數結束時呼叫增援。</li>
+  </ROCA_DMC_M10_Decapitation.questDescriptionRules.rulesStrings>
+
+</LanguageData>

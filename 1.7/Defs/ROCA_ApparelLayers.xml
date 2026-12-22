@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 自訂面部層：面罩類戴在臉上、頭盔之下。獨立層讓面罩 + 頭盔(Overhead) + 目鏡(EyeCover) 互不衝突可同時穿戴。 -->
+  <ApparelLayerDef>
+    <defName>ROCA_HeadOnSkin</defName>
+    <label>face</label>
+    <drawOrder>350</drawOrder>
+  </ApparelLayerDef>
+
+</Defs>

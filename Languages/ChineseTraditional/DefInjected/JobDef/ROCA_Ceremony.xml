@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Job_PresidePromotion.reportString>主持 TargetA 的晉升典禮。</ROCA_Job_PresidePromotion.reportString>
+  <ROCA_Job_ReceivePromotion.reportString>接受晉升。</ROCA_Job_ReceivePromotion.reportString>
+  <ROCA_Job_AttendPromotion.reportString>列隊觀禮。</ROCA_Job_AttendPromotion.reportString>
+</LanguageData>

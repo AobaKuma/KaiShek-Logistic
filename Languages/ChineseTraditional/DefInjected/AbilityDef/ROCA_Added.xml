@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Ability_Charge.label>衝鋒</ROCA_Ability_Charge.label>
+  <ROCA_Ability_Charge.description>命令附近的士兵衝鋒，短時間內移動速度大幅提升。附近必須有同袍。</ROCA_Ability_Charge.description>
+  <ROCA_Ability_CombatFirstAid.label>戰場急救</ROCA_Ability_CombatFirstAid.label>
+  <ROCA_Ability_CombatFirstAid.description>在最嚴重的出血傷口綁上止血帶，立即止血。但戰場急救手法粗暴：醫療技能越低，傷者承受的壓迫傷越重，不熟練的醫護兵可能會害死人。</ROCA_Ability_CombatFirstAid.description>
+  <ROCA_Ability_FireSupport.label>火力支援</ROCA_Ability_FireSupport.label>
+  <ROCA_Ability_FireSupport.description>命令附近的士兵集中火力壓制。期間射速大幅提升，但必須原地不動。附近必須有同袍。</ROCA_Ability_FireSupport.description>
+  <ROCA_Ability_QuickFire.label>快速反應射擊</ROCA_Ability_QuickFire.label>
+  <ROCA_Ability_QuickFire.description>短時間內以極快的速度瞄準與裝填。粗暴的操作會損耗武器耐久。需要裝備本模組的槍械。</ROCA_Ability_QuickFire.description>
+  <ROCA_Ability_Surrender.label>心戰喊話</ROCA_Ability_Surrender.label>
+  <ROCA_Ability_Surrender.description>呼籲敵人放下武器。只有在我方兵力多於敵方時才能使用。附近的敵人可能崩潰並丟下武器逃跑；敵人帶傷或喊話者口才越好，機率越高。</ROCA_Ability_Surrender.description>
+  <ROCA_Ability_UBGL.label>發射槍掛榴彈</ROCA_Ability_UBGL.label>
+  <ROCA_Ability_UBGL.description>以槍管下方的榴彈發射器拋射一枚高爆榴彈。發射後需要重新裝填。</ROCA_Ability_UBGL.description>
+</LanguageData>

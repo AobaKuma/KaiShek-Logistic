@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_FirstAid_Done>{0} gave {1} combat first aid.</ROCA_FirstAid_Done>
+  <ROCA_FirstAid_NoBleed>{0} is not bleeding.</ROCA_FirstAid_NoBleed>
+  <ROCA_SecondaryAmmo_NotInUse>The other launcher's ammo and magazine. Switch launchers to use it.</ROCA_SecondaryAmmo_NotInUse>
+</LanguageData>

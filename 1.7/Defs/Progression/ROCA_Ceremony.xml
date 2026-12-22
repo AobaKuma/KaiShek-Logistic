@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    晉升典禮：軍官晉升（受訓任官的階級除外）只要部隊中有比目標官階更高的軍官，
+    就必須由在場的上級軍官主持典禮授階；沒有這樣的軍官時改走司令部授階任務（Defs/Quests/ROCA_OfficerConferral.xml）。
+    程式：Source/ROCALogistic/Progression/PromotionCeremony.cs
+  -->
+
+  <JobDef>
+    <defName>ROCA_Job_PresidePromotion</defName>
+    <driverClass>ROCALogistic.JobDriver_PresidePromotion</driverClass>
+    <reportString>presiding over TargetA's promotion ceremony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>ROCA_Job_ReceivePromotion</defName>
+    <driverClass>ROCALogistic.JobDriver_StandForPromotion</driverClass>
+    <reportString>standing for promotion.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <JobDef>
+    <defName>ROCA_Job_AttendPromotion</defName>
+    <driverClass>ROCALogistic.JobDriver_StandForPromotion</driverClass>
+    <reportString>in formation for a promotion ceremony.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <suspendable>false</suspendable>
+    <allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+  </JobDef>
+
+  <ThoughtDef>
+    <defName>ROCA_Thought_PromotionCeremony</defName>
+    <durationDays>8</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages>
+      <li>
+        <label>promoted before the ranks</label>
+        <description>My superior pinned the new rank on me in front of the whole unit.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ROCA_Thought_PromotedBy</defName>
+    <thoughtClass>Thought_MemorySocial</thoughtClass>
+    <durationDays>30</durationDays>
+    <stackLimit>1</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <stages>
+      <li>
+        <label>promoted me</label>
+        <baseOpinionOffset>12</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef>
+    <defName>ROCA_Thought_AttendedPromotion</defName>
+    <durationDays>3</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackedEffectMultiplier>0.5</stackedEffectMultiplier>
+    <stages>
+      <li>
+        <label>attended a promotion ceremony</label>
+        <description>One of ours earned a new rank today. Good for the unit.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!--
+    提拔關係：典禮完成後，受階者與主持軍官之間建立永久的單向關係（社交頁可見）。
+    受階者稱主持者為「上級」，主持者稱受階者為「下級」。一名軍人可有多位上級。
+  -->
+  <PawnRelationDef>
+    <defName>ROCA_Relation_Mentor</defName>
+    <label>superior</label>
+    <importance>40</importance>
+    <opinionOffset>15</opinionOffset>
+    <implied>false</implied>
+    <reflexive>false</reflexive>
+    <generationChanceFactor>0</generationChanceFactor>
+    <diedThought>ROCA_Thought_MentorDied</diedThought>
+  </PawnRelationDef>
+
+  <PawnRelationDef>
+    <defName>ROCA_Relation_Protege</defName>
+    <label>subordinate</label>
+    <importance>30</importance>
+    <opinionOffset>10</opinionOffset>
+    <implied>false</implied>
+    <reflexive>false</reflexive>
+    <generationChanceFactor>0</generationChanceFactor>
+    <diedThought>ROCA_Thought_ProtegeDied</diedThought>
+  </PawnRelationDef>
+
+  <ThoughtDef ParentName="DeathMemory">
+    <defName>ROCA_Thought_MentorDied</defName>
+    <durationDays>20</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <showBubble>true</showBubble>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>my superior {0} died</label>
+        <description>The officer who pinned my rank on me is gone.</description>
+        <baseMoodEffect>-8</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <ThoughtDef ParentName="DeathMemory">
+    <defName>ROCA_Thought_ProtegeDied</defName>
+    <durationDays>15</durationDays>
+    <stackLimit>3</stackLimit>
+    <stackLimitForSameOtherPawn>1</stackLimitForSameOtherPawn>
+    <showBubble>true</showBubble>
+    <nullifyingTraits>
+      <li>Psychopath</li>
+    </nullifyingTraits>
+    <stages>
+      <li>
+        <label>my subordinate {0} died</label>
+        <description>I promoted them myself. I should have kept them alive.</description>
+        <baseMoodEffect>-6</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

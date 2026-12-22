@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 武器架：下機時把重武器留在機體上，上機後回到手上（Exosuit.CompWeaponRack）
+       物品形態與穿戴形態都要有 CompProperties_WeaponRack，武器才會跟著模塊轉換。 -->
+
+  <ThingDef ParentName="ModuleItemArmLeft">
+    <defName>ROCA_Module_WeaponRack</defName>
+    <label>weapon rack (module)</label>
+    <description>A hydraulic rack fitted to the left arm of a walker frame. It holds one weapon of any kind, including heavy weapons too bulky to handle on foot.\n\nWhen the pilot gets out, a heavy weapon or a weapon reserved for the rack stays on the frame instead of falling to the ground, and it returns to the pilot's hands on boarding. If the pilot is downed, the weapon is pulled back onto the rack.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_WeaponRack</ThingDef>
+    </descriptionHyperlinks>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <Mass>12</Mass>
+    </statBases>
+    <costList>
+      <Steel>70</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>9000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_WeaponRack</EquipedThingDef>
+        <occupiedSlots>
+          <li>ArmLeft</li>
+        </occupiedSlots>
+      </li>
+      <li Class="Exosuit.CompProperties_WeaponRack" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelArmLeft">
+    <defName>ROCA_Apparel_WeaponRack</defName>
+    <label>weapon rack</label>
+    <description>A hydraulic rack fitted to the left arm of a walker frame. It holds one weapon of any kind, including heavy weapons too bulky to handle on foot.\n\nWhen the pilot gets out, a heavy weapon or a weapon reserved for the rack stays on the frame instead of falling to the ground, and it returns to the pilot's hands on boarding. If the pilot is downed, the weapon is pulled back onto the rack.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_WeaponRack</ThingDef>
+    </descriptionHyperlinks>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Item/Module_AL</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>12</Mass>
+    </statBases>
+    <apparel>
+      <renderNodeProperties>
+        <!-- 只畫架上的武器；武器架本體目前沒有貼圖 -->
+        <li Class="Exosuit.PawnRenderNodeProperties_ApparelWeaponHolder">
+          <debugLabel>Weapon rack</debugLabel>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawData>
+            <scale>1.2</scale>
+            <dataSouth>
+              <offset>(0.75,0,0.1)</offset>
+              <layer>25</layer>
+              <rotationOffset>270</rotationOffset>
+            </dataSouth>
+            <dataNorth>
+              <offset>(-0.75,0,0.1)</offset>
+              <layer>0</layer>
+              <rotationOffset>270</rotationOffset>
+            </dataNorth>
+            <dataEast>
+              <offset>(-0.2,0,0.1)</offset>
+              <layer>10</layer>
+              <rotationOffset>250</rotationOffset>
+            </dataEast>
+            <dataWest>
+              <offset>(0.2,0,0.1)</offset>
+              <layer>25</layer>
+              <rotationOffset>110</rotationOffset>
+            </dataWest>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_WeaponRack</ItemDef>
+        <occupiedSlots>
+          <li>ArmLeft</li>
+        </occupiedSlots>
+      </li>
+      <li Class="Exosuit.CompProperties_WeaponRack" />
+    </comps>
+  </ThingDef>
+
+</Defs>
