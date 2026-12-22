@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: light quadruped -->
+  <ROCA_MechBody_LightDogge.label>轻型四足平台</ROCA_MechBody_LightDogge.label>
+  <!-- EN: sensor head -->
+  <ROCA_MechBody_LightDogge.corePart.parts.sensor_head.customLabel>传感头部</ROCA_MechBody_LightDogge.corePart.parts.sensor_head.customLabel>
+  <!-- EN: remote receiver -->
+  <ROCA_MechBody_LightDogge.corePart.parts.sensor_head.parts.remote_receiver.customLabel>遥控接收器</ROCA_MechBody_LightDogge.corePart.parts.sensor_head.parts.remote_receiver.customLabel>
+  <!-- EN: camera -->
+  <ROCA_MechBody_LightDogge.corePart.parts.sensor_head.parts.camera.customLabel>摄像头</ROCA_MechBody_LightDogge.corePart.parts.sensor_head.parts.camera.customLabel>
+  <!-- EN: radio antenna -->
+  <ROCA_MechBody_LightDogge.corePart.parts.sensor_head.parts.radio_antenna.customLabel>无线电天线</ROCA_MechBody_LightDogge.corePart.parts.sensor_head.parts.radio_antenna.customLabel>
+  <!-- EN: battery pack -->
+  <ROCA_MechBody_LightDogge.corePart.parts.battery_pack.customLabel>电池组</ROCA_MechBody_LightDogge.corePart.parts.battery_pack.customLabel>
+  <!-- EN: left front leg -->
+  <ROCA_MechBody_LightDogge.corePart.parts.left_front_leg.customLabel>左前腿</ROCA_MechBody_LightDogge.corePart.parts.left_front_leg.customLabel>
+  <!-- EN: left front foot -->
+  <ROCA_MechBody_LightDogge.corePart.parts.left_front_leg.parts.left_front_foot.customLabel>左前脚</ROCA_MechBody_LightDogge.corePart.parts.left_front_leg.parts.left_front_foot.customLabel>
+  <!-- EN: right front leg -->
+  <ROCA_MechBody_LightDogge.corePart.parts.right_front_leg.customLabel>右前腿</ROCA_MechBody_LightDogge.corePart.parts.right_front_leg.customLabel>
+  <!-- EN: right front foot -->
+  <ROCA_MechBody_LightDogge.corePart.parts.right_front_leg.parts.right_front_foot.customLabel>右前脚</ROCA_MechBody_LightDogge.corePart.parts.right_front_leg.parts.right_front_foot.customLabel>
+  <!-- EN: left back leg -->
+  <ROCA_MechBody_LightDogge.corePart.parts.left_back_leg.customLabel>左后腿</ROCA_MechBody_LightDogge.corePart.parts.left_back_leg.customLabel>
+  <!-- EN: left back foot -->
+  <ROCA_MechBody_LightDogge.corePart.parts.left_back_leg.parts.left_back_foot.customLabel>左后脚</ROCA_MechBody_LightDogge.corePart.parts.left_back_leg.parts.left_back_foot.customLabel>
+  <!-- EN: right back leg -->
+  <ROCA_MechBody_LightDogge.corePart.parts.right_back_leg.customLabel>右后腿</ROCA_MechBody_LightDogge.corePart.parts.right_back_leg.customLabel>
+  <!-- EN: right back foot -->
+  <ROCA_MechBody_LightDogge.corePart.parts.right_back_leg.parts.right_back_foot.customLabel>右后脚</ROCA_MechBody_LightDogge.corePart.parts.right_back_leg.parts.right_back_foot.customLabel>
+  <!-- EN: explosive charge mount -->
+  <ROCA_MechBody_LightDogge.corePart.parts.explosive_charge_mount.customLabel>炸药挂架</ROCA_MechBody_LightDogge.corePart.parts.explosive_charge_mount.customLabel>
+
+  <!-- EN: hexapod -->
+  <ROCA_MechBody_Hexapod.label>六足平台</ROCA_MechBody_Hexapod.label>
+  <!-- EN: sensor turret -->
+  <ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.customLabel>传感炮塔</ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.customLabel>
+  <!-- EN: optical sight -->
+  <ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.parts.optical_sight.customLabel>光学瞄准镜</ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.parts.optical_sight.customLabel>
+  <!-- EN: thermal sight -->
+  <ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.parts.thermal_sight.customLabel>热成像瞄准镜</ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.parts.thermal_sight.customLabel>
+  <!-- EN: radio antenna -->
+  <ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.parts.radio_antenna.customLabel>无线电天线</ROCA_MechBody_Hexapod.corePart.parts.sensor_turret.parts.radio_antenna.customLabel>
+  <!-- EN: control unit -->
+  <ROCA_MechBody_Hexapod.corePart.parts.control_unit.customLabel>控制单元</ROCA_MechBody_Hexapod.corePart.parts.control_unit.customLabel>
+  <!-- EN: power pack -->
+  <ROCA_MechBody_Hexapod.corePart.parts.power_pack.customLabel>动力组</ROCA_MechBody_Hexapod.corePart.parts.power_pack.customLabel>
+  <!-- EN: left front leg -->
+  <ROCA_MechBody_Hexapod.corePart.parts.left_front_leg.customLabel>左前腿</ROCA_MechBody_Hexapod.corePart.parts.left_front_leg.customLabel>
+  <!-- EN: left middle leg -->
+  <ROCA_MechBody_Hexapod.corePart.parts.left_middle_leg.customLabel>左中腿</ROCA_MechBody_Hexapod.corePart.parts.left_middle_leg.customLabel>
+  <!-- EN: left back leg -->
+  <ROCA_MechBody_Hexapod.corePart.parts.left_back_leg.customLabel>左后腿</ROCA_MechBody_Hexapod.corePart.parts.left_back_leg.customLabel>
+  <!-- EN: right front leg -->
+  <ROCA_MechBody_Hexapod.corePart.parts.right_front_leg.customLabel>右前腿</ROCA_MechBody_Hexapod.corePart.parts.right_front_leg.customLabel>
+  <!-- EN: right middle leg -->
+  <ROCA_MechBody_Hexapod.corePart.parts.right_middle_leg.customLabel>右中腿</ROCA_MechBody_Hexapod.corePart.parts.right_middle_leg.customLabel>
+  <!-- EN: right back leg -->
+  <ROCA_MechBody_Hexapod.corePart.parts.right_back_leg.customLabel>右后腿</ROCA_MechBody_Hexapod.corePart.parts.right_back_leg.customLabel>
+  <!-- EN: weapon mount -->
+  <ROCA_MechBody_Hexapod.corePart.parts.weapon_mount.customLabel>武器挂架</ROCA_MechBody_Hexapod.corePart.parts.weapon_mount.customLabel>
+
+  <!-- EN: tracked chassis -->
+  <ROCA_MechBody_Tracked.label>履带底盘</ROCA_MechBody_Tracked.label>
+  <!-- EN: hull -->
+  <ROCA_MechBody_Tracked.corePart.customLabel>车体</ROCA_MechBody_Tracked.corePart.customLabel>
+  <!-- EN: weapon station -->
+  <ROCA_MechBody_Tracked.corePart.parts.weapon_station.customLabel>武器站</ROCA_MechBody_Tracked.corePart.parts.weapon_station.customLabel>
+  <!-- EN: gun sight -->
+  <ROCA_MechBody_Tracked.corePart.parts.weapon_station.parts.gun_sight.customLabel>机枪瞄准镜</ROCA_MechBody_Tracked.corePart.parts.weapon_station.parts.gun_sight.customLabel>
+  <!-- EN: missile seeker -->
+  <ROCA_MechBody_Tracked.corePart.parts.weapon_station.parts.missile_seeker.customLabel>导弹导引头</ROCA_MechBody_Tracked.corePart.parts.weapon_station.parts.missile_seeker.customLabel>
+  <!-- EN: radio antenna -->
+  <ROCA_MechBody_Tracked.corePart.parts.radio_antenna.customLabel>无线电天线</ROCA_MechBody_Tracked.corePart.parts.radio_antenna.customLabel>
+  <!-- EN: control unit -->
+  <ROCA_MechBody_Tracked.corePart.parts.control_unit.customLabel>控制单元</ROCA_MechBody_Tracked.corePart.parts.control_unit.customLabel>
+  <!-- EN: engine -->
+  <ROCA_MechBody_Tracked.corePart.parts.engine.customLabel>发动机</ROCA_MechBody_Tracked.corePart.parts.engine.customLabel>
+  <!-- EN: left track -->
+  <ROCA_MechBody_Tracked.corePart.parts.left_track.customLabel>左履带</ROCA_MechBody_Tracked.corePart.parts.left_track.customLabel>
+  <!-- EN: right track -->
+  <ROCA_MechBody_Tracked.corePart.parts.right_track.customLabel>右履带</ROCA_MechBody_Tracked.corePart.parts.right_track.customLabel>
+  <!-- EN: weapon mount -->
+  <ROCA_MechBody_Tracked.corePart.parts.weapon_mount.customLabel>武器挂架</ROCA_MechBody_Tracked.corePart.parts.weapon_mount.customLabel>
+
+  <!-- EN: armoured bipedal walker -->
+  <ROCA_MechBody_ArmouredWalker.label>装甲双足步行者</ROCA_MechBody_ArmouredWalker.label>
+  <!-- EN: armoured hull -->
+  <ROCA_MechBody_ArmouredWalker.corePart.customLabel>装甲车体</ROCA_MechBody_ArmouredWalker.corePart.customLabel>
+  <!-- EN: sensor mast -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.customLabel>传感桅杆</ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.customLabel>
+  <!-- EN: gunner sight -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.parts.gunner_sight.customLabel>炮手瞄准镜</ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.parts.gunner_sight.customLabel>
+  <!-- EN: commander sight -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.parts.commander_sight.customLabel>车长瞄准镜</ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.parts.commander_sight.customLabel>
+  <!-- EN: radio antenna -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.parts.radio_antenna.customLabel>无线电天线</ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.parts.radio_antenna.customLabel>
+  <!-- EN: fire-control core -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.firecontrol_core.customLabel>火控核心</ROCA_MechBody_ArmouredWalker.corePart.parts.firecontrol_core.customLabel>
+  <!-- EN: engine -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.engine.customLabel>发动机</ROCA_MechBody_ArmouredWalker.corePart.parts.engine.customLabel>
+  <!-- EN: hydraulic pump -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.hydraulic_pump.customLabel>液压泵</ROCA_MechBody_ArmouredWalker.corePart.parts.hydraulic_pump.customLabel>
+  <!-- EN: left leg -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.left_leg.customLabel>左腿</ROCA_MechBody_ArmouredWalker.corePart.parts.left_leg.customLabel>
+  <!-- EN: left foot -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.left_leg.parts.left_foot.customLabel>左脚</ROCA_MechBody_ArmouredWalker.corePart.parts.left_leg.parts.left_foot.customLabel>
+  <!-- EN: right leg -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.right_leg.customLabel>右腿</ROCA_MechBody_ArmouredWalker.corePart.parts.right_leg.customLabel>
+  <!-- EN: right foot -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.right_leg.parts.right_foot.customLabel>右脚</ROCA_MechBody_ArmouredWalker.corePart.parts.right_leg.parts.right_foot.customLabel>
+  <!-- EN: main gun mount -->
+  <ROCA_MechBody_ArmouredWalker.corePart.parts.main_gun_mount.customLabel>主炮炮座</ROCA_MechBody_ArmouredWalker.corePart.parts.main_gun_mount.customLabel>
+</LanguageData>

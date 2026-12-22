@@ -30,7 +30,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | 檔名 | 內容 |
 |---|---|
 | `01_StartDialog` | 劇本開場對話 |
-| `02_Gizmos_Officer` | 少尉（步兵科）的指令列：兵籍資料、呼叫支援、面具攜行袋（晉升與解除軍籍已移至集合場） |
+| `02_Gizmos_Officer` | 少尉（步兵科）的指令列：呼叫支援、面具攜行袋（晉升與解除軍籍已移至集合場） |
 | `03_ITab_Service_Officer` / `04_ITab_Service_NCO` | 「軍籍」檢視分頁（軍官／士官） |
 | `05a_AssemblyGround` / `05b_AssemblyGround_Ceremony` | 集合場的三個指令；在集合場上舉行的晉升典禮 |
 | `05c_CeremonyWindow` / `05d_CeremonyWindow_NoPresider` | 晉升典禮視窗（原版儀式版面）；缺主持軍官時的阻擋提示 |
@@ -47,5 +47,8 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `15_MusterSpot` | 集合點的指令（需 Ideology） |
 | `16_Insignia_AllRanks` | 全部軍階的軍銜章（harness 自帶的展示視窗，以 `ROCAInsignia.Draw` 繪製） |
 | `17_Quest_*` | 每個能在開局條件下生成的 ROCA 任務，在任務分頁中的樣子 |
+| `18_Footlocker` / `18b_Footlocker_BuildMenu` | 內務櫃四個方向（不應顯示衣物與模特）與原版服裝架對照、床鋪連結；建造選單圖示。`18c_Footlocker_Damaged` 為近看的陰影與刮痕 |
+| `19_UniformPaint` | 作戰制服與戰術背心、頭盔與迷彩小帽三種外觀（迷彩、黑色、未塗裝），各三個方向與地面圖示 |
+| `20a`～`20d_NightVision_*` | 夜視鏡：未徵召（不顯示）、白天徵召、夜間徵召（加微光）、夜間拉遠；上排戴頭盔、下排未戴，各四個方向 |
 
 新增 UI 時，在 `AutoTest.cs` 的 `Script()` 加一段：開啟 UI → `foreach (int w in Shot("名稱")) yield return w;` → 關閉。每個 `yield return N` 會等 N 個畫面，讓視窗先畫出來再截圖。

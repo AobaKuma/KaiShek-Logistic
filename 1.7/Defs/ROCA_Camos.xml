@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 國軍數位迷彩（FFF 塗裝系統的 RGB 模板；原始檔：Source/Patterns/ROCA_Digital.kra）
+       原色：顏色一 #5F6F56、顏色二 #5F5E4A、顏色三 #C1C4BA。R 通道的較暗值即深綠與墨綠。 -->
+  <Fortified.FFF_CamoDef>
+    <defName>ROCA_Camo_Digital</defName>
+    <label>ROCA digital camo</label>
+    <texPath>Patterns/ROCA_Digital</texPath>
+  </Fortified.FFF_CamoDef>
+
+</Defs>

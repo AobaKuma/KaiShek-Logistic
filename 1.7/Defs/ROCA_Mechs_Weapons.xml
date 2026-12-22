@@ -50,8 +50,8 @@
     <label>mounted heavy machine gun</label>
     <description>A heavy machine gun on a remote weapon station, built for the machinegun carrier.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
     <graphicData>
-      <!-- 與車體 elephant 同畫布比例，drawSize 必須與 PawnKindDef 的車體相同；遮罩為 elephant_turret_m -->
-      <texPath>Things/PLAN/Pawn/elephant_turret</texPath>
+      <!-- 與車體 elephant 同畫布比例，drawSize 必須與 PawnKindDef 的車體相同；遮罩為 Gun_ElephantTurret_m -->
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_ElephantTurret</texPath>
       <drawSize>2.0</drawSize>
     </graphicData>
     <comps>
@@ -110,7 +110,7 @@
     <label>low-pressure cannon</label>
     <description>A short-barrelled, low-pressure cannon firing high-explosive shells, used to clear obstacles and knock out fortifications at the front of an amphibious landing.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
     <graphicData>
-      <texPath>Things/ROCA/Mech/Weapon_LowPressureCannon</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_LowPressureCannon</texPath>
       <drawSize>2.2</drawSize>
     </graphicData>
     <statBases>
@@ -148,7 +148,7 @@
     <label>remote light machine gun</label>
     <description>A light machine gun in a small remote turret, used to keep infantry away from the vehicle.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
     <graphicData>
-      <texPath>Things/ROCA/Mech/Turret_RemoteLMG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_RemoteLMG</texPath>
       <drawSize>1.5</drawSize>
     </graphicData>
     <statBases>
@@ -184,7 +184,7 @@
     <label>guided missile</label>
     <description>A general-purpose anti-tank guided missile in a sealed launch canister. Unmanned platforms with a missile magazine, such as the machinegun carrier, can be loaded with it: select a colonist and right-click the vehicle.</description>
     <graphicData>
-      <texPath>Things/ROCA/Item/GuidedMissile</texPath>
+      <texPath>Things/Item/Resource/ROCA/GuidedMissile</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
     </graphicData>
     <soundInteract>Metal_Drop</soundInteract>
@@ -231,7 +231,7 @@
     <defName>ROCA_Bullet_GuidedMissile</defName>
     <label>guided missile</label>
     <graphicData>
-      <texPath>Things/ROCA/Mech/Projectile_GuidedMissile</texPath>
+      <texPath>Things/Projectile/ROCA/GuidedMissile</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>TransparentPostLight</shaderType>
     </graphicData>
@@ -251,7 +251,7 @@
     <defName>ROCA_Ability_MechATGM</defName>
     <label>fire guided missile</label>
     <description>Launch an anti-tank guided missile from the vehicle's magazine. The missile is steered onto the target and always strikes it.\n\nEach launch uses one guided missile from the magazine; load more by selecting a colonist and right-clicking the vehicle.</description>
-    <iconPath>Things/ROCA/Item/GuidedMissile/a</iconPath>
+    <iconPath>Things/Item/Resource/ROCA/GuidedMissile/GuidedMissile_a</iconPath>
     <aiCanUse>true</aiCanUse>
     <ai_IsOffensive>true</ai_IsOffensive>
     <!-- 彈艙 = 技能 charges。不可加 cooldownTicksRange：原版冷卻結束會把 charges 補滿。 -->
@@ -305,7 +305,7 @@
     <defName>ROCA_Ability_MechAPGrenade</defName>
     <label>anti-personnel grenade</label>
     <description>Fire the hull-mounted anti-personnel grenade dischargers at infantry closing in on the vehicle. The dischargers reload automatically over time.</description>
-    <iconPath>UI/Icon/UBGL_icon_grenade</iconPath>
+    <iconPath>UI/Abilities/ROCA/UBGL_icon_grenade</iconPath>
     <aiCanUse>true</aiCanUse>
     <ai_IsOffensive>true</ai_IsOffensive>
     <cooldownTicksRange>1200</cooldownTicksRange>

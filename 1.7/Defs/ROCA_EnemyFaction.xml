@@ -65,7 +65,7 @@
 
   <!-- ===================================================================
        Type59 — 招牌重型履帶機兵 (tank-class). 以蜈蚣為基礎（重型、履帶感）。
-       使用 Things/PLAN/Pawn/Type59Mech 貼圖 (_east/_north/_south)。
+       使用 Things/Pawn/Mechanoid/ROCA/Type59Mech 貼圖 (_east/_north/_south)。
   ==================================================================== -->
   <ThingDef ParentName="MechCentipede">
     <defName>ROCA_Mech_Type59Tank</defName>
@@ -118,7 +118,7 @@
     <lifeStages Inherit="False">
       <li MayRequire="Ludeon.RimWorld.Biotech">
         <bodyGraphicData>
-          <texPath>Things/PLAN/Pawn/Type59Mech</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/Type59Mech</texPath>
           <shaderType>Cutout</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>2.5</drawSize>
@@ -129,7 +129,7 @@
       </li>
       <li>
         <bodyGraphicData>
-          <texPath>Things/PLAN/Pawn/Type59Mech</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/Type59Mech</texPath>
           <shaderType>Cutout</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>2.5</drawSize>

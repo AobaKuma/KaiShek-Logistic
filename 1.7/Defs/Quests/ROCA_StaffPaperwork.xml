@@ -4,14 +4,14 @@
   <!-- ======================= 司令部文書（移植自 DMS 艦隊文書任務） =======================
        守備司令部把積壓的參謀文書外包給殖民地：文件空投落地，研究職的殖民者帶到研究台逐份處理。
        任一份文件損毀即任務失敗；全部處理完畢後發放報酬。
-       貼圖為佔位：Things/ROCA/Logistics/ROCA_Document（暫用 DMS Schematic）。 -->
+       貼圖為佔位：Things/Item/Special/ROCA/Document（暫用 DMS Schematic）。 -->
 
   <ThingDef ParentName="ResourceBase">
     <defName>ROCA_QuestDocument</defName>
     <label>staff document</label>
     <description>A sealed folder of garrison-command paperwork. It must be processed at a research bench and may not be lost or destroyed.</description>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_Document</texPath>
+      <texPath>Things/Item/Special/ROCA/Document</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <statBases>

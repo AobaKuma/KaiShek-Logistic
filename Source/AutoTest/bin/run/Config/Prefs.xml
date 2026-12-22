@@ -12,9 +12,9 @@
   <fullscreen>False</fullscreen>
   <scaleRelativeToSystem>True</scaleRelativeToSystem>
   <windowedSizeLogical>True</windowedSizeLogical>
-  <uiScale>0.75</uiScale>
+  <uiScale>1</uiScale>
   <customCursorEnabled>True</customCursorEnabled>
-  <hatsOnlyOnMap>False</hatsOnlyOnMap>
+  <hatsOnlyOnMap>True</hatsOnlyOnMap>
   <plantWindSway>True</plantWindSway>
   <screenShakeIntensity>1</screenShakeIntensity>
   <textureCompression>True</textureCompression>

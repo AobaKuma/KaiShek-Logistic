@@ -16,7 +16,6 @@
   <ROCA_Block_Billet>编制员额已满（{0}/{1}）</ROCA_Block_Billet>
   <ROCA_Block_Incapable>无法行动</ROCA_Block_Incapable>
 
-  <ROCA_ServiceRecord>兵籍资料</ROCA_ServiceRecord>
   <ROCA_Record_Soldiers>殖民地军人数：{0}</ROCA_Record_Soldiers>
   <ROCA_Record_MaxRank>兵力允许的最高官阶：士官兵 {0}／军官 {1}</ROCA_Record_MaxRank>
 
@@ -52,7 +51,6 @@
   <ROCA_Tab_Passive>被动效果</ROCA_Tab_Passive>
   <ROCA_Tab_Ready>可用</ROCA_Tab_Ready>
   <ROCA_Tab_None>无</ROCA_Tab_None>
-  <ROCA_ServiceRecordDesc>打开军籍分页：军衔章、经历、晋升路线与呼叫支援。</ROCA_ServiceRecordDesc>
   <ROCA_Tab_EligibleDesc>请到集合场下达晋升命令。</ROCA_Tab_EligibleDesc>
   <ROCA_Assembly_NoSoldiers>此地图上没有军人。</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}：{1}</ROCA_Assembly_RosterEntry>

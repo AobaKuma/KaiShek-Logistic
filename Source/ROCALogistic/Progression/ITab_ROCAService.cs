@@ -27,8 +27,36 @@ namespace ROCALogistic
 
         private static readonly Color OkColor = new Color(0.55f, 0.85f, 0.5f);
 
+        // Promotion and support checks scan every soldier and nearby radios, and the tab is redrawn several times a frame.
+        // Real time, not ticks: the tab must also refresh while paused.
+        private const float RefreshSeconds = 0.5f;
+
         private Vector2 scrollPos;
         private float lastContentHeight;
+
+        private Pawn shownPawn;
+        private ROCA_RankDef shownRank;
+        private ROCA_BranchDef shownBranch;
+        private float nextRefresh;
+        private int soldiers;
+        private readonly List<PromotionRow> promotionRows = new List<PromotionRow>();
+        private readonly List<SupportRow> supportRows = new List<SupportRow>();
+
+        private struct PromotionRow
+        {
+            public ROCA_RankDef rank;
+            public string label;
+            public string tip;
+            public List<string> blockers;
+        }
+
+        private struct SupportRow
+        {
+            public string label;
+            public string tip;
+            public string status;
+            public bool ready;
+        }
 
         public ITab_ROCAService()
         {
@@ -40,6 +68,63 @@ namespace ROCALogistic
 
         public override bool IsVisible => ROCARankUtil.RankHediff(Pawn)?.rank != null;
 
+        public override void OnOpen()
+        {
+            base.OnOpen();
+            nextRefresh = 0f;
+        }
+
+        public override void Notify_ClearingAllMapsMemory()
+        {
+            base.Notify_ClearingAllMapsMemory();
+            shownPawn = null;
+        }
+
+        /// <summary>Recomputes the expensive rows every half second, or at once for another pawn, rank or branch.</summary>
+        private void Refresh(Pawn pawn, Hediff_ROCARank h)
+        {
+            if (pawn == shownPawn && h.rank == shownRank && h.branch == shownBranch && Time.realtimeSinceStartup < nextRefresh)
+            {
+                return;
+            }
+            shownPawn = pawn;
+            shownRank = h.rank;
+            shownBranch = h.branch;
+            nextRefresh = Time.realtimeSinceStartup + RefreshSeconds;
+            soldiers = ROCARankUtil.ColonySoldierCount();
+
+            promotionRows.Clear();
+            foreach (ROCARankUtil.PromotionOption o in ROCARankUtil.PromotionOptions(pawn))
+            {
+                bool choosingBranch = o.rank.requiresBranch && h.branch == null && o.branch != null;
+                List<string> blockers = ROCARankUtil.FullBlockers(pawn, o, out ROCARankUtil.PromotionRoute route);
+                string label = ROCARankUtil.OptionLabel(pawn, o, route);
+                string tip = string.Join("\n\n", new[]
+                {
+                    label,
+                    choosingBranch ? o.branch.description : null,
+                    ROCARankUtil.RouteDescription(route),
+                    blockers.Count == 0 ? "ROCA_Tab_EligibleDesc".Translate().ToString() : null, // read-only: ordered at the assembly ground
+                }.Where(s => !s.NullOrEmpty()));
+                promotionRows.Add(new PromotionRow { rank = o.rank, label = label, tip = tip, blockers = blockers });
+            }
+
+            supportRows.Clear();
+            foreach (ROCA_SupportDef s in ROCARankUtil.GrantedSupports(pawn))
+            {
+                AcceptanceReport can = ROCARankUtil.CanCallSupport(pawn, s);
+                string status = can.Accepted ? "ROCA_Tab_Ready".Translate().ToString() : can.Reason ?? "";
+                supportRows.Add(new SupportRow
+                {
+                    label = s.LabelCap,
+                    status = status,
+                    ready = can.Accepted,
+                    tip = s.LabelCap.AsTipTitle() + "\n\n" + s.description + "\n\n" + status + "\n"
+                        + "ROCA_Support_CooldownInfo".Translate((s.cooldownDays * WorldComponent_DMC.SupportCooldownFactor).ToString("0.#")),
+                });
+            }
+        }
+
         protected override void FillTab()
         {
             Pawn pawn = Pawn;
@@ -48,6 +133,7 @@ namespace ROCALogistic
             {
                 return;
             }
+            Refresh(pawn, h);
             Rect outer = new Rect(0f, 0f, size.x, size.y).ContractedBy(Margin);
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
@@ -60,14 +146,14 @@ namespace ROCALogistic
 
             float leftY = 0f;
             Rect left = new Rect(0f, 0f, LeftWidth, 0f);
-            DrawPromotion(left, ref leftY, pawn, h);
+            DrawPromotion(left, ref leftY);
             DrawStrength(left, ref leftY);
             DrawCareer(left, ref leftY, h);
 
             float rightY = 0f;
             Rect right = new Rect(LeftWidth + Margin, 0f, RightWidth, 0f);
             DrawAbilities(right, ref rightY, h);
-            DrawSupports(right, ref rightY, pawn);
+            DrawSupports(right, ref rightY);
             DrawPassives(right, ref rightY, h);
 
             lastContentHeight = Mathf.Max(leftY, rightY) - SectionGap;
@@ -181,44 +267,32 @@ namespace ROCALogistic
 
         // ---------------------------------------------------------------- left column
 
-        private static void DrawPromotion(Rect column, ref float y, Pawn pawn, Hediff_ROCARank h)
+        private void DrawPromotion(Rect column, ref float y)
         {
             Title(column, ref y, "ROCA_Tab_Promotion");
-            List<ROCARankUtil.PromotionOption> opts = ROCARankUtil.PromotionOptions(pawn).ToList();
-            if (opts.Count == 0)
+            if (promotionRows.Count == 0)
             {
                 Line(column, ref y, "ROCA_Promote_Max".Translate(), Color.gray);
             }
-            foreach (ROCARankUtil.PromotionOption o in opts)
+            foreach (PromotionRow p in promotionRows)
             {
-                bool choosingBranch = o.rank.requiresBranch && h.branch == null && o.branch != null;
-                List<string> blockers = ROCARankUtil.FullBlockers(pawn, o, out ROCARankUtil.PromotionRoute route);
-
                 Rect row = new Rect(column.x, y, column.width, RowHeight);
-                ROCAInsignia.Draw(new Rect(row.x, row.y, 33f, RowHeight), o.rank);
+                ROCAInsignia.Draw(new Rect(row.x, row.y, 33f, RowHeight), p.rank);
                 Rect text = new Rect(row.x + 41f, row.y, row.width - 41f, row.height);
-                string label = ROCARankUtil.OptionLabel(pawn, o, route);
-                string tip = string.Join("\n\n", new[]
-                {
-                    label,
-                    choosingBranch ? o.branch.description : null,
-                    ROCARankUtil.RouteDescription(route),
-                    blockers.Count == 0 ? "ROCA_Tab_EligibleDesc".Translate().ToString() : null, // read-only: ordered at the assembly ground
-                }.Where(s => !s.NullOrEmpty()));
                 if (Mouse.IsOver(row))
                 {
                     Widgets.DrawHighlight(row);
                 }
-                TooltipHandler.TipRegion(row, tip);
-                Widgets.Label(text, label.Truncate(text.width));
+                TooltipHandler.TipRegion(row, p.tip);
+                Widgets.Label(text, p.label.Truncate(text.width));
                 y += RowHeight;
 
                 Rect detail = new Rect(text.x, 0f, text.width, 0f);
-                if (blockers.Count == 0)
+                if (p.blockers.Count == 0)
                 {
                     Line(detail, ref y, "ROCA_Tab_Eligible".Translate(), OkColor);
                 }
-                foreach (string b in blockers)
+                foreach (string b in p.blockers)
                 {
                     Line(detail, ref y, b, ColorLibrary.RedReadable);
                 }
@@ -227,10 +301,9 @@ namespace ROCALogistic
             y += SectionGap;
         }
 
-        private static void DrawStrength(Rect column, ref float y)
+        private void DrawStrength(Rect column, ref float y)
         {
             Title(column, ref y, "ROCA_Tab_Strength");
-            int soldiers = ROCARankUtil.ColonySoldierCount();
             Row(column, ref y, "ROCA_Tab_RowSoldiers", soldiers.ToString());
             Row(column, ref y, "ROCA_Tab_RowStrengthCap", "ROCA_DMC_CapsText".Translate(
                 ROCARankUtil.HighestAttainable(ROCARankTrack.Enlisted, soldiers)?.LabelCap.ToString() ?? "-",
@@ -292,18 +365,15 @@ namespace ROCALogistic
             y += SectionGap;
         }
 
-        private static void DrawSupports(Rect column, ref float y, Pawn pawn)
+        private void DrawSupports(Rect column, ref float y)
         {
             Title(column, ref y, "ROCA_Tab_Supports");
-            List<ROCA_SupportDef> supports = ROCARankUtil.GrantedSupports(pawn);
-            if (supports.Count == 0)
+            if (supportRows.Count == 0)
             {
                 None(column, ref y);
             }
-            foreach (ROCA_SupportDef s in supports)
+            foreach (SupportRow s in supportRows)
             {
-                AcceptanceReport can = ROCARankUtil.CanCallSupport(pawn, s);
-                string status = can.Accepted ? "ROCA_Tab_Ready".Translate().ToString() : can.Reason ?? "";
                 Rect row = new Rect(column.x, y, column.width, RowHeight);
                 if (Mouse.IsOver(row))
                 {
@@ -311,14 +381,13 @@ namespace ROCALogistic
                 }
                 Rect label = new Rect(row.x, row.y, row.width * 0.6f, row.height);
                 Rect state = new Rect(label.xMax, row.y, row.width - label.width, row.height);
-                Widgets.Label(label, s.LabelCap.ToString().Truncate(label.width));
-                GUI.color = can.Accepted ? OkColor : Color.gray;
+                Widgets.Label(label, s.label.Truncate(label.width));
+                GUI.color = s.ready ? OkColor : Color.gray;
                 Text.Anchor = TextAnchor.UpperRight;
-                Widgets.Label(state, status.Truncate(state.width));
+                Widgets.Label(state, s.status.Truncate(state.width));
                 Text.Anchor = TextAnchor.UpperLeft;
                 GUI.color = Color.white;
-                TooltipHandler.TipRegion(row, s.LabelCap.AsTipTitle() + "\n\n" + s.description + "\n\n" + status + "\n"
-                    + "ROCA_Support_CooldownInfo".Translate((s.cooldownDays * WorldComponent_DMC.SupportCooldownFactor).ToString("0.#")));
+                TooltipHandler.TipRegion(row, s.tip);
                 y += RowHeight;
             }
             y += SectionGap;

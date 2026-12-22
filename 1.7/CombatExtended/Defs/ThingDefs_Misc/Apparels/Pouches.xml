@@ -48,10 +48,10 @@
     <label>mask pouch T3-75</label>
     <description>A carried protective-mask pouch. The infantryman can draw and don the mask within nine seconds and shed it once the filter is spent. Only basic protection, but enough for the gas threats common on the rim.</description>
     <graphicData>
-      <texPath>Things/ROCA/Item/MaskPouch</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/MaskPouch</texPath>
     </graphicData>
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/ProtectiveVestBlack/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/ProtectiveVestBlack/ProtectiveVestBlack</wornGraphicPath>
       <!-- Vest art with body-type files: draw it on the body, not as a pack. -->
       <wornGraphicData>
         <renderUtilityAsPack>false</renderUtilityAsPack>
@@ -72,9 +72,9 @@
   <ThingDef ParentName="ROCAPouchBase">
     <defName>ROCA_Apparel_NVGPouch</defName>
     <label>NVG pouch TS-83A2</label>
-    <description>A carried pouch holding a quick-mount binocular night-vision device. Improves the speed and accuracy of shooting while its battery lasts.</description>
+    <description>A carried pouch holding a quick-mount binocular night-vision device. It is worn when drafted. While its battery lasts, it speeds up aiming and improves shooting in the dark.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelNightVision_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetNightVision_south</texPath>
     </graphicData>
     <recipeMaker>
       <researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
@@ -88,15 +88,38 @@
       <ComponentIndustrial>3</ComponentIndustrial>
     </costList>
     <equippedStatOffsets>
-      <ShootingAccuracyPawn>0.5</ShootingAccuracyPawn>
       <AimingDelayFactor>-0.05</AimingDelayFactor>
     </equippedStatOffsets>
+    <!-- 不設 wornGraphicPath：穿戴外觀由 ROCA_Hediff_NVGWorn 畫在頭部。 -->
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelNightVision</wornGraphicPath>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
     </apparel>
+    <comps>
+      <li Class="CompProperties_CauseHediff_Apparel">
+        <hediff>ROCA_Hediff_NVGWorn</hediff>
+        <part>Head</part>
+      </li>
+    </comps>
   </ThingDef>
+
+  <!-- 夜視鏡：外觀與切換邏輯在 1.7/Defs/ROCA_Hediffs.xml。 -->
+  <HediffDef ParentName="ROCANVGWornBase">
+    <defName>ROCA_Hediff_NVGWorn</defName>
+    <stages>
+      <li />
+      <li>
+        <minSeverity>0.5</minSeverity>
+      </li>
+      <li>
+        <minSeverity>1</minSeverity>
+        <statOffsets>
+          <!-- 與 CE 的夜視頭盔相同；CE 取兩者較高值，不疊加 -->
+          <NightVisionEfficiency>0.6</NightVisionEfficiency>
+        </statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
 
 </Defs>

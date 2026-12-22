@@ -6,7 +6,6 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
-using Verse.AI.Group;
 
 namespace ROCALogistic
 {
@@ -649,7 +648,7 @@ namespace ROCALogistic
     // ====================================================================== M3 wounded soldiers
 
     /// <summary>
-    /// M3 傷兵收容: once accepted, 2–4 wounded DMC soldiers are dropped at the colony as guests.
+    /// M3 傷兵收容: once accepted, 2–4 wounded, unarmed DMC soldiers are dropped at the colony and join it temporarily.
     /// Keep enough of them alive for the stay and a medevac takes the survivors back.
     /// </summary>
     public class QuestNode_Root_DMCCasualties : QuestNode
@@ -687,7 +686,11 @@ namespace ROCALogistic
         }
     }
 
-    public class QuestPart_DMCCasualties : QuestPartActivable
+    /// <summary>
+    /// The wounded join the colony as quest lodgers: player-controlled, with the DMC kept as their home faction
+    /// through the vanilla extra-faction part this derives from.
+    /// </summary>
+    public class QuestPart_DMCCasualties : QuestPart_ExtraFaction
     {
         private const int CheckInterval = 250;
 
@@ -696,7 +699,13 @@ namespace ROCALogistic
         public int required;
         public int stayTicks;
         private int arrivalTick = -1;
+        private bool joined;
         private List<Pawn> pawns = new List<Pawn>();
+
+        public QuestPart_DMCCasualties()
+        {
+            extraFaction = new ExtraFaction(null, ExtraFactionType.HomeFaction);
+        }
 
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
         {
@@ -728,21 +737,76 @@ namespace ROCALogistic
             for (int i = 0; i < count; i++)
             {
                 Pawn p = PawnGenerator.GeneratePawn(kind, dmc, map.Tile);
+                PrepareLodger(p);
                 HealthUtility.DamageUntilDowned(p, allowBleedingWounds: true);
-                p.guest?.SetGuestStatus(Faction.OfPlayer);
                 pawns.Add(p);
+                Join(p, dmc);
             }
+            joined = true;
             IntVec3 spot = DropCellFinder.TradeDropSpot(map);
             DropPodUtility.DropThingsNear(spot, map, pawns.Cast<Thing>(), 110, false, false, true, false, true, dmc);
-            LordMaker.MakeNewLord(dmc, new LordJob_DefendPoint(spot, 8f, 12f, false, false), map, pawns);
             arrivalTick = Find.TickManager.TicksGame;
             Find.LetterStack.ReceiveLetter("ROCA_DMC_M3_ArrivedLabel".Translate(),
                 "ROCA_DMC_M3_ArrivedText".Translate(count, required, (stayTicks / (float)GenDate.TicksPerDay).ToString("0.#")),
                 LetterDefOf.NeutralEvent, new LookTargets(new TargetInfo(spot, map)), null, quest);
         }
 
-        private int Alive(Faction dmc) =>
-            pawns.Count(p => p != null && !p.Dead && !p.Destroyed && p.Faction == dmc && !p.IsPrisoner);
+        /// <summary>No weapons for the colony to keep, uniform locked on, and a service record matching the pawn kind.</summary>
+        private static void PrepareLodger(Pawn p)
+        {
+            p.equipment?.DestroyAllEquipment();
+            if (p.inventory != null)
+            {
+                foreach (Thing t in p.inventory.innerContainer.Where(t => t.def.IsWeapon).ToList())
+                {
+                    t.Destroy();
+                }
+            }
+            p.apparel?.LockAll();
+            if (!ROCARankUtil.IsSoldier(p))
+            {
+                ROCARankUtil.SetRank(p, DMCRemnants.RankFor(p.kindDef), null);
+            }
+        }
+
+        private void Join(Pawn p, Faction dmc)
+        {
+            if (p.Dead)
+            {
+                return;
+            }
+            // Registered first, so the pawn is already a lodger when it turns into a colonist.
+            extraFaction.faction = dmc;
+            if (!affectedPawns.Contains(p))
+            {
+                affectedPawns.Add(p);
+            }
+            p.guest?.SetGuestStatus(null);
+            p.SetFaction(Faction.OfPlayer);
+        }
+
+        /// <summary>Orders accepted before the wounded joined the colony: turn the armed guests into lodgers.</summary>
+        private void UpgradeOldGuests()
+        {
+            joined = true;
+            Faction dmc = WorldComponent_DMC.Get?.Faction;
+            if (dmc == null)
+            {
+                return;
+            }
+            foreach (Pawn p in pawns)
+            {
+                if (p != null && !p.Dead && !p.Destroyed && p.MapHeld != null && p.Faction == dmc && !p.IsPrisoner)
+                {
+                    PrepareLodger(p);
+                    Join(p, dmc);
+                }
+            }
+        }
+
+        private bool InOurCare(Pawn p) =>
+            p != null && !p.Dead && !p.Destroyed && affectedPawns.Contains(p) && p.Faction == Faction.OfPlayer
+            && !p.IsPrisoner && !p.IsSlave && !PawnUtility.IsKidnappedPawn(p);
 
         public override void QuestPartTick()
         {
@@ -752,8 +816,13 @@ namespace ROCALogistic
             {
                 return;
             }
-            Faction dmc = WorldComponent_DMC.Get?.Faction;
-            if (Alive(dmc) < required)
+            if (!joined)
+            {
+                UpgradeOldGuests();
+            }
+            // Arrested, enslaved or banished: no longer ours to hand back, even if recruited later.
+            affectedPawns.RemoveAll(p => p == null || !p.Dead && (p.IsPrisoner || p.IsSlave || p.Faction != Faction.OfPlayer));
+            if (pawns.Count(InOurCare) < required)
             {
                 quest.End(QuestEndOutcome.Fail);
                 return;
@@ -763,27 +832,50 @@ namespace ROCALogistic
                 return;
             }
             int evacuated = 0;
-            foreach (Pawn p in pawns.ToList())
+            foreach (Pawn p in pawns.Where(InOurCare).ToList())
             {
-                if (p != null && !p.Dead && p.Spawned && p.Faction == dmc && !p.IsPrisoner)
+                // Being carried, or inside a casket or pod on the map.
+                if (!p.Spawned && p.MapHeld != null)
+                {
+                    p.holdingOwner?.TryDrop(p, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near, out Thing _);
+                }
+                ReturnColonyWeapons(p);
+                LeaveQuestPartUtility.MakePawnLeave(p, quest);
+                if (p.Spawned)
                 {
                     p.ExitMap(false, Rot4.Invalid);
-                    evacuated++;
                 }
+                evacuated++;
             }
             Messages.Message("ROCA_DMC_M3_Evacuated".Translate(evacuated), MessageTypeDefOf.PositiveEvent);
             quest.End(QuestEndOutcome.Success);
         }
 
+        /// <summary>They arrive unarmed, so whatever they hold belongs to the colony.</summary>
+        private static void ReturnColonyWeapons(Pawn p)
+        {
+            if (p.Spawned)
+            {
+                p.equipment?.DropAllEquipment(p.Position, forbid: false);
+            }
+        }
+
         public override void Cleanup()
         {
             base.Cleanup();
-            // Failed or cancelled: whoever can still walk goes home on their own.
-            List<Pawn> left = pawns.Where(p => p != null && p.Spawned && !p.Dead && !p.IsPrisoner && p.Faction != null && !p.Faction.IsPlayer).ToList();
+            // Failed or cancelled: they go back to the DMC, and whoever can still walk leaves on their own.
+            List<Pawn> left = pawns.Where(InOurCare).ToList();
             if (left.Count > 0)
             {
+                left.ForEach(ReturnColonyWeapons);
                 LeaveQuestPartUtility.MakePawnsLeave(left, false, quest);
             }
+        }
+
+        public override void ReplacePawnReferences(Pawn replace, Pawn with)
+        {
+            base.ReplacePawnReferences(replace, with);
+            pawns.Replace(replace, with);
         }
 
         public override void ExposeData()
@@ -794,9 +886,13 @@ namespace ROCALogistic
             Scribe_Values.Look(ref required, "required");
             Scribe_Values.Look(ref stayTicks, "stayTicks");
             Scribe_Values.Look(ref arrivalTick, "arrivalTick", -1);
+            Scribe_Values.Look(ref joined, "joined");
             Scribe_Collections.Look(ref pawns, "pawns", LookMode.Reference);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
+                // Saves from before this was an extra-faction part have neither of these.
+                extraFaction ??= new ExtraFaction(null, ExtraFactionType.HomeFaction);
+                affectedPawns ??= new List<Pawn>();
                 pawns ??= new List<Pawn>();
                 pawns.RemoveAll(p => p == null);
             }

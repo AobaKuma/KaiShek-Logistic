@@ -4,7 +4,7 @@
   <!-- ======================= 後勤供應鏈（移植自 DMS 補給合約鏈） =======================
        母任務 ROCA_SupplyChain 抽定一種物資類別，接受後由產生器逐期生成子任務 ROCA_SupplyChain_Delivery；
        每期空投補給貨運艙，玩家裝貨後按「確認交付」。發包單位為 ROCA_GarrisonCommand 的補給庫。
-       貼圖為佔位：Things/ROCA/Logistics/ROCA_SupplyLifter*（暫用 DMS MobileCargoLifter / LifterCargoPod / LifterPlatform）。 -->
+       貼圖為佔位：Things/Building/Misc/ROCA/SupplyLifter*（暫用 DMS MobileCargoLifter / LifterCargoPod / LifterPlatform）。 -->
 
   <!-- ========== 補給貨運艙 ========== -->
   <ThingDef ParentName="BuildingBase">
@@ -14,7 +14,7 @@
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter</texPath>
+      <texPath>Things/Building/Misc/ROCA/SupplyLifter</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(6,6)</drawSize>
       <shadowData>
@@ -64,7 +64,7 @@
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter_Platform</texPath>
+      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Platform</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(6,6)</drawSize>
       <shadowData>
@@ -110,7 +110,7 @@
     <drawerType>RealtimeOnly</drawerType>
     <label>supply cargo lifter (incoming)</label>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter</texPath>
+      <texPath>Things/Building/Misc/ROCA/SupplyLifter</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(6,6)</drawSize>
       <shaderType>CutoutFlying</shaderType>
@@ -151,7 +151,7 @@
     </comps>
     <!-- 起飛時只有貨艙升空，底座留在原地 -->
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter_Pod</texPath>
+      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Pod</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(6,6)</drawSize>
       <shaderType>CutoutFlying</shaderType>

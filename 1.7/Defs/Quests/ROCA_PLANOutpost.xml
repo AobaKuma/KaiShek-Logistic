@@ -56,7 +56,7 @@
     <label>NORIMCO sensor mast</label>
     <description>An unmanned sensor mast with its own battery and solar panel, planted around NORIMCO positions to watch the approaches. When it sees an intruder it raises the post's alert level and passes the contact to the uplinks. It runs on its own power: hit it with EMP or knock it down to blind it.</description>
     <graphicData>
-      <texPath>Things/ROCA/PLAN/ROCA_PLAN_SensorMast</texPath>
+      <texPath>Things/Building/Misc/ROCA/PLAN_SensorMast</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,3)</drawSize>
     </graphicData>
@@ -86,7 +86,7 @@
     <label>NORIMCO surveillance camera</label>
     <description>A wall-mounted camera covering a long, narrow strip in front of it. Wired into the post's alert network and its generator. It cannot see through smoke or spot camouflaged intruders. Cut the power or hit it with EMP to disable it.</description>
     <graphicData>
-      <texPath>Things/ROCA/PLAN/ROCA_PLAN_Camera</texPath>
+      <texPath>Things/Building/Misc/ROCA/PLAN_Camera</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(1.5,1.5)</drawSize>
       <drawOffsetNorth>(0,0,0.5)</drawOffsetNorth>
@@ -139,7 +139,7 @@
     <label>NORIMCO fire support uplink</label>
     <description>A ranging dome tied into the post's alert network. Once the alert runs high, it fixes an intruder's position and relays fire missions to an off-map mortar battery, which walks high-explosive rounds onto the target. It keeps calling as long as it has power and a target in the open; a thick roof stops the shells. Destroy the post's generator or hit the dome with EMP to silence it.</description>
     <graphicData>
-      <texPath>Things/ROCA/PLAN/ROCA_PLAN_FireSupportUplink</texPath>
+      <texPath>Things/Building/Misc/ROCA/PLAN_FireSupportUplink</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
       <shadowData>
@@ -175,7 +175,7 @@
     <label>NORIMCO reinforcement uplink</label>
     <description>An armored transmitter tied into the post's alert network. Once the alert climbs past half, it calls the sector's quick-reaction force, which arrives by drop pod shortly after to sweep the area. The transmitter burns out after one call. Destroy the post's generator or hit it with EMP before the alarm climbs to stop the call.</description>
     <graphicData>
-      <texPath>Things/ROCA/PLAN/ROCA_PLAN_ReinforcementUplink</texPath>
+      <texPath>Things/Building/Misc/ROCA/PLAN_ReinforcementUplink</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(3,3)</drawSize>
       <shadowData>
@@ -262,7 +262,7 @@
     <thingClass>Fortified.Building_ListedContainer</thingClass>
     <size>(2,2)</size>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter_Pod</texPath>
+      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Pod</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
@@ -284,7 +284,7 @@
         <jobString>unlock container</jobString>
         <activateLabelString>Unlock container...</activateLabelString>
         <activateDescString>Unlock the container to get at its contents.</activateDescString>
-        <activateTexPath>UI/Icon/UBGL_icon_rifle</activateTexPath>
+        <activateTexPath>UI/Abilities/ROCA/UBGL_icon_rifle</activateTexPath>
       </li>
     </comps>
   </ThingDef>

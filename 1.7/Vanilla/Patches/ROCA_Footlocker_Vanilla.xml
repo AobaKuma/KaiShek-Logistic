@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ROCA_BDUPants 只定義在 Vanilla 變體，所以在這裡加進內務櫃的預設允許清單。 -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <success>Always</success>
+    <xpath>Defs/ThingDef[defName="ROCA_Footlocker"]/building/defaultStorageSettings/filter/thingDefs</xpath>
+    <value>
+      <li>ROCA_BDUPants</li>
+    </value>
+  </Operation>
+</Patch>

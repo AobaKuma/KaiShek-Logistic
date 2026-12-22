@@ -1,4 +1,5 @@
 using HarmonyLib;
+using RimWorld;
 using Verse;
 
 namespace ROCALogistic
@@ -15,6 +16,12 @@ namespace ROCALogistic
         {
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll();
+            if (ModsConfig.OdysseyActive)
+            {
+                // Building_OutfitStand loads its swap-outfit gizmo icon the first time a stand is drawn dynamically;
+                // the footlocker (MapMeshOnly) never is, so load it here.
+                AccessTools.Method(typeof(Building_OutfitStand), "InitGraphics")?.Invoke(null, null);
+            }
             Log.Message("[ROCA] assembly loaded.");
         }
     }

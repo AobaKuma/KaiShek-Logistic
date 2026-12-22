@@ -46,8 +46,9 @@ namespace ROCALogistic
                     }
                     foreach (ROCARankUtil.PromotionOption o in ROCARankUtil.PromotionOptions(p))
                     {
-                        if (ROCARankUtil.FullBlockers(p, o, out ROCARankUtil.PromotionRoute route).Count == 0
-                            && route == ROCARankUtil.PromotionRoute.Ceremony)
+                        // Route first: it rules out most soldiers without the head counts FullBlockers makes.
+                        if (ROCARankUtil.RouteFor(p, o.rank) == ROCARankUtil.PromotionRoute.Ceremony
+                            && ROCARankUtil.FullBlockers(p, o, out _).Count == 0)
                         {
                             candidates.Add(p);
                             break;

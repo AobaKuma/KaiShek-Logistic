@@ -16,7 +16,6 @@
   <ROCA_Block_Billet>billet full ({0}/{1})</ROCA_Block_Billet>
   <ROCA_Block_Incapable>incapacitated</ROCA_Block_Incapable>
 
-  <ROCA_ServiceRecord>Service record</ROCA_ServiceRecord>
   <ROCA_Record_Soldiers>Soldiers in colony: {0}</ROCA_Record_Soldiers>
   <ROCA_Record_MaxRank>Highest rank allowed by strength: enlisted {0} / officer {1}</ROCA_Record_MaxRank>
 
@@ -52,7 +51,6 @@
   <ROCA_Tab_Passive>Passive effects</ROCA_Tab_Passive>
   <ROCA_Tab_Ready>Ready</ROCA_Tab_Ready>
   <ROCA_Tab_None>None</ROCA_Tab_None>
-  <ROCA_ServiceRecordDesc>Open the Service tab: insignia, career, promotion paths and support calls.</ROCA_ServiceRecordDesc>
   <ROCA_Tab_EligibleDesc>Give the promotion order at the assembly ground.</ROCA_Tab_EligibleDesc>
   <ROCA_Assembly_NoSoldiers>There are no soldiers on this map.</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}: {1}</ROCA_Assembly_RosterEntry>

@@ -10,6 +10,4 @@
   <ROCA_Ability_QuickFire.description>短時間內以極快的速度瞄準與裝填。粗暴的操作會損耗武器耐久。需要裝備本模組的槍械。</ROCA_Ability_QuickFire.description>
   <ROCA_Ability_Surrender.label>心戰喊話</ROCA_Ability_Surrender.label>
   <ROCA_Ability_Surrender.description>呼籲敵人放下武器。只有在我方兵力多於敵方時才能使用。附近的敵人可能崩潰並丟下武器逃跑；敵人帶傷或喊話者口才越好，機率越高。</ROCA_Ability_Surrender.description>
-  <ROCA_Ability_UBGL.label>發射槍掛榴彈</ROCA_Ability_UBGL.label>
-  <ROCA_Ability_UBGL.description>以槍管下方的榴彈發射器拋射一枚高爆榴彈。發射後需要重新裝填。</ROCA_Ability_UBGL.description>
 </LanguageData>

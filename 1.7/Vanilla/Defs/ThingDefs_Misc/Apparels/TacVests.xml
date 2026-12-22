@@ -44,34 +44,29 @@
 		</apparel>
 	</ThingDef>
 
+	<!-- 迷彩與黑色共用一件，顏色由 FFF 塗裝決定；沒塗裝時是素色橄欖綠 -->
 	<ThingDef ParentName="ROCATacVestBase">
-		<defName>ROCA_Apparel_TacVestASID</defName>
-		<label>tactical vest (ASID)</label>
-		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
+		<defName>ROCA_Apparel_TacVest</defName>
+		<label>tactical vest</label>
+		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. It can be painted: line units wear the army's digital camouflage, while military police wear black.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/TacticalVestASID/Apparel_Male_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/TacticalVest/TacticalVest_Male_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/TacticalVestASID/Apparel</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/TacticalVest/TacticalVest</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>ROCA_Infantry</li>
-			</tags>			
-		</apparel>
-	</ThingDef>
-
-	<ThingDef ParentName="ROCATacVestBase">
-		<defName>ROCA_Apparel_TacVestBlack</defName>
-		<label>tactical vest</label>
-		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/TacticalVestBlack/Apparel_Male_south</texPath>
-		</graphicData>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/TacticalVestBlack/Apparel</wornGraphicPath>
-			<tags>
 				<li>ROCA_MilitaryPolice</li>
-			</tags>			
+			</tags>
 		</apparel>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
+			</li>
+		</comps>
 	</ThingDef>
 	
 	<ThingDef ParentName="ROCATacVestBase">
@@ -79,10 +74,10 @@
 		<label>protective tactical vest</label>
 		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/ProtectiveVestBlack/Apparel_Male_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/ProtectiveVestBlack/ProtectiveVestBlack_Male_south</texPath>
 		</graphicData>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/ProtectiveVestBlack/Apparel</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/ProtectiveVestBlack/ProtectiveVestBlack</wornGraphicPath>
 			<tags>
 				<li>ROCA_SpecialForce</li>
 			</tags>

@@ -8,7 +8,7 @@
          ROCA_Mech_MGWalker        機槍步行者    六足平台，次口徑步槍／一次性反坦克火箭
          ROCA_Mech_MGCarrier       機槍運載車    履帶車，重機槍＋反坦克制導飛彈技能（需裝填飛彈）
          ROCA_Mech_ArmouredWalker  裝甲步行者    低壓加農砲＋遙控輕機槍砲塔＋反人員榴彈技能
-       全部只依賴原版與 FFF；貼圖 Things/ROCA/Mech/* 目前為 DMS 貼圖的佔位複本
+       全部只依賴原版與 FFF；貼圖 Things/Pawn/Mechanoid/ROCA/* 目前為 DMS 貼圖的佔位複本
        （Robot←Synthroid_Female/ladyHead、LightDogge←Dogge、MGWalker←uca、
          MGCarrier←hyrax、ArmouredWalker←Iguana）。
        PawnKind 預設陣營為 PLAN，並已加入 ROCA_PLAN 的 Combat 群組（ROCA_EnemyFaction.xml）。
@@ -146,7 +146,7 @@
         <bodyTypeOverride>Female</bodyTypeOverride>
         <headTypeOverride>Female_AveragePointy</headTypeOverride>
         <headGraphic>
-          <texPath>Things/ROCA/Mech/RobotHead</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/RobotHead</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.4</drawSize>
         </headGraphic>
@@ -173,7 +173,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/ROCA/Mech/Robot</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/Robot</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.5</drawSize>
@@ -280,7 +280,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/ROCA/Mech/LightDogge</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/LightDogge</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.2</drawSize>
@@ -386,7 +386,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/ROCA/Mech/MGWalker</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/MGWalker</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.75</drawSize>
@@ -411,7 +411,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/ROCA/Mech/MGWalker</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/MGWalker</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.75</drawSize>
@@ -513,7 +513,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/PLAN/Pawn/elephant</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/Elephant</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>2.0</drawSize>
@@ -673,7 +673,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/ROCA/Mech/ArmouredWalker</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/ArmouredWalker</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>2.75</drawSize>

@@ -326,6 +326,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in RewardChoices(map, officer)) { yield return w; }
             }
+            if (Wanted("casualties"))
+            {
+                foreach (int w in CasualtiesSection(map, dmc)) { yield return w; }
+            }
             if (Wanted("synthroid"))
             {
                 foreach (int w in PLANSynthroids(map, officer)) { yield return w; }
@@ -338,18 +342,217 @@ namespace ROCA_AutoTest
             {
                 GenerateAllPawnKinds();
             }
+            if (Wanted("uniform"))
+            {
+                foreach (int w in UniformPaint(map)) { yield return w; }
+            }
+            if (Wanted("nvg"))
+            {
+                foreach (int w in NightVisionSection(map)) { yield return w; }
+            }
+            if (Wanted("locker"))
+            {
+                foreach (int w in LockerSection(map)) { yield return w; }
+            }
             if (Wanted("translations"))
             {
                 WriteTranslationErrors();
             }
         }
 
+        // ---------------------------------------------------------------- M3 wounded soldiers
+
+        /// <summary>The wounded join as unarmed, ranked lodgers outside the colony's establishment, and leave with the medevac.</summary>
+        private static IEnumerable<int> CasualtiesSection(Map map, WorldComponent_DMC dmc)
+        {
+            Section("M3 casualties");
+            QuestScriptDef def = DefDatabase<QuestScriptDef>.GetNamed("ROCA_DMC_M3_Casualties");
+            foreach (bool success in new[] { true, false })
+            {
+                string run = success ? "Evacuated: " : "Failed: ";
+                int soldiers = ROCARankUtil.ColonySoldierCount();
+                int errorsBefore = errors.Count;
+                Quest quest = WorldComponent_DMCMissions.Get.IssueEvent(def, 5f);
+                Check(quest != null, run + "the order is issued");
+                if (quest == null)
+                {
+                    yield break;
+                }
+                ChooseReward(quest, 0);
+                quest.Accept(null);
+                QuestPart_DMCCasualties part = quest.PartsListForReading.OfType<QuestPart_DMCCasualties>().Single();
+                List<Pawn> pawns = part.affectedPawns.ToList();
+                Check(pawns.Count == part.count, run + "all the wounded joined", pawns.Count + "/" + part.count);
+                int landing = Find.TickManager.TicksGame;
+                while (pawns.Any(p => !p.Spawned) && Find.TickManager.TicksGame - landing < 1500)
+                {
+                    Find.TickManager.DoSingleTick();
+                    if (Find.TickManager.TicksGame % 50 == 0) { yield return 1; }
+                }
+                Check(pawns.All(p => p.Spawned && p.IsFreeColonist && p.IsQuestLodger() && p.GetExtraHomeFaction() == dmc.Faction),
+                    run + "they land as colonists with the DMC as home faction");
+                Check(pawns.All(p => p.equipment.Primary == null && !p.inventory.innerContainer.Any(t => t.def.IsWeapon)), run + "they carry no weapon");
+                Check(pawns.All(p => p.apparel.WornApparel.All(p.apparel.IsLocked)), run + "their uniforms are locked");
+                Check(pawns.All(ROCARankUtil.IsSoldier), run + "they hold a rank", string.Join(", ", pawns.Select(p => ROCARankUtil.GetRank(p)?.defName)));
+                Check(ROCARankUtil.ColonySoldierCount() == soldiers && !ROCARankUtil.SoldiersOn(map).Any(pawns.Contains), run + "they do not count as the colony's soldiers");
+                foreach (Pawn p in pawns)
+                {
+                    HealthUtility.HealNonPermanentInjuriesAndRestoreLegs(p);
+                }
+                Check(pawns.All(p => !p.Downed && p.IsColonistPlayerControlled), run + "once healed they take orders");
+                if (success)
+                {
+                    Select(pawns[0]);
+                    foreach (int w in Shot("19_Casualties_Lodger")) { yield return w; }
+                    ThingWithComps gun = (ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_Revolver"));
+                    pawns[0].equipment.AddEquipment(gun);
+                    part.stayTicks = 0;
+                    int start = Find.TickManager.TicksGame;
+                    while (!quest.Historical && Find.TickManager.TicksGame - start < 600) { Find.TickManager.DoSingleTick(); }
+                    Check(quest.State == QuestState.EndedSuccess, run + "the order succeeds", quest.State.ToString());
+                    Check(pawns.All(p => !p.Spawned && p.Faction == dmc.Faction), run + "everyone is back with the DMC");
+                    Check(gun.Spawned, run + "the colony's weapon stays behind");
+                }
+                else
+                {
+                    // An order from before the wounded joined: armed, unranked guests of the DMC.
+                    part.affectedPawns.Clear();
+                    foreach (Pawn p in pawns)
+                    {
+                        ROCARankUtil.Discharge(p);
+                        p.SetFaction(dmc.Faction);
+                        p.guest.SetGuestStatus(Faction.OfPlayer);
+                        p.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named("Gun_Revolver")));
+                    }
+                    Traverse.Create(part).Field("joined").SetValue(false);
+                    int upgrade = Find.TickManager.TicksGame;
+                    while (Find.TickManager.TicksGame - upgrade < 260) { Find.TickManager.DoSingleTick(); }
+                    Check(quest.State == QuestState.Ongoing && pawns.All(p => p.IsFreeColonist && p.IsQuestLodger()
+                            && p.equipment.Primary == null && ROCARankUtil.IsSoldier(p)),
+                        "Old save: armed guests become unarmed, ranked lodgers", quest.State.ToString());
+                    int record = WorldComponent_DMCMissions.Get.Records.First(r => r.questId == quest.id).soldierDeaths;
+                    pawns[0].Kill(null);
+                    Check(WorldComponent_DMCMissions.Get.Records.First(r => r.questId == quest.id).soldierDeaths == record, run + "a dead lodger is not a colony casualty");
+                    quest.End(QuestEndOutcome.Fail, false);
+                    Check(pawns.Skip(1).All(p => p.Faction == dmc.Faction && !p.IsColonist), run + "the survivors return to the DMC and leave");
+                }
+                Check(errors.Count == errorsBefore, run + "no errors", string.Join(" | ", errors.Skip(errorsBefore)));
+                yield return 5;
+            }
+        }
+
+        // ---------------------------------------------------------------- footlocker
+
+        /// <summary>The footlocker in all four rotations (left to right N/E/S/W) holding a uniform and cap, a vanilla outfit stand with the same, and beds it links to.</summary>
+        private static IEnumerable<int> LockerSection(Map map)
+        {
+            Section("Footlocker");
+            ThingDef locker = DefDatabase<ThingDef>.GetNamed("ROCA_Footlocker");
+            Check(!locker.MadeFromStuff && locker.CostList.Count == 1 && locker.CostList[0].thingDef == ThingDefOf.Steel, "Locker: costs steel only");
+            Check(!locker.building.paintable && locker.graphicData.color == Color.white, "Locker: cannot be painted or tinted");
+            Check(locker.graphic != null && locker.graphic != BaseContent.BadGraphic, "Locker: the texture loads");
+            Check(locker.drawerType == DrawerType.MapMeshOnly, "Locker: never draws the mannequin or clothes");
+            Check(AccessTools.Field(typeof(Building_OutfitStand), "swapOutfitIcon").GetValue(null) != null, "Locker: the swap-outfit icon is loaded");
+            List<ThingDef> allowed = locker.building.defaultStorageSettings.filter.AllowedThingDefs.ToList();
+            Info("Locker allows by default: " + string.Join(", ", allowed.Select(d => d.defName)));
+            Check(allowed.Count >= 8 && allowed.All(d => d.IsApparel && d.defName.StartsWith("ROCA_")), "Locker: allows only ROCA uniforms and caps by default", allowed.Count.ToString());
+            Check(allowed.All(locker.building.fixedStorageSettings.filter.Allows), "Locker: every default is storable");
+
+            CellRect Area(IntVec3 c) => CellRect.CenteredOn(c, 15, 11);
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 50, c => Area(c).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.SupportsStructureType(map, TerrainAffordanceDefOf.Light) && x.GetFirstPawn(map) == null), out IntVec3 center))
+            {
+                Check(false, "Locker: found room");
+                yield break;
+            }
+            foreach (IntVec3 c in Area(center).Cells)
+            {
+                foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+                map.roofGrid.SetRoof(c, null);
+            }
+            Building Place(ThingDef def, IntVec3 cell, Rot4 rot)
+            {
+                Building b = (Building)GenSpawn.Spawn(ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def)), cell, map, rot);
+                b.SetFaction(Faction.OfPlayer);
+                return b;
+            }
+            List<Building> beds = new[] { "Bed", "ROCA_BunkBed_Aluminium" }.Select((n, i) => Place(DefDatabase<ThingDef>.GetNamed(n), center + new IntVec3(-3 + i * 4, 0, -3), Rot4.South)).ToList();
+            List<float> comfort = beds.Select(b => b.GetStatValue(StatDefOf.Comfort)).ToList();
+            Building first = null;
+            for (int i = 0; i < 5; i++)
+            {
+                Building b = Place(i < 4 ? locker : DefDatabase<ThingDef>.GetNamed("Building_OutfitStand"), center + new IntVec3(-5 + i * 2, 0, 1), i < 4 ? new Rot4(i) : Rot4.South);
+                first ??= b;
+                foreach (string name in new[] { "ROCA_Apparel_FieldUniform", "ROCA_Apparel_GarrisonCap" })
+                {
+                    ThingDef def = DefDatabase<ThingDef>.GetNamed(name);
+                    Apparel apparel = (Apparel)ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));
+                    Check(((IHaulDestination)b).Accepts(apparel) && ((Building_OutfitStand)b).AddApparel(apparel), b.def.defName + " " + b.Rotation.ToStringHuman() + " takes " + name);
+                }
+            }
+            for (int i = 0; i < beds.Count; i++)
+            {
+                int links = beds[i].GetComp<CompAffectedByFacilities>().LinkedFacilitiesListForReading.Count(t => t.def == locker);
+                float gain = beds[i].GetStatValue(StatDefOf.Comfort) - comfort[i];
+                Check(links == 1 && gain > 0.04f, beds[i].def.defName + " links to one locker and gains comfort", links + " linked, +" + gain.ToString("0.###"));
+            }
+            Select(first);
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 11f);
+            foreach (int w in Shot("18_Footlocker")) { yield return w; }
+
+            // Shadow and scratches, close up, on the same lockers.
+            Check(locker.graphicData.shadowData != null && locker.graphicData.damageData != null, "Locker: has shadow and damage data");
+            Find.Selector.ClearSelection();
+            foreach (Building b in Area(center).Cells.Select(c => c.GetEdifice(map)).Where(b => b?.def == locker).Distinct().ToList())
+            {
+                b.HitPoints = b.MaxHitPoints / 10;
+                map.mapDrawer.MapMeshDirty(b.Position, MapMeshFlagDefOf.BuildingsDamage);
+            }
+            // Mid-afternoon: strong sun from the side, so the shadows show.
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 15f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+            foreach (int w in Shot("18c_Footlocker_Damaged")) { yield return w; }
+
+            Find.Selector.ClearSelection();
+            Find.DesignatorManager.Select(new Designator_Build(locker));
+            Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Architect);
+            MainTabWindow_Architect architect = (MainTabWindow_Architect)MainButtonDefOf.Architect.TabWindow;
+            architect.selectedDesPanel = Field<List<ArchitectCategoryTab>>(architect, "desPanelsCached")?.FirstOrDefault(d => d.def == locker.designationCategory);
+            foreach (int w in Shot("18b_Footlocker_BuildMenu")) { yield return w; }
+            Find.DesignatorManager.Deselect();
+            Find.MainTabsRoot.EscapeCurrentTab(playSound: false);
+        }
+
         // ---------------------------------------------------------------- every ROCA pawn kind
+
+        private static float TileTemperature(PlanetTile tile) => GenTemperature.AverageTemperatureAtTileForTwelfth(tile, GenLocalDate.Twelfth(tile));
+
+        /// <summary>The land tile whose average temperature is closest to this, for this part of the year.</summary>
+        private static PlanetTile TileNear(float celsius) =>
+            Find.WorldGrid.Surface.Tiles.Where(t => !t.WaterCovered).Select(t => t.tile).MinBy(t => Mathf.Abs(TileTemperature(t) - celsius));
 
         /// <summary>Generates (without spawning) every ROCA pawn kind once, with its default faction, and checks that required apparel is worn.</summary>
         private static void GenerateAllPawnKinds()
         {
             Section("Pawn kinds");
+            // On a cold tile vanilla swaps required apparel for warm clothes, so the random home tile must not decide the result.
+            PlanetTile mild = TileNear(18f);
+            PlanetTile cold = TileNear(-30f);
+            foreach (PlanetTile tile in new[] { mild, cold })
+            {
+                int lacking = 0;
+                List<PawnKindDef> dressed = DefDatabase<PawnKindDef>.AllDefs.Where(k => k.defName.StartsWith("ROCA_") && !k.apparelRequired.NullOrEmpty()).ToList();
+                string example = null;
+                foreach (PawnKindDef kind in dressed)
+                {
+                    Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, Find.FactionManager.FirstFactionOfDef(kind.defaultFactionDef), PawnGenerationContext.NonPlayer, tile));
+                    if (kind.apparelRequired.Any(d => !p.apparel.WornApparel.Any(a => a.def == d)))
+                    {
+                        lacking++;
+                        example ??= kind.defName + " wears " + string.Join(", ", p.apparel.WornApparel.Select(a => a.def.defName));
+                    }
+                    p.Destroy();
+                }
+                Info(TileTemperature(tile).ToString("0") + "C tile: " + lacking + " of " + dressed.Count + " kinds lack required apparel. " + example);
+            }
             foreach (PawnKindDef kind in DefDatabase<PawnKindDef>.AllDefs.Where(k => k.defName.StartsWith("ROCA_")).OrderBy(k => k.defName))
             {
                 Faction faction = kind.defaultFactionDef == null ? null : Find.FactionManager.FirstFactionOfDef(kind.defaultFactionDef);
@@ -357,7 +560,7 @@ namespace ROCA_AutoTest
                 Pawn pawn = null;
                 try
                 {
-                    pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer));
+                    pawn = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer, mild));
                 }
                 catch (Exception ex)
                 {
@@ -369,9 +572,198 @@ namespace ROCA_AutoTest
                 Check(missing.Count == 0 && errors.Count == errorsBefore, kind.defName + ": generates with its required apparel",
                     (missing.Count > 0 ? "missing " + string.Join(", ", missing.Select(d => d.defName)) + "; " : "")
                     + (errors.Count > errorsBefore ? string.Join(" | ", errors.Skip(errorsBefore)) + "; " : "")
-                    + "weapon " + (pawn.equipment?.Primary?.def.defName ?? "none"));
+                    + "weapon " + (pawn.equipment?.Primary?.def.defName ?? "none")
+                    + (missing.Count > 0 ? "; worn " + string.Join(", ", pawn.apparel.WornApparel.Select(x => x.def.defName)) + "; outdoors " + Find.CurrentMap.mapTemperature.OutdoorTemp.ToString("0") + "C" : ""));
                 pawn.Destroy();
             }
+        }
+
+        // ---------------------------------------------------------------- BDU paint
+
+        /// <summary>The NVG pouch puts a hediff on its wearer that draws the goggles: with and without a helmet, three rotations.</summary>
+        private static IEnumerable<int> NightVisionSection(Map map)
+        {
+            Section("Night vision");
+            HediffDef worn = DefDatabase<HediffDef>.GetNamed("ROCA_Hediff_NVGWorn");
+            ThingDef pouch = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_NVGPouch");
+            ThingDef helmet = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_Helmet");
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 50, c => CellRect.CenteredOn(c, 7, 5).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.Standable(map)), out IntVec3 center))
+            {
+                Check(false, "Night vision: found room");
+                yield break;
+            }
+            List<Pawn> placed = new List<Pawn>();
+            Rot4[] rotations = { Rot4.South, Rot4.East, Rot4.North, Rot4.West };
+            for (int i = 0; i < 8; i++)
+            {
+                Rot4 rot = rotations[i % 4];
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, fixedGender: Gender.Male));
+                p.apparel.DestroyAll();
+                if (i < 4) { p.apparel.Wear((Apparel)ThingMaker.MakeThing(helmet, GenStuff.DefaultStuffFor(helmet))); }
+                p.apparel.Wear((Apparel)ThingMaker.MakeThing(pouch, GenStuff.DefaultStuffFor(pouch)), dropReplacedApparel: false);
+                GenSpawn.Spawn(p, center + new IntVec3(-3 + (i % 4) * 2, 0, i < 4 ? 1 : -1), map, rot);
+                p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture), JobCondition.InterruptForced);
+                p.Rotation = rot;
+                p.playerSettings.hostilityResponse = HostilityResponseMode.Ignore;
+                Check(p.health.hediffSet.HasHediff(worn), "Night vision: wearing the pouch adds the hediff");
+                placed.Add(p);
+            }
+            Find.Selector.ClearSelection();
+            StatDef stat = DefDatabase<StatDef>.GetNamedSilentFail("NightVisionEfficiency") ?? StatDefOf.ShootingAccuracyPawn;
+            float bonus = stat == StatDefOf.ShootingAccuracyPawn ? 1f : 0.6f;
+            void ToHour(float hour)
+            {
+                Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + hour - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+                map.skyManager.ForceSetCurSkyGlow(hour == 12f ? 1f : 0f);
+                TickFor(60);
+            }
+            bool AllAt(float severity) => placed.All(p => p.health.hediffSet.GetFirstHediffOfDef(worn)?.Severity == severity);
+            string Seen() => string.Join(", ", placed.Select(p => p.health.hediffSet.GetFirstHediffOfDef(worn)?.Severity + " @ " + map.glowGrid.GroundGlowAt(p.Position).ToString("0.00")));
+            void Face()
+            {
+                for (int i = 0; i < placed.Count; i++) { placed[i].Rotation = rotations[i % 4]; }
+            }
+            Pawn first = placed[0];
+            // Capped or curved stats would hide the bonus, so read the stage's own offset as well as the final value.
+            float Offset() => first.health.hediffSet.GetFirstHediffOfDef(worn)?.CurStage?.statOffsets.GetStatOffsetFromList(stat) ?? 0f;
+
+            ToHour(12f);
+            Check(AllAt(0.1f), "Night vision: stowed while undrafted by day", Seen());
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 7f);
+            Face();
+            foreach (int w in Shot("20a_NightVision_Undrafted")) { yield return w; }
+            foreach (Pawn p in placed) { p.drafter.Drafted = true; }
+            Check(AllAt(0.5f), "Night vision: worn as soon as drafted, without a tick", Seen());
+            Check(Offset() == 0f, "Night vision: no bonus in daylight", stat.defName + " " + first.GetStatValue(stat));
+            Face();
+            foreach (int w in Shot("20b_NightVision_Drafted_Day")) { yield return w; }
+            ToHour(0f);
+            // The time jump trips vanilla's auto-undraft, so draft again; then go from light to dark while drafted.
+            foreach (Pawn p in placed) { p.drafter.Drafted = true; }
+            map.skyManager.ForceSetCurSkyGlow(0.5f);
+            TickFor(30);
+            Check(AllAt(0.5f), "Night vision: not active at exactly 50% light", Seen());
+            map.skyManager.ForceSetCurSkyGlow(0.49f);
+            TickFor(30);
+            Check(AllAt(1f), "Night vision: active when drafted below 50% light", Seen());
+            Check(Mathf.Approximately(Offset(), bonus), "Night vision: the bonus applies in the dark", stat.defName + " +" + Offset() + ", final " + first.GetStatValue(stat));
+            Face();
+            foreach (int w in Shot("20c_NightVision_Drafted_Night")) { yield return w; }
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 24f);
+            foreach (int w in Shot("20d_NightVision_Drafted_Night_Far")) { yield return w; }
+            foreach (Pawn p in placed) { p.drafter.Drafted = false; }
+            Check(AllAt(0.1f) && Offset() == 0f, "Night vision: stowed again when undrafted", Seen());
+            first.apparel.Remove(first.apparel.WornApparel.First(a => a.def == pouch));
+            TickFor(120);
+            Check(!first.health.hediffSet.HasHediff(worn), "Night vision: taking the pouch off removes the hediff");
+            foreach (Pawn p in placed) { p.Destroy(); }
+        }
+
+        /// <summary>One BDU and one tactical vest def: pawn kinds paint them camouflage or black.</summary>
+        private static IEnumerable<int> UniformPaint(Map map)
+        {
+            Section("Uniform paint");
+            ThingDef bdu = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_BDU");
+            ThingDef vest = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_TacVest");
+            Fortified.FFF_FactionPaintDef camo = DefDatabase<Fortified.FFF_FactionPaintDef>.GetNamed("ROCA_Paint_Camo");
+            Fortified.FFF_FactionPaintDef black = DefDatabase<Fortified.FFF_FactionPaintDef>.GetNamed("ROCA_Paint_Black");
+            Check(new[] { "ROCA_Apparel_BDUASID", "ROCA_Apparel_BDUBlack", "ROCA_Apparel_TacVestASID", "ROCA_Apparel_TacVestBlack", "ROCA_Apparel_ASIDHelmet", "ROCA_Apparel_ASIDHelmetCover", "ROCA_Apparel_ASIDHelmetEyeCover", "ROCA_Apparel_ASIDHelmetGasMask", "ROCA_Apparel_ASIDHelmetNightVision" }.All(n => DefDatabase<ThingDef>.GetNamedSilentFail(n) == null), "Uniform: the old separate camouflage and black defs are gone");
+            // The night vision helmet exists only with Combat Extended.
+            List<ThingDef> helmets = new[] { "", "Cover", "EyeCover", "GasMask", "NightVision" }.Select(n => DefDatabase<ThingDef>.GetNamedSilentFail("ROCA_Apparel_Helmet" + n)).Prepend(DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_FieldCap")).Where(d => d != null).ToList();
+            Check(helmets.Count >= 5 && helmets.All(d => d.HasComp(typeof(Fortified.CompPaintable))), "Uniform: the field cap and helmets are paintable", string.Join(", ", helmets.Select(d => d.defName)));
+            Check(camo.camoDef?.Texture != null && camo.camoDef.Texture != BaseContent.BadTex, "Uniform: the camo texture loads", camo.camoDef?.Texture?.wrapMode.ToString());
+
+            bool Matches(Apparel a, Fortified.FFF_FactionPaintDef paint)
+            {
+                Fortified.CompPaintable c = a?.GetComp<Fortified.CompPaintable>();
+                return c != null && c.camoDef == paint.camoDef && (Color32)c.color1 is var one && (Color32)paint.color1.ToColor is var want
+                    && one.r == want.r && one.g == want.g && one.b == want.b
+                    && (paint.camoDef == null || (c.color2.IndistinguishableFrom(paint.color2.ToColor) && c.color3.IndistinguishableFrom(paint.color3.ToColor)));
+            }
+
+            HashSet<string> blackKinds = new HashSet<string>
+            {
+                "ROCA_MilitaryPolice", "ROCA_MilitaryPoliceSniper", "ROCA_MilitaryPoliceSapper", "ROCA_LiangshanTrooper", "ROCA_LiangshanSniper",
+                "ROCA_LiangshanSapper", "ROCA_Gar_Sergeant", "ROCA_Gar_Marksman", "ROCA_Gar_Officer",
+            };
+            List<PawnKindDef> kinds = DefDatabase<PawnKindDef>.AllDefs.Where(k => k.apparelRequired != null && k.apparelRequired.Contains(bdu)).OrderBy(k => k.defName).ToList();
+            Check(kinds.Count == 17, "Uniform: 17 pawn kinds wear it", kinds.Count + ": " + string.Join(", ", kinds.Select(k => k.defName)));
+            Check(kinds.Count(k => k.apparelRequired.Contains(vest)) == 12, "Uniform: 12 of them wear the tactical vest", kinds.Count(k => k.apparelRequired.Contains(vest)).ToString());
+            Check(kinds.All(k => k.GetModExtension<ROCALogistic.ModExtension_UniformPaint>() is { } e && helmets.All(e.apparel.Contains)), "Uniform: every kind paints the field cap and every helmet");
+            PlanetTile mild = TileNear(18f);
+            foreach (PawnKindDef kind in kinds)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, Find.FactionManager.FirstFactionOfDef(kind.defaultFactionDef), PawnGenerationContext.NonPlayer, mild));
+                bool wantBlack = blackKinds.Contains(kind.defName);
+                Fortified.FFF_FactionPaintDef want = wantBlack ? black : camo;
+                List<Apparel> painted = p.apparel.WornApparel.Where(a => a.def == bdu || a.def == vest || helmets.Contains(a.def)).ToList();
+                Check(painted.Any(a => a.def == bdu) && (!kind.apparelRequired.Contains(vest) || painted.Any(a => a.def == vest)) && painted.All(a => Matches(a, want)),
+                    "Uniform: " + kind.defName + " wears " + (wantBlack ? "black" : "camouflage"), string.Join(", ", painted.Select(a => a.def.defName)));
+                p.Destroy();
+            }
+
+            // Line-up: camouflage, black, unpainted; three rotations each, one helmet variant per row, and the items on the ground.
+            CellRect area = CellRect.CenteredOn(map.Center, 11, 13);
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 50, c => CellRect.CenteredOn(c, 11, 13).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.Standable(map)), out IntVec3 center))
+            {
+                Check(false, "Uniform: found room");
+                yield break;
+            }
+            area = CellRect.CenteredOn(center, 11, 13);
+            foreach (IntVec3 c in area.Cells)
+            {
+                foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+                map.roofGrid.SetRoof(c, null);
+            }
+            List<Thing> placed = new List<Thing>();
+            Fortified.FFF_FactionPaintDef[] looks = { camo, black, null, black, camo, black };
+            Rot4[] rotations = { Rot4.South, Rot4.East, Rot4.North };
+            for (int row = 0; row < looks.Length; row++)
+            {
+                Apparel Make(ThingDef def)
+                {
+                    Apparel made = (Apparel)ThingMaker.MakeThing(def);
+                    if (looks[row] != null)
+                    {
+                        Fortified.CompPaintable c = made.GetComp<Fortified.CompPaintable>();
+                        c.color1 = looks[row].color1.ToColor;
+                        c.color2 = looks[row].color2.ToColor;
+                        c.color3 = looks[row].color3.ToColor;
+                        c.camoDef = looks[row].camoDef;
+                        c.Notify_ColorChanged();
+                    }
+                    return made;
+                }
+                ThingDef helmet = helmets[row % helmets.Count];
+                for (int col = 0; col < 6; col++)
+                {
+                    IntVec3 cell = center + new IntVec3(-5 + col * 2, 0, 5 - row * 2);
+                    if (col >= 3)
+                    {
+                        Apparel item = Make(col == 3 ? bdu : col == 4 ? vest : helmet);
+                        placed.Add(GenSpawn.Spawn(item, cell, map));
+                        // Without a mask the ground icon draws untinted, i.e. white.
+                        Material mat = item.Graphic.MatSingleFor(item);
+                        Check(mat.HasProperty(ShaderPropertyIDs.MaskTex) && mat.GetTexture(ShaderPropertyIDs.MaskTex) is { } mask && mask.name.EndsWith("_m"), "Uniform: the ground icon of " + item.def.defName + " has its mask (" + (looks[row]?.defName ?? "unpainted") + ")", mat.shader.name);
+                        continue;
+                    }
+                    Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, fixedGender: Gender.Male));
+                    p.apparel.DestroyAll();
+                    p.apparel.Wear(Make(bdu));
+                    p.apparel.Wear(Make(vest), dropReplacedApparel: false);
+                    p.apparel.Wear(Make(helmet), dropReplacedApparel: false);
+                    GenSpawn.Spawn(p, cell, map, rotations[col]);
+                    p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture), JobCondition.InterruptForced);
+                    p.Rotation = rotations[col];
+                    Check(p.apparel.WornApparel.Count == 3, "Uniform: headgear, vest and BDU are worn together");
+                    placed.Add(p);
+                }
+            }
+            Find.Selector.ClearSelection();
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 12f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 9f);
+            foreach (int w in Shot("19_UniformPaint")) { yield return w; }
+            foreach (Thing t in placed) { t.Destroy(); }
         }
 
         // ---------------------------------------------------------------- PLAN synthroid (humanoid mech copied from M88 Rocky)
@@ -742,7 +1134,6 @@ namespace ROCA_AutoTest
             yield return SettleFrames;
             List<Command> commands = officer.GetGizmos().OfType<Command>().ToList();
             Info("Officer's commands: " + string.Join(" | ", commands.Select(c => c.defaultLabel ?? c.GetType().Name)));
-            Command_Action record = FindCommand<Command_Action>(officer, "ROCA_ServiceRecord");
             Command_Action support = FindCommand<Command_Action>(officer, "ROCA_CallSupport");
             Command_Action radio = FindCommand<Command_Action>(radioman, "ROCA_Radio_OpenComms");
             Command_Toggle mask = FindCommand<Command_Toggle>(officer, "ROCA_MaskPouch_Deploy");
@@ -750,7 +1141,6 @@ namespace ROCA_AutoTest
             {
                 Check(FindCommand<Command_Action>(officer, moved) == null, "The officer no longer carries the command " + moved);
             }
-            Check(record != null, "Service record command");
             Check(radio != null, "Radio backpack comms command");
             Check(mask != null, "Mask pouch deploy toggle");
             Info("Call support: " + (support == null ? "not granted at this rank" : support.Disabled ? "disabled - " + support.disabledReason : "ready"));
@@ -760,6 +1150,8 @@ namespace ROCA_AutoTest
             Section("Service record tab");
             foreach (int w in OpenServiceTab(officer)) { yield return w; }
             Check(OpenTabIs<ITab_ROCAService>(), "The service record tab opens for the officer");
+            Hediff_ROCARank officerRecord = ROCARankUtil.RankHediff(officer);
+            Check(officerRecord != null && !officerRecord.Visible, "The service record is hidden from the health tab");
             foreach (int w in Shot("03_ITab_Service_Officer")) { yield return w; }
                 Check(OpenTabIs<ITab_ROCAService>(), "The service record tab stays open while it is drawn (officer)");
             if (nco != null)
@@ -2247,13 +2639,12 @@ namespace ROCA_AutoTest
             return (menu == null ? null : field?.GetValue(menu) as IEnumerable<FloatMenuOption>) ?? Enumerable.Empty<FloatMenuOption>();
         }
 
-        /// <summary>Selects the pawn and clicks its "service record" command, as a player would.</summary>
+        /// <summary>Selects the pawn and opens its service record tab.</summary>
         private static IEnumerable<int> OpenServiceTab(Pawn pawn)
         {
             Select(pawn);
             yield return 10;
-            Command_Action record = FindCommand<Command_Action>(pawn, "ROCA_ServiceRecord");
-            record?.action();
+            InspectPaneUtility.OpenTab(typeof(ITab_ROCAService));
             yield return 5;
         }
 

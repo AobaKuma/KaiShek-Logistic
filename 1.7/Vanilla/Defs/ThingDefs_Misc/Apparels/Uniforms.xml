@@ -7,7 +7,7 @@
     <label>field uniform</label>
     <description>Issue camouflage fatigues and trousers - the regulation combat dress. Hard-wearing and covered in pockets, but stifling to wear under a hot sun.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/BDUASID/Apparel_Male_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUASID/BDUASID_Male_south</texPath>
     </graphicData>
     <statBases>
       <MaxHitPoints>140</MaxHitPoints>
@@ -20,7 +20,7 @@
       <ComfyTemperatureMax>-3</ComfyTemperatureMax>
     </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/BDUASID/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUASID/BDUASID</wornGraphicPath>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
@@ -33,14 +33,14 @@
     <label>service dress (type A)</label>
     <description>A duty uniform worn out of combat. Its colour marks the wearer's branch of service.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack_Male_south</texPath>
     </graphicData>
     <colorGenerator Class="ColorGenerator_StandardApparel" />
     <equippedStatOffsets>
       <SocialImpact>0.05</SocialImpact>
     </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack</wornGraphicPath>
       <tags>
         <li>ROCA_MilitaryPolice</li>
       </tags>
@@ -53,7 +53,7 @@
     <label>mechanic coverall</label>
     <description>A one-piece coverall worn by mechanics and flight-line ground crew, with pockets for every tool and oddment.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack_Male_south</texPath>
     </graphicData>
     <statBases>
       <WorkToMake>3600</WorkToMake>
@@ -70,7 +70,7 @@
         <li>Arms</li>
         <li>Legs</li>
       </bodyPartGroups>
-      <wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack</wornGraphicPath>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
@@ -83,7 +83,7 @@
     <label>officer dress (type A)</label>
     <description>A more ornate service uniform worn by commissioned officers on formal occasions. Its colour marks the wearer's branch of service.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack_Male_south</texPath>
     </graphicData>
     <statBases>
       <WorkToMake>6000</WorkToMake>
@@ -93,7 +93,7 @@
       <SocialImpact>0.20</SocialImpact>
     </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack</wornGraphicPath>
       <tags>
         <li>ROCA_MilitaryPolice</li>
       </tags>

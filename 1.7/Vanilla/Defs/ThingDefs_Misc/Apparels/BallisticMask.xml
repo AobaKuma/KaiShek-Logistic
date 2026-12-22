@@ -60,7 +60,7 @@
     <label>Ballistic Mask</label>
     <description>A mask used to protect the face from fragmentation and also hides the info of the wearer.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/BallisticMask/Apparel_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BallisticMask/BallisticMask_south</texPath>
     </graphicData>
     <apparel>
       <!-- 不用 wornGraphicPath：原版對自訂的面部層會加上體型後綴（Apparel_Male…）並畫在身體上，找不到貼圖。 -->
@@ -68,7 +68,7 @@
         <li>
           <debugLabel>ROCA ballistic mask</debugLabel>
           <workerClass>PawnRenderNodeWorker_Apparel_Head</workerClass>
-          <texPath>Things/ROCA/Apparel/BallisticMask/Apparel</texPath>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BallisticMask/BallisticMask</texPath>
           <parentTagDef>Head</parentTagDef>
           <drawData>
             <defaultData>
@@ -103,7 +103,7 @@
       </skillRequirements>
     </recipeMaker>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/BallisticMask/Apparel_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BallisticMask/BallisticMask_south</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <uiIconScale>1.4</uiIconScale>
@@ -153,7 +153,7 @@
       </skillRequirements>
     </recipeMaker>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetEyeCover_south</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <uiIconScale>1.4</uiIconScale>

@@ -5,7 +5,7 @@
 		<label>T75K2 pistol</label>
 		<description>autopistol designed and produced by the 205th Armory.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Gun_T75K2</texPath>
+			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T75K2</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<uiIconScale>1.5</uiIconScale>

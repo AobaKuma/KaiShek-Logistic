@@ -22,12 +22,62 @@
       <li>
         <debugLabel>ROCA deployed mask</debugLabel>
         <workerClass>PawnRenderNodeWorker_Hediff</workerClass>
-        <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelGasMask</texPath>
+        <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetGasMask</texPath>
         <parentTagDef>Head</parentTagDef>
         <drawSize>1</drawSize>
         <drawData>
           <defaultData>
             <layer>56</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
+
+  <!--
+    穿戴夜視鏡攜行袋時施加。嚴重度由 HediffComp_NightVision 控制：
+    0.1 收起（未徵召，不顯示）、0.5 戴上（徵召）、1 啟動（徵召且所在格亮度低於 50%，加畫微光並給加成）。
+    各階段的數值在 Vanilla / CombatExtended 的 Pouches.xml 裡（CE：夜視效率；非 CE：射擊準度）。
+  -->
+  <HediffDef Name="ROCANVGWornBase" Abstract="True">
+    <label>night-vision device</label>
+    <description>A binocular night-vision device from a carried pouch. It is flipped down over the eyes when drafted and switches on in the dark.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <scenarioCanAdd>false</scenarioCanAdd>
+    <initialSeverity>0.1</initialSeverity>
+    <maxSeverity>1</maxSeverity>
+    <comps>
+      <li Class="HediffCompProperties_RemoveIfApparelDropped" />
+      <li Class="ROCALogistic.HediffCompProperties_NightVision">
+        <maxGlow>0.5</maxGlow>
+      </li>
+    </comps>
+    <renderNodeProperties>
+      <li Class="ROCALogistic.PawnRenderNodeProperties_HediffSeverity">
+        <debugLabel>ROCA night vision</debugLabel>
+        <minSeverity>0.5</minSeverity>
+        <texPath>Things/Pawn/Humanlike/HeadAttachments/ROCA/NightVision/NightVision</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <drawSize>1</drawSize>
+        <drawData>
+          <defaultData>
+            <!-- 頭盔從 70 起算，夜視鏡要蓋在頭盔前面。 -->
+            <layer>75</layer>
+          </defaultData>
+        </drawData>
+      </li>
+      <li Class="ROCALogistic.PawnRenderNodeProperties_HediffSeverity">
+        <debugLabel>ROCA night vision glow</debugLabel>
+        <minSeverity>1</minSeverity>
+        <texPath>Things/Pawn/Humanlike/HeadAttachments/ROCA/NightVision/NightVisionGlow</texPath>
+        <!-- 不受環境光影響，黑暗中仍然發亮。 -->
+        <shaderTypeDef>TransparentPostLight</shaderTypeDef>
+        <parentTagDef>Head</parentTagDef>
+        <drawSize>1</drawSize>
+        <drawData>
+          <defaultData>
+            <layer>76</layer>
           </defaultData>
         </drawData>
       </li>

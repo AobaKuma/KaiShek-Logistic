@@ -11,7 +11,7 @@ namespace ROCALogistic
     [StaticConstructorOnStartup]
     internal static class RewardDMCTex
     {
-        public static readonly Texture2D Merit = ContentFinder<Texture2D>.Get("UI/ROCA/Commands/Promote", false);
+        public static readonly Texture2D Merit = ContentFinder<Texture2D>.Get("UI/Commands/ROCA/Promote", false);
     }
 
     /// <summary>

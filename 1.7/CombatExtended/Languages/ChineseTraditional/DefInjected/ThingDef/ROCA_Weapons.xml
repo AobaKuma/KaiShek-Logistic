@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Combat Extended only: these handles exist only in the CE weapon defs (loaded via 1.7/CombatExtended). -->
+<LanguageData>
+  <ROCA_FNMAG.verbs.Verb_ShootCE.label>FN MAG機槍</ROCA_FNMAG.verbs.Verb_ShootCE.label>
+  <ROCA_FNMAG.tools.muzzle.label>槍口</ROCA_FNMAG.tools.muzzle.label>
+  <ROCA_M249SAW.verbs.Verb_ShootCE.label>M249班用自動武器</ROCA_M249SAW.verbs.Verb_ShootCE.label>
+  <ROCA_M249SAW.tools.muzzle.label>槍口</ROCA_M249SAW.tools.muzzle.label>
+  <ROCA_M72Rocket.verbs.Verb_ShootCE.label>66mm火箭彈發射器</ROCA_M72Rocket.verbs.Verb_ShootCE.label>
+  <ROCA_T65K2AR.verbs.Verb_ShootCE.label>T65K2突擊步槍</ROCA_T65K2AR.verbs.Verb_ShootCE.label>
+  <ROCA_T65K2AR.tools.muzzle.label>槍口</ROCA_T65K2AR.tools.muzzle.label>
+  <ROCA_T74GPMG.verbs.Verb_ShootCE.label>T74通用機槍</ROCA_T74GPMG.verbs.Verb_ShootCE.label>
+  <ROCA_T74GPMG.tools.muzzle.label>槍口</ROCA_T74GPMG.tools.muzzle.label>
+  <ROCA_MechGun_CarrierHMG.verbs.Verb_ShootCE.label>車載重機槍</ROCA_MechGun_CarrierHMG.verbs.Verb_ShootCE.label>
+  <ROCA_MechGun_LowPressureCannon.verbs.Verb_ShootCE.label>低壓加農砲</ROCA_MechGun_LowPressureCannon.verbs.Verb_ShootCE.label>
+  <ROCA_MechTurret_RemoteLMG.verbs.Verb_ShootCE.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.verbs.Verb_ShootCE.label>
+</LanguageData>

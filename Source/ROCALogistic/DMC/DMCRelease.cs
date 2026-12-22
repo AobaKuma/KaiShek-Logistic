@@ -154,7 +154,7 @@ namespace ROCALogistic
             return true;
         }
 
-        private static ROCA_RankDef RankFor(PawnKindDef kind)
+        internal static ROCA_RankDef RankFor(PawnKindDef kind)
         {
             IEnumerable<ROCA_RankDef> pool;
             switch (kind.defName)

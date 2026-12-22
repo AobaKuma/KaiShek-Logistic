@@ -86,9 +86,9 @@
       <ThingDef>ROCA_Module_Avenger</ThingDef>
     </descriptionHyperlinks>
     <tickerType>Normal</tickerType>
-    <uiIconPath>Things/ROCA/Exosuits/Avenger_south</uiIconPath>
+    <uiIconPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Avenger_south</uiIconPath>
     <graphicData>
-      <texPath>Things/ROCA/Exosuits/Avenger</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Avenger</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <drawSize>(2.4,2.4)</drawSize>
     </graphicData>
@@ -122,7 +122,7 @@
           <parentTagDef>WGApparelBody</parentTagDef>
           <drawSize>2.4</drawSize>
           <pawnType>Any</pawnType>
-          <texPath>Things/ROCA/Exosuits/Avenger</texPath>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Avenger</texPath>
           <drawData>
             <defaultData>
               <layer>20</layer>

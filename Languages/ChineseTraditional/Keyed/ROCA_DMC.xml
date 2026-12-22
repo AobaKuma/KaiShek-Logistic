@@ -218,7 +218,7 @@
   <ROCA_DMC_MissionCredited>防禦動員司令部記上「{0}」的戰果。戰線推進：{1}，戰功 +{2}。</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>「{0}」失敗。戰線後退：{1}。</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>傷兵抵達</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的空投艙正在殖民地附近降落。\n\n請把他們救到床上並治療。後送穿梭機 {2} 天後抵達，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的空投艙正在殖民地附近降落。\n\n他們會臨時加入殖民地。請把他們救到床上並治療。後送穿梭機 {2} 天後抵達，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
   <ROCA_DMC_M3_Evacuated>後送穿梭機已接走 {0} 名康復中的士兵。</ROCA_DMC_M3_Evacuated>
 
   <!-- M5 -->

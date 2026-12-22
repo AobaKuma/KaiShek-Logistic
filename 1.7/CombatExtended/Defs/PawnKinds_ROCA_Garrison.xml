@@ -53,16 +53,29 @@
     <weaponMoney>1100~2500</weaponMoney>
     <apparelMoney>3500~6000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDUASID</li>
-      <li>ROCA_Apparel_TacVestASID</li>
+      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_TacVest</li>
     </apparelRequired>
     <apparelTags>
       <li>ROCA_Infantry</li>
     </apparelTags>
     <initialResistanceRange>1~5</initialResistanceRange>
     <initialWillRange>2~4</initialWillRange>
-    <modExtensions MayRequire="CETeam.CombatExtended">
-      <li Class="CombatExtended.LoadoutPropertiesExtension">
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Camo</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_HelmetNightVision</li>
+        </apparel>
+      </li>
+      <li Class="CombatExtended.LoadoutPropertiesExtension" MayRequire="CETeam.CombatExtended">
         <primaryMagazineCount>
           <min>2</min>
           <max>4</max>
@@ -133,8 +146,8 @@
     <weaponMoney>1500~3000</weaponMoney>
     <apparelMoney>8000~11000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDUBlack</li>
-      <li>ROCA_Apparel_TacVestBlack</li>
+      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_TacVest</li>
       <!-- CE 版 BDU 為連身貼身層（含腿），與防彈褲衝突，故 CE 不要求 Apparel_FlakPants -->
     </apparelRequired>
     <apparelTags>
@@ -142,8 +155,21 @@
     </apparelTags>
     <initialResistanceRange>8~16</initialResistanceRange>
     <initialWillRange>5~10</initialWillRange>
-    <modExtensions MayRequire="CETeam.CombatExtended">
-      <li Class="CombatExtended.LoadoutPropertiesExtension">
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Black</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_HelmetNightVision</li>
+        </apparel>
+      </li>
+      <li Class="CombatExtended.LoadoutPropertiesExtension" MayRequire="CETeam.CombatExtended">
         <primaryMagazineCount>
           <min>3</min>
           <max>5</max>
@@ -204,7 +230,7 @@
     <apparelMoney>12000~18000</apparelMoney>
     <apparelRequired>
       <li>ROCA_Apparel_BallisticMask</li>
-      <li>ROCA_Apparel_BDUBlack</li>
+      <li>ROCA_Apparel_BDU</li>
       <li>ROCA_Apparel_ProtectiveVestBlack</li>
       <!-- CE 版 BDU 為連身貼身層（含腿），與防彈褲衝突，故 CE 不要求 Apparel_FlakPants -->
     </apparelRequired>
@@ -231,8 +257,21 @@
         <range>4~10</range>
       </li>
     </skills>
-    <modExtensions MayRequire="CETeam.CombatExtended">
-      <li Class="CombatExtended.LoadoutPropertiesExtension">
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Black</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_HelmetNightVision</li>
+        </apparel>
+      </li>
+      <li Class="CombatExtended.LoadoutPropertiesExtension" MayRequire="CETeam.CombatExtended">
         <primaryMagazineCount>
           <min>4</min>
           <max>6</max>
@@ -260,8 +299,8 @@
     <weaponMoney>900~1800</weaponMoney>
     <apparelMoney>4000~7000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDUASID</li>
-      <li>ROCA_Apparel_TacVestASID</li>
+      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_TacVest</li>
     </apparelRequired>
     <apparelTags>
       <li>ROCA_Infantry</li>
@@ -281,8 +320,21 @@
         <range>3~7</range>
       </li>
     </skills>
-    <modExtensions MayRequire="CETeam.CombatExtended">
-      <li Class="CombatExtended.LoadoutPropertiesExtension">
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Camo</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_HelmetNightVision</li>
+        </apparel>
+      </li>
+      <li Class="CombatExtended.LoadoutPropertiesExtension" MayRequire="CETeam.CombatExtended">
         <primaryMagazineCount>
           <min>2</min>
           <max>3</max>

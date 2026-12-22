@@ -36,7 +36,4 @@
   <ROCA_GuidedMissile.description>装在密封发射筒中的通用反坦克制导导弹。具备导弹弹舱的无人平台（例如机枪运载车）可装填此弹药：选取殖民者后右键点击载具。</ROCA_GuidedMissile.description>
   <ROCA_Bullet_GuidedMissile.label>制导导弹</ROCA_Bullet_GuidedMissile.label>
   <ROCA_Bullet_MechAPGrenade.label>反人员榴弹</ROCA_Bullet_MechAPGrenade.label>
-  <ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>车载重机枪</ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>
-  <ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>低压加农炮</ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>
-  <ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>遥控轻机枪</ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>
 </LanguageData>

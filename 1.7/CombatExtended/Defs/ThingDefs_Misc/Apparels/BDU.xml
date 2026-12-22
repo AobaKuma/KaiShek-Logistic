@@ -54,35 +54,30 @@
 	
 	<!-- TODO褲子的 -->
 	
+	<!-- 迷彩與黑色共用一件，顏色由 FFF 塗裝決定；沒塗裝時是素色橄欖綠 -->
 	<ThingDef ParentName="ROCABDUBase">
-		<defName>ROCA_Apparel_BDUASID</defName>
-		<label>BDU (ASID)</label>
-		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
+		<defName>ROCA_Apparel_BDU</defName>
+		<label>BDU</label>
+		<description>Standard-issue battle dress uniform. It can be painted: line units wear the army's digital camouflage, while special forces and military police wear black.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/BDUASID/Apparel_Male_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU_Male_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/BDUASID/Apparel</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
 				<li>ROCA_Infantry</li>
-			</tags>
-		</apparel>
-	</ThingDef>
-
-	<ThingDef ParentName="ROCABDUBase">
-		<defName>ROCA_Apparel_BDUBlack</defName>
-		<label>BDU</label>
-		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/BDUBlack/Apparel_Male_south</texPath>
-		</graphicData>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/BDUBlack/Apparel</wornGraphicPath>
-			<tags>
 				<li>ROCA_MilitaryPolice</li>
 				<li>ROCA_SpecialForce</li>
 			</tags>
 		</apparel>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ArmorHelmetMakeableBase" Name="ROCAHelmetBase" Abstract ="true">
@@ -128,61 +123,87 @@
 		</apparel>
 	</ThingDef>
 
+	<!-- 與 BDU 相同：迷彩與黑色共用，顏色由 FFF 塗裝決定；鏡片、面罩等配件不上色 -->
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_Helmet</defName>
-		<colorGenerator Class="ColorGenerator_StandardApparel" />
 		<label>EMBH105 helmet</label>
 		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105Helmet/Apparel_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/Apparel</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
+				<li>ROCA_Infantry</li>
 				<li>ROCA_MilitaryPolice</li>
 			</tags>
 		</apparel>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_HelmetCover</defName>
-		<colorGenerator Class="ColorGenerator_StandardApparel" />
 		<label>EMBH105 helmet (covered)</label>
 		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelCover_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105Cover_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelCover</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105Cover</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
+				<li>ROCA_Infantry</li>
 				<li>ROCA_MilitaryPolice</li>
 			</tags>
 		</apparel>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_HelmetEyeCover</defName>
-		<colorGenerator Class="ColorGenerator_StandardApparel" />
 		<label>EMBH105 helmet (sun glasses)</label>
 		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105EyeCover_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105EyeCover</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
+				<li>ROCA_Infantry</li>
 				<li>ROCA_MilitaryPolice</li>
 			</tags>
 		</apparel>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
+			</li>
+		</comps>
 	</ThingDef>
 
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_HelmetGasMask</defName>
-		<colorGenerator Class="ColorGenerator_StandardApparel" />
 		<label>EMBH105 helmet (gas mask)</label>
 		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelGasMask_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105GasMask_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<recipeMaker>
 			<skillRequirements>
@@ -204,11 +225,18 @@
 			<SmokeSensitivity>-1</SmokeSensitivity>
 		</equippedStatOffsets>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelGasMask</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105GasMask</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
+				<li>ROCA_Infantry</li>
 				<li>ROCA_MilitaryPolice</li>
 			</tags>
 		</apparel>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
+			</li>
+		</comps>
 		<modExtensions>
 			<li Class="CombatExtended.ApparelHediffExtension">
 				<hediff>WearingGasMask</hediff>
@@ -221,7 +249,9 @@
 		<label>EMBH105 helmet (night vision)</label>
 		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelNightVision_south</texPath>
+			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105NightVision_south</texPath>
+			<shaderType>CutoutComplex</shaderType>
+			<color>(104, 112, 84)</color>
 		</graphicData>
 		<recipeMaker inherit="false">
 			<unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
@@ -243,128 +273,18 @@
 			<NightVisionEfficiency_Apparel>0.6</NightVisionEfficiency_Apparel>
 		</statBases>
 		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelNightVision</wornGraphicPath>
+			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105NightVision</wornGraphicPath>
+			<useWornGraphicMask>true</useWornGraphicMask>
 			<tags>
+				<li>ROCA_Infantry</li>
 				<li>ROCA_MilitaryPolice</li>
 			</tags>
 		</apparel>
-	</ThingDef>
-	
-		<ThingDef ParentName="ROCAHelmetBase">
-		<defName>ROCA_Apparel_ASIDHelmet</defName>
-		<label>EMBH105 helmet ASID</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105HelmetASID/Apparel_south</texPath>
-		</graphicData>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/Apparel</wornGraphicPath>
-			<tags>
-				<li>ROCA_Infantry</li>
-			</tags>
-		</apparel>
-	</ThingDef>
-
-	<ThingDef ParentName="ROCAHelmetBase">
-		<defName>ROCA_Apparel_ASIDHelmetCover</defName>
-		<label>EMBH105 helmet ASID (covered)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelCover_south</texPath>
-		</graphicData>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelCover</wornGraphicPath>
-			<tags>
-				<li>ROCA_Infantry</li>
-			</tags>
-		</apparel>
-	</ThingDef>
-
-	<ThingDef ParentName="ROCAHelmetBase">
-		<defName>ROCA_Apparel_ASIDHelmetEyeCover</defName>
-		<label>EMBH105 helmet ASID (sun glasses)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelEyeCover_south</texPath>
-		</graphicData>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelEyeCover</wornGraphicPath>
-			<tags>
-				<li>ROCA_Infantry</li>
-			</tags>
-		</apparel>
-	</ThingDef>
-
-	<ThingDef ParentName="ROCAHelmetBase">
-		<defName>ROCA_Apparel_ASIDHelmetGasMask</defName>
-		<label>EMBH105 helmet ASID (gas mask)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelGasMask_south</texPath>
-		</graphicData>
-		<recipeMaker>
-			<skillRequirements>
-				<Crafting>8</Crafting>
-			</skillRequirements>
-		</recipeMaker>
-		<costList inherit="false">
-			<ComponentIndustrial>2</ComponentIndustrial>
-			<Chemfuel>10</Chemfuel>
-			<Plasteel>30</Plasteel>
-		</costList>
-		<statBases>
-			<WorkToMake>16000</WorkToMake>
-			<Mass>1.7</Mass>
-			<Bulk>7</Bulk>
-		</statBases>
-		<equippedStatOffsets>
-			<ToxicResistance>0.5</ToxicResistance>
-			<SmokeSensitivity>-1</SmokeSensitivity>
-		</equippedStatOffsets>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelGasMask</wornGraphicPath>
-			<tags>
-				<li>ROCA_Infantry</li>
-			</tags>
-		</apparel>
-		<modExtensions>
-			<li Class="CombatExtended.ApparelHediffExtension">
-				<hediff>WearingGasMask</hediff>
+		<comps>
+			<li Class="Fortified.CompProperties_Paintable">
+				<defaultColor>(104, 112, 84)</defaultColor>
 			</li>
-		</modExtensions>
+		</comps>
 	</ThingDef>
 
-	<ThingDef ParentName="ROCAHelmetBase">
-		<defName>ROCA_Apparel_ASIDHelmetNightVision</defName>
-		<label>EMBH105 helmet ASID (night vision)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
-		<graphicData>
-			<texPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelNightVision_south</texPath>
-		</graphicData>
-		<recipeMaker inherit="false">
-			<unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
-			<skillRequirements>
-				<Crafting>9</Crafting>
-			</skillRequirements>
-			<researchPrerequisites>
-				<li>CE_AdvancedNV</li>
-			</researchPrerequisites>
-		</recipeMaker>
-		<costList inherit="false">
-			<ComponentIndustrial>6</ComponentIndustrial>
-			<Plasteel>40</Plasteel>
-		</costList>
-		<statBases>
-			<WorkToMake>22000</WorkToMake>
-			<Mass>1.95</Mass>
-			<Bulk>9</Bulk>
-			<NightVisionEfficiency_Apparel>0.6</NightVisionEfficiency_Apparel>
-		</statBases>
-		<apparel>
-			<wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelNightVision</wornGraphicPath>
-			<tags>
-				<li>ROCA_Infantry</li>
-			</tags>
-		</apparel>
-	</ThingDef>
 </Defs>

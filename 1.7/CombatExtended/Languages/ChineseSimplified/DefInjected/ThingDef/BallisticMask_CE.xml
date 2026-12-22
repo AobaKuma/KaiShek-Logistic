@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Combat Extended only: this mask is defined only in 1.7/CombatExtended. A file name also used under the root Languages folder would hide that file. -->
+<LanguageData>
+  <!-- EN: CBRN mask T3-102 -->
+  <ROCA_Apparel_CBRNMask.label>CBRN防护面具 T3-102</ROCA_Apparel_CBRNMask.label>
+  <ROCA_Apparel_CBRNMask.description>战斗工兵使用的现代化全密封防护面具。全罩式设计与长效滤罐提供更优异的防护，还能戴在头盔底下，让士兵在受污染的空气中存活。</ROCA_Apparel_CBRNMask.description>
+</LanguageData>

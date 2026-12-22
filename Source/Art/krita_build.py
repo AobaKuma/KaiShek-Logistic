@@ -4,7 +4,7 @@ from krita import Krita, InfoObject
 app = Krita.instance()
 data = json.load(open(ART + '/Krita/icons.json'))
 UI = ART + '/../../Textures/UI/'
-dirs = {'Ability': 'ROCA/Abilities/', 'Command': 'ROCA/Commands/', 'Icon': 'Icon/'}
+dirs = {'Ability': 'Abilities/ROCA/', 'Command': 'Commands/ROCA/', 'Icon': 'Abilities/ROCA/'}
 info = InfoObject()
 for k, v in dict(alpha=True, compression=9, forceSRGB=True, saveSRGBProfile=False, indexed=False).items(): info.setProperty(k, v)
 done = []

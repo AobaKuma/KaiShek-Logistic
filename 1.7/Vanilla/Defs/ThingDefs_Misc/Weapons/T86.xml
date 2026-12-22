@@ -5,7 +5,7 @@
 		<label>T86 Assault rifle</label>
 		<description>a gas-operated, magazine-fed, assault rifle designed by the 205th Armory.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Gun_T86</texPath>
+			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T86</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
@@ -77,7 +77,7 @@
 		<label>T86 Assault rifle (UBGL)</label>
 		<description>a gas-operated, magazine-fed, assault rifle designed by the 205th Armory with underbarrel grenade launcher.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Gun_T86UB</texPath>
+			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T86UB</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>

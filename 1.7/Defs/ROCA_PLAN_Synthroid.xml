@@ -10,7 +10,7 @@
          - 移除 USAC 專屬元件（MechReadiness、USAC 交易標籤、USAC 生命階段）。
          - 渲染樹移除「頭部斷頸」節點：原版 HasHead 只認 BodyPartDefOf.Head，
            改成 MechanicalHead 後斷頸貼圖會永遠被畫出；FFF 的頭部節點本身不檢查 HasHead。
-       貼圖 Things/PLAN/Pawn/PLANSynthroid(Head) 目前為 Rocky 原圖的佔位複本。
+       貼圖 Things/Pawn/Mechanoid/ROCA/PLANSynthroid(Head) 目前為 Rocky 原圖的佔位複本。
   ==================================================================== -->
 
   <!-- ==================== 身體：純機械人形 ==================== -->
@@ -527,7 +527,7 @@
         <bodyTypeOverride>Male</bodyTypeOverride>
         <headTypeOverride>Male_AverageNormal</headTypeOverride>
         <headGraphic>
-          <texPath>Things/PLAN/Pawn/PLANSynthroidHead</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/PLANSynthroidHead</texPath>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.4</drawSize>
         </headGraphic>
@@ -567,7 +567,7 @@
     <lifeStages>
       <li>
         <bodyGraphicData>
-          <texPath>Things/PLAN/Pawn/PLANSynthroid</texPath>
+          <texPath>Things/Pawn/Mechanoid/ROCA/PLANSynthroid</texPath>
           <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>1.5</drawSize>

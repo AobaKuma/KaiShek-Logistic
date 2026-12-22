@@ -5,7 +5,7 @@ using Verse;
 namespace ROCALogistic.HarmonyPatches
 {
     /// <summary>
-    /// Adds the service record / support call gizmos to player soldiers.
+    /// Adds the support call gizmo to player soldiers.
     /// </summary>
     [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
     public static class Patch_Pawn_GetGizmos

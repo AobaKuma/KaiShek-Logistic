@@ -39,29 +39,86 @@
     </building>
   </ThingDef>
 
-  <!-- 內務櫃 — 小型儲物 (Building_Storage via StorageShelfBase) -->
-  <ThingDef ParentName="StorageShelfBase">
+  <!-- 內務櫃 — 外觀是櫃子的服裝架（原版 Building_OutfitStand，需要 Odyssey：job、圖示與父級 Def 都在該 DLC）
+       不渲染衣物與模特：那些全畫在 Building_OutfitStand.DrawAt，drawerType 用 MapMeshOnly 就只會印出櫃子貼圖。
+       固定用鋼鐵建造、不染色。預設只收 ROCA 制服與帽子（作戰制服褲只在 Vanilla 變體，見 1.7/Vanilla/Patches/ROCA_Footlocker_Vanilla.xml）。
+       床鋪的連結在 1.7/Patches/ROCA_Footlocker_Beds.xml。
+       貼圖的方位是櫃子靠著的那一側：north 靠北牆、櫃門朝向畫面，所以預設朝北。東向由 west 翻轉。 -->
+  <ThingDef ParentName="OutfitStandBase" MayRequire="Ludeon.RimWorld.Odyssey">
     <defName>ROCA_Footlocker</defName>
     <label>footlocker</label>
-    <description>A regulation footlocker for stowing a soldier's kit. Holds a small stack of items, keeping them tidy and protected from the weather.</description>
+    <description>A regulation footlocker that keeps one soldier's uniform and cap ready behind closed doors, and can be used to quickly change clothing. Makes a nearby bed a little more comfortable. Placing more than one near the same bed has no effect.</description>
+    <thingClass>Building_OutfitStand</thingClass>
+    <drawerType>MapMeshOnly</drawerType>
     <graphicData>
-      <texPath>Things/Building/Furniture/Shelf</texPath>
+      <texPath>Things/Building/Furniture/ROCA/Footlocker</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <drawSize>(2,2)</drawSize>
+      <!-- 櫃體佔靠牆的半格；offset 以朝北為準，會隨方向旋轉 -->
+      <shadowData>
+        <volume>(1, 0.6, 0.5)</volume>
+        <offset>(0, 0, 0.25)</offset>
+      </shadowData>
+      <!-- 各方向貼圖外框內側的範圍（格，原點在該格左下角） -->
+      <damageData>
+        <rectN>(0, 0.406, 1, 1.047)</rectN>
+        <rectE>(0.453, -0.094, 0.547, 1.547)</rectE>
+        <rectS>(0, -0.094, 1, 1)</rectS>
+        <rectW>(0, -0.094, 0.547, 1.547)</rectW>
+      </damageData>
     </graphicData>
+    <uiIconScale>0.7</uiIconScale>
+    <uiIconOffset>(0,0.3)</uiIconOffset>
+    <defaultPlacingRot>North</defaultPlacingRot>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
       <Mass>8</Mass>
       <WorkToBuild>400</WorkToBuild>
+      <Flammability>0.4</Flammability>
     </statBases>
     <size>(1,1)</size>
-    <costStuffCount>20</costStuffCount>
-    <stuffCategories Inherit="false">
-      <li>Metallic</li>
-    </stuffCategories>
+    <stuffCategories Inherit="False" />
+    <costList>
+      <Steel>20</Steel>
+    </costList>
     <building>
-      <relatedBuildCommands Inherit="false" />
+      <paintable>false</paintable>
+      <storageGroupTag>ROCA_Footlocker</storageGroupTag>
+      <fixedStorageSettings>
+        <filter>
+          <specialFiltersToDisallow>
+            <li>AllowChildOnlyApparel</li>
+          </specialFiltersToDisallow>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <filter Inherit="False">
+          <thingDefs>
+            <li>ROCA_Apparel_BDU</li>
+            <li>ROCA_Apparel_FieldUniform</li>
+            <li>ROCA_Apparel_ServiceDress</li>
+            <li>ROCA_Apparel_MechanicCoverall</li>
+            <li>ROCA_Apparel_OfficerDress</li>
+            <li>ROCA_Apparel_FieldCap</li>
+            <li>ROCA_Apparel_GarrisonCap</li>
+            <li>ROCA_Apparel_OfficerCap</li>
+          </thingDefs>
+        </filter>
+      </defaultStorageSettings>
     </building>
+    <placeWorkers>
+      <li>PlaceWorker_ShowFacilitiesConnections</li>
+    </placeWorkers>
+    <comps>
+      <!-- 與原版衣櫃（Dresser）相同：6 格內、每張床最多 1 個 -->
+      <li Class="CompProperties_Facility">
+        <statOffsets>
+          <Comfort>0.05</Comfort>
+        </statOffsets>
+        <maxSimultaneous>1</maxSimultaneous>
+        <maxDistance>6</maxDistance>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- T65 十支裝武器箱 — 開箱獲得 10 把 T65（香草 Building_Crate + CompLootSpawn 原生機制） -->
@@ -70,7 +127,7 @@
     <label>T65 rifle crate</label>
     <description>A sealed shipping crate packed with ten T65 assault rifles. Open it to unpack the rifles.</description>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T65</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
     </graphicData>
@@ -115,7 +172,7 @@
     <thingClass>Fortified.Building_ListedContainer</thingClass>
     <size>(2,2)</size>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T65</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
@@ -138,7 +195,7 @@
         <jobString>unlock container</jobString>
         <activateLabelString>Unlock container...</activateLabelString>
         <activateDescString>Unlock the container to access its contents.</activateDescString>
-        <activateTexPath>UI/Icon/UBGL_icon_rifle</activateTexPath>
+        <activateTexPath>UI/Abilities/ROCA/UBGL_icon_rifle</activateTexPath>
       </li>
     </comps>
   </ThingDef>
@@ -216,7 +273,7 @@
     <designationCategory>Misc</designationCategory>
     <uiOrder>2010</uiOrder>
     <graphicData>
-      <texPath>Things/ROCA/Building/AssemblyGround</texPath>
+      <texPath>Things/Building/Misc/ROCA/AssemblyGround</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>Transparent</shaderType>
       <drawSize>(5,5)</drawSize>

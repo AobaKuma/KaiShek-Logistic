@@ -17,7 +17,7 @@
   <ROCA_Apparel_MechanicCoverall.label>机工连身服</ROCA_Apparel_MechanicCoverall.label>
   <ROCA_Apparel_MechanicCoverall.description>机械士与机坪地勤穿的连身工作服，各种工具与零碎小物都有口袋可放。</ROCA_Apparel_MechanicCoverall.description>
   <ROCA_Apparel_NVGPouch.label>TS-83A2夜视镜袋</ROCA_Apparel_NVGPouch.label>
-  <ROCA_Apparel_NVGPouch.description>随身携带的袋子，装有一具可快速安装的双眼夜视镜。电池耗尽前能提升射击的速度与精准度。</ROCA_Apparel_NVGPouch.description>
+  <ROCA_Apparel_NVGPouch.description>随身携带的袋子，装有一具可快速安装的双眼夜视镜。征召时会戴上，电池耗尽前能加快瞄准，并提升黑暗中的射击能力。</ROCA_Apparel_NVGPouch.description>
   <ROCA_Apparel_OfficerCap.label>军官大盘帽</ROCA_Apparel_OfficerCap.label>
   <ROCA_Apparel_OfficerCap.description>军官在正式场合戴的华丽军帽，颜色代表穿戴者的军种。</ROCA_Apparel_OfficerCap.description>
   <ROCA_Apparel_OfficerDress.label>军官礼服（甲式）</ROCA_Apparel_OfficerDress.label>
@@ -31,8 +31,6 @@
   <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>为覆盖部位额外提供{0}，受到伤害后会损失耐久。&lt;NL&gt;{1}</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>
   <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>可使用{0}补充耐久，每单位材料恢复{1}点。</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>
   <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillVerbKey>已补充防弹板{0}（{1}个{2}）</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillVerbKey>
-  <ROCA_Bullet_Rocket66mm.label>66mm火箭</ROCA_Bullet_Rocket66mm.label>
-  <ROCA_Bullet_UBGL.label>枪挂榴弹</ROCA_Bullet_UBGL.label>
   <ROCA_BunkBed_Aluminium.label>铝制上下铺</ROCA_BunkBed_Aluminium.label>
   <ROCA_BunkBed_Aluminium.description>四人用铝制营房床铺。虽然拥挤但节省空间，在两张普通床的面积内能睡四名士兵。</ROCA_BunkBed_Aluminium.description>
   <ROCA_CargoContainer_Medium.label>补给货柜</ROCA_CargoContainer_Medium.label>
@@ -41,7 +39,7 @@
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>解锁货柜……</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解锁货柜</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
   <ROCA_Footlocker.label>内务柜</ROCA_Footlocker.label>
-  <ROCA_Footlocker.description>收纳士兵个人装备的制式内务柜。可存放一小叠物品，保持整齐并免受风吹雨淋。</ROCA_Footlocker.description>
+  <ROCA_Footlocker.description>收纳士兵个人装备的制式内务柜。关上柜门就能备妥一套制服与帽子，并可用来快速更换服装。能让附近的床稍微舒适一些；同一张床附近放置多个不会有额外效果。</ROCA_Footlocker.description>
   <ROCA_Mech_Type59Tank.label>59式突击机甲</ROCA_Mech_Type59Tank.label>
   <ROCA_Mech_Type59Tank.description>仿照古代主力战车打造的履带式重型机械体。速度缓慢但装甲厚重，能顶着持续火力推进，并以重型充能炮还击。</ROCA_Mech_Type59Tank.description>
   <ROCA_Mech_Type59Tank.tools.head.label>车首</ROCA_Mech_Type59Tank.tools.head.label>
@@ -59,46 +57,21 @@
   <ROCA_WeaponCrate_T65Rifle.description>密封的运输箱，装有十把T65突击步枪。打开即可取出步枪。</ROCA_WeaponCrate_T65Rifle.description>
   <ROCA_FNMAG.label>FN MAG机枪</ROCA_FNMAG.label>
   <ROCA_FNMAG.description>坚固耐用的弹链供弹通用机枪，发射全威力弹药。是士兵能携带的最重步兵武器，持续射击时威力惊人。</ROCA_FNMAG.description>
-  <ROCA_FNMAG.verbs.Verb_Shoot.label>FN MAG机枪</ROCA_FNMAG.verbs.Verb_Shoot.label>
   <ROCA_FNMAG.tools.barrel.label>枪管</ROCA_FNMAG.tools.barrel.label>
   <ROCA_FNMAG.tools.stock.label>枪托</ROCA_FNMAG.tools.stock.label>
   <ROCA_M249SAW.label>M249班用自动武器</ROCA_M249SAW.label>
   <ROCA_M249SAW.description>发射中间威力弹的弹链供弹轻机枪。比真正的通用机枪轻，为班提供机动的自动火力。</ROCA_M249SAW.description>
-  <ROCA_M249SAW.verbs.Verb_Shoot.label>M249班用自动武器</ROCA_M249SAW.verbs.Verb_Shoot.label>
   <ROCA_M249SAW.tools.barrel.label>枪管</ROCA_M249SAW.tools.barrel.label>
   <ROCA_M249SAW.tools.stock.label>枪托</ROCA_M249SAW.tools.stock.label>
   <ROCA_M72Rocket.label>66mm火箭弹发射器</ROCA_M72Rocket.label>
   <ROCA_M72Rocket.description>抛弃式单发反装甲火箭筒。只能打一发，发射管随即报废，但那一发几乎什么都打得穿。</ROCA_M72Rocket.description>
-  <ROCA_M72Rocket.verbs.Verb_Shoot.label>66mm火箭弹发射器</ROCA_M72Rocket.verbs.Verb_Shoot.label>
   <ROCA_M72Rocket.tools.tube.label>发射管</ROCA_M72Rocket.tools.tube.label>
   <ROCA_T65K2AR.label>T65K2突击步枪</ROCA_T65K2AR.label>
   <ROCA_T65K2AR.description>每个步枪新兵都会用的制式突击步枪。比新型枪款重，但射程与稳定性极佳，只是它的机构似乎总是不太愿意切换到三发或全自动。</ROCA_T65K2AR.description>
-  <ROCA_T65K2AR.verbs.Verb_Shoot.label>T65K2突击步枪</ROCA_T65K2AR.verbs.Verb_Shoot.label>
   <ROCA_T65K2AR.tools.barrel.label>枪管</ROCA_T65K2AR.tools.barrel.label>
   <ROCA_T65K2AR.tools.stock.label>枪托</ROCA_T65K2AR.tools.stock.label>
   <ROCA_T74GPMG.label>T74通用机枪</ROCA_T74GPMG.label>
   <ROCA_T74GPMG.description>发射全威力弹药的弹链供弹通用机枪。笨重难以操作，但在固定阵地能倾泻猛烈火力。</ROCA_T74GPMG.description>
-  <ROCA_T74GPMG.verbs.Verb_Shoot.label>T74通用机枪</ROCA_T74GPMG.verbs.Verb_Shoot.label>
   <ROCA_T74GPMG.tools.barrel.label>枪管</ROCA_T74GPMG.tools.barrel.label>
   <ROCA_T74GPMG.tools.stock.label>枪托</ROCA_T74GPMG.tools.stock.label>
-  <ROCA_T65AR.verbs.Verb_Shoot.label>T65突击步枪</ROCA_T65AR.verbs.Verb_Shoot.label>
-  <ROCA_T65AR_Bayonet.verbs.Verb_Shoot.label>T65突击步枪</ROCA_T65AR_Bayonet.verbs.Verb_Shoot.label>
-  <ROCA_T75K2HG.verbs.Verb_Shoot.label>T75K2手枪</ROCA_T75K2HG.verbs.Verb_Shoot.label>
-  <ROCA_T85GL.verbs.Verb_Shoot.label>T85榴弹发射器</ROCA_T85GL.verbs.Verb_Shoot.label>
-  <ROCA_T86AR.verbs.Verb_Shoot.label>T86突击步枪</ROCA_T86AR.verbs.Verb_Shoot.label>
-  <ROCA_T86AR_UBGL.verbs.Verb_Shoot.label>T86突击步枪</ROCA_T86AR_UBGL.verbs.Verb_Shoot.label>
-  <ROCA_T91AR.verbs.Verb_Shoot.label>T91突击步枪</ROCA_T91AR.verbs.Verb_Shoot.label>
-  <ROCA_T91AR_Bayonet.verbs.Verb_Shoot.label>T91突击步枪</ROCA_T91AR_Bayonet.verbs.Verb_Shoot.label>
-  <ROCA_T91AR_UBGL.verbs.Verb_Shoot.label>T91突击步枪</ROCA_T91AR_UBGL.verbs.Verb_Shoot.label>
-  <ROCA_T91SAR.verbs.Verb_Shoot.label>T91S突击步枪</ROCA_T91SAR.verbs.Verb_Shoot.label>
-  <ROCA_T91SAW.verbs.Verb_Shoot.label>T91C班用机枪</ROCA_T91SAW.verbs.Verb_Shoot.label>
-  <ROCA_T93K1SR.verbs.Verb_Shoot.label>T93K1狙击步枪</ROCA_T93K1SR.verbs.Verb_Shoot.label>
-  <ROCA_XT107SMG.verbs.Verb_Shoot.label>XT107冲锋枪</ROCA_XT107SMG.verbs.Verb_Shoot.label>
-  <ROCA_XT98SR.verbs.Verb_Shoot.label>XT98狙击步枪</ROCA_XT98SR.verbs.Verb_Shoot.label>
-  <ROCA_T75K2HG.tools.barrel.label>枪管</ROCA_T75K2HG.tools.barrel.label>
-  <ROCA_XT107SMG.tools.grip.label>握把</ROCA_XT107SMG.tools.grip.label>
-  <ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>榴弹</ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>
-  <ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>冷却中</ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>
-  <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>榴弹</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>
-  <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>冷却中</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>
 </LanguageData>

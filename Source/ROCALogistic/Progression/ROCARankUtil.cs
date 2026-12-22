@@ -21,11 +21,10 @@ namespace ROCALogistic
     public static class ROCARankUtil
     {
         // Placeholder art drawn from Source/Art/Icons/Command_*.svg (render with Source/Art/render_icons.ps1).
-        internal static readonly Texture2D PromoteIcon = ContentFinder<Texture2D>.Get("UI/ROCA/Commands/Promote");
-        private static readonly Texture2D ServiceRecordIcon = ContentFinder<Texture2D>.Get("UI/ROCA/Commands/ServiceRecord");
-        internal static readonly Texture2D CeremonyIcon = ContentFinder<Texture2D>.Get("UI/ROCA/Commands/Ceremony");
-        private static readonly Texture2D SupportIcon = ContentFinder<Texture2D>.Get("UI/ROCA/Commands/CallSupport");
-        internal static readonly Texture2D DischargeIcon = ContentFinder<Texture2D>.Get("UI/ROCA/Commands/Discharge");
+        internal static readonly Texture2D PromoteIcon = ContentFinder<Texture2D>.Get("UI/Commands/ROCA/Promote");
+        internal static readonly Texture2D CeremonyIcon = ContentFinder<Texture2D>.Get("UI/Commands/ROCA/Ceremony");
+        private static readonly Texture2D SupportIcon = ContentFinder<Texture2D>.Get("UI/Commands/ROCA/CallSupport");
+        internal static readonly Texture2D DischargeIcon = ContentFinder<Texture2D>.Get("UI/Commands/ROCA/Discharge");
 
         private static List<ROCA_RankDef> ranksAscending;
         private static List<ROCA_BranchDef> branchesOrdered;
@@ -49,6 +48,9 @@ namespace ROCALogistic
 
         public static bool IsSoldier(Pawn p) => GetRank(p) != null;
 
+        /// <summary>Enlisted and the colony's own: quest lodgers (e.g. the DMC's wounded) carry a rank but do not count here.</summary>
+        private static bool IsColonySoldier(Pawn p) => IsSoldier(p) && !p.IsQuestLodger();
+
         /// <summary>Free colonists on all maps and in caravans who are enlisted.</summary>
         public static IEnumerable<Pawn> AllSoldiers()
         {
@@ -56,7 +58,7 @@ namespace ROCALogistic
             {
                 foreach (Pawn p in m.mapPawns.FreeColonists)
                 {
-                    if (IsSoldier(p))
+                    if (IsColonySoldier(p))
                     {
                         yield return p;
                     }
@@ -70,7 +72,7 @@ namespace ROCALogistic
                 }
                 foreach (Pawn p in c.PawnsListForReading)
                 {
-                    if (p.IsFreeColonist && IsSoldier(p))
+                    if (p.IsFreeColonist && IsColonySoldier(p))
                     {
                         yield return p;
                     }
@@ -658,7 +660,7 @@ namespace ROCALogistic
 
         /// <summary>Soldiers present on the map, most senior first.</summary>
         public static IEnumerable<Pawn> SoldiersOn(Map map) =>
-            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsSlave && IsSoldier(p)).OrderByDescending(p => GetRank(p).rankOrder);
+            map.mapPawns.FreeColonistsSpawned.Where(p => !p.IsSlave && IsColonySoldier(p)).OrderByDescending(p => GetRank(p).rankOrder);
 
         public struct EligiblePromotion
         {
@@ -776,8 +778,8 @@ namespace ROCALogistic
         }
 
         /// <summary>
-        /// What a soldier does personally: service record and support calls. Promotion, ceremonies and discharge
-        /// are ordered at the assembly ground (<see cref="CompAssemblyGround"/>).
+        /// What a soldier does personally: support calls. The service record is a tab (<see cref="ITab_ROCAService"/>);
+        /// promotion, ceremonies and discharge are ordered at the assembly ground (<see cref="CompAssemblyGround"/>).
         /// </summary>
         public static IEnumerable<Gizmo> GetRankGizmos(Pawn pawn)
         {
@@ -797,14 +799,6 @@ namespace ROCALogistic
                 yield break;
             }
 
-            yield return new Command_Action
-            {
-                defaultLabel = "ROCA_ServiceRecord".Translate(),
-                defaultDesc = "ROCA_ServiceRecordDesc".Translate(),
-                icon = ServiceRecordIcon,
-                action = () => InspectPaneUtility.OpenTab(typeof(ITab_ROCAService)),
-            };
-
             List<ROCA_SupportDef> supports = GrantedSupports(pawn);
             if (supports.Count > 0)
             {
@@ -815,7 +809,7 @@ namespace ROCALogistic
                     icon = SupportIcon,
                     action = () => OpenSupportMenu(pawn),
                 };
-                if (!supports.Any(s => CanCallSupport(pawn, s).Accepted))
+                if (!h.AnySupportReady(supports))
                 {
                     call.Disable("ROCA_Support_NoneReady".Translate());
                 }

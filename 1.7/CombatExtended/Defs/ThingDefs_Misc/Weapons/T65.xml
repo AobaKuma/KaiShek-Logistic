@@ -5,7 +5,7 @@
 		<label>T65 Assault rifle</label>
 		<description>an assault rifle developed and manufactured by the Combined Logistics Command.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Gun_T65</texPath>
+			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
@@ -104,7 +104,7 @@
 		<label>T65 Assault rifle (Bayonet)</label>
 		<description>an assault rifle developed and manufactured by the Combined Logistics Command. with a bayonet in case you run out of ammo.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Gun_T65B</texPath>
+			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65B</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>

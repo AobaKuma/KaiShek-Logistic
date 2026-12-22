@@ -4,7 +4,7 @@
   <!-- ======================= 聯絡運輸機（軍官受訓接送用） =======================
        移植自 DMS 的軌道運輸機。只用 Core 定義（ShuttleIncoming/Leaving 的 thingClass、
        ShuttleWorldObjectBase），不需 Royalty。
-       貼圖為佔位：Things/ROCA/Logistics/ROCA_TransportShuttle（暫用 DMS HeavyTransportLifter）。 -->
+       貼圖為佔位：Things/Building/Misc/ROCA/TransportShuttle（暫用 DMS HeavyTransportLifter）。 -->
 
   <TransportShipDef>
     <defName>ROCA_Ship_LiaisonTransport</defName>
@@ -30,7 +30,7 @@
     <drawHighlight>true</drawHighlight>
     <highlightColor>(0.56, 0.62, 0.9)</highlightColor>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_TransportShuttle</texPath>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(7,5)</drawSize>
       <shadowData>
@@ -82,7 +82,7 @@
 
   <ThingDef Name="ROCA_LiaisonTransportSkyfallerBase" ParentName="SkyfallerBase" Abstract="True">
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_TransportShuttle</texPath>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shaderType>CutoutFlying</shaderType>
       <drawSize>(7,5)</drawSize>
@@ -174,7 +174,7 @@
     <defName>ROCA_TravelingLiaisonTransport</defName>
     <label>liaison transport</label>
     <description>A garrison-command liaison transport in flight.</description>
-    <expandingIconTexture>Things/ROCA/Logistics/ROCA_TransportShuttle</expandingIconTexture>
+    <expandingIconTexture>Things/Building/Misc/ROCA/TransportShuttle</expandingIconTexture>
     <expandingIconDrawSize>1.6</expandingIconDrawSize>
   </WorldObjectDef>
 

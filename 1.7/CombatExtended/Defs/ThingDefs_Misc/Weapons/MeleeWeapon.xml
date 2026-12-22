@@ -6,7 +6,7 @@
 		<techLevel>Neolithic</techLevel>
 		<description>A bayonet without a gun, or a knife.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Melee_M7LBayonet</texPath>
+			<texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_M7LBayonet</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<weaponTags>
@@ -75,7 +75,7 @@
 		<techLevel>Neolithic</techLevel>
 		<description>A showel, good at removing dirt, wall, or head.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Melee_SapperShovel</texPath>
+			<texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_SapperShovel</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<weaponTags>
@@ -147,7 +147,7 @@
     <label>weeder</label>
     <description>The most commonly used equipment after broom to ROCA soldiers.</description>
     <graphicData>
-      <texPath>Things/ROCA/weeder</texPath>
+      <texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_Weeder</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <uiIconScale>1.2</uiIconScale>

@@ -5,7 +5,7 @@
 		<label>XT107 submachine gun</label>
 		<description>a variant of HK MP5 manufactured by the 205th Armory.</description>
 		<graphicData>
-			<texPath>Things/ROCA/Guns/Gun_XT107SMG</texPath>
+			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_XT107SMG</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_SMG</soundInteract>

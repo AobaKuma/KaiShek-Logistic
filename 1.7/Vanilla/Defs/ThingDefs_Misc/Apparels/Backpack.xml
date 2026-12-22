@@ -14,7 +14,7 @@
       </skillRequirements>
     </recipeMaker>
     <graphicData>
-      <texPath>Things/ROCA/Item/RadioBackpack</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/RadioBackpack/RadioBackpack</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <thingCategories>
@@ -41,7 +41,7 @@
       <layers>
         <li>Belt</li>
       </layers>
-      <wornGraphicPath>Things/ROCA/Apparel/TacticalVestBlack/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/TacticalVestBlack/TacticalVestBlack</wornGraphicPath>
       <!-- Vest art with body-type files: draw it on the body, not as a pack. -->
       <wornGraphicData>
         <renderUtilityAsPack>false</renderUtilityAsPack>

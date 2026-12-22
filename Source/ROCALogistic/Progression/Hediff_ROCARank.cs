@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace ROCALogistic
@@ -9,7 +10,7 @@ namespace ROCALogistic
     /// <summary>
     /// Service record of an enlisted colonist: current rank, officer branch, career history,
     /// time in rank and support-call cooldowns. Its stat effects are built from rank + branch.
-    /// Permanent until discharged.
+    /// Permanent until discharged. Never listed on the health tab: the player reads it on <see cref="ITab_ROCAService"/>.
     /// </summary>
     public class Hediff_ROCARank : HediffWithComps
     {
@@ -41,6 +42,8 @@ namespace ROCALogistic
 
         public override bool ShouldRemove => false;
 
+        public override bool Visible => false;
+
         /// <summary>Time in rank (停年) in in-game years (60 days).</summary>
         public float YearsInRank => tickRankAchieved == -1 ? 0f
             : (Find.TickManager.TicksGame - tickRankAchieved) / (float)GenDate.TicksPerYear;
@@ -62,6 +65,7 @@ namespace ROCALogistic
         public void Notify_RankChanged()
         {
             cachedStage = null;
+            nextSupportCheck = 0f;
             pawn?.health?.Notify_HediffChanged(this);
         }
 
@@ -105,9 +109,35 @@ namespace ROCALogistic
             return System.Math.Max(0, last + cooldown - Find.TickManager.TicksGame);
         }
 
-        public void Notify_SupportUsed(ROCA_SupportDef s) => supportLastUsed[s] = Find.TickManager.TicksGame;
+        public void Notify_SupportUsed(ROCA_SupportDef s)
+        {
+            supportLastUsed[s] = Find.TickManager.TicksGame;
+            nextSupportCheck = 0f;
+        }
 
-        public void ResetCooldowns() => supportLastUsed.Clear();
+        public void ResetCooldowns()
+        {
+            supportLastUsed.Clear();
+            nextSupportCheck = 0f;
+        }
+
+        // The check looks for a radio on nearby allies and in every colony building, and gizmos are rebuilt every frame.
+        // Real time, not ticks: it must also refresh while paused.
+        private const float SupportCheckSeconds = 0.5f;
+
+        private float nextSupportCheck;
+        private bool anySupportReady;
+
+        /// <summary>Whether any of the pawn's supports can be called, up to half a second old. For display only.</summary>
+        public bool AnySupportReady(List<ROCA_SupportDef> supports)
+        {
+            if (Time.realtimeSinceStartup >= nextSupportCheck)
+            {
+                nextSupportCheck = Time.realtimeSinceStartup + SupportCheckSeconds;
+                anySupportReady = supports.Any(s => ROCARankUtil.CanCallSupport(pawn, s).Accepted);
+            }
+            return anySupportReady;
+        }
 
         public override string TipStringExtra
         {

@@ -34,7 +34,7 @@
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/ROCA/Logistics/ROCA_SupplyLifter_Pod</texPath>
+      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Pod</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <shadowData>
         <volume>(0.9, 0.6, 0.9)</volume>

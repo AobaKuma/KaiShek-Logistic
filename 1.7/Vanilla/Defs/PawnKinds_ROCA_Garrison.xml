@@ -55,10 +55,24 @@
     <weaponMoney>1100~2500</weaponMoney>
     <apparelMoney>3500~6000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDUASID</li>
-      <li>ROCA_Apparel_TacVestASID</li>
+      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_TacVest</li>
       <li>ROCA_BDUPants</li>
     </apparelRequired>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Camo</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+        </apparel>
+      </li>
+    </modExtensions>
     <apparelTags>
       <li>ROCA_Infantry</li>
     </apparelTags>
@@ -119,10 +133,24 @@
     <weaponMoney>1500~3000</weaponMoney>
     <apparelMoney>8000~11000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDUBlack</li>
-      <li>ROCA_Apparel_TacVestBlack</li>
+      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_TacVest</li>
       <li>Apparel_FlakPants</li>
     </apparelRequired>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Black</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+        </apparel>
+      </li>
+    </modExtensions>
     <apparelTags>
       <li>ROCA_MilitaryPolice</li>
     </apparelTags>
@@ -173,10 +201,24 @@
     <apparelMoney>12000~18000</apparelMoney>
     <apparelRequired>
       <li>ROCA_Apparel_BallisticMask</li>
-      <li>ROCA_Apparel_BDUBlack</li>
+      <li>ROCA_Apparel_BDU</li>
       <li>ROCA_Apparel_ProtectiveVestBlack</li>
       <li>Apparel_FlakPants</li>
     </apparelRequired>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Black</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+        </apparel>
+      </li>
+    </modExtensions>
     <apparelTags>
       <li>ROCA_MilitaryPolice</li>
     </apparelTags>
@@ -212,10 +254,24 @@
     <weaponMoney>900~1800</weaponMoney>
     <apparelMoney>4000~7000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDUASID</li>
-      <li>ROCA_Apparel_TacVestASID</li>
+      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_TacVest</li>
       <li>ROCA_BDUPants</li>
     </apparelRequired>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_UniformPaint">
+        <paint>ROCA_Paint_Camo</paint>
+        <apparel>
+          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_TacVest</li>
+          <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_Helmet</li>
+          <li>ROCA_Apparel_HelmetCover</li>
+          <li>ROCA_Apparel_HelmetEyeCover</li>
+          <li>ROCA_Apparel_HelmetGasMask</li>
+        </apparel>
+      </li>
+    </modExtensions>
     <apparelTags>
       <li>ROCA_Infantry</li>
     </apparelTags>

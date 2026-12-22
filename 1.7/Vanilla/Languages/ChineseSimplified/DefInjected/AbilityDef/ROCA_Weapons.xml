@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vanilla only: these defs and handles do not exist with Combat Extended (loaded via 1.7/Vanilla). -->
+<LanguageData>
+  <ROCA_Ability_UBGL.label>发射枪挂榴弹</ROCA_Ability_UBGL.label>
+  <ROCA_Ability_UBGL.description>以枪管下方的榴弹发射器抛射一枚40mm榴弹，触地即爆。发射后需用钢铁重新装填。</ROCA_Ability_UBGL.description>
+</LanguageData>

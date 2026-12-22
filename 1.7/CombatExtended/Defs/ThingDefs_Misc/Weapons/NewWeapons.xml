@@ -7,7 +7,7 @@
     <label>T65K2 assault rifle</label>
     <description>The standard-issue assault rifle every rifle trainee learns on. Heavier than newer designs, but with excellent range and stability.</description>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T65</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
@@ -106,7 +106,7 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
@@ -206,7 +206,7 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
@@ -306,7 +306,7 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
@@ -409,7 +409,7 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/ROCA/Guns/Gun_T85</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T85</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Shotgun</soundInteract>

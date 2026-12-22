@@ -4,7 +4,7 @@
   <!-- 技能共用基底。實際授予在晉升系統 (P5) 用 pawn.abilities.GainAbility，
        開發測試時可用 dev 模式的 "give ability"。 -->
   <AbilityDef Name="ROCA_AbilityBase" Abstract="True">
-    <iconPath>UI/Icon/UBGL_icon_rifle</iconPath>
+    <iconPath>UI/Abilities/ROCA/UBGL_icon_rifle</iconPath>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -15,7 +15,7 @@
   <AbilityDef ParentName="ROCA_AbilityBase">
     <defName>ROCA_Ability_CombatFirstAid</defName>
     <label>combat first aid</label>
-    <iconPath>UI/ROCA/Abilities/CombatFirstAid</iconPath>
+    <iconPath>UI/Abilities/ROCA/CombatFirstAid</iconPath>
     <description>Slap a tourniquet on the worst bleeding wound, instantly stopping it. But field first aid is brutal: the patient takes crushing trauma that grows as the medic's Medicine skill falls - an unskilled medic can kill.</description>
     <jobDef>CastAbilityOnThingMelee</jobDef>
     <cooldownTicksRange>2500</cooldownTicksRange>

@@ -218,7 +218,7 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_MissionCredited>Defense Mobilization Command credits "{0}". Front advance: {1}, merit +{2}.</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>"{0}" failed. Front setback: {1}.</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>Wounded arriving</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>Drop pods carrying {0} wounded Defense Mobilization Command soldiers are coming down near the colony.\n\nRescue them to beds and treat them. At least {1} must still be alive when the medevac shuttle comes in {2} days.</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_ArrivedText>Drop pods carrying {0} wounded Defense Mobilization Command soldiers are coming down near the colony.\n\nThey join the colony temporarily. Rescue them to beds and treat them. At least {1} must still be alive when the medevac shuttle comes in {2} days.</ROCA_DMC_M3_ArrivedText>
   <ROCA_DMC_M3_Evacuated>A medevac shuttle has collected {0} recovering soldiers.</ROCA_DMC_M3_Evacuated>
 
   <!-- M5 -->

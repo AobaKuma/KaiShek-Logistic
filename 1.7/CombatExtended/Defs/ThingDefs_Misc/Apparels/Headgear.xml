@@ -52,17 +52,25 @@
     <label>field cap</label>
     <description>A soft camouflage cap worn around camp. It offers no real protection but its brim shades the eyes and eases the heat of a blazing sun.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105Helmet/Apparel_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FieldCap/FieldCap_icon</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104, 112, 84)</color>
     </graphicData>
     <equippedStatOffsets>
       <ComfyTemperatureMax>3</ComfyTemperatureMax>
     </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/FieldCap/FieldCap</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
     </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 軍便帽 (garrison cap, dyeable) -->
@@ -71,11 +79,11 @@
     <label>garrison cap</label>
     <description>A service cap worn off the battlefield. Its colour marks the wearer's branch of service.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelCover_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetCover_south</texPath>
     </graphicData>
     <colorGenerator Class="ColorGenerator_StandardApparel" />
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelCover</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetCover</wornGraphicPath>
       <tags>
         <li>ROCA_MilitaryPolice</li>
       </tags>
@@ -88,7 +96,7 @@
     <label>officer cap</label>
     <description>An ornate service cap worn by commissioned officers on formal occasions. Its colour marks the wearer's branch of service.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetEyeCover_south</texPath>
     </graphicData>
     <statBases>
       <WorkToMake>3000</WorkToMake>
@@ -98,7 +106,7 @@
       <SocialImpact>0.10</SocialImpact>
     </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/EMBH105Helmet/ApparelEyeCover</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetEyeCover</wornGraphicPath>
       <tags>
         <li>ROCA_MilitaryPolice</li>
       </tags>
@@ -113,7 +121,7 @@
     <label>M1 field helmet</label>
     <description>A mass-produced steel helmet of an obsolete pattern. No longer manufactured, but vast stockpiles keep it in service as basic protection for trainees.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105HelmetASID/Apparel_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASID_south</texPath>
     </graphicData>
     <recipeMaker>
       <researchPrerequisite>ROCA_BDU</researchPrerequisite>
@@ -135,7 +143,7 @@
     </costList>
     <colorGenerator Class="ColorGenerator_StandardApparel" />
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/Apparel</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASID</wornGraphicPath>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
@@ -148,7 +156,7 @@
     <label>PASGT helmet</label>
     <description>A transitional composite helmet. Using newer materials, it offers better stability and frontal protection than plain steel at a similar weight.</description>
     <graphicData>
-      <texPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelCover_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASIDCover_south</texPath>
     </graphicData>
     <statBases>
       <WorkToMake>7000</WorkToMake>
@@ -163,7 +171,7 @@
     </costList>
     <colorGenerator Class="ColorGenerator_StandardApparel" />
     <apparel>
-      <wornGraphicPath>Things/ROCA/Apparel/EMBH105HelmetASID/ApparelCover</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASIDCover</wornGraphicPath>
       <tags>
         <li>ROCA_MilitaryPolice</li>
       </tags>

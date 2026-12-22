@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 制服塗裝。PawnKindDef 以 ROCALogistic.ModExtension_UniformPaint 引用，生成時套到所列的服裝上。
+       沒有填 faction，所以 FFF 不會自動拿去塗機體。 -->
+  <Fortified.FFF_FactionPaintDef>
+    <defName>ROCA_Paint_Camo</defName>
+    <color1>(95, 111, 86)</color1>
+    <color2>(95, 94, 74)</color2>
+    <color3>(193, 196, 186)</color3>
+    <camoDef>ROCA_Camo_Digital</camoDef>
+  </Fortified.FFF_FactionPaintDef>
+
+  <Fortified.FFF_FactionPaintDef>
+    <defName>ROCA_Paint_Black</defName>
+    <color1>(54, 54, 54)</color1>
+  </Fortified.FFF_FactionPaintDef>
+
+</Defs>

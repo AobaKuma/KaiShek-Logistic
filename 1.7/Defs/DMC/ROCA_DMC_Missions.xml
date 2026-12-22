@@ -65,7 +65,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Operational order from the Defense Mobilization Command: the forward aid stations are overflowing. Command asks us to take in [woundedCount] wounded soldiers.\n\nIf we accept, they will be dropped by pod near [map_definite]. They arrive downed and some will be bleeding: rescue them to beds and treat them. A medevac shuttle collects them after [stayDays] days.\n\nAt least [requiredCount] must still be alive then. If fewer survive, the order fails and the front suffers a [frontLoss] setback.</li>
+        <li>questDescription->Operational order from the Defense Mobilization Command: the forward aid stations are overflowing. Command asks us to take in [woundedCount] wounded soldiers.\n\nIf we accept, they will be dropped by pod near [map_definite] and join the colony temporarily. They arrive unarmed and downed, and some will be bleeding: rescue them to beds and treat them. Once back on their feet they take orders like any colonist. A medevac shuttle collects them after [stayDays] days.\n\nAt least [requiredCount] must still be alive then. If fewer survive, the order fails and the front suffers a [frontLoss] setback.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="ROCALogistic.QuestNode_Root_DMCCasualties">

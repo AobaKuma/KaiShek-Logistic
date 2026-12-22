@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 凡是能連結原版衣櫃（Dresser）的床，也能連結內務櫃（含其他 DLC 與模組的床）。 -->
+<Patch>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef/comps/li[@Class="CompProperties_AffectedByFacilities"]/linkableFacilities[li="Dresser"]</xpath>
+    <value>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">ROCA_Footlocker</li>
+    </value>
+  </Operation>
+</Patch>
