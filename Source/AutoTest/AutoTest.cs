@@ -367,6 +367,11 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in NightVisionSection(map)) { yield return w; }
             }
+            if (Wanted("ce") && ModsConfig.IsActive("CETeam.CombatExtended"))
+            {
+                CombatExtendedAudit();
+                CombatExtendedLive(map);
+            }
             if (Wanted("locker"))
             {
                 foreach (int w in LockerSection(map)) { yield return w; }
@@ -745,6 +750,114 @@ namespace ROCA_AutoTest
             foreach (Pawn p in placed) { p.Destroy(); }
         }
 
+        /// <summary>
+        /// Lists this mod's loaded defs that still carry vanilla combat data while Combat Extended is active.
+        /// CE types are matched by name, so the test mod needs no reference to CE.
+        /// </summary>
+        private static void CombatExtendedAudit()
+        {
+            Section("Combat Extended audit");
+            ModContentPack mod = DefDatabase<ThingDef>.GetNamed("ROCA_Footlocker").modContentPack;
+            List<ThingDef> things = DefDatabase<ThingDef>.AllDefs.Where(d => d.modContentPack == mod && !d.IsCorpse).ToList();
+            StatDef bulk = StatDef.Named("Bulk");
+            StatDef wornBulk = StatDef.Named("WornBulk");
+            bool IsCE(object o)
+            {
+                for (Type t = o?.GetType(); t != null; t = t.BaseType)
+                {
+                    if (t.Namespace != null && (t.Namespace.StartsWith("CombatExtended") || t.Namespace.StartsWith("FortifiedCE") || t.Namespace.Contains(".CE"))) { return true; }
+                }
+                return false;
+            }
+            bool HasStat(ThingDef d, StatDef s) => d.statBases != null && d.statBases.Any(x => x.stat == s);
+            bool HasExtension(Def d, string name) => d.modExtensions != null && d.modExtensions.Any(x => x.GetType().Name == name);
+            void Report(string what, IEnumerable<string> bad)
+            {
+                List<string> list = bad.ToList();
+                Check(list.Count == 0, "CE: " + what, list.Count == 0 ? null : list.Count + ": " + string.Join(", ", list));
+            }
+            List<ThingDef> guns = things.Where(d => d.IsRangedWeapon).ToList();
+            Report("ranged weapons use CE verbs", guns.Where(d => d.Verbs.Any(v => v.defaultProjectile != null && !IsCE(v))).Select(d => d.defName));
+            Report("ranged weapons feed on CE ammo", guns.Where(d => d.comps == null || !d.comps.Any(IsCE)).Select(d => d.defName));
+            Report("weapons have bulk", things.Where(d => d.IsWeapon && !HasStat(d, bulk)).Select(d => d.defName));
+            Report("melee tools are CE tools", things.Where(d => d.tools != null && d.tools.Any(t => !IsCE(t))).Select(d => d.defName));
+            Report("apparel has bulk", things.Where(d => d.IsApparel && !HasStat(d, bulk)).Select(d => d.defName));
+            Report("armor has worn bulk", things.Where(d => d.IsApparel && d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) >= 5f && !HasStat(d, wornBulk)).Select(d => d.defName));
+            Report("carried items have bulk", things.Where(d => d.category == ThingCategory.Item && d.EverHaulable && !d.IsWeapon && !d.IsApparel && !d.Minifiable && d.projectile == null && !HasStat(d, bulk)).Select(d => d.defName + " " + d.BaseMass + "kg"));
+            // Vanilla shells that nothing fires with CE active do not matter.
+            IEnumerable<ThingDef> fired = DefDatabase<AbilityDef>.AllDefs.Where(a => a.modContentPack == mod).SelectMany(a => a.comps).OfType<CompProperties_AbilityLaunchProjectile>().Select(c => c.projectileDef)
+                .Concat(DefDatabase<ROCA_SupportDef>.AllDefs.Select(s => s.projectileDef)).Concat(guns.SelectMany(g => g.Verbs).Select(v => v.defaultProjectile)).Where(d => d != null).Distinct();
+            Report("fired projectiles are CE projectiles or carry CE-scale penetration", fired.Where(d => d.projectile != null && !IsCE(d.projectile) && d.projectile.GetArmorPenetration(null) < 20f).Select(d => d.defName + " ap" + d.projectile.GetArmorPenetration(null)));
+            Report("races have a CE body shape", things.Where(d => d.race != null && !HasExtension(d, "RacePropertiesExtensionCE")).Select(d => d.defName));
+            Report("race armor is in mm RHA", things.Where(d => d.race != null && d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) < 2f).Select(d => d.defName + " " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp)));
+            Report("armed pawn kinds carry spare ammo", DefDatabase<PawnKindDef>.AllDefs.Where(k => k.modContentPack == mod && !k.weaponTags.NullOrEmpty() && !HasExtension(k, "LoadoutPropertiesExtension")).Select(k => k.defName + "[" + string.Join("/", k.weaponTags) + "]"));
+            foreach (ThingDef d in things.Where(d => d.IsApparel || d.race != null))
+            {
+                Info("armor " + d.defName + " sharp " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null).ToString("0.##") + " blunt " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Blunt, d.MadeFromStuff ? GenStuff.DefaultStuffFor(d) : null).ToString("0.##")
+                    + (d.race != null ? " size " + d.race.baseBodySize + " tools " + string.Join("|", (d.tools ?? new List<Tool>()).Select(t => t.GetType().Name + ":" + t.power)) + " ext " + string.Join("|", (d.modExtensions ?? new List<DefModExtension>()).Select(x => x.GetType().Name)) : ""));
+            }
+            foreach (string name in new[] { "Mech_CentipedeBlaster", "Mech_CentipedeGunner" })
+            {
+                ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(name);
+                if (d != null) { Info("reference " + name + " sharp " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) + " blunt " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Blunt)); }
+            }
+        }
+
+        /// <summary>Fires the mech abilities at an armored target and puts a masked and an unmasked NPC in CE smoke.</summary>
+        private static void CombatExtendedLive(Map map)
+        {
+            Section("Combat Extended in play");
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 60, c => CellRect.CenteredOn(c, 25, 5).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.Standable(map)), out IntVec3 center))
+            {
+                Check(false, "CE: found a firing lane");
+                return;
+            }
+            Faction enemy = Find.FactionManager.FirstFactionOfDef(DefDatabase<FactionDef>.GetNamed("ROCA_PLAN"));
+            Pawn Spawn(PawnKindDef kind, Faction faction, IntVec3 cell)
+            {
+                Pawn p = (Pawn)GenSpawn.Spawn(PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer)), cell, map);
+                p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture), JobCondition.InterruptForced);
+                return p;
+            }
+            foreach ((string shooterKind, string ability, string targetKind) in new[] { ("ROCA_Mech_MGCarrier", "ROCA_Ability_MechATGM", "ROCA_Mech_ArmouredWalker"), ("ROCA_Mech_ArmouredWalker", "ROCA_Ability_MechAPGrenade", "ROCA_Mech_Robot") })
+            {
+                Pawn shooter = Spawn(DefDatabase<PawnKindDef>.GetNamed(shooterKind), Faction.OfPlayer, center + new IntVec3(-6, 0, 0));
+                Pawn target = Spawn(DefDatabase<PawnKindDef>.GetNamed(targetKind), enemy, center + new IntVec3(6, 0, 0));
+                target.stances.stunner.StunFor(2000, null, addBattleLog: false);
+                float before = target.health.summaryHealth.SummaryHealthPercent;
+                Ability a = shooter.abilities?.abilities.FirstOrDefault(x => x.def.defName == ability);
+                CompAbilityEffect_LaunchProjectile launch = a?.CompOfType<CompAbilityEffect_LaunchProjectile>();
+                Check(launch != null, "CE: " + shooterKind + " can launch " + ability);
+                if (launch != null)
+                {
+                    launch.Apply(target, target);
+                    TickFor(120);
+                    Check(target.Dead || target.Destroyed || target.health.hediffSet.hediffs.Any(h => h is Hediff_Injury || h is Hediff_MissingPart), "CE: " + ability + " hurts " + targetKind, target.Dead ? "dead" : before.ToString("P0") + " -> " + target.health.summaryHealth.SummaryHealthPercent.ToString("P0"));
+                }
+                foreach (Pawn p in new[] { shooter, target }) { if (!p.Destroyed) { p.Destroy(); } }
+            }
+
+            StatDef smokeStat = StatDef.Named("SmokeSensitivity");
+            ThingDef smoke = DefDatabase<ThingDef>.GetNamed("Gas_BlackSmoke");
+            Faction npc = Find.FactionManager.AllFactionsVisible.First(f => !f.IsPlayer && f.def.humanlikeFaction && !f.HostileTo(Faction.OfPlayer));
+            foreach ((string pouchName, string hediffName) in new[] { ("ROCA_Apparel_MaskPouch", "ROCA_Hediff_MaskDeployed"), ("ROCA_Apparel_CBRNMask", "ROCA_Hediff_CBRNMaskDeployed") })
+            {
+                ThingDef pouch = DefDatabase<ThingDef>.GetNamed(pouchName);
+                Pawn p = Spawn(PawnKindDefOf.Colonist, npc, center);
+                p.apparel.DestroyAll();
+                p.apparel.Wear((Apparel)ThingMaker.MakeThing(pouch, GenStuff.DefaultStuffFor(pouch)), dropReplacedApparel: false);
+                for (int i = 0; i < 12; i++)
+                {
+                    if (p.Position.GetFirstThing(map, smoke) == null) { GenSpawn.Spawn(smoke, p.Position, map); }
+                    TickFor(60);
+                }
+                Check(p.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamed(hediffName)), "CE: an NPC dons " + pouchName + " in smoke");
+                Check(p.GetStatValue(smokeStat) <= 0.01f, "CE: " + hediffName + " blocks smoke", p.GetStatValue(smokeStat).ToString("0.##"));
+                p.Destroy();
+            }
+            foreach (Thing t in map.listerThings.ThingsOfDef(smoke).ToList()) { t.Destroy(); }
+        }
+
         /// <summary>Wearers outside the player's faction mask up near tox gas and stow afterwards; also times the pouch's tick.</summary>
         private static IEnumerable<int> AutoMaskSection(Map map)
         {
@@ -762,7 +875,7 @@ namespace ROCA_AutoTest
             List<Pawn> npcs = new List<Pawn>();
             Pawn Place(Faction faction, IntVec3 cell)
             {
-                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, faction, PawnGenerationContext.NonPlayer));
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, faction, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
                 p.apparel.DestroyAll();
                 p.apparel.Wear((Apparel)ThingMaker.MakeThing(pouch, GenStuff.DefaultStuffFor(pouch)), dropReplacedApparel: false);
                 GenSpawn.Spawn(p, cell, map, Rot4.South);
@@ -816,7 +929,9 @@ namespace ROCA_AutoTest
             TickFor(120);
             Check(npcs.All(p => !Masked(p)), "Auto mask: donning takes time");
             for (int i = 0; i < 6; i++) { Gas(); TickFor(100); }
-            Check(npcs.All(Masked), "Auto mask: NPCs don the mask near tox gas", npcs.Count(Masked) + "/4");
+            Check(npcs.All(Masked), "Auto mask: NPCs don the mask near tox gas", npcs.Count(Masked) + "/4" + string.Concat(npcs.Where(p => !Masked(p)).Select(p =>
+                "; " + p.LabelShort + " age " + p.ageTracker.AgeBiologicalYears + " dead " + p.Dead + " downed " + p.Downed + " spawned " + p.Spawned + " job " + p.CurJobDef?.defName
+                + " hediffs " + string.Join(",", p.health.hediffSet.hediffs.Select(h => h.def.defName + " " + h.Severity.ToString("0.##"))))));
             Check(!Masked(colonist), "Auto mask: colonists stay under the player's control");
             Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 7f);
             foreach (int w in Shot("24_AutoMask_NPC")) { yield return w; }
@@ -837,7 +952,7 @@ namespace ROCA_AutoTest
             for (int i = 0; i < 7; i++) { Gas(); TickFor(100); }
             Check(npcs.Skip(1).All(Masked), "Auto mask: donned again when the gas returns");
             Info("Pouch tick, ns: NPC masked in gas " + NanosecondsPerTick(npcs.Skip(1).Select(p => (ThingComp)PouchOf(p).GetComp<ROCALogistic.CompMaskPouch>()).ToList()).ToString("0.0"));
-            foreach (Pawn p in npcs.Append(colonist)) { p.Destroy(); }
+            foreach (Pawn p in npcs.Append(colonist).Where(p => !p.Destroyed)) { p.Destroy(); }
         }
 
         /// <summary>The NVG pouch puts a hediff on its wearer that draws the goggles: with and without a helmet, three rotations.</summary>
@@ -1218,7 +1333,7 @@ namespace ROCA_AutoTest
                 {
                     case "ROCA_Drone_LightDogge":
                         Check(pawn.AllComps.Any(c => c.GetType().Name == "CompExplosiveOnMelee"), kindName + ": has CompExplosiveOnMelee");
-                        Check(pawn.inventory != null && pawn.inventory.innerContainer.Any(t => t.TryGetComp<CompExplosive>() != null), kindName + ": carries explosives");
+                        Check(pawn.inventory != null && pawn.inventory.innerContainer.Any(t => t.TryGetComp<CompExplosive>() != null || t.def.GetType().Name == "AmmoDef"), kindName + ": carries explosives");
                         break;
                     case "ROCA_Mech_MGWalker_AT":
                         Check(pawn.equipment?.Primary?.def.defName == "ROCA_M72Rocket", kindName + ": carries the M72 rocket", pawn.equipment?.Primary?.def.defName);

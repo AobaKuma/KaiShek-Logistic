@@ -21,4 +21,25 @@
     <xpath>Defs/ROCALogistic.ROCA_SupportDef[defName="ROCA_Support_Artillery155" or defName="ROCA_Support_DivisionArtillery"]/projectileDef</xpath>
     <value><projectileDef>Bullet_155mmHowitzerShell_HE</projectileDef></value>
   </Operation>
+
+  <!--
+    這兩種沿用原版投射物，爆炸由原版處理，不會像 CE 的爆炸那樣依傷害推算穿甲，所以要直接填 CE 尺度（MPa）的數值。
+    傷害取自 CE 的 TOW 與 105 mm HEAT 的爆炸傷害。
+  -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_SupportMissile_AntiArmor"]/projectile/damageAmountBase</xpath>
+    <value><damageAmountBase>279</damageAmountBase></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_SupportMissile_AntiArmor"]/projectile/armorPenetrationBase</xpath>
+    <value><armorPenetrationBase>90</armorPenetrationBase></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_SupportShell_106mm_HEAT"]/projectile/damageAmountBase</xpath>
+    <value><damageAmountBase>180</damageAmountBase></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_SupportShell_106mm_HEAT"]/projectile/armorPenetrationBase</xpath>
+    <value><armorPenetrationBase>60</armorPenetrationBase></value>
+  </Operation>
 </Patch>

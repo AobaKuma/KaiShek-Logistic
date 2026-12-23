@@ -25,6 +25,8 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 
 參數：`-Seed <字串>`、`-TimeoutMinutes <分鐘>`（預設 20）、`-Width`／`-Height`、`-CombatExtended`、`-NoIdeology`。
 
+`-CombatExtended -Only ce` 稽核仍停留在原版數值的 Def（射擊、近戰、體積、投射物、護甲、備彈），並實射飛彈與榴彈、讓 NPC 進入黑煙。
+
 ## 截圖項目
 
 | 檔名 | 內容 |

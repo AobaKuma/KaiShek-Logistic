@@ -27,6 +27,7 @@
       <WorkToMake>2700</WorkToMake>
       <Mass>0.3</Mass>
       <Bulk>1</Bulk>
+      <WornBulk>0.5</WornBulk>
       <Flammability>0.2</Flammability>
       <ArmorRating_Heat>0.54</ArmorRating_Heat>
       <ArmorRating_Sharp>6</ArmorRating_Sharp>

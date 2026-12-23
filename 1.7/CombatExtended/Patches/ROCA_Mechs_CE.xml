@@ -4,7 +4,7 @@
     本資料夾只在 Combat Extended 啟用時載入。
     - 車載重機槍：.50 BMG；低壓加農砲：90mm 戰車砲彈（HE）。兩者用 CE 彈匣，敵方 PawnKind 以 LoadoutPropertiesExtension 帶彈。
     - 遙控輕機槍子砲塔：不掛 CE 彈匣，改由 FortifiedCE.CompProperties_TurretProjectileCE 從機體背包扣 7.62 NATO。
-    - 飛彈技能與榴彈技能沿用原版投射物（Bomb 爆炸由 CE 接手處理）。
+    - 飛彈技能改用 CE 彈頭（ROCA_Bullet_GuidedMissile_CE），榴彈技能改用 CE 的 40x46mm HE；原版投射物的穿甲在 CE 尺度下幾乎為零。
 -->
 <Patch>
 
@@ -74,6 +74,12 @@
             <bodyShape>QuadrupedLow</bodyShape>
           </li>
         </value>
+      </li>
+
+      <!-- CE 的 81mm 砲彈是彈藥，沒有爆炸元件；改用框架的 CE 版引爆元件，否則近戰命中不會引爆。 -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/comps/li/compClass[text()="Fortified.CompExplosiveOnMelee"]</xpath>
+        <value><compClass>FortifiedCE.CompExplosiveOnMelee</compClass></value>
       </li>
 
       <!-- ===================== 機槍步行者 ===================== -->
@@ -279,6 +285,196 @@
             </li>
           </comps>
         </value>
+      </li>
+
+      <!-- ===================== 近戰（CE 的穿甲） ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/tools</xpath>
+        <value>
+          <tools>
+            <li Class="CombatExtended.ToolCE">
+              <label>head</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>8</power>
+              <cooldownTime>2</cooldownTime>
+              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+              <armorPenetrationBlunt>1.5</armorPenetrationBlunt>
+            </li>
+            <li Class="CombatExtended.ToolCE">
+              <label>left fist</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>10</power>
+              <cooldownTime>2</cooldownTime>
+              <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
+              <armorPenetrationBlunt>4.788</armorPenetrationBlunt>
+            </li>
+            <li Class="CombatExtended.ToolCE">
+              <label>right fist</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>10</power>
+              <cooldownTime>2</cooldownTime>
+              <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
+              <armorPenetrationBlunt>4.788</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/tools</xpath>
+        <value>
+          <tools Inherit="False">
+            <li Class="CombatExtended.ToolCE">
+              <label>head</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>5</power>
+              <cooldownTime>1.8</cooldownTime>
+              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <armorPenetrationBlunt>1</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/tools</xpath>
+        <value>
+          <tools>
+            <li Class="CombatExtended.ToolCE">
+              <label>sensor turret</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>8</power>
+              <cooldownTime>2.4</cooldownTime>
+              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <armorPenetrationBlunt>3</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]/tools</xpath>
+        <value>
+          <tools>
+            <li Class="CombatExtended.ToolCE">
+              <label>hull</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>12</power>
+              <cooldownTime>3</cooldownTime>
+              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <armorPenetrationBlunt>8</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/tools</xpath>
+        <value>
+          <tools>
+            <li Class="CombatExtended.ToolCE">
+              <label>left leg</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>21</power>
+              <cooldownTime>3.5</cooldownTime>
+              <linkedBodyPartsGroup>FrontLeftLeg</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <armorPenetrationBlunt>14</armorPenetrationBlunt>
+            </li>
+            <li Class="CombatExtended.ToolCE">
+              <label>right leg</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>21</power>
+              <cooldownTime>3.5</cooldownTime>
+              <linkedBodyPartsGroup>FrontRightLeg</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <armorPenetrationBlunt>14</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+
+      <!-- ===================== 護甲耐久（數值比照 CE 對原版機兵與合成機兵的補丁） ===================== -->
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/comps</xpath>
+        <value>
+          <li Class="CombatExtended.CompProperties_ArmorDurability">
+            <Durability>850</Durability>
+            <Regenerates>true</Regenerates>
+            <RegenInterval>1250</RegenInterval>
+            <RegenValue>5</RegenValue>
+            <Repairable>true</Repairable>
+            <RepairIngredients>
+              <Steel>10</Steel>
+            </RepairIngredients>
+            <RepairTime>300</RepairTime>
+            <RepairValue>200</RepairValue>
+            <MinArmorPct>0.5</MinArmorPct>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/comps</xpath>
+        <value>
+          <li Class="CombatExtended.CompProperties_ArmorDurability">
+            <Durability>850</Durability>
+            <Regenerates>true</Regenerates>
+            <RegenInterval>1250</RegenInterval>
+            <RegenValue>5</RegenValue>
+            <Repairable>true</Repairable>
+            <RepairIngredients>
+              <Steel>10</Steel>
+            </RepairIngredients>
+            <RepairTime>300</RepairTime>
+            <RepairValue>200</RepairValue>
+            <MinArmorPct>0.5</MinArmorPct>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]/comps</xpath>
+        <value>
+          <li Class="CombatExtended.CompProperties_ArmorDurability">
+            <Durability>1600</Durability>
+            <Regenerates>true</Regenerates>
+            <RegenInterval>1250</RegenInterval>
+            <RegenValue>5</RegenValue>
+            <Repairable>true</Repairable>
+            <RepairIngredients>
+              <Steel>15</Steel>
+            </RepairIngredients>
+            <RepairTime>300</RepairTime>
+            <RepairValue>200</RepairValue>
+            <MinArmorPct>0.5</MinArmorPct>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/comps</xpath>
+        <value>
+          <li Class="CombatExtended.CompProperties_ArmorDurability">
+            <Durability>3000</Durability>
+            <Regenerates>true</Regenerates>
+            <RegenInterval>1250</RegenInterval>
+            <RegenValue>5</RegenValue>
+            <Repairable>true</Repairable>
+            <RepairIngredients>
+              <Steel>20</Steel>
+            </RepairIngredients>
+            <RepairTime>300</RepairTime>
+            <RepairValue>200</RepairValue>
+            <MinArmorPct>0.5</MinArmorPct>
+          </li>
+        </value>
+      </li>
+
+      <!-- ===================== 技能投射物 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/AbilityDef[defName="ROCA_Ability_MechATGM"]/comps/li[@Class="CompProperties_AbilityLaunchProjectile"]/projectileDef</xpath>
+        <value><projectileDef>ROCA_Bullet_GuidedMissile_CE</projectileDef></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/AbilityDef[defName="ROCA_Ability_MechAPGrenade"]/comps/li[@Class="CompProperties_AbilityLaunchProjectile"]/projectileDef</xpath>
+        <value><projectileDef>Bullet_40x46mmGrenade_HE</projectileDef></value>
       </li>
 
       <!-- ===================== 敵方生成時攜帶彈藥 ===================== -->

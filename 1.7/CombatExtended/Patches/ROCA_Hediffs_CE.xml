@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 戴上的防毒面具：擋煙，並套用 CE 防毒面具（WearingGasMask）的視覺、進食、說話懲罰。T3-102 在 CE 的 Pouches.xml。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="ROCA_Hediff_MaskDeployed"]/stages/li/statOffsets</xpath>
+    <value>
+      <SmokeSensitivity>-1</SmokeSensitivity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="ROCA_Hediff_MaskDeployed"]/stages/li</xpath>
+    <value>
+      <capMods>
+        <li><capacity>Sight</capacity><offset>-0.1</offset></li>
+        <li><capacity>Eating</capacity><offset>-0.5</offset></li>
+        <li><capacity>Talking</capacity><offset>-0.15</offset></li>
+      </capMods>
+    </value>
+  </Operation>
+
+  <!-- 快速反應的說明包含裝填，CE 才有裝填速度。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="ROCA_Hediff_QuickFire"]/stages/li/statOffsets</xpath>
+    <value>
+      <ReloadSpeed>0.5</ReloadSpeed>
+    </value>
+  </Operation>
+
+</Patch>

@@ -102,6 +102,7 @@
       <li Class="ROCALogistic.CompProperties_MaskPouch">
         <hediffDef>ROCA_Hediff_MaskDeployed</hediffDef>
         <deploySeconds>9</deploySeconds>
+        <autoDeployGasThing>Gas_BlackSmoke</autoDeployGasThing>
       </li>
       <li Class="Fortified.CompProperties_Paintable">
         <defaultColor>(104, 112, 84)</defaultColor>
@@ -139,6 +140,7 @@
       <li Class="ROCALogistic.CompProperties_MaskPouch">
         <hediffDef>ROCA_Hediff_CBRNMaskDeployed</hediffDef>
         <deploySeconds>9</deploySeconds>
+        <autoDeployGasThing>Gas_BlackSmoke</autoDeployGasThing>
       </li>
       <li Class="Fortified.CompProperties_Paintable">
         <defaultColor>(104, 112, 84)</defaultColor>
@@ -156,7 +158,14 @@
         <statOffsets>
           <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
           <ToxicResistance>0.75</ToxicResistance>
+          <SmokeSensitivity>-1</SmokeSensitivity>
         </statOffsets>
+        <!-- 與 CE 的防毒面具（WearingGasMask）相同 -->
+        <capMods>
+          <li><capacity>Sight</capacity><offset>-0.1</offset></li>
+          <li><capacity>Eating</capacity><offset>-0.5</offset></li>
+          <li><capacity>Talking</capacity><offset>-0.15</offset></li>
+        </capMods>
       </li>
     </stages>
     <renderNodeProperties Inherit="False">

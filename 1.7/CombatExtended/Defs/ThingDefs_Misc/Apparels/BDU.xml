@@ -17,6 +17,7 @@
 			<MaxHitPoints>100</MaxHitPoints>
 			<WorkToMake>2700</WorkToMake>
 			<Mass>0.3</Mass>
+			<Bulk>2</Bulk>
 			<Flammability>0.2</Flammability>
 			<ArmorRating_Sharp>0.14</ArmorRating_Sharp>
 			<ArmorRating_Blunt>0.06</ArmorRating_Blunt>
@@ -98,6 +99,7 @@
 			<MaxHitPoints>75</MaxHitPoints>
 			<Mass>1.2</Mass>
 			<Bulk>4</Bulk>
+			<WornBulk>1</WornBulk>
 			<ArmorRating_Heat>0.54</ArmorRating_Heat>
 			<ArmorRating_Sharp>8</ArmorRating_Sharp>
 			<ArmorRating_Blunt>12</ArmorRating_Blunt>

@@ -70,7 +70,7 @@ namespace ROCALogistic
             {
                 return;
             }
-            if (ToxGasNear(wearer))
+            if (ToxGasNear(wearer) || StandsInGasThing(wearer))
             {
                 lastGasTick = Find.TickManager.TicksGame;
                 if (!deployed && !wearer.Downed && !WearerHasConflictingMask(wearer))
@@ -83,6 +83,13 @@ namespace ROCALogistic
             {
                 SetDeployed(false);
             }
+        }
+
+        private bool StandsInGasThing(Pawn pawn)
+        {
+            ThingDef gasThing = Props.autoDeployGasThing;
+            return gasThing != null && pawn.Map.listerThings.ThingsOfDef(gasThing).Count > 0
+                && pawn.Position.GetFirstThing(pawn.Map, gasThing) != null;
         }
 
         private bool ToxGasNear(Pawn pawn)

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 59 式：種族繼承蜈蚣（CE 已補近戰、體型、彈藥、護甲耐久），但本身的護甲值仍是原版百分比，在 CE 等於沒有護甲。
+       CE 蜈蚣為 20 mm / 45 MPa，59 式為戰車級，訂得比它和裝甲步行者（25 / 55）更厚。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Mech_Type59Tank"]/statBases/ArmorRating_Sharp</xpath>
+    <value><ArmorRating_Sharp>35</ArmorRating_Sharp></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Mech_Type59Tank"]/statBases/ArmorRating_Blunt</xpath>
+    <value><ArmorRating_Blunt>80</ArmorRating_Blunt></value>
+  </Operation>
+
+  <!-- 反應裝甲在護甲值低於門檻時引爆自傷，碾壓的穿甲單位是 MPa；兩者依護甲尺度換算。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Mech_Type59Tank"]/comps/li[@Class="Fortified.CompProperties_DamageBlocker"]/eraEntries/li/requiredArmorValue</xpath>
+    <value><requiredArmorValue>40</requiredArmorValue></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Mech_Type59Tank"]/comps/li[@Class="Fortified.CompProperties_TrampleBuildings"]/armorPenetration</xpath>
+    <value><armorPenetration>30</armorPenetration></value>
+  </Operation>
+
+  <!-- CE 將蜈蚣的戰力由 400 提高到 580，59 式比照同比例調整。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/PawnKindDef[defName="ROCA_Mech_Type59Tank"]/combatPower</xpath>
+    <value><combatPower>640</combatPower></value>
+  </Operation>
+
+</Patch>

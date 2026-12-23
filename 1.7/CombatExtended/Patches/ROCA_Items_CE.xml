@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 物品體積。CE 預設一律為 1；飛彈參考 CE 的 TOW（18.8 kg、63）依重量換算。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_GuidedMissile"]/statBases</xpath>
+    <value>
+      <Bulk>40</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_DMC_PLANDataCore"]/statBases</xpath>
+    <value>
+      <Bulk>3</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_QuestDocument"]/statBases</xpath>
+    <value>
+      <Bulk>0.2</Bulk>
+    </value>
+  </Operation>
+
+</Patch>
