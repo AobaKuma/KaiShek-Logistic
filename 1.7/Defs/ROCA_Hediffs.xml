@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- 由面具攜行袋 (CompMaskPouch) 部署時施加：渲染面具於頭部 + 提供毒氣防護。 -->
-  <HediffDef>
+  <HediffDef Name="ROCAMaskDeployed">
     <defName>ROCA_Hediff_MaskDeployed</defName>
     <label>protective mask</label>
     <description>A quick-don protective mask has been deployed from a carried pouch, sealing the face against gas.</description>
@@ -22,12 +22,13 @@
       <li>
         <debugLabel>ROCA deployed mask</debugLabel>
         <workerClass>PawnRenderNodeWorker_Hediff</workerClass>
-        <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetGasMask</texPath>
+        <texPath>Things/Pawn/Humanlike/HeadAttachments/ROCA/GasMask/GasMask</texPath>
         <parentTagDef>Head</parentTagDef>
         <drawSize>1</drawSize>
         <drawData>
           <defaultData>
-            <layer>56</layer>
+            <!-- 頭 50、鬍子 60、頭髮 62、傷口 65 < 面具 < 頭盔 70 起。 -->
+            <layer>67</layer>
           </defaultData>
         </drawData>
       </li>

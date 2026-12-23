@@ -8,7 +8,7 @@
   Report:      Source\AutoTest\bin\run\ROCA_AutoTest_Report.txt
   Screenshots: Source\AutoTest\bin\run\Screenshots\*.png
   Usage:  powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1 [-Seed abc] [-TimeoutMinutes 20] [-Width 1600 -Height 900] [-CombatExtended] [-NoIdeology] [-Only storage,outpost]
-  -Only picks test groups: core (all UI sections and quests), storage, outpost, rewards, training (also part of core), synthroid, mechs, pawnkinds, uniform, nvg, locker, casualties, translations. Default: all.
+  -Only picks test groups: core (all UI sections and quests), storage, outpost, rewards, training (also part of core), synthroid, mechs, pawnkinds, uniform, pouch, mask, nvg, locker, casualties, translations. Default: all.
 #>
 param(
     [string]$Seed = "rocaautotest",

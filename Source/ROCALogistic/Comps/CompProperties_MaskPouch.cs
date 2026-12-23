@@ -16,6 +16,12 @@ namespace ROCALogistic
         /// <summary>Seconds to don the mask after the deploy toggle is pressed.</summary>
         public float deploySeconds = 9f;
 
+        /// <summary>Wearers outside the player's faction don the mask by themselves when tox gas is this close (cells).</summary>
+        public float autoDeployRadius = 4.9f;
+
+        /// <summary>Seconds without tox gas nearby before such a wearer stows the mask again.</summary>
+        public float autoStowSeconds = 20f;
+
         public CompProperties_MaskPouch()
         {
             compClass = typeof(CompMaskPouch);

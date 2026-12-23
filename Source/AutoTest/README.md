@@ -49,6 +49,9 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `17_Quest_*` | 每個能在開局條件下生成的 ROCA 任務，在任務分頁中的樣子 |
 | `18_Footlocker` / `18b_Footlocker_BuildMenu` | 內務櫃四個方向（不應顯示衣物與模特）與原版服裝架對照、床鋪連結；建造選單圖示。`18c_Footlocker_Damaged` 為近看的陰影與刮痕 |
 | `19_UniformPaint` | 作戰制服與戰術背心、頭盔與迷彩小帽三種外觀（迷彩、黑色、未塗裝），各三個方向與地面圖示 |
+| `22_MaskPouch_Paint` | 面具攜行袋的穿戴外觀與塗裝：五種體型（欄）、四個方向（列，西側應看不到），右側為迷彩、黑色、未塗裝的地面圖示。`22b_MaskPouch_BeltLine` 脫掉背心並把 BDU 改成淺灰，背帶末端應對齊 BDU 的腰帶線 |
+| `21a`／`21b_GasMask_*` | T3-75 面具收起／戴上：應在臉、鬍子、頭髮之上，頭盔之下；上排戴頭盔、下排未戴，各四個方向。`23a`／`23b` 為 T3-102（僅 CE） |
+| `24_AutoMask_NPC` | 毒氣中的 NPC（上排）自動戴上面具，殖民者（下排）不會；報告另列攜行袋每 tick 的耗時 |
 | `20a`～`20d_NightVision_*` | 夜視鏡：未徵召（不顯示）、白天徵召、夜間徵召（加微光）、夜間拉遠；上排戴頭盔、下排未戴，各四個方向 |
 
 新增 UI 時，在 `AutoTest.cs` 的 `Script()` 加一段：開啟 UI → `foreach (int w in Shot("名稱")) yield return w;` → 關閉。每個 `yield return N` 會等 N 個畫面，讓視窗先畫出來再截圖。

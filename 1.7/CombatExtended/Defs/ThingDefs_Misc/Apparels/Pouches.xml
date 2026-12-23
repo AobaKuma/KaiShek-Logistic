@@ -43,19 +43,57 @@
   </ThingDef>
 
   <!-- 面具攜行袋 T3-75 -->
-  <ThingDef ParentName="ROCAPouchBase">
+  <ThingDef ParentName="ROCAPouchBase" Name="ROCAMaskPouch">
     <defName>ROCA_Apparel_MaskPouch</defName>
+    <!-- 衣物預設為 Never；CompMaskPouch 靠 tick 計時並戴上面具。 -->
+    <tickerType>Normal</tickerType>
     <label>mask pouch T3-75</label>
     <description>A carried protective-mask pouch. The infantryman can draw and don the mask within nine seconds and shed it once the filter is spent. Only basic protection, but enough for the gas threats common on the rim.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/MaskPouch</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/MaskPouch_icon</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104, 112, 84)</color>
     </graphicData>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/ProtectiveVestBlack/ProtectiveVestBlack</wornGraphicPath>
-      <!-- Vest art with body-type files: draw it on the body, not as a pack. -->
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/Apparel</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <!-- 腰帶層貼圖不分體型。原版會把正面畫到身體後面，所以自訂圖層：蓋在制服與背心之上。 -->
       <wornGraphicData>
-        <renderUtilityAsPack>false</renderUtilityAsPack>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <!-- 依體型平移與縮放：背帶末端對齊 BDU 貼圖上的腰帶線，袋子貼在腰側；西側貼圖是空白的，不需要設定。 -->
+        <north>
+          <male><offset>(-0.12,-0.19)</offset></male>
+          <female><offset>(-0.09,-0.19)</offset></female>
+          <thin><offset>(-0.12,-0.21)</offset></thin>
+          <hulk><offset>(-0.2,-0.28)</offset></hulk>
+          <fat><offset>(-0.02,-0.17)</offset></fat>
+        </north>
+        <south>
+          <male><offset>(-0.13,-0.09)</offset></male>
+          <female><offset>(-0.09,-0.09)</offset></female>
+          <thin><offset>(-0.12,-0.13)</offset></thin>
+          <hulk><offset>(-0.18,-0.16)</offset></hulk>
+          <fat><offset>(0,-0.05)</offset></fat>
+        </south>
+        <east>
+          <male><offset>(0.11,-0.1)</offset></male>
+          <female><offset>(0.02,-0.11)</offset></female>
+          <thin><offset>(0,-0.14)</offset></thin>
+          <hulk><offset>(0,-0.19)</offset></hulk>
+          <fat><offset>(-0.05,-0.02)</offset></fat>
+        </east>
+        <male><scale>(0.85,0.85)</scale></male>
+        <female><scale>(0.85,0.85)</scale></female>
+        <thin><scale>(0.7,0.7)</scale></thin>
       </wornGraphicData>
+      <drawData>
+        <defaultData>
+          <layer>28</layer>
+        </defaultData>
+        <dataNorth>
+          <layer>93</layer>
+        </dataNorth>
+      </drawData>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
@@ -65,8 +103,77 @@
         <hediffDef>ROCA_Hediff_MaskDeployed</hediffDef>
         <deploySeconds>9</deploySeconds>
       </li>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
     </comps>
   </ThingDef>
+
+  <!-- 核生化防護面具攜行袋 T3-102 (CE Only)：外觀、穿戴位置與塗裝沿用 T3-75，只換戴上的面具。 -->
+  <ThingDef ParentName="ROCAMaskPouch">
+    <defName>ROCA_Apparel_CBRNMask</defName>
+    <label>CBRN mask pouch T3-102</label>
+    <description>A carried pouch holding the modern full-seal protective mask used by combat engineers. The mask is donned within nine seconds and fits beneath a helmet. Its full coverage and long-duration filters offer superior protection, keeping the soldier alive in contaminated air.</description>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <costList Inherit="False">
+      <Chemfuel>10</Chemfuel>
+      <Steel>20</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+      <DevilstrandCloth>15</DevilstrandCloth>
+    </costList>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+    </statBases>
+    <apparel>
+      <tags Inherit="False">
+        <li>ROCA_SpecialForce</li>
+        <li>IndustrialMilitaryAdvanced</li>
+      </tags>
+    </apparel>
+    <comps Inherit="False">
+      <li Class="ROCALogistic.CompProperties_MaskPouch">
+        <hediffDef>ROCA_Hediff_CBRNMaskDeployed</hediffDef>
+        <deploySeconds>9</deploySeconds>
+      </li>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 由 T3-102 攜行袋部署時施加；圖層與 T3-75 相同（頭與頭盔之間）。 -->
+  <HediffDef ParentName="ROCAMaskDeployed">
+    <defName>ROCA_Hediff_CBRNMaskDeployed</defName>
+    <label>CBRN mask</label>
+    <description>A full-seal CBRN mask has been deployed from a carried pouch. Its long-duration filters protect the wearer in contaminated air.</description>
+    <stages Inherit="False">
+      <li>
+        <statOffsets>
+          <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+          <ToxicResistance>0.75</ToxicResistance>
+        </statOffsets>
+      </li>
+    </stages>
+    <renderNodeProperties Inherit="False">
+      <li>
+        <debugLabel>ROCA deployed CBRN mask</debugLabel>
+        <workerClass>PawnRenderNodeWorker_Hediff</workerClass>
+        <texPath>Things/Pawn/Humanlike/HeadAttachments/ROCA/GasMaskAdvance/GasMaskAdvance</texPath>
+        <parentTagDef>Head</parentTagDef>
+        <drawSize>1</drawSize>
+        <drawData>
+          <defaultData>
+            <layer>67</layer>
+          </defaultData>
+        </drawData>
+      </li>
+    </renderNodeProperties>
+  </HediffDef>
 
   <!-- 夜視鏡攜行袋 TS-83A2 -->
   <ThingDef ParentName="ROCAPouchBase">

@@ -196,37 +196,4 @@
     </apparel>
   </ThingDef>
 
-  <!-- 核生化防護面具 T3-102 (CE Only) — 全包覆、毒氣防護、可戴頭盔下 -->
-  <ThingDef ParentName="ROCAMaskBase">
-    <defName>ROCA_Apparel_CBRNMask</defName>
-    <label>CBRN mask T3-102</label>
-    <description>A modern full-seal protective mask used by combat engineers. Its full coverage and long-duration filters offer superior protection, and it can be worn beneath a helmet to keep the soldier alive in contaminated air.</description>
-    <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetGasMask_south</texPath>
-    </graphicData>
-    <recipeMaker>
-      <researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
-      <skillRequirements>
-        <Crafting>8</Crafting>
-      </skillRequirements>
-    </recipeMaker>
-    <costList inherit="false">
-      <Chemfuel>10</Chemfuel>
-      <Steel>20</Steel>
-      <ComponentIndustrial>4</ComponentIndustrial>
-      <DevilstrandCloth>15</DevilstrandCloth>
-    </costList>
-    <statBases>
-      <WorkToMake>9000</WorkToMake>
-      <Mass>0.7</Mass>
-    </statBases>
-    <equippedStatOffsets>
-      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
-      <ToxicResistance>0.75</ToxicResistance>
-    </equippedStatOffsets>
-    <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetGasMask</wornGraphicPath>
-    </apparel>
-  </ThingDef>
-
 </Defs>

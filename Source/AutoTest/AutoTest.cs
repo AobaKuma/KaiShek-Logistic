@@ -346,6 +346,23 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in UniformPaint(map)) { yield return w; }
             }
+            if (Wanted("pouch"))
+            {
+                foreach (int w in MaskPouchPaintSection(map)) { yield return w; }
+            }
+            if (Wanted("mask"))
+            {
+                foreach (int w in GasMaskSection(map, "ROCA_Apparel_MaskPouch", "ROCA_Hediff_MaskDeployed", "/GasMask", "21")) { yield return w; }
+                if (DefDatabase<ThingDef>.GetNamedSilentFail("ROCA_Apparel_CBRNMask") != null)
+                {
+                    // Defined only with Combat Extended.
+                    foreach (int w in GasMaskSection(map, "ROCA_Apparel_CBRNMask", "ROCA_Hediff_CBRNMaskDeployed", "/GasMaskAdvance", "23")) { yield return w; }
+                }
+            }
+            if (Wanted("mask"))
+            {
+                foreach (int w in AutoMaskSection(map)) { yield return w; }
+            }
             if (Wanted("nvg"))
             {
                 foreach (int w in NightVisionSection(map)) { yield return w; }
@@ -579,6 +596,249 @@ namespace ROCA_AutoTest
         }
 
         // ---------------------------------------------------------------- BDU paint
+
+        /// <summary>The mask pouch's own art and paint: every body type (columns) and rotation (rows) over BDU and vest, then its ground icons.</summary>
+        private static IEnumerable<int> MaskPouchPaintSection(Map map)
+        {
+            Section("Mask pouch paint");
+            ThingDef pouch = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_MaskPouch");
+            ThingDef[] outfit = { DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_BDU"), DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_TacVest"), pouch };
+            Check(pouch.HasComp(typeof(Fortified.CompPaintable)), "Pouch: it is paintable");
+            Check(DefDatabase<PawnKindDef>.AllDefs.Select(k => k.GetModExtension<ROCALogistic.ModExtension_UniformPaint>()).Where(e => e != null).All(e => e.apparel.Contains(pouch)), "Pouch: every painted pawn kind paints it");
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 50, c => CellRect.CenteredOn(c, 13, 9).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.Standable(map)), out IntVec3 center)
+                && !CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 13, 9).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out center))
+            {
+                Check(false, "Pouch: found room");
+                yield break;
+            }
+            foreach (IntVec3 c in CellRect.CenteredOn(center, 13, 9).Cells)
+            {
+                foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+            }
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 12f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+            Fortified.FFF_FactionPaintDef camo = DefDatabase<Fortified.FFF_FactionPaintDef>.GetNamed("ROCA_Paint_Camo");
+            Fortified.FFF_FactionPaintDef black = DefDatabase<Fortified.FFF_FactionPaintDef>.GetNamed("ROCA_Paint_Black");
+            Apparel Make(ThingDef def, Fortified.FFF_FactionPaintDef paint)
+            {
+                Apparel made = (Apparel)ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));
+                if (paint != null)
+                {
+                    Fortified.CompPaintable c = made.GetComp<Fortified.CompPaintable>();
+                    c.color1 = paint.color1.ToColor;
+                    c.color2 = paint.color2.ToColor;
+                    c.color3 = paint.color3.ToColor;
+                    c.camoDef = paint.camoDef;
+                    c.Notify_ColorChanged();
+                }
+                return made;
+            }
+            List<Thing> placed = new List<Thing>();
+            List<(Pawn pawn, Rot4 rot)> pawns = new List<(Pawn, Rot4)>();
+            BodyTypeDef[] bodies = { BodyTypeDefOf.Male, BodyTypeDefOf.Female, BodyTypeDefOf.Thin, BodyTypeDefOf.Hulk, BodyTypeDefOf.Fat };
+            Rot4[] rotations = { Rot4.South, Rot4.East, Rot4.North, Rot4.West };
+            for (int row = 0; row < 4; row++)
+            {
+                for (int col = 0; col < bodies.Length; col++)
+                {
+                    Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, fixedGender: Gender.Male));
+                    p.apparel.DestroyAll();
+                    p.story.bodyType = bodies[col];
+                    // The vest is painted black, so the camouflaged pouch stands out against it.
+                    foreach (ThingDef def in outfit) { p.apparel.Wear(Make(def, def == pouch ? camo : black), dropReplacedApparel: false); }
+                    GenSpawn.Spawn(p, center + new IntVec3(-6 + col * 2, 0, 3 - row * 2), map);
+                    p.playerSettings.hostilityResponse = HostilityResponseMode.Ignore;
+                    p.Drawer.renderer.SetAllGraphicsDirty();
+                    placed.Add(p);
+                    pawns.Add((p, rotations[row]));
+                }
+            }
+            Fortified.FFF_FactionPaintDef[] looks = { camo, black, null };
+            for (int row = 0; row < looks.Length; row++)
+            {
+                Apparel item = Make(pouch, looks[row]);
+                placed.Add(GenSpawn.Spawn(item, center + new IntVec3(4, 0, 3 - row * 2), map));
+                Material mat = item.Graphic.MatSingleFor(item);
+                Check(mat.HasProperty(ShaderPropertyIDs.MaskTex) && mat.GetTexture(ShaderPropertyIDs.MaskTex) is { } mask && mask.name.EndsWith("_m"), "Pouch: the ground icon has its mask (" + (looks[row]?.defName ?? "unpainted") + ")", mat.shader.name);
+            }
+            Find.Selector.ClearSelection();
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 7f);
+            // Vanilla turns drafted pawns south on every rotation update, so these stay undrafted and hold their posture.
+            foreach ((Pawn p, Rot4 rot) in pawns)
+            {
+                p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture), JobCondition.InterruptForced);
+                p.Rotation = rot;
+            }
+            foreach (int w in Shot("22_MaskPouch_Paint")) { yield return w; }
+            // Without the vest and with an unpainted BDU, the belt line the strap should follow is visible.
+            foreach ((Pawn p, Rot4 _) in pawns)
+            {
+                p.apparel.WornApparel.First(a => a.def == outfit[1]).Destroy();
+                p.apparel.WornApparel.First(a => a.def == outfit[0]).GetComp<Fortified.CompPaintable>().color1 = new Color(0.8f, 0.8f, 0.8f);
+                p.Drawer.renderer.SetAllGraphicsDirty();
+            }
+            foreach (int w in Shot("22b_MaskPouch_BeltLine")) { yield return w; }
+            Check(pawns.All(x => x.pawn.Rotation == x.rot), "Pouch: the screenshot shows all four rotations");
+            foreach (Thing t in placed) { t.Destroy(); }
+        }
+
+        /// <summary>A mask deployed from its pouch is drawn over the face, beard and hair but under a helmet: four rotations, with and without one.</summary>
+        private static IEnumerable<int> GasMaskSection(Map map, string pouchName, string hediffName, string texture, string shotPrefix)
+        {
+            Section("Gas mask " + pouchName);
+            HediffDef deployed = DefDatabase<HediffDef>.GetNamed(hediffName);
+            ThingDef pouch = DefDatabase<ThingDef>.GetNamed(pouchName);
+            ThingDef helmet = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_Helmet");
+            BeardDef beard = DefDatabase<BeardDef>.AllDefs.Where(b => !b.noGraphic).OrderBy(b => b.defName).First();
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 50, c => CellRect.CenteredOn(c, 7, 5).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.Standable(map)), out IntVec3 center))
+            {
+                Check(false, "Gas mask: found room");
+                yield break;
+            }
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 11f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+            List<Pawn> placed = new List<Pawn>();
+            Rot4[] rotations = { Rot4.South, Rot4.East, Rot4.North, Rot4.West };
+            for (int i = 0; i < 8; i++)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, fixedGender: Gender.Male));
+                p.apparel.DestroyAll();
+                p.style.beardDef = beard;
+                if (i < 4) { p.apparel.Wear((Apparel)ThingMaker.MakeThing(helmet, GenStuff.DefaultStuffFor(helmet))); }
+                p.apparel.Wear((Apparel)ThingMaker.MakeThing(pouch, GenStuff.DefaultStuffFor(pouch)), dropReplacedApparel: false);
+                GenSpawn.Spawn(p, center + new IntVec3(-3 + (i % 4) * 2, 0, i < 4 ? 1 : -1), map, rotations[i % 4]);
+                p.playerSettings.hostilityResponse = HostilityResponseMode.Ignore;
+                p.drafter.Drafted = true;
+                p.Drawer.renderer.SetAllGraphicsDirty();
+                placed.Add(p);
+            }
+            Find.Selector.ClearSelection();
+            void Face()
+            {
+                for (int i = 0; i < placed.Count; i++) { placed[i].Rotation = rotations[i % 4]; }
+            }
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 7f);
+            Face();
+            foreach (int w in Shot(shotPrefix + "a_GasMask_Stowed")) { yield return w; }
+            foreach (Pawn p in placed) { FindCommand<Command_Toggle>(p, "ROCA_MaskPouch_Deploy")?.toggleAction(); }
+            TickFor(700);
+            Check(placed.All(p => p.health.hediffSet.HasHediff(deployed)), "Gas mask: deploying adds the hediff");
+            Face();
+            foreach (int w in Shot(shotPrefix + "b_GasMask_Deployed")) { yield return w; }
+
+            // The render tree is resolved now that the pawns have been drawn.
+            IEnumerable<PawnRenderNode> Nodes(PawnRenderNode node) => new[] { node }.Concat((node.children ?? Array.Empty<PawnRenderNode>()).SelectMany(Nodes));
+            foreach (Pawn p in placed.Take(4))
+            {
+                List<PawnRenderNode> nodes = Nodes(p.Drawer.renderer.renderTree.rootNode).ToList();
+                PawnDrawParms parms = new PawnDrawParms { pawn = p, facing = p.Rotation };
+                float? Layer(Func<PawnRenderNode, bool> match) => nodes.Where(match).Select(n => (float?)n.Worker.LayerFor(n, parms)).FirstOrDefault();
+                float? mask = Layer(n => n.hediff?.def == deployed);
+                Check(nodes.Any(n => n.hediff?.def == deployed && n.PrimaryGraphic?.path.EndsWith(texture) == true), "Gas mask: drawn with " + texture);
+                float? head = Layer(n => n is PawnRenderNode_Head);
+                float? beardLayer = Layer(n => n is PawnRenderNode_Beard);
+                float? helmetLayer = Layer(n => n.apparel?.def == helmet);
+                Check(mask > head && mask > beardLayer && mask < helmetLayer, "Gas mask: drawn between the head and the helmet", "head " + head + ", beard " + beardLayer + ", mask " + mask + ", helmet " + helmetLayer);
+            }
+            placed[7].apparel.WornApparel.First(a => a.def == pouch).Destroy();
+            Check(!placed[7].health.hediffSet.HasHediff(deployed), "Gas mask: destroying the worn pouch removes the hediff");
+            foreach (Pawn p in placed) { FindCommand<Command_Toggle>(p, "ROCA_MaskPouch_Stow")?.toggleAction(); }
+            Check(placed.All(p => !p.health.hediffSet.HasHediff(deployed)), "Gas mask: stowing removes the hediff");
+            foreach (Pawn p in placed) { p.Destroy(); }
+        }
+
+        /// <summary>Wearers outside the player's faction mask up near tox gas and stow afterwards; also times the pouch's tick.</summary>
+        private static IEnumerable<int> AutoMaskSection(Map map)
+        {
+            Section("Auto mask");
+            HediffDef deployed = DefDatabase<HediffDef>.GetNamed("ROCA_Hediff_MaskDeployed");
+            ThingDef pouch = DefDatabase<ThingDef>.GetNamed("ROCA_Apparel_MaskPouch");
+            Faction npc = Find.FactionManager.AllFactionsVisible.FirstOrDefault(f => !f.IsPlayer && f.def.humanlikeFaction && !f.HostileTo(Faction.OfPlayer));
+            if (npc == null || !CellFinder.TryFindRandomCellNear(map.Center, map, 50, c => CellRect.CenteredOn(c, 7, 5).Cells.All(x => x.InBounds(map) && !x.Fogged(map) && x.Standable(map)), out IntVec3 center))
+            {
+                Check(false, "Auto mask: found room and a friendly faction");
+                yield break;
+            }
+            map.gasGrid.Debug_ClearAll();
+            map.gasGrid.RecalculateEverHadGas();
+            List<Pawn> npcs = new List<Pawn>();
+            Pawn Place(Faction faction, IntVec3 cell)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, faction, PawnGenerationContext.NonPlayer));
+                p.apparel.DestroyAll();
+                p.apparel.Wear((Apparel)ThingMaker.MakeThing(pouch, GenStuff.DefaultStuffFor(pouch)), dropReplacedApparel: false);
+                GenSpawn.Spawn(p, cell, map, Rot4.South);
+                p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture), JobCondition.InterruptForced);
+                return p;
+            }
+            for (int i = 0; i < 4; i++) { npcs.Add(Place(npc, center + new IntVec3(-3 + i * 2, 0, 1))); }
+            Pawn colonist = Place(Faction.OfPlayer, center + new IntVec3(0, 0, -1));
+            bool Masked(Pawn p) => p.health.hediffSet.HasHediff(deployed);
+            Apparel PouchOf(Pawn p) => p.apparel.WornApparel.First(a => a.def == pouch);
+
+            // Average cost of one pouch tick, hash intervals included. Each tick runs 200 pouches, so the loop's
+            // own cost is spread thin; it is left in, which makes the result a slight overestimate.
+            double NanosecondsPerTick(List<ThingComp> comps)
+            {
+                const int Ticks = 6000;
+                const int PerTick = 200;
+                int start = Find.TickManager.TicksGame;
+                double best = double.MaxValue;
+                for (int run = 0; run < 5; run++)
+                {
+                    Stopwatch loop = Stopwatch.StartNew();
+                    for (int t = 0; t < Ticks; t++)
+                    {
+                        Find.TickManager.DebugSetTicksGame(start + t);
+                        for (int c = 0; c < PerTick; c++) { comps[c % comps.Count].CompTick(); }
+                    }
+                    best = Math.Min(best, loop.Elapsed.TotalMilliseconds * 1e6 / ((double)Ticks * PerTick));
+                }
+                Find.TickManager.DebugSetTicksGame(start);
+                return best;
+            }
+            List<ThingComp> npcComps = npcs.Select(p => (ThingComp)PouchOf(p).GetComp<ROCALogistic.CompMaskPouch>()).ToList();
+            List<ThingComp> playerComps = new List<ThingComp> { PouchOf(colonist).GetComp<ROCALogistic.CompMaskPouch>() };
+            Check(!map.gasGrid.CalculateGasEffects, "Auto mask: the map starts without gas");
+            double player = NanosecondsPerTick(playerComps);
+            double noGas = NanosecondsPerTick(npcComps);
+            IntVec3 far = map.AllCells.Where(c => c.DistanceTo(center) > 60f && c.Standable(map) && !c.Fogged(map)).First();
+            map.gasGrid.AddGas(far, GasType.ToxGas, 255, canOverflow: false);
+            double farGas = NanosecondsPerTick(npcComps);
+            Check(npcs.All(p => !Masked(p)), "Auto mask: distant gas is ignored");
+            Info("Pouch tick, ns: player " + player.ToString("0.0") + ", NPC without gas " + noGas.ToString("0.0") + ", NPC with gas elsewhere (full scan) " + farGas.ToString("0.0")
+                + "; 100 NPCs scanning: " + (farGas * 100 / 1000).ToString("0.00") + " us per tick");
+            Check(farGas * 100 / 1000 < 50, "Auto mask: 100 scanning NPCs cost under 50 us per tick", (farGas * 100 / 1000).ToString("0.00") + " us");
+
+            void Gas()
+            {
+                foreach (Pawn p in npcs.Append(colonist)) { map.gasGrid.AddGas(p.Position, GasType.ToxGas, 255, canOverflow: false); }
+            }
+            Gas();
+            TickFor(120);
+            Check(npcs.All(p => !Masked(p)), "Auto mask: donning takes time");
+            for (int i = 0; i < 6; i++) { Gas(); TickFor(100); }
+            Check(npcs.All(Masked), "Auto mask: NPCs don the mask near tox gas", npcs.Count(Masked) + "/4");
+            Check(!Masked(colonist), "Auto mask: colonists stay under the player's control");
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 7f);
+            foreach (int w in Shot("24_AutoMask_NPC")) { yield return w; }
+
+            Apparel looted = PouchOf(npcs[0]);
+            npcs[0].apparel.Remove(looted);
+            Check(!Masked(npcs[0]), "Auto mask: taking the pouch removes the mask");
+            PouchOf(colonist).Destroy();
+            colonist.apparel.Wear(looted, dropReplacedApparel: false);
+            TickFor(90);
+            Check(!Masked(colonist), "Auto mask: a looted pouch starts stowed");
+            map.gasGrid.Debug_ClearAll();
+            TickFor(300);
+            Check(npcs.Skip(1).All(Masked), "Auto mask: kept on shortly after the gas clears");
+            TickFor(1100);
+            Check(npcs.Skip(1).All(p => !Masked(p)), "Auto mask: stowed once the air stays clear");
+            // Last, because the timing moves the clock the stow delay is counted from.
+            for (int i = 0; i < 7; i++) { Gas(); TickFor(100); }
+            Check(npcs.Skip(1).All(Masked), "Auto mask: donned again when the gas returns");
+            Info("Pouch tick, ns: NPC masked in gas " + NanosecondsPerTick(npcs.Skip(1).Select(p => (ThingComp)PouchOf(p).GetComp<ROCALogistic.CompMaskPouch>()).ToList()).ToString("0.0"));
+            foreach (Pawn p in npcs.Append(colonist)) { p.Destroy(); }
+        }
 
         /// <summary>The NVG pouch puts a hediff on its wearer that draws the goggles: with and without a helmet, three rotations.</summary>
         private static IEnumerable<int> NightVisionSection(Map map)
@@ -1282,6 +1542,7 @@ namespace ROCA_AutoTest
                 TickFor(700);
                 Command_Toggle stow = FindCommand<Command_Toggle>(officer, "ROCA_MaskPouch_Stow");
                 Check(stow != null && stow.isActive(), "After deploying, the toggle offers to stow the mask");
+                Check(officer.health.hediffSet.hediffs.Any(h => h.def.defName == "ROCA_Hediff_MaskDeployed"), "After deploying, the officer wears the mask");
                 Find.CameraDriver.SetRootPosAndSize(officer.DrawPos, 8f);
                 Select(officer);
                 foreach (int w in Shot("14_MaskPouch_Deployed")) { yield return w; }

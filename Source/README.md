@@ -42,7 +42,7 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 |---|---|
 | `ROCALogisticMod.cs` | 進入點,載入時執行 `Harmony.PatchAll()`。 |
 | `Comps/CompProperties_MaskPouch.cs` | 面具攜行袋 comp 屬性。 |
-| `Comps/CompMaskPouch.cs` | 面具攜行袋邏輯:部署/收納 gizmo、9 秒著裝、施加/移除 `ROCA_Hediff_MaskDeployed`、防止重複戴面罩、隨穿戴者轉移自動清理。 |
+| `Comps/CompMaskPouch.cs` | 面具攜行袋邏輯:部署/收納 gizmo、9 秒著裝、施加/移除 `ROCA_Hediff_MaskDeployed`、防止重複戴面罩、隨穿戴者轉移自動清理。非玩家派系的穿戴者在毒氣接近時自動戴上，散去 20 秒後收起（每 60 tick 檢查一次，地圖沒有氣體時直接跳過）。 |
 | `Comps/CompProperties_RadioBackpack.cs` | 通訊背包 comp 屬性。 |
 | `Comps/CompRadioBackpack.cs` | 通訊背包:行動通訊選單(交易信標由 `Patch_MobileTradeBeacon` 提供)。 |
 | `HarmonyPatches/Patch_MobileTradeBeacon.cs` | 讓通訊背包週遭物品可進行軌道貿易。 |

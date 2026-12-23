@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Combat Extended only: this hediff is defined only in 1.7/CombatExtended. -->
+<LanguageData>
+  <!-- EN: CBRN mask -->
+  <ROCA_Hediff_CBRNMaskDeployed.label>CBRN防护面具</ROCA_Hediff_CBRNMaskDeployed.label>
+  <ROCA_Hediff_CBRNMaskDeployed.description>已从随身面具袋取出全密封的CBRN防护面具。长效滤罐能在受污染的空气中保护穿戴者。</ROCA_Hediff_CBRNMaskDeployed.description>
+</LanguageData>

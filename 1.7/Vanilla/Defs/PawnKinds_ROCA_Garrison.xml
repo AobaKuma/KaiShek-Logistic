@@ -70,6 +70,7 @@
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>
           <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_MaskPouch</li>
         </apparel>
       </li>
     </modExtensions>
@@ -148,6 +149,7 @@
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>
           <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_MaskPouch</li>
         </apparel>
       </li>
     </modExtensions>
@@ -216,6 +218,7 @@
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>
           <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_MaskPouch</li>
         </apparel>
       </li>
     </modExtensions>
@@ -269,6 +272,7 @@
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>
           <li>ROCA_Apparel_HelmetGasMask</li>
+          <li>ROCA_Apparel_MaskPouch</li>
         </apparel>
       </li>
     </modExtensions>
