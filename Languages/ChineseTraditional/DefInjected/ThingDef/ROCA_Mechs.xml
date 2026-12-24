@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <ROCA_Mech_Robot.label>機器人形</ROCA_Mech_Robot.label>
-  <ROCA_Mech_Robot.description>一種能夠使用人類武器的機器人，是古老地球時代的聯合國在立法規範殺手機器人失敗後普及的軍用產品，具備大功率電機來做到與人類相同的越野能力。其透過優秀的性價比執行城市巷戰與爆破物處理等危險性極高的任務。\n\n能使用任何人類可用的武器。</ROCA_Mech_Robot.description>
-  <ROCA_Mech_Robot.tools.head.label>頭部</ROCA_Mech_Robot.tools.head.label>
-  <ROCA_Mech_Robot.tools.left_fist.label>左拳</ROCA_Mech_Robot.tools.left_fist.label>
-  <ROCA_Mech_Robot.tools.right_fist.label>右拳</ROCA_Mech_Robot.tools.right_fist.label>
-
   <ROCA_Drone_LightDogge.label>輕型機器狗</ROCA_Drone_LightDogge.label>
   <ROCA_Drone_LightDogge.description>一種靈活的小型遙控機器狗，透過短波無線電在近距離控制，能夠搭載爆破物前出破壞敵人的機槍陣地以及發電機等重要設備，也能夠實施室內作戰突入。\n\n近戰攻擊命中時，會引爆物品欄與裝備欄中所有的爆炸物並自毀。</ROCA_Drone_LightDogge.description>
   <ROCA_Drone_LightDogge.tools.head.label>頭部</ROCA_Drone_LightDogge.tools.head.label>

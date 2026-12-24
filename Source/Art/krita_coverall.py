@@ -78,18 +78,19 @@ for c, name in enumerate(ORDER):
 S, CY = 1.8, 308
 f, n = Body('Male', 'south'), Body('Male', 'north')
 d, t = front(f, LAYOUT['Male'])
-black += put(0, 3, outline([f.cloth, n.cloth], 20 / S), scale=S, cy=CY)
+# On the body the outline is the vanilla body's own, uneven and open at the neck; the item is outlined by Krita's stroke.
+item = put(0, 3, poly(f.cloth, '#000000') + poly(n.cloth, '#000000'), scale=S, cy=CY)
 paint += put(0, 3, outline([f.cloth, n.cloth], 26 / S).replace('#000000', '#ff0000'), scale=S, cy=CY)
 inside = poly(n.cloth, '#8c8c8c') + ink([(214, 193), (298, 193), (298, 210), (256, 216), (214, 210)], .2) + ink(corners(245, 200, 267, 208), .25)
-cloth += put(0, 3, inside + light(f.cloth, 'south', 'gItem'), scale=S, cy=CY)
-detail += put(0, 3, d, scale=S, cy=CY)
-tapes += put(0, 3, ''.join(poly(q, TAPE) for q in t), scale=S, cy=CY)
+item += put(0, 3, inside + light(f.cloth, 'south', 'gItem'), scale=S, cy=CY)
+item_detail, item_tapes = put(0, 3, d, scale=S, cy=CY), put(0, 3, ''.join(poly(q, TAPE) for q in t), scale=S, cy=CY)
 cuts.append((moved(f.cloth, 0, 3, S, CY), 255))
 
 whole = 'translate(0 0)'
 doc, nodes = document('Coverall', SHEET, [
     ('Outline', black, whole), ('Cloth', cloth, whole), ('Details', detail, whole, cuts), ('Name tapes', tapes, whole, cuts),
-    ('Mask ground', box(0, 0, SHEET, SHEET, '#000000'), whole), ('Mask paint', paint, whole), ('Mask tapes', tapes.replace(TAPE, '#000000'), whole, cuts)])
+    stroked('Item', [], 10, whole, ('Item cloth', item, whole), ('Item details', item_detail, whole, cuts), ('Item name tapes', item_tapes, whole, cuts)),
+    ('Mask ground', box(0, 0, SHEET, SHEET, '#000000'), whole), ('Mask paint', paint, whole), ('Mask tapes', (tapes + item_tapes).replace(TAPE, '#000000'), whole, cuts)])
 export(doc, nodes, ART + '/Krita/Coverall_sheet.png')
 export(doc, nodes, ART + '/Krita/Coverall_sheet_m.png', 'Mask')
 save(doc, nodes, 'Coverall')

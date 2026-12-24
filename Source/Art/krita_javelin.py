@@ -41,7 +41,7 @@ fill = (bar(80, 418, 27, B, BL, BD) + bar(150, 158, 27, BD, B, KD) + bar(340, 35
     + poly(foregrip, K) + poly(base, B) + box(266, 280, 368, 284, KL)
     + box(176, 250, 252, 255, '#a8a49c') + box(258, 250, 274, 255, '#a8a49c') + box(176, 260, 214, 264, '#a8a49c'))
 fit = 'translate(256 256) scale(1) translate(-258 -262)'
-d, n = document('Kestrel2', 512, [('Outline', outline(shapes, edge(1.2)), fit), ('Fill', fill, fit), ('Cap planes', planes_fill, fit, planes)])
+d, n = document('Kestrel2', 512, [stroked('Launcher', shapes, vanilla(1.2), fit, ('Fill', fill, fit), ('Cap planes', planes_fill, fit, planes))])
 export(d, n, TEX + '/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel2.png'); save(d, n, 'Kestrel2')
 
 # Javelin: green tube between two thick black end caps, black launch unit under the front.
@@ -68,12 +68,12 @@ grip_fill = poly(grip, O) + poly(smooth([(245, 228), (245, 228), (247, 215), (25
 JAV, OUT = tube + [grip] + unit, TEX + '/Weapon/ROCA_AntiArmor/Javelin_'
 fill = grip_fill + tube_fill + unit_fill
 fit = 'translate(256 256) scale(1) translate(-256 -286)'
-d, n = document('Javelin_Launcher', 512, [('Outline', outline(JAV, edge(1.4)), fit), ('Fill', fill, fit)])
+d, n = document('Javelin_Launcher', 512, [stroked('Launcher', JAV, vanilla(1.4), fit, ('Fill', fill, fit))])
 export(d, n, OUT + 'Launcher.png'); save(d, n, 'Javelin_Launcher')
 
 # A spare round: the tube alone.
 lay = 'translate(256 256) rotate(-55) scale(0.92) translate(-256 -256)'
-d, n = document('Javelin_Round', 512, [('Outline', outline(tube + [grip], edge(1.2, .92)), lay), ('Fill', grip_fill + tube_fill, lay)])
+d, n = document('Javelin_Round', 512, [stroked('Round', tube + [grip], vanilla(1.2), lay, ('Fill', grip_fill + tube_fill, lay))])
 export(d, n, OUT + 'Round.png'); save(d, n, 'Javelin_Round')
 
 # In flight, nose up: eight mid wings and four tail fins, seen from the side.
@@ -82,18 +82,18 @@ body = [[(232, 78), (240, 58), (256, 48), (272, 58), (280, 78), (280, 440), (270
 fill2 = (''.join(poly(p, c) for p, c in zip(body[1:], (ML, MD, ML, MD))) + shade(body[0], ML, M, MD, True) + poly([(232, 78), (240, 58), (256, 48), (272, 58), (280, 78)], '#5b6f7a') + box(232, 78, 280, 90, K)
     + box(232, 150, 280, 158, '#d9b716') + box(253, 208, 259, 270, MD) + box(253, 384, 259, 440, MD) + box(242, 440, 270, 456, K))
 fly = 'translate(256 256) scale(1) translate(-256 -252)'
-d, n = document('Javelin_Missile', 512, [('Outline', outline(body, edge(1.33)), fly), ('Fill', fill2, fly)])
+d, n = document('Javelin_Missile', 512, [stroked('Missile', body, vanilla(1.33), fly, ('Fill', fill2, fly))])
 export(d, n, OUT + 'Missile.png'); save(d, n, 'Javelin_Missile')
 
 # Slung: the same launcher, muzzle up, tilted as the Stinger is.
 for view, m in (('north', 1), ('south', -1)):
     s = 'translate(256 256) scale(%d 1) rotate(-12) scale(0.93) translate(-256 -256)' % m
     t = 'translate(256 256) scale(%d 1) rotate(-12) scale(0.93) rotate(-90) translate(-256 -270)' % m
-    d, n = document('Javelin_Worn_' + view, 512, [('Sling', sling('M 300 70 C 176 150 146 330 236 424', (166, 286, 82)), s), ('Outline', outline(JAV, edge(1.35, .93)), t), ('Fill', fill, t)])
+    d, n = document('Javelin_Worn_' + view, 512, sling('M 300 70 C 176 150 146 330 236 424', (166, 286, 82), s) + [stroked('Launcher', JAV, vanilla(1.35), t, ('Fill', fill, t))])
     export(d, n, OUT + 'Worn_%s.png' % view); save(d, n, 'Javelin_Worn_' + view)
 # From the side the launch unit faces the viewer.
 front = [corners(284, 222, 392, 290), corners(300, 212, 376, 224)]
 t = 'translate(256 256) rotate(8) scale(0.95) rotate(-90) translate(-256 -256)'
-d, n = document('Javelin_Worn_east', 512, [('Sling', sling('M 280 90 C 340 190 340 330 284 424', (326, 262, 90)), 'translate(256 256) rotate(8) scale(0.95) translate(-256 -256)'), ('Outline', outline(tube, edge(1.35, .95)), t), ('Fill', tube_fill, t),
-    ('Unit outline', outline(front, edge(1.35, .95) / 2), t), ('Unit', shade(corners(284, 222, 392, 290), GL, K, KD) + box(300, 212, 376, 224, B) + box(300, 236, 340, 276, KD, 5) + box(306, 242, 334, 270, '#5b6f7a', 4) + box(352, 238, 382, 254, B) + box(352, 260, 382, 274, B), t)])
+d, n = document('Javelin_Worn_east', 512, sling('M 280 90 C 340 190 340 330 284 424', (326, 262, 90), 'translate(256 256) rotate(8) scale(0.95) translate(-256 -256)') + [stroked('Tube', tube, vanilla(1.35), t, ('Fill', tube_fill, t)),
+    stroked('Unit', front, vanilla(1.35) / 2, t, ('Unit fill', shade(corners(284, 222, 392, 290), GL, K, KD) + box(300, 212, 376, 224, B) + box(300, 236, 340, 276, KD, 5) + box(306, 242, 334, 270, '#5b6f7a', 4) + box(352, 238, 382, 254, B) + box(352, 260, 382, 274, B), t))])
 export(d, n, OUT + 'Worn_east.png'); save(d, n, 'Javelin_Worn_east')

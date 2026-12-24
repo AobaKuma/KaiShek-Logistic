@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    T74 排用機槍：FFF 的架設型槍械，三件式寫法與 DMS 的 DMS_DeployableTurret.xml 相同，不需要本模組的程式。
+      1. 陣地建築  ROCA_Turret_T74GPMG（本檔；minifiedDef 指向 3）
+      2. 架設槍身  ROCA_Gun_T74GPMG（1.7/Vanilla 與 1.7/CombatExtended 的 NewWeapons.xml）
+      3. 手持型態  ROCA_T74GPMG（同上；FFF_MinifiedTurretEquippable，InnerThing 即 1）
+    體型 1.1 以上（ROCA_CrewServedMachineGun）可以直接拿在手上射擊；其他人拾起後收進背包，徵召後架設使用。
+    配方與補給清單都要指向 1：遊戲會自動迷你化成 3。直接生成 3 會得到沒有 InnerThing 的空殼。
+  -->
+  <ThingDef ParentName="BaseArtilleryBuilding">
+    <defName>ROCA_Turret_T74GPMG</defName>
+    <label>T74 general-purpose machine gun</label>
+    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armour, can fire it from the hands.\n\nSet up, it reaches further, settles on targets faster and shoots straighter. A drafted bearer can set it up on an adjacent cell and pick it up again afterwards.</description>
+    <techLevel>Industrial</techLevel>
+    <uiIconPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</uiIconPath>
+    <graphicData>
+      <!-- 空白：兩腳架畫在槍身的貼圖上 -->
+      <texPath>Things/Building/Security/ROCA/T74_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <damageData Inherit="False" />
+      <shadowData Inherit="False">
+        <volume>(0.3,0.2,0.3)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef>ROCA_T74GPMG</minifiedDef>
+    <designationCategory Inherit="False" />
+    <inspectorTabs Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <costList Inherit="False">
+      <Steel>90</Steel>
+      <ComponentIndustrial>9</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <WorkToBuild>2000</WorkToBuild>
+      <WorkToMake>52000</WorkToMake>
+      <Mass>11</Mass>
+      <Beauty>-5</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>ROCA_Gun_T74GPMG</turretGunDef>
+      <turretBurstWarmupTime>1.1</turretBurstWarmupTime>
+      <turretBurstCooldownTime>2.4</turretBurstCooldownTime>
+      <turretTopDrawSize>1.25</turretTopDrawSize>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <placeWorkers Inherit="False">
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1.25</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

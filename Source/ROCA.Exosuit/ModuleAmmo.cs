@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Exosuit;
-using Mechsuit;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -22,7 +21,7 @@ namespace ROCAExosuit
         }
     }
 
-    /// <summary>Only counts rounds. The gun's verb belongs to the turret or to the weapon in hand, so this component offers none of its own.</summary>
+    /// <summary>Only counts rounds. The gun's verb belongs to the weapon in hand, so this component offers none of its own.</summary>
     public class CompModuleAmmo : CompApparelReloadable, IVerbOwner
     {
         private static readonly List<VerbProperties> NoVerbs = new List<VerbProperties>();
@@ -56,25 +55,6 @@ namespace ROCAExosuit
             }
             return false;
         }
-    }
-
-    /// <summary>The walker frame's turret verb, paying one charge at the first shot of a burst.</summary>
-    public class AsyncShootVerb_ModuleAmmo : AsyncShootVerb
-    {
-        private CompModuleAmmo Ammo => turretComp?.parent.GetComp<CompModuleAmmo>();
-
-        /// <summary>With no range the mount looks for no targets while it is empty.</summary>
-        public override float EffectiveRange => state == VerbState.Bursting || Ammo?.RemainingCharges != 0 ? base.EffectiveRange : 0f;
-
-        public override void OrderForceTarget(LocalTargetInfo target)
-        {
-            if (Ammo?.CheckLoaded(true) != false)
-            {
-                base.OrderForceTarget(target);
-            }
-        }
-
-        public override bool TryCastShot() => ModuleAmmoUtility.Fire(Ammo, burstShotsLeft == BurstShotCount, base.TryCastShot);
     }
 
     /// <summary>A module weapon in the pilot's hands, fed from the module it belongs to.</summary>

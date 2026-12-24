@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- T74 陣地建築的 CE 數值。槍身與手持型態見 Defs 的 Weapons/NewWeapons.xml。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_T74GPMG"]/statBases</xpath>
+    <value><Bulk>18</Bulk></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_T74GPMG"]/costList</xpath>
+    <value><Chemfuel>25</Chemfuel></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_T74GPMG"]/building/turretBurstCooldownTime</xpath>
+    <value><turretBurstCooldownTime>0.5</turretBurstCooldownTime></value>
+  </Operation>
+</Patch>

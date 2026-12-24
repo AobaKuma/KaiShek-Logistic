@@ -46,7 +46,6 @@
           <li><thingDef>ROCA_Module_AvengerLoaderArm</thingDef><minCooperationLevel>5</minCooperationLevel></li>
           <li><thingDef>ROCA_Module_AvengerJavelin</thingDef><minCooperationLevel>5</minCooperationLevel></li>
           <li><thingDef>ROCA_Module_AvengerRocketPod</thingDef><minCooperationLevel>5</minCooperationLevel></li>
-          <li><thingDef>ROCA_Module_AvengerGrenadeMG</thingDef><minCooperationLevel>5</minCooperationLevel></li>
           <li><thingDef>ROCA_Module_AvengerAutocannon</thingDef><minCooperationLevel>5</minCooperationLevel></li>
         </items>
       </li>

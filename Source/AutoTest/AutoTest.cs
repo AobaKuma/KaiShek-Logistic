@@ -449,6 +449,25 @@ namespace ROCA_AutoTest
                 foreach (int w in WornOnBackSection(map, "ROCA_Apparel_TOW", "TOW", "99_TOW_Worn")) { yield return w; }
                 foreach (int w in WornOnBackSection(map, "ROCA_Apparel_TOW", "TOW, sand paint", "99b_TOW_Painted", paint: new Color(0.68f, 0.6f, 0.42f))) { yield return w; }
             }
+            if (GenCommandLine.TryGetCommandLineArg("rocaonly", out string only) && !only.NullOrEmpty())
+            {
+                if (Wanted("balance1")) { foreach (int w in BalanceSection(map, 180, "96a_WeaponBalance", "ROCA_T91SAW", "ROCA_M249SAW", "ROCA_FNMAG")) { yield return w; } }
+                if (Wanted("balance3")) { foreach (int w in BalanceSection(map, 180, "96c_WeaponBalance", "ROCA_T85GL", "ROCA_T65K2AR", "ROCA_T86AR")) { yield return w; } }
+                if (Wanted("balance2")) { foreach (int w in BalanceSection(map, 180, "96b_WeaponBalance", "ROCA_T74GPMG", "ROCA_Turret_T74GPMG", "ROCA_Turret_T91GMG")) { yield return w; } }
+            }
+            if (Wanted("m72"))
+            {
+                foreach (int w in RocketSection(map)) { yield return w; }
+            }
+            if (Wanted("t74"))
+            {
+                foreach (int w in MachineGunSection(map, officer)) { yield return w; }
+            }
+            if (Wanted("t91"))
+            {
+                foreach (int w in GrenadeGunSection(map, officer)) { yield return w; }
+                foreach (int w in WornOnBackSection(map, "ROCA_Apparel_T91GMG", "T91", "98_T91GMG_Worn")) { yield return w; }
+            }
             if (Wanted("mask"))
             {
                 foreach (int w in GasMaskSection(map, "ROCA_Apparel_MaskPouch", "ROCA_Hediff_MaskDeployed", "/GasMask", "21")) { yield return w; }
@@ -1226,6 +1245,7 @@ namespace ROCA_AutoTest
         private static IEnumerable<int> MortarSection(Map map, Pawn officer, WorldComponent_DMC dmc)
         {
             Section("Mortar company");
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 11f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour)); // daylight, for the colours in the screenshots
             WorldComponent_DMCSupply supply = WorldComponent_DMCSupply.Get;
             ROCA_UnitTypeDef unit = DefDatabase<ROCA_UnitTypeDef>.GetNamed("ROCA_Unit_Mortar");
             ThingDef mortarDef = ThingDef.Named("ROCA_Turret_Mortar81"), he = ThingDef.Named("Shell_HighExplosive"), smoke = ThingDef.Named("Shell_Smoke");
@@ -1935,8 +1955,8 @@ namespace ROCA_AutoTest
             if (unit == null) { yield break; }
             Check(Reload("ROCA_Unit_Armor").UnitType == unit, "It survives saving and loading");
             ThingDef frameDef = ThingDef.Named("ROCA_Module_Avenger"), rackDef = ThingDef.Named("ROCA_Module_WeaponRack"), gunDef = ThingDef.Named("ROCA_FNMAG");
-            List<ThingDef> moduleDefs = new[] { "AirDefense", "LoaderArm", "Javelin", "RocketPod", "GrenadeMG", "Autocannon" }.Select(x => ThingDef.Named("ROCA_Module_Avenger" + x)).ToList();
-            ThingDef podDef = moduleDefs[3], cannonDef = moduleDefs[5];
+            List<ThingDef> moduleDefs = new[] { "AirDefense", "LoaderArm", "Javelin", "RocketPod", "Autocannon" }.Select(x => ThingDef.Named("ROCA_Module_Avenger" + x)).ToList();
+            ThingDef podDef = moduleDefs[3], cannonDef = moduleDefs[4];
 
             // conditions
             ResetFormation(dmc, EchelonOf("Battalion"));
@@ -1950,7 +1970,7 @@ namespace ROCA_AutoTest
             string Quotas(string key) => string.Join(",", new[] { 0, 5, 20, 21, 40 }.Select(n => WorldComponent_DMC.IssueSlots(unit, 5, false).First(x => x.slot.key == key).Quota(n)));
             Check(Quotas("Frame") == "0,1,1,2,2" && Quotas("Rack") == "0,1,1,2,2", "One frame up to 20 soldiers, two above", Quotas("Frame"));
             Check(Quotas("Module") == "0,2,2,3,4", "Two shoulder modules for each frame", Quotas("Module"));
-            Check(moduleDefs.All(d => unit.ItemsAt(5).Contains(d)) && !moduleDefs.Any(d => unit.ItemsAt(4).Contains(d)), "All six shoulder modules are issued from cooperation level 5");
+            Check(moduleDefs.All(d => unit.ItemsAt(5).Contains(d)) && !moduleDefs.Any(d => unit.ItemsAt(4).Contains(d)), "All five shoulder modules are issued from cooperation level 5");
             foreach (int w in UnitShot(officer, dmc, "61_DMC_Unit_Armor", dmc.MainEchelon, 1, unit)) { yield return w; }
             Dictionary<ThingDef, int> want = new Dictionary<ThingDef, int> { [frameDef] = 1, [rackDef] = 1, [gunDef] = 1, [podDef] = 1, [cannonDef] = 1 };
             foreach (int w in SupplyShot(officer, dmc, "62_DMC_Supply_Armor", want)) { yield return w; }
@@ -2033,7 +2053,7 @@ namespace ROCA_AutoTest
             Section("Avenger modules");
             bool framework = ModsConfig.IsActive("aoba.exosuit.framework"), ce = ModsConfig.IsActive("CETeam.CombatExtended"), dmse = ModsConfig.IsActive("Aoba.DeadManSwitch.Expedition");
             ThingDef frameDef = DefDatabase<ThingDef>.GetNamedSilentFail("ROCA_Module_Avenger");
-            string[] names = { "AvengerAirDefense", "AvengerLoaderArm", "AvengerJavelin", "AvengerRocketPod", "AvengerGrenadeMG", "AvengerAutocannon" };
+            string[] names = { "AvengerAirDefense", "AvengerLoaderArm", "AvengerJavelin", "AvengerRocketPod", "AvengerAutocannon" };
             if (!framework)
             {
                 Check(names.All(n => DefDatabase<ThingDef>.GetNamedSilentFail("ROCA_Module_" + n) == null), "Without the framework there are no modules");
@@ -2110,7 +2130,7 @@ namespace ROCA_AutoTest
                 {
                     Check(officer.GetStatValue(StatDefOf.CarryingCapacity) > carryBare + 50f && officer.GetStatValue(StatDefOf.ConstructionSpeed) > buildBare, "The loading arms let it carry more and build faster");
                 }
-                else if (name == "AvengerRocketPod" || name == "AvengerGrenadeMG" || name == "AvengerAutocannon")
+                else if (name == "AvengerRocketPod" || name == "AvengerAutocannon")
                 {
                     foreach (int w in AvengerGuns(map, officer, module, name, post, ce)) { yield return w; }
                     if (name == "AvengerAutocannon")
@@ -2221,6 +2241,275 @@ namespace ROCA_AutoTest
             bay.Destroy();
         }
 
+        /// <summary>Combat Extended turrets are a class of their own.</summary>
+        private static TurretTop TopOf(Building_Turret gun) => (TurretTop)(AccessTools.Property(gun.GetType(), "Top")?.GetValue(gun) ?? AccessTools.Field(gun.GetType(), "top").GetValue(gun));
+
+        private static bool FiringRange(Map map, out IntVec3 middle)
+        {
+            CellFinder.TryFindRandomCellNear(map.Center, map, 60, c => CellRect.CenteredOn(c, 37, 7).Cells.All(o => o.InBounds(map) && o.GetRoof(map)?.isThickRoof != true && o.GetTerrain(map).affordances.Contains(TerrainAffordanceDefOf.Light)), out middle);
+            if (!middle.IsValid || !CellRect.CenteredOn(middle, 37, 7).InBounds(map)) { Check(false, "Found room for a firing range"); return false; }
+            foreach (IntVec3 c in CellRect.CenteredOn(middle, 37, 7).Cells)
+            {
+                map.fogGrid.Unfog(c);
+                map.roofGrid.SetRoof(c, null);
+                foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+            }
+            return true;
+        }
+
+        /// <summary>The 66mm rocket without Combat Extended: thrown away after its shot, by a soldier and by the walker that carries one.</summary>
+        private static IEnumerable<int> RocketSection(Map map)
+        {
+            Section("M72 rocket");
+            if (ModsConfig.IsActive("CETeam.CombatExtended")) { yield break; }
+            ThingDef rocket = ThingDef.Named("ROCA_M72Rocket");
+            Info("M72 value " + rocket.BaseMarketValue + ", Kestrel " + ThingDef.Named("ROCA_Kestrel").BaseMarketValue);
+            Check(rocket.BaseMarketValue < ThingDef.Named("ROCA_Kestrel").BaseMarketValue, "The M72 is cheaper than the Kestrel");
+            if (!FiringRange(map, out IntVec3 middle)) { yield break; }
+            foreach (string kind in new[] { "Colonist", "ROCA_Mech_MGWalker_AT" })
+            {
+                int before = errors.Count;
+                Pawn shooter = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed(kind), Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+                GenSpawn.Spawn(shooter, middle + new IntVec3(-8, 0, 0), map);
+                if (kind == "Colonist")
+                {
+                    shooter.equipment.DestroyAllEquipment();
+                    shooter.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(rocket));
+                }
+                if (shooter.drafter != null) { shooter.drafter.Drafted = true; }
+                Pawn target = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Thrumbo, null, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
+                GenSpawn.Spawn(target, middle + new IntVec3(8, 0, 0), map);
+                target.stances.stunner.StunFor(6000, null, false);
+                Thing tube = shooter.equipment.Primary;
+                Check(tube?.def == rocket, kind + ": holds the M72");
+                Check(shooter.TryGetAttackVerb(target).TryStartCastOn(target), kind + ": aims");
+                bool flew = false;
+                for (int i = 0; i < 900 && (i < 60 || !tube.Destroyed || map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Any()); i++)
+                {
+                    Find.TickManager.DoSingleTick();
+                    flew |= map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Any(t => t.def.defName == "ROCA_Bullet_Rocket66mm");
+                    if (i % 60 == 0) { yield return 1; }
+                }
+                Check(flew && tube.Destroyed && shooter.equipment.Primary == null, kind + ": the tube is thrown away after its shot", "flew " + flew + ", destroyed " + tube.Destroyed);
+                // Empty-handed from here on.
+                for (int i = 0; i < 300; i++) { Find.TickManager.DoSingleTick(); if (i % 60 == 0) { yield return 1; } }
+                Check(errors.Count == before && !shooter.Dead, kind + ": carries on without it", string.Join(" | ", errors.Skip(before)));
+                shooter.Destroy();
+                target.Destroy();
+            }
+        }
+
+        /// <summary>The T74: FFF's emplaced gun. In the pack or, from body size 1.1, in the hands; set up on its bipod from either.</summary>
+        private static IEnumerable<int> MachineGunSection(Map map, Pawn officer)
+        {
+            Section("T74 machine gun");
+            bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
+            ThingDef held = ThingDef.Named("ROCA_T74GPMG"), turret = ThingDef.Named("ROCA_Turret_T74GPMG"), bullet = ThingDef.Named(ce ? "Bullet_762x51mmNATO_FMJ" : "ROCA_Bullet_762");
+            string IssuedBy(ThingDef d) => string.Join(",", ROCA_UnitTypeDef.Ordered.SelectMany(u => u.supplySlots.SelectMany(s => s.items.Where(x => x.thingDef == d).Select(x => u.defName + x.minCooperationLevel))));
+            Check(IssuedBy(turret) == "ROCA_Unit_Guard4,ROCA_Unit_Weapons3" && IssuedBy(held) == "", "The weapons company and the garrison issue it", IssuedBy(turret) + " / " + IssuedBy(held));
+            Check(DefDatabase<RecipeDef>.AllDefs.Count(r => r.ProducedThingDef == turret) == 1 && !DefDatabase<RecipeDef>.AllDefs.Any(r => r.ProducedThingDef == held), "One recipe, for the gun with its bipod");
+            Thing old = DMCIssue.Make(held, 1, QualityCategory.Normal, null).Single();
+            Check(old.GetInnerIfMinified()?.def == turret && old.def == held, "A request saved under the old gun is filled", old + " / " + old.GetInnerIfMinified());
+            Thing gun = DMCIssue.Make(turret, 1, QualityCategory.Normal, null).Single();
+            Check(gun is Fortified.MinifiedThingDeployable && gun.def == held, "It is issued folded", gun.GetType().Name);
+            Check(gun.MarketValue > 200f && Mathf.Approximately(gun.GetStatValue(StatDefOf.Mass), 11f), "Its value and mass", gun.MarketValue + " / " + gun.GetStatValue(StatDefOf.Mass));
+            if (!FiringRange(map, out IntVec3 middle)) { yield break; }
+            IntVec3 post = middle + new IntVec3(-10, 0, 0), field = middle + new IntVec3(8, 0, 0);
+            officer.jobs.StopAll();
+            officer.Position = post;
+            officer.Notify_Teleported();
+            officer.drafter.Drafted = true;
+            officer.equipment.DestroyAllEquipment();
+            officer.apparel.WornApparel.Where(a => a.def.apparel.layers.Contains(ApparelLayerDefOf.Belt)).ToList().ForEach(a => a.Destroy());
+            GenSpawn.Spawn(gun, post + new IntVec3(0, 0, 1), map);
+            RaceProperties race = ThingDefOf.Human.race;
+            float size = race.baseBodySize;
+            Check(!EquipmentUtility.CanEquip(gun, officer, out string why) && why.Contains("1.1"), "An ordinary soldier cannot hold it", officer.BodySize + ": " + why);
+            void PickUp(Thing t) => t.TryGetComp<Fortified.CompMinifyToInventory>().DoEffect(officer);
+            Command_Target Button() { Select(officer); return officer.GetGizmos().OfType<Command_Target>().SingleOrDefault(c => c.defaultLabel == turret.label || c.defaultLabel == turret.LabelCap); }
+            Building_Turret SetUp()
+            {
+                Button()?.action(post + IntVec3.East);
+                Building_Turret b = (post + IntVec3.East).GetEdifice(map) as Building_Turret;
+                Check(b?.def == turret && officer.CurJobDef == JobDefOf.ManTurret, "Set up, and the soldier mans it", b + " / " + officer.CurJobDef);
+                return b;
+            }
+            int Loaded(object t)
+            {
+                object ammo = t is Building_Turret ? AccessTools.Property(t.GetType(), "CompAmmo").GetValue(t) : ((ThingWithComps)t).AllComps.First(c => c.GetType().Name == "CompAmmoUser");
+                return (int)AccessTools.Property(ammo.GetType(), "CurMagCount").GetValue(ammo);
+            }
+            PickUp(gun);
+            Check(officer.inventory.innerContainer.Contains(gun) && officer.equipment.Primary == null, "Picked up, it goes into the pack");
+            Check(Button() is { Disabled: false }, "From the pack, it has a button to set it up");
+            if (ce) { LayAmmo(map, ThingDef.Named("Ammo_762x51mmNATO_FMJ"), 400, post + new IntVec3(-1, 0, 1)); }
+            Pawn raider = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("Mech_CentipedeBlaster"), Faction.OfMechanoids, PawnGenerationContext.NonPlayer));
+            raider.equipment?.DestroyAllEquipment();
+            GenSpawn.Spawn(raider, field, map);
+            raider.stances.stunner.StunFor(40000, null, false);
+            HashSet<int> shots = new HashSet<int>();
+            int first = -1;
+            IEnumerable<int> Fire(string shot, Func<string> state)
+            {
+                bool shown = false;
+                shots.Clear();
+                first = -1;
+                for (int i = 0; i < 6000 && (first < 0 || i < first + 120); i++)
+                {
+                    Find.TickManager.DoSingleTick();
+                    foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => b.def == bullet)) { if (shots.Add(b.thingIDNumber) && first < 0) { first = i; } }
+                    if (!shown && shots.Count >= 3)
+                    {
+                        shown = true;
+                        Find.Selector.ClearSelection();
+                        Find.CameraDriver.SetRootPosAndSize(officer.DrawPos, 6f);
+                        foreach (int w in Shot(shot, 0.1)) { yield return w; }
+                    }
+                    if (i % 60 == 0) { yield return 1; }
+                }
+                Check(shots.Count >= 8, shot + ": it fires", shots.Count + " rounds from tick " + first + ", " + state());
+            }
+            Building_Turret up = SetUp();
+            if (up == null) { yield break; }
+            foreach (int w in Fire("97a_T74_SetUp_Firing", () => officer.CurJobDef + ", target " + up.CurrentTarget)) { yield return w; }
+            Find.CameraDriver.SetRootPosAndSize(up.DrawPos, 6f);
+            foreach (KeyValuePair<string, IntVec3> aim in new Dictionary<string, IntVec3> { ["North"] = IntVec3.North, ["West"] = IntVec3.West })
+            {
+                TopOf(up).CurRotation = aim.Value.AngleFlat;
+                foreach (int w in Shot("97b_T74_SetUp_" + aim.Key, 0.5)) { yield return w; }
+            }
+            officer.jobs.StopAll();
+            race.baseBodySize = 1.1001f / officer.ageTracker.CurLifeStage.bodySizeFactor; // a young soldier is smaller
+            int loaded = ce ? Loaded(up) : 0;
+            PickUp(up);
+            ThingWithComps inHands = officer.equipment.Primary;
+            Check(!up.Spawned && inHands?.def == held && inHands is Fortified.MinifiedThingDeployable, "At body size 1.1, it is picked up into the hands", officer.BodySize + ": " + inHands);
+            if (inHands != null)
+            {
+                if (ce) { Check(loaded > 0 && Loaded(inHands) == loaded, "The rounds stay in the gun", loaded + " / " + Loaded(inHands)); }
+                officer.jobs.StartJob(JobMaker.MakeJob(JobDefOf.AttackStatic, raider), JobCondition.InterruptForced);
+                foreach (int w in Fire("97c_T74_Held_Firing", () => officer.CurJobDef?.defName)) { yield return w; }
+                officer.jobs.StopAll();
+                officer.stances.CancelBusyStanceHard();
+                up = SetUp();
+                Check(up != null && officer.equipment.Primary == null, "Set up straight from the hands");
+                up?.Destroy();
+            }
+            race.baseBodySize = size;
+            if (!raider.Destroyed) { raider.Destroy(); }
+            raider.Corpse?.Destroy();
+            officer.drafter.Drafted = false;
+        }
+
+        /// <summary>The mod's own weapon balance table: measures the support weapons on its firing range. Only without Combat Extended, and only when asked for.</summary>
+        private static IEnumerable<int> BalanceSection(Map map, int seconds, string shot, params string[] weapons)
+        {
+            Section("Weapon balance table");
+            if (!FiringRange(map, out IntVec3 _)) { yield break; }
+            Dialog_WeaponBalance table = new Dialog_WeaponBalance();
+            Find.WindowStack.Add(table);
+            table.SelectOnly(e => weapons.Contains(e.def.defName));
+            int pawns = map.mapPawns.AllPawnsSpawnedCount, things = map.listerThings.AllThings.Count(t => t.def.category == ThingCategory.Building);
+            table.Measure(seconds);
+            bool shown = false;
+            while (table.Running)
+            {
+                yield return 1;
+                if (!shown) { shown = true; foreach (int w in Shot(shot + "_Measuring", 1)) { yield return w; } }
+            }
+            List<WeaponBalanceEntry> rows = table.Entries.Where(e => e.measured != null).ToList();
+            WeaponBalanceEntry reference = table.Entries.First(e => e.def.defName == WeaponBalanceEntry.ReferenceDef);
+            Check(rows.Count == weapons.Union(new[] { reference.def.defName }).Count(), "Every weapon asked for is measured", rows.Count.ToString());
+            Check(rows.All(e => e.measured.All(d => d > 0f)), "Every weapon hits something in every test");
+            Check(map.listerThings.AllThings.Count(t => t.def.category == ThingCategory.Building) == things && Math.Abs(map.mapPawns.AllPawnsSpawnedCount - pawns) <= 5, "The range is cleared afterwards", pawns + " -> " + map.mapPawns.AllPawnsSpawnedCount);
+            foreach (WeaponBalanceEntry e in rows)
+            {
+                Info("DPS " + e.def.defName + " | calculated " + string.Join(" / ", WeaponBalanceEntry.Distances.Select(d => e.Expected(d).ToString("0.0"))) + " | measured " + string.Join(" / ", e.measured.Select(m => m.ToString("0.0")))
+                    + " | value " + e.value.ToString("0") + ", research " + e.research + ", supply " + e.supplyLevel + " | difficulty " + e.Difficulty.ToString("0") + ", strength " + e.Strength(reference).ToString("0") + ", worth " + e.Worth(reference).ToString("0"));
+            }
+            string csv = table.Export();
+            Check(File.Exists(csv) && File.ReadAllLines(csv).Length > 20, "The table is written to a file", csv);
+            foreach (int w in Shot(shot + "_Table", 1)) { yield return w; }
+            table.Close();
+        }
+
+        /// <summary>The T91 grenade machine gun: issued by the weapons company, carried on the back, set up, fired in bursts and picked up again.</summary>
+        private static IEnumerable<int> GrenadeGunSection(Map map, Pawn officer)
+        {
+            Section("T91 grenade machine gun");
+            bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
+            ThingDef foldedDef = ThingDef.Named("ROCA_Apparel_T91GMG"), grenade = ThingDef.Named(ce ? "Bullet_40x53mmGrenade_HE" : "ROCA_Bullet_T91GMG");
+            ROCA_UnitTypeDef unit = DefDatabase<ROCA_UnitTypeDef>.GetNamed("ROCA_Unit_Weapons");
+            Check(unit.ItemsAt(5).Contains(foldedDef) && !unit.ItemsAt(4).Contains(foldedDef), "The weapons company issues it from level 5");
+            Check(DefDatabase<ThingDef>.GetNamedSilentFail("ROCA_Module_AvengerGrenadeMG") == null, "The walker frame's grenade machine gun is gone");
+            if (!FiringRange(map, out IntVec3 middle)) { yield break; }
+            IntVec3 post = middle + new IntVec3(-10, 0, 0), field = middle + new IntVec3(8, 0, 0);
+            officer.jobs.StopAll();
+            officer.Position = post;
+            officer.Notify_Teleported();
+            officer.drafter.Drafted = true;
+            officer.apparel.WornApparel.Where(a => a.def.apparel.layers.Contains(ApparelLayerDefOf.Belt)).ToList().ForEach(a => a.Destroy());
+            Apparel_FoldedTurret folded = (Apparel_FoldedTurret)ThingMaker.MakeThing(foldedDef);
+            officer.apparel.Wear(folded);
+            Select(officer);
+            Check(folded.GetStatValue(StatDefOf.Mass) < 35f, "One soldier can carry it", folded.GetStatValue(StatDefOf.Mass).ToString("0.#") + " kg");
+            Command_Target button = officer.GetGizmos().OfType<Command_Target>().SingleOrDefault(c => c.defaultLabel == "ROCA_SetUpTurret".Translate(folded.TurretDef.label));
+            Check(button is { Disabled: false }, "On the back, it has a button to set it up");
+            if (button == null) { yield break; }
+            Find.CameraDriver.SetRootPosAndSize(officer.DrawPos, 6f);
+            foreach (int w in Shot("98a_T91GMG_Carried", 0.5)) { yield return w; }
+            if (ce) { LayAmmo(map, ThingDef.Named("Ammo_40x53mmGrenade_HE"), 100, post + new IntVec3(-1, 0, 1)); }
+            button.action(post + IntVec3.East);
+            Building_Turret gun = (post + IntVec3.East).GetEdifice(map) as Building_Turret;
+            Check(gun?.def == folded.TurretDef && folded.Destroyed && officer.CurJobDef == JobDefOf.ManTurret, "Set up, and the soldier mans it", gun + " / " + officer.CurJobDef);
+            if (gun == null) { yield break; }
+            // Large and without armour: heavy armour stops the grenades with Combat Extended.
+            Pawn raider = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("Elephant"), null, PawnGenerationContext.NonPlayer));
+            GenSpawn.Spawn(raider, field, map);
+            raider.mindState.mentalStateHandler.TryStartMentalState(MentalStateDefOf.ManhunterPermanent, forced: true);
+            raider.stances.stunner.StunFor(20000, null, false);
+            HashSet<int> shots = new HashSet<int>();
+            bool shown = false;
+            int first = -1, last = -1;
+            for (int i = 0; i < 6000 && (first < 0 || i < first + 150); i++)
+            {
+                Find.TickManager.DoSingleTick();
+                foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => b.def == grenade))
+                {
+                    if (!shots.Add(b.thingIDNumber)) { continue; }
+                    if (first < 0) { first = i; }
+                    last = i;
+                }
+                if (!shown && shots.Count >= 3)
+                {
+                    shown = true;
+                    Find.Selector.ClearSelection();
+                    Find.CameraDriver.SetRootPosAndSize(gun.DrawPos, 6f);
+                    foreach (int w in Shot("98b_T91GMG_Firing", 0.1)) { yield return w; }
+                }
+                if (i % 60 == 0) { yield return 1; }
+            }
+            Check(shots.Count == 5, "It fires a burst of five at an enemy by itself", shots.Count + " grenades, ticks " + first + "-" + last + ", " + gun.GetInspectString().Replace("\n", " | ") + ", job " + officer.CurJobDef + ", target " + gun.CurrentTarget);
+            // A single burst can miss altogether.
+            bool Hurt() => raider.Dead || raider.health.hediffSet.hediffs.OfType<Hediff_Injury>().Any();
+            for (int i = 0; i < 2400 && !Hurt(); i++) { Find.TickManager.DoSingleTick(); if (i % 60 == 0) { yield return 1; } }
+            Check(Hurt(), "The grenades hurt what they hit", raider.Dead ? "dead" : raider.health.summaryHealth.SummaryHealthPercent.ToStringPercent());
+            if (!raider.Destroyed) { raider.Destroy(); }
+            raider.Corpse?.Destroy();
+            Find.CameraDriver.SetRootPosAndSize(gun.DrawPos, 6f);
+            foreach (KeyValuePair<string, IntVec3> aim in new Dictionary<string, IntVec3> { ["North"] = IntVec3.North, ["West"] = IntVec3.West })
+            {
+                TopOf(gun).CurRotation = aim.Value.AngleFlat;
+                foreach (int w in Shot("98c_T91GMG_" + aim.Key, 0.5)) { yield return w; }
+            }
+            officer.jobs.StopAll();
+            gun.GetComp<CompFoldIntoApparel>().DoEffect(officer);
+            Apparel_FoldedTurret again = officer.apparel.WornApparel.OfType<Apparel_FoldedTurret>().FirstOrDefault();
+            Check(!gun.Spawned && again?.def == foldedDef, "Picked up, it is on the back again", again?.def.defName);
+            again?.Destroy();
+            officer.drafter.Drafted = false;
+        }
+
         /// <summary>The game's own reload job, with the ammunition lying on the ground beside the pilot.</summary>
         private static IEnumerable<int> ReloadByPilot(Map map, Pawn pilot, CompApparelReloadable gear, int charges, IntVec3 spot)
         {
@@ -2261,7 +2550,7 @@ namespace ROCA_AutoTest
             return (c, (List<FloatMenuOption>)AccessTools.Field(c.GetType(), "options").GetValue(c));
         }
 
-        /// <summary>The rocket pod's ripple, the grenade gun firing by itself and on order, and the autocannon in the pilot's hands.</summary>
+        /// <summary>The rocket pod's ripple, and the autocannon in the pilot's hands.</summary>
         private static IEnumerable<int> AvengerGuns(Map map, Pawn officer, Apparel module, string name, IntVec3 post, bool ce)
         {
             IntVec3 spot = post + new IntVec3(0, 0, -7), aim = spot + new IntVec3(0, 0, -14);
@@ -2315,43 +2604,6 @@ namespace ROCA_AutoTest
                     foreach (int w in Watch(700, load == 7 ? "75_AvengerRockets" : null, 4)) { yield return w; }
                     Check(began && shots.Count == load && pod.RemainingCharges == 0, "One order fires all " + load, Seen() + ", left " + pod.LabelRemaining);
                 }
-            }
-            else if (name == "AvengerGrenadeMG")
-            {
-                ThingComp turret = module.AllComps.First(c => c.GetType().Name == "CompTurretGun");
-                object verb = AccessTools.Property(turret.GetType(), "AttackVerb").GetValue(turret);
-                Check(verb != null, "The mount has its verb", verb?.GetType().FullName);
-                CompApparelReloadable shells = module.GetComp<CompApparelReloadable>();
-                Check(shells?.AmmoDef == ThingDefOf.Shell_HighExplosive && shells.MaxCharges == 12, "It is fed with high-explosive shells", shells?.LabelRemaining);
-                {
-                    AccessTools.Field(typeof(CompApparelVerbOwner_Charged), "remainingCharges").SetValue(shells, 0);
-                    Back();
-                    AccessTools.Method(turret.GetType(), "OrderAttack").Invoke(turret, new object[] { (LocalTargetInfo)aim });
-                    foreach (int w in Watch(300, null, 0)) { yield return w; }
-                    AccessTools.Method(turret.GetType(), "ClearForcedTarget").Invoke(turret, null);
-                    Check(shots.Count == 0, "Empty, it does not fire", Seen());
-                    foreach (int w in ReloadByPilot(map, officer, shells, 12, spot)) { yield return w; }
-                    Check(!module.GetWornGizmos().OfType<Command_VerbTarget>().Any(g => g.verb.DirectOwner == shells) && module.GetWornGizmos().Any(g => g.GetType().Name == "Gizmo_ModuleAmmo"), "The rounds are shown, without a second fire button");
-                }
-                Back();
-                Pawn raider = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("Mech_CentipedeBlaster"), Faction.OfMechanoids, PawnGenerationContext.NonPlayer)); // outlasts the burst, whoever else shoots at it
-                raider.equipment?.DestroyAllEquipment();
-                GenSpawn.Spawn(raider, aim, map);
-                raider.stances.stunner.StunFor(6000, null, false);
-                foreach (int w in Watch(500, "76_AvengerGrenades", 2)) { yield return w; }
-                Check(shots.Count >= 4 && officer.CurJobDef != JobDefOf.AttackStatic, "It fires on an enemy by itself", Seen() + $", raider spawned {raider.Spawned} downed {raider.Downed} at {raider.PositionHeld} (aim {aim}), hostile {raider.HostileTo(officer)}, sight {GenSight.LineOfSight(officer.Position, raider.PositionHeld, map)}, can hit {((Verb)verb).CanHitTargetFrom(officer.Position, raider)}, gas {map.gasGrid.AnyGasAt(raider.PositionHeld)}, things {string.Join("/", raider.PositionHeld.GetThingList(map).Select(x => x.def.defName))}, drafted {officer.Drafted}, target {AccessTools.Field(turret.GetType(), "currentTarget")?.GetValue(turret)}");
-                if (!raider.Destroyed) { raider.Destroy(); }
-                raider.Corpse?.Destroy();
-                AccessTools.Method(turret.GetType(), "ClearForcedTarget").Invoke(turret, null);
-                foreach (int w in Watch(400, null, 0)) { yield return w; }
-                Back();
-                foreach (int w in Watch(400, null, 0)) { yield return w; }
-                Check(shots.Count == 0, "And stops with nobody there", Seen());
-                AccessTools.Method(turret.GetType(), "OrderAttack").Invoke(turret, new object[] { (LocalTargetInfo)(aim + new IntVec3(6, 0, 0)) });
-                foreach (int w in Watch(400, "76_AvengerGrenades_Order", 2)) { yield return w; }
-                Check(shots.Count >= 4, "It fires where it is told", Seen());
-                Check(shells.RemainingCharges < 12 && shells.RemainingCharges >= 2, "Each burst uses a shell", shells.LabelRemaining);
-                AccessTools.Method(turret.GetType(), "ClearForcedTarget").Invoke(turret, null);
             }
             else
             {
@@ -3019,7 +3271,7 @@ namespace ROCA_AutoTest
             {
                 "ROCA_T91AR", "ROCA_T91AR_Bayonet", "ROCA_T91AR_UBGL", "ROCA_T91SAR",
                 "ROCA_T65AR", "ROCA_T65AR_Bayonet", "ROCA_XT98SR", "ROCA_T93K1SR",
-                "ROCA_XT107SMG", "ROCA_T75K2HG", "ROCA_T74GPMG", "ROCA_M72Rocket",
+                "ROCA_XT107SMG", "ROCA_T75K2HG", "ROCA_M72Rocket",
                 "ROCA_T57R", "ROCA_T77SMG", "ROCA_Kestrel", "ROCA_Kestrel2",
             };
             if (!CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 19, 9).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out IntVec3 center))
@@ -3408,7 +3660,7 @@ namespace ROCA_AutoTest
                 p.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait_MaintainPosture), JobCondition.InterruptForced);
                 return p;
             }
-            foreach ((string shooterKind, string ability, string targetKind) in new[] { ("ROCA_Mech_MGCarrier", "ROCA_Ability_MechATGM", "ROCA_Mech_ArmouredWalker"), ("ROCA_Mech_ArmouredWalker", "ROCA_Ability_MechAPGrenade", "ROCA_Mech_Robot") })
+            foreach ((string shooterKind, string ability, string targetKind) in new[] { ("ROCA_Mech_MGCarrier", "ROCA_Ability_MechATGM", "ROCA_Mech_ArmouredWalker"), ("ROCA_Mech_ArmouredWalker", "ROCA_Ability_MechAPGrenade", "ROCA_Mech_PLANSynthroid_Rifle") })
             {
                 Pawn shooter = Spawn(DefDatabase<PawnKindDef>.GetNamed(shooterKind), Faction.OfPlayer, center + new IntVec3(-6, 0, 0));
                 Pawn target = Spawn(DefDatabase<PawnKindDef>.GetNamed(targetKind), enemy, center + new IntVec3(6, 0, 0));
@@ -3750,6 +4002,8 @@ namespace ROCA_AutoTest
             Check(race.race.body.AllParts.All(p => !p.def.alive || p.def.conceptual), "The synthroid body has no living parts",
                 string.Join(", ", race.race.body.AllParts.Where(p => p.def.alive && !p.def.conceptual).Select(p => p.def.defName).Distinct()));
             Check(race.race.IsMechanoid && race.race.ToolUser, "The synthroid is a tool-using mechanoid");
+            Check(BackCompatibility.BackCompatibleDefName(typeof(ThingDef), "ROCA_Mech_Robot") == race.defName
+                && BackCompatibility.BackCompatibleDefName(typeof(PawnKindDef), "ROCA_Mech_Robot") == "ROCA_Mech_PLANSynthroid_Rifle", "The merged robot loads from old saves as the synthroid");
             FactionDef planDef = plan.def;
             Check(planDef.pawnGroupMakers.Any(g => g.options.Any(o => o.kind.race == race)), "PLAN raids can field synthroids");
 
@@ -3813,6 +4067,18 @@ namespace ROCA_AutoTest
             }
             foreach (int w in Shot("23_PLANSynthroid_North")) { yield return w; }
 
+            // Without clothes: the paint has to reach the body and the head. One pawn per direction, the last one repainted.
+            for (int n = 0; n < spawned.Count; n++)
+            {
+                spawned[n].apparel?.DestroyAll();
+                spawned[n].Rotation = n == 0 ? Rot4.South : n == 1 ? Rot4.East : Rot4.North;
+                CompPaintable paint = spawned[n].GetComp<CompPaintable>();
+                Check(paint != null, spawned[n].kindDef.defName + ": can be painted");
+                if (n == spawned.Count - 1 && paint != null) { paint.color1 = new Color(0.65f, 0.2f, 0.15f); }
+                spawned[n].Drawer.renderer.SetAllGraphicsDirty();
+            }
+            foreach (int w in Shot("23b_PLANSynthroid_Paint")) { yield return w; }
+
             Pawn first = spawned[0];
             Select(first);
             yield return 10;
@@ -3863,7 +4129,7 @@ namespace ROCA_AutoTest
         private static IEnumerable<int> NORIMCOMechs(Map map, Pawn officer)
         {
             Section("NORIMCO mechs");
-            string[] kinds = { "ROCA_Mech_Robot", "ROCA_Drone_LightDogge", "ROCA_Mech_MGWalker", "ROCA_Mech_MGWalker_AT", "ROCA_Mech_MGCarrier", "ROCA_Mech_ArmouredWalker" };
+            string[] kinds = { "ROCA_Drone_LightDogge", "ROCA_Mech_MGWalker", "ROCA_Mech_MGWalker_AT", "ROCA_Mech_MGCarrier", "ROCA_Mech_ArmouredWalker" };
             Faction norimco = Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN);
             Check(norimco != null, "The NORIMCO faction exists", norimco?.Name);
             if (norimco == null)
@@ -3982,6 +4248,7 @@ namespace ROCA_AutoTest
             }
 
             foreach (int w in CarrierPaint(map, norimco, spawned)) { yield return w; }
+            foreach (int w in WalkerInWater(map, norimco, spawned)) { yield return w; }
 
             // Clear the line-up, then let a light dogge ram a wall away from the colony.
             foreach (Pawn p in spawned.Where(p => p.def.defName != "ROCA_Drone_LightDogge" && !p.Destroyed))
@@ -4029,6 +4296,144 @@ namespace ROCA_AutoTest
                 if (!dogge.Destroyed) dogge.Destroy();
                 if (!wall.Destroyed) wall.Destroy();
             }
+        }
+
+        /// <summary>Four armoured walkers, one per facing, in shallow water with a fifth on the shore: only those in the water swap to the swimming picture, in their own paint.</summary>
+        private static IEnumerable<int> WalkerInWater(Map map, Faction faction, List<Pawn> cleanup)
+        {
+            PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_ArmouredWalker");
+            Check(CellFinder.TryFindRandomCellNear(map.Center, map, 80, c => CellRect.CenteredOn(c, 8).InBounds(map)
+                && CellRect.CenteredOn(c, 8).Cells.All(x => !x.Fogged(map) && x.GetEdifice(map) == null && x.Walkable(map)), out IntVec3 center), "Found open ground for the pond");
+            foreach (Thing t in CellRect.CenteredOn(center, 8).Cells.SelectMany(c => c.GetThingList(map).ToList()).Where(t => t is Plant || t.def.category == ThingCategory.Item).ToList()) { t.Destroy(); }
+            // The ring around the pond is soil, or natural water next to it would leave no shore.
+            foreach (IntVec3 c in CellRect.CenteredOn(center, 8)) { map.terrainGrid.SetTerrain(c, CellRect.CenteredOn(center, 6).Contains(c) ? TerrainDefOf.WaterShallow : TerrainDefOf.Soil); }
+            int errorsBefore = errors.Count;
+            for (int i = 0; i < 5; i++)
+            {
+                bool shore = i == 4;
+                Rot4 rot = shore ? Rot4.East : new Rot4(i);
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer));
+                GenSpawn.Spawn(p, center + (shore ? new IntVec3(0, 0, -8) : new IntVec3(i % 2 * 6 - 3, 0, i / 2 * 5 - 2)), map, rot);
+                p.jobs?.StopAll();
+                p.Rotation = rot;
+                Traverse.Create(p.AllComps.First(c => c.GetType().Name == "CompVehicleWeapon")).Field("_currentAngle").SetValue(rot.AsAngle);
+                p.Drawer.renderer.SetAllGraphicsDirty();
+                cleanup.Add(p);
+                Check(p.DrawNonHumanlikeSwimmingGraphic == !shore, "Armoured walker " + (shore ? "on the shore keeps its land picture" : "facing " + rot.ToStringHuman() + " swims"));
+                if (i == 0)
+                {
+                    p.Drawer.renderer.EnsureGraphicsInitialized();
+                    PawnRenderNode body = p.Drawer.renderer.renderTree.rootNode.children.FirstOrDefault(n => n.GetType().Name == "PawnRenderNode_SwimmingMechBody");
+                    Graphic swim = body?.GraphicForState(GraphicStateDefOf.Swimming);
+                    Check(swim != null && swim.path.EndsWith("ArmouredWalker_Swimming"), "The walker has a swimming picture", swim?.path);
+                    string Paint(Graphic g) => g == null ? "none" : ((Color32)(Color)g.MatSouth.GetVector("_ColorOne")).ToString();
+                    Check(swim != null && Paint(swim) == Paint(body.PrimaryGraphic), "The swimming picture wears the hull's paint", Paint(swim) + " / " + Paint(body?.PrimaryGraphic));
+                }
+            }
+            Find.Selector.ClearSelection();
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted() + new Vector3(0f, 0f, -1.5f), 10f);
+            yield return SettleFrames;
+            foreach (int w in Shot("29_ArmouredWalker_Swimming")) { yield return w; }
+
+            // What the renderer last sent to the screen, not what it would choose if asked again: the list of draw requests is cached between frames.
+            List<PawnGraphicDrawRequest> Drawn(Pawn p) => Traverse.Create(p.Drawer.renderer.renderTree).Field("drawRequests").GetValue<List<PawnGraphicDrawRequest>>();
+            Material HullOf(Pawn p) => Drawn(p).FirstOrDefault(r => r.node?.GetType().Name == "PawnRenderNode_SwimmingMechBody").material;
+            bool Band(Pawn p) => Drawn(p).Any(r => r.node?.GetType().Name == "PawnRenderNode_SwimmingMechWater" && r.material != null);
+            List<Pawn> walkers = cleanup.Skip(cleanup.Count - 5).ToList();
+
+            // Repainted while in the water: new colours, then three camo patterns, one per facing; the one on the shore wears the last pattern for comparison.
+            Fortified.CompPaintable PaintOf(Pawn p) => p.GetComp<Fortified.CompPaintable>();
+            void Repaint(Pawn p, Color one, Color two, Color three, string camo)
+            {
+                Fortified.FFF_CamoDef def = camo == null ? null : DefDatabase<Fortified.FFF_CamoDef>.GetNamed(camo);
+                PaintOf(p).RequestPaint(one, two, three, def, 0f, null);
+                PaintOf(p).ApplyPaintRequest();
+            }
+            Color green = new Color32(95, 111, 86, 255), brown = new Color32(95, 94, 74, 255), grey = new Color32(193, 196, 186, 255);
+            Color blue = new Color32(70, 95, 120, 255), pale = new Color32(150, 165, 175, 255), navy = new Color32(40, 55, 75, 255);
+            Repaint(walkers[0], new Color32(150, 60, 45, 255), Color.white, Color.white, null);
+            Repaint(walkers[1], green, brown, grey, "ROCA_Camo_Digital");
+            Repaint(walkers[2], blue, pale, navy, "FFF_Camo_Marine");
+            Repaint(walkers[3], blue, pale, navy, "FFF_Camo_Hex");
+            Repaint(walkers[4], green, brown, grey, "ROCA_Camo_Digital");
+            yield return SettleFrames;
+            foreach (Pawn p in walkers)
+            {
+                Fortified.CompPaintable c = PaintOf(p);
+                Material mat = HullOf(p);
+                string who = p == walkers[4] ? "Shore, " + c.camoDef.defName : "Water, " + (c.camoDef?.defName ?? "plain red");
+                Check(mat != null && mat.mainTexture.name.Contains("Swimming") == p.DrawNonHumanlikeSwimmingGraphic, who + ": the right picture is on screen", mat?.mainTexture.name);
+                if (mat == null) { continue; }
+                Color32 one = (Color)mat.GetVector("_ColorOne");
+                bool camoOn = mat.GetFloat("_UseCamo") > 0.5f;
+                Check(one.Equals((Color32)c.color1) && camoOn == (c.camoDef != null) && (!camoOn || mat.GetTexture("_CamoTex") == c.camoDef.Texture), who + ": it wears the new paint",
+                    one + ", camo " + (camoOn ? mat.GetTexture("_CamoTex")?.name : "off"));
+                Graphic land = PawnRenderNodeOf(p).PrimaryGraphic;
+                Graphic swim = PawnRenderNodeOf(p).GraphicForState(GraphicStateDefOf.Swimming);
+                Check(new[] { "_ColorOne", "_ColorTwo", "_ColorThree" }.All(v => land.MatAt(p.Rotation).GetVector(v) == swim.MatAt(p.Rotation).GetVector(v))
+                    && land.MatAt(p.Rotation).GetFloat("_CamoRotation") == swim.MatAt(p.Rotation).GetFloat("_CamoRotation"), who + ": land and swimming pictures are painted alike");
+            }
+            foreach (int w in Shot("29_ArmouredWalker_SwimmingCamo")) { yield return w; }
+            foreach (Pawn p in walkers) { PaintOf(p).ClearPaint(); }
+            yield return SettleFrames;
+            Check(walkers.All(p => ((Color32)(Color)HullOf(p).GetVector("_ColorOne")).Equals((Color32)PaintOf(p).Props.defaultColor) && HullOf(p).GetFloat("_UseCamo") < 0.5f), "Back to the factory paint, in and out of the water");
+
+            // One walks straight across the pond, so nothing but the terrain changes: both pictures and the waterline band must follow it cell by cell.
+            foreach (Pawn p in walkers.Take(4)) { p.Destroy(); }
+            Pawn walker = walkers[4];
+            IntVec3 from = center + new IntVec3(-8, 0, 0), to = center + new IntVec3(8, 0, 0);
+            walker.Position = from;
+            walker.Notify_Teleported();
+            Repaint(walker, green, brown, grey, "ROCA_Camo_Digital");
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 9f);
+            yield return SettleFrames;
+            int wrongPicture = 0, wrongBand = 0, wet = 0, dry = 0, crossings = 0, reissued = 0, facings = 0;
+            bool before = walker.Position.GetTerrain(map).IsWater, shotIn = false, shotMid = false, shotOut = false;
+            string firstWrong = null;
+            int startTick = Find.TickManager.TicksGame;
+            while (walker.Position != to && Find.TickManager.TicksGame - startTick < 3000 && !walker.Dead)
+            {
+                if (walker.CurJobDef != JobDefOf.Goto)
+                {
+                    walker.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Goto, to), JobCondition.InterruptForced);
+                    reissued++;
+                }
+                Find.TickManager.DoSingleTick();
+                Find.TickManager.DoSingleTick();
+                walker.Drawer.tweener.ResetTweenedPosToRoot(); // the drawn position does not follow while the game is paused
+                bool water = walker.Position.GetTerrain(map).IsWater;
+                yield return 2;
+                Material mat = HullOf(walker);
+                if (water) { wet++; } else { dry++; }
+                if (walker.Rotation != Rot4.East) { facings++; }
+                bool picture = mat != null && mat.mainTexture.name.Contains("Swimming") == water, band = Band(walker) == water;
+                if (!picture) { wrongPicture++; }
+                if (!band) { wrongBand++; }
+                if ((!picture || !band) && firstWrong == null) { firstWrong = walker.Position + " water " + water + ", picture " + mat?.mainTexture.name + ", band " + Band(walker); }
+                if (water != before) { crossings++; before = water; }
+                if (!shotIn && water)
+                {
+                    shotIn = true;
+                    foreach (int w in Shot("29_ArmouredWalker_WalkedIn")) { yield return w; }
+                }
+                if (!shotMid && walker.Position.x == center.x)
+                {
+                    shotMid = true;
+                    foreach (int w in Shot("29_ArmouredWalker_WalkedMid")) { yield return w; }
+                }
+                if (!shotOut && !water && walker.Position.x > center.x)
+                {
+                    shotOut = true;
+                    foreach (int w in Shot("29_ArmouredWalker_WalkedOut")) { yield return w; }
+                }
+            }
+            Info("Pond crossing: " + (Find.TickManager.TicksGame - startTick) + " ticks, frames in water " + wet + ", on land " + dry + ", not facing east " + facings + ", goto issued " + reissued + " times");
+            Check(walker.Position == to && crossings == 2, "The walker walks into the pond and out on the far side", "at " + (walker.Position - center) + ", crossings " + crossings);
+            Check(wrongPicture == 0, "The hull picture follows the terrain all the way", wrongPicture + " frames wrong; first: " + firstWrong);
+            Check(wrongBand == 0, "The waterline band shows in the water only", wrongBand + " frames wrong; first: " + firstWrong);
+            Check(errors.Count == errorsBefore, "No errors while the walkers swim", string.Join(" | ", errors.Skip(errorsBefore)));
+
+            PawnRenderNode PawnRenderNodeOf(Pawn p) => p.Drawer.renderer.renderTree.rootNode.children.First(n => n.GetType().Name == "PawnRenderNode_SwimmingMechBody");
         }
 
         /// <summary>Four carriers, one per facing: the turret must take the hull's paint, and keep its own once painted separately.</summary>
@@ -4387,7 +4792,9 @@ namespace ROCA_AutoTest
             foreach (string name in new[] { "AppendMissingKeyedTranslations", "AppendMissingDefInjections" })
             {
                 MethodInfo m = AccessTools.Method(typeof(LanguageReportGenerator), name);
-                m?.Invoke(null, m.GetParameters().Length == 2 ? new object[] { missing, new List<string>() } : new object[] { missing });
+                // The game's own scan breaks on Core's GenStepDef Roads (1.7).
+                try { m?.Invoke(null, m.GetParameters().Length == 2 ? new object[] { missing, new List<string>() } : new object[] { missing }); }
+                catch (TargetInvocationException ex) { Info(name + " broke off: " + ex.InnerException?.Message); }
             }
             List<string> ourMissing = missing.ToString().Split('\n').Where(l => l.Contains("ROCA")).Select(l => l.Trim()).ToList();
             File.WriteAllLines(Path.Combine(Path.GetDirectoryName(ShotPath("x")), "..", "MissingTranslations.txt"), ourMissing);

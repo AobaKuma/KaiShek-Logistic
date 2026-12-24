@@ -57,12 +57,12 @@ for row, sides in enumerate(((m1_south, m1_east, m1_north), (pasgt_south, pasgt_
         # parts behind the shell are in its shadow
         fill = ''.join(poly(s, '#a9a9a9') for s in shapes if s not in front_) + ''.join(shade(s, '#ffffff', '#f2f2f2', '#c2c2c2') for s in front_)
         details = marks + ''.join(poly(s, '#a4a4a4') for s in strips)
-        for n, v in zip(layers, (outline(shapes, 22), fill, details, outline(shapes, 26).replace('#000000', '#ff0000'))): layers[n] += put(col, row, v, scale=.95, cy=246)
+        for n, v in zip(layers, (''.join(poly(s, '#000000') for s in shapes), fill, details, outline(shapes, 26).replace('#000000', '#ff0000'))): layers[n] += put(col, row, v, scale=.95, cy=246)
         cuts.extend((moved(s, col, row, .95, 246), 255) for s in front_)
 
 still = 'translate(0 0)'
 doc, nodes = document('Helmets', HEAD, [
-    ('Outline', layers['black'], still), ('Shell', layers['shell'], still), ('Details', layers['details'], still, cuts),
+    stroked('Helmets', [], 10, still, ('Base', layers['black'], still), ('Shell', layers['shell'], still), ('Details', layers['details'], still, cuts)),
     ('Mask ground', box(0, 0, HEAD, HEAD, '#000000'), still), ('Mask paint', layers['paint'], still)])
 export(doc, nodes, ART + '/Krita/Helmets_sheet.png')
 export(doc, nodes, ART + '/Krita/Helmets_sheet_m.png', 'Mask')

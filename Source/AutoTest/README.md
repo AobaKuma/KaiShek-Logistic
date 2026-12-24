@@ -50,7 +50,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `50`～`53_*Mortar*` | 迫砲連：編制與補給分頁、收起與架設的 81mm 迫砲（`-Only mortar`） |
 | `56`～`59_*` | 防空連：編制與補給分頁、刺針瞄準與發射（`-Only airdefense`） |
 | `61`～`63_*` | 裝甲連：編制與補給分頁、駕駛中的復仇者（`-Only armor -Exosuit`） |
-| `72`～`77_Avenger*` | 復仇者六個模塊的四個方向、防空系統的機槍掃射、火箭連射、榴彈機槍自動與指定射擊、機炮持在手上與開火（`-Only modules -Exosuit`，可再加 `-CombatExtended` 或 `-Dmse`） |
+| `72`～`77_Avenger*` | 復仇者五個模塊的四個方向、防空系統的機槍掃射、火箭連射、機炮持在手上與開火（`-Only modules -Exosuit`，可再加 `-CombatExtended` 或 `-Dmse`） |
 | `81`～`83_*` | 兵籍年齡：人事分頁、入伍視窗、軍籍頁（`-Only age`） |
 | `60_Stinger_Worn`、`71_Javelin_Worn` | 背負的刺針與標槍發射具：五種體型（欄）、四個方向（列）（`-Only stinger`） |
 | `84_Coverall_Worn` | 保修員連身工作服：五種體型（欄）、四個方向（列），右側為地面圖示（`-Only coverall`） |
@@ -62,6 +62,9 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `95_SupplyDepot` / `96_CommandNode` | 無人軍團前哨裡的補給貨櫃 |
 | `87_Pilot_Quest` / `87_Pilot_Found` / `87_Pilot_Pursuers` | M11 飛行員搜救：任務說明、倒地的飛行員、四個方向的追兵（`-Only pilot`） |
 | `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、`67a`、`99_TOW_Worn`、`99b` 背負的拖式（後兩張在 `-Only stinger`）、標槍瞄準、升空與俯衝（`-Only antiarmor`） |
+| `96a`～`96c_WeaponBalance_*` | 武器平衡表：靶場量測中、量測後的表格（只在 `-Only balance1`～`balance3` 時執行，僅原版規則） |
+| `97a`～`97c_T74_*` | T74 排用機槍：架設射擊、朝北與朝西、體型 1.1 手持射擊（`-Only t74`，可加 `-CombatExtended`） |
+| `98_T91GMG_Worn`、`98a`～`98c` | T91 榴彈機槍：背負（五種體型、四個方向）、背著、架設射擊、朝北與朝西（`-Only t91`，可加 `-CombatExtended`） |
 | `72`～`80_*` | 守備、衛生、化學兵、保修連：編制與補給分頁、大面積煙幕（`-Only services`） |
 | `54` / `55_*Attached` | 配屬排：編制分頁與合併後的補給清單（`-Only formation`） |
 | `10_DMC_Enlist` | 入伍名單視窗 |

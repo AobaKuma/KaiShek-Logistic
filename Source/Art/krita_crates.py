@@ -26,9 +26,13 @@ def rounded(x0, y0, x1, y1, r, low=True):
 
 
 class Sheet:
-    def __init__(self): self.layers = {'Outline': [], 'Body': [], 'Detail': [], 'Marks': [], 'Straps': []}; self.at = ''
+    def group(self, name, line):
+        """All picture layers in one group with Krita's stroke, line units wide; mask layers stay outside."""
+        made = [(n, ''.join(v), 'scale(%d)' % SCALE) for n, v in self.layers.items()]
+        return [stroked(name, [], line * SCALE, 'scale(1)', *[q for q in made if not q[0].startswith('Mask')])] + [q for q in made if q[0].startswith('Mask')]
+    def __init__(self): self.layers = {'Base': [], 'Body': [], 'Detail': [], 'Marks': [], 'Straps': []}; self.at = ''
     def add(self, layer, svg): self.layers[layer].append('<g transform="%s">%s</g>' % (self.at, svg))
-    def edge(self, *shapes): self.add('Outline', outline(shapes, 2 * EDGE))
+    def edge(self, *shapes): self.add('Base', ''.join(poly(p, '#000000') for p in shapes))
     def body(self, p, c, f=1): self.add('Body', poly(p, tint(c, f)))
     def rect(self, x0, y0, x1, y1, c, f=1, layer='Detail'): self.add(layer, box(x0, y0, x1, y1, tint(c, f)))
     def mark(self, x, y, turn, svg): self.add('Marks', '<g transform="translate(%g,%g) rotate(%g)">%s</g>' % (x, y, turn, svg))
@@ -170,6 +174,13 @@ def crate(s, kind, size, view):
         """Paint on the lid at (u, v), as shares of its width and depth from the centre, in the view of the long side."""
         a, b = {0: (u, v), 90: (-v, u), -90: (v, -u), 180: (-u, -v)}[turn]
         s.mark(cx + a * w, cy + b * L, turn, svg)
+    def strip(i, spin, svg, size_by=1):
+        """Paint on the lid of a plastic case, on the flat strip between ribs i and i + 1 (counted in the view of the long side), never over an edge.
+        Strips are narrow, so long labels stand along the ribs (spin -90). The .7 is half the shadow below or right of each rib."""
+        n = 2 if size == 'Tiny' else 4
+        j = i if turn in (0, 90) else n - 2 - i
+        at = lambda start, length: start + 5 + (length - 10) * (j + 1) / n + .7
+        s.mark(at(x, w) if long_side else cx, cy if long_side else at(y, L), turn + spin, '<g transform="scale(%g)">%s</g>' % (size_by, svg))
     fc = lambda c, f=.55: times(c, FRONT * f)
 
     if kind == 'Cargo':
@@ -276,7 +287,7 @@ def crate(s, kind, size, view):
             inset = 0 if long_side else 3
             plastic(s, x + inset, y, w - 2 * inset, L, F, PLASTIC, along, face, ribs={'Tiny': 2, 'Small': 4}[size])
             if face == 'latch': tags(cx, m + F * .72, 11 if size == 'Small' else 9)
-            if size == 'Small': lid(.33, 0, box(-9, -3.2, 9, 3.2, tint(WHITE, .95)) + box(-7, -1.3, 3, -.2, tint(INK, 1)) + box(-7, .8, 6, 1.7, tint(INK, 1)))
+            if size == 'Small': strip(2, -90, box(-9, -3.2, 9, 3.2, tint(WHITE, .95)) + box(-7, -1.3, 3, -.2, tint(INK, 1)) + box(-7, .8, 6, 1.7, tint(INK, 1)))
 
     else:  # Instrument: thick ribs, bumper corners, a white shipping label and a red "fragile" tag
         plastic(s, x, y, w, L, F, DARK, along, face, r=7, ribs={'Tiny': 2, 'Small': 4, 'Medium': 4}[size])
@@ -288,8 +299,8 @@ def crate(s, kind, size, view):
                 hx, hy = x + w * q, m + F * .52
                 s.rect(hx - 11, hy, hx + 11, hy + 15, DARK, FRONT * .5); s.rect(hx - 8, hy + 3, hx + 8, hy + 7.5, DARK, FRONT * 1.6)
         label = box(-8, -5, 8, 5, tint(WHITE, 1)) + box(-6, -3.2, 2, -1.8, tint(INK, 1)) + box(-6, -.6, 5, .5, tint(INK, 1)) + box(-6, 1.7, 0, 2.9, tint(INK, 1)) + box(2.5, 1.5, 6, 3.4, tint((70, 104, 130), 1))
-        lid(.125 if size != 'Tiny' else 0, 0, label)
-        if size != 'Tiny': lid(-.125, 0, upright(RED, 7.5))
+        strip(0 if size == 'Tiny' else 2, -90, label, .85)
+        if size != 'Tiny': strip(0, 0, upright(RED, 7.5), .85)
         if face == 'latch' and size != 'Medium': s.mark(cx, m + F * .72, 0, text(times(WHITE, .8), [3, 7, 3], 2.8, second=False))
 
 
@@ -299,6 +310,6 @@ for kind, sizes in KINDS.items():
         for col, view in enumerate(('south', 'east', 'north', 'west')):
             s.at = 'translate(%d,%d)' % (col * SLOT, row * SLOT)
             crate(s, kind, size, view)
-    d, nodes = document('Crates_' + kind, SLOT * SCALE * 4, [(n, ''.join(v), 'scale(%d)' % SCALE) for n, v in s.layers.items()])
+    d, nodes = document('Crates_' + kind, SLOT * SCALE * 4, s.group('Crates', EDGE))
     export(d, nodes, ART + '/Krita/Crates_' + kind + '_sheet.png')
     save(d, nodes, 'Crates_' + kind)

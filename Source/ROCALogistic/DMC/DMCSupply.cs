@@ -65,6 +65,11 @@ namespace ROCALogistic
         {
             // Requests saved before folded turrets became apparel name the turret itself.
             def = def.GetCompProperties<CompProperties_FoldIntoApparel>()?.apparel ?? def;
+            // Likewise a gun that has since become a folded turret (T74): made directly, it would be an empty shell.
+            if (typeof(MinifiedThing).IsAssignableFrom(def.thingClass))
+            {
+                def = DefDatabase<ThingDef>.AllDefs.FirstOrDefault(d => d.minifiedDef == def) ?? def;
+            }
             while (count > 0)
             {
                 Thing t = ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));

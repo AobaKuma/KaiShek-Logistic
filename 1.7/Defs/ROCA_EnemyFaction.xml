@@ -43,11 +43,10 @@
         <options>
           <ROCA_Mech_Type59Tank>6</ROCA_Mech_Type59Tank>
           <!-- 人形合成機兵（ROCA_PLAN_Synthroid.xml） -->
-          <ROCA_Mech_PLANSynthroid_Rifle>12</ROCA_Mech_PLANSynthroid_Rifle>
-          <ROCA_Mech_PLANSynthroid_LMG>6</ROCA_Mech_PLANSynthroid_LMG>
-          <ROCA_Mech_PLANSynthroid_DMR>4</ROCA_Mech_PLANSynthroid_DMR>
+          <ROCA_Mech_PLANSynthroid_Rifle>16</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_LMG>8</ROCA_Mech_PLANSynthroid_LMG>
+          <ROCA_Mech_PLANSynthroid_DMR>6</ROCA_Mech_PLANSynthroid_DMR>
           <!-- 無人機械體（ROCA_Mechs.xml） -->
-          <ROCA_Mech_Robot>8</ROCA_Mech_Robot>
           <ROCA_Drone_LightDogge>6</ROCA_Drone_LightDogge>
           <ROCA_Mech_MGWalker>8</ROCA_Mech_MGWalker>
           <ROCA_Mech_MGWalker_AT>4</ROCA_Mech_MGWalker_AT>

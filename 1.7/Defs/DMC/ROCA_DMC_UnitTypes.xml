@@ -242,10 +242,11 @@
         <minCount>1</minCount>
         <maxCount>6</maxCount>
         <items>
-          <li><thingDef>ROCA_T74GPMG</thingDef><minCooperationLevel>3</minCooperationLevel></li>
+          <li><thingDef>ROCA_Turret_T74GPMG</thingDef><minCooperationLevel>3</minCooperationLevel></li>
           <li><thingDef>ROCA_M72Rocket</thingDef><minCooperationLevel>3</minCooperationLevel></li>
           <li><thingDef>ROCA_M249SAW</thingDef><minCooperationLevel>4</minCooperationLevel></li>
           <li><thingDef>ROCA_FNMAG</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Apparel_T91GMG</thingDef><minCooperationLevel>5</minCooperationLevel></li>
         </items>
       </li>
       <li>
@@ -858,7 +859,7 @@
         <minCount>1</minCount>
         <maxCount>3</maxCount>
         <items>
-          <li><thingDef>ROCA_T74GPMG</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+          <li><thingDef>ROCA_Turret_T74GPMG</thingDef><minCooperationLevel>4</minCooperationLevel></li>
         </items>
       </li>
     </supplySlots>

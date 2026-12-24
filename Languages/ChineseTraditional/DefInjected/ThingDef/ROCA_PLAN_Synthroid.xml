@@ -2,7 +2,7 @@
 <LanguageData>
 
   <ROCA_Mech_PLANSynthroid.label>無人軍團人形機兵</ROCA_Mech_PLANSynthroid.label>
-  <ROCA_Mech_PLANSynthroid.description>無人軍團（NORIMCO）投入的人形作戰機械。採用全機械骨架，能使用一般步兵武器並穿戴人類護甲，在重型突擊機兵之間補足步兵戰線。</ROCA_Mech_PLANSynthroid.description>
+  <ROCA_Mech_PLANSynthroid.description>一種能夠使用人類武器的機器人，是古老地球時代的聯合國在立法規範殺手機器人失敗後普及的軍用產品，具備大功率電機來做到與人類相同的越野能力。其透過優秀的性價比執行城市巷戰與爆破物處理等危險性極高的任務。\n\n能使用任何人類可用的武器。</ROCA_Mech_PLANSynthroid.description>
   <ROCA_Mech_PLANSynthroid.tools.head.label>頭部</ROCA_Mech_PLANSynthroid.tools.head.label>
   <ROCA_Mech_PLANSynthroid.tools.left_fist.label>左拳</ROCA_Mech_PLANSynthroid.tools.left_fist.label>
   <ROCA_Mech_PLANSynthroid.tools.right_fist.label>右拳</ROCA_Mech_PLANSynthroid.tools.right_fist.label>

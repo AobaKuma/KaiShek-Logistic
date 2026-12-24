@@ -12,8 +12,8 @@ FACE = 60                    # height of the upright face
 
 class Paintable(Sheet):
     def __init__(self):
-        Sheet.__init__(self); self.layers = {k: [] for k in ('Outline', 'Body', 'Detail', 'Fixed', 'MaskShell', 'MaskFixed')}
-    def edge(self, *shapes): self.add('Outline', outline(shapes, 2 * LINE))
+        Sheet.__init__(self); self.layers = {k: [] for k in ('Base', 'Body', 'Detail', 'Fixed', 'MaskShell', 'MaskFixed')}
+    def edge(self, *shapes): self.add('Base', ''.join(poly(p, '#000000') for p in shapes))
     def shell(self, x0, y0, x1, y1): self.edge(corners(x0, y0, x1, y1)); self.add('MaskShell', box(x0, y0, x1, y1, '#ff0000'))
     def grey(self, x0, y0, x1, y1, f, layer='Detail'): self.rect(x0, y0, x1, y1, SHELL, f, layer)
     def fixed(self, x0, y0, x1, y1, c, f=1): self.rect(x0, y0, x1, y1, c, f, 'Fixed'); self.add('MaskFixed', box(x0, y0, x1, y1, '#000000'))
@@ -119,7 +119,7 @@ for col, view in enumerate(('south', 'east', 'north')):
     s.at = 'translate(%d,0)' % (col * SLOT)
     container(s, view)
 s.layers['MaskShell'].insert(0, box(0, 0, SLOT * 3, SLOT * 3, '#000000'))
-d, nodes = document('Containers', SLOT * SCALE * 3, [(n, ''.join(v), 'scale(%d)' % SCALE) for n, v in s.layers.items()])
+d, nodes = document('Containers', SLOT * SCALE * 3, s.group('Containers', LINE))
 export(d, nodes, ART + '/Krita/Containers_sheet.png')
 export(d, nodes, ART + '/Krita/Containers_mask.png', 'Mask')
 save(d, nodes, 'Containers')

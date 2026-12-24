@@ -75,7 +75,7 @@
   <ROCA_T65K2AR.tools.barrel.label>槍管</ROCA_T65K2AR.tools.barrel.label>
   <ROCA_T65K2AR.tools.stock.label>槍托</ROCA_T65K2AR.tools.stock.label>
   <ROCA_T74GPMG.label>T74排用機槍</ROCA_T74GPMG.label>
-  <ROCA_T74GPMG.description>發射全威力彈藥的彈鏈供彈通用機槍。笨重難以操作，但在固定陣地能傾瀉猛烈火力。</ROCA_T74GPMG.description>
+  <ROCA_T74GPMG.description>發射全威力彈藥的彈鏈供彈通用機槍。一般士兵只能收在背包裡攜帶，架起兩腳架後才能射擊；體型夠大，或有義肢、動力裝甲輔助的人才能直接提在手上開火。</ROCA_T74GPMG.description>
   <ROCA_T74GPMG.tools.barrel.label>槍管</ROCA_T74GPMG.tools.barrel.label>
   <ROCA_T74GPMG.tools.stock.label>槍托</ROCA_T74GPMG.tools.stock.label>
 </LanguageData>

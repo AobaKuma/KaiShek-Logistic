@@ -1,6 +1,26 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
+	<!-- T85 專用榴彈：無限發射，所以比步槍下掛的單發技能（ROCA_Bullet_UBGL，50 傷害）弱。 -->
+	<ThingDef ParentName="BaseBullet">
+		<defName>ROCA_Bullet_T85GL</defName>
+		<label>40 mm grenade</label>
+		<thingClass>Projectile_Explosive</thingClass>
+		<graphicData>
+			<texPath>Things/Projectile/LauncherShot</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<shaderType>TransparentPostLight</shaderType>
+		</graphicData>
+		<projectile>
+			<damageDef>Bomb</damageDef>
+			<damageAmountBase>25</damageAmountBase>
+			<explosionRadius>1.5</explosionRadius>
+			<speed>40</speed>
+			<arcHeightFactor>0.2</arcHeightFactor>
+			<shadowSize>0.6</shadowSize>
+		</projectile>
+	</ThingDef>
+
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_T85GL</defName>
 		<label>T85 grenade launcher</label>
@@ -20,7 +40,7 @@
 			<AccuracyShort>0.87</AccuracyShort>
 			<AccuracyMedium>0.77</AccuracyMedium>
 			<AccuracyLong>0.64</AccuracyLong>
-			<RangedWeapon_Cooldown>1.25</RangedWeapon_Cooldown>
+			<RangedWeapon_Cooldown>3.7</RangedWeapon_Cooldown>
 		</statBases>
 		<weaponTags>
 			<li>ROCA_Gun</li>
@@ -41,9 +61,9 @@
 			<li>
 				<verbClass>Verb_Shoot</verbClass>
 				<hasStandardCommand>true</hasStandardCommand>
-				<defaultProjectile>ROCA_Bullet_UBGL</defaultProjectile>
-				<warmupTime>0.9</warmupTime>
-				<forcedMissRadius>1.5</forcedMissRadius>
+				<defaultProjectile>ROCA_Bullet_T85GL</defaultProjectile>
+				<warmupTime>1.8</warmupTime>
+				<forcedMissRadius>1.9</forcedMissRadius>
 				<range>24.9</range>
 				<soundCast>InfernoCannon_Fire</soundCast>
 				<soundCastTail>GunTail_Heavy</soundCastTail>

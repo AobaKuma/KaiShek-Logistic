@@ -122,6 +122,6 @@ for row, (size, (a, b)) in enumerate(PALLETS.items()):
 for col, view in enumerate(('south', 'east', 'north')):
     s.at = 'translate(%d,%d)' % (col * SLOT, 3 * SLOT)
     jack(s, view)
-d, nodes = document('Pallets', SLOT * SCALE * 4, [(n, ''.join(v), 'scale(%d)' % SCALE) for n, v in s.layers.items()])
+d, nodes = document('Pallets', SLOT * SCALE * 4, s.group('Pallets', EDGE))
 export(d, nodes, ART + '/Krita/Pallets_sheet.png')
 save(d, nodes, 'Pallets')

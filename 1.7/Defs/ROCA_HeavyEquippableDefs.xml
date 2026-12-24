@@ -5,7 +5,7 @@
        規則：體型 >= 1.2 才可裝備；未達標者需有義肢/強化基因/動力裝甲等豁免條件之一。
        掛載方式：武器 ThingDef 加
        <modExtensions><li Class="Fortified.HeavyEquippableExtension"><EquippableDef>ROCA_HeavySupportWeapon</EquippableDef></li></modExtensions> -->
-  <Fortified.HeavyEquippableDef>
+  <Fortified.HeavyEquippableDef Name="ROCA_HeavySupportWeapon">
     <defName>ROCA_HeavySupportWeapon</defName>
     <label>heavy support weapon</label>
     <EquippableBaseBodySize>1.2</EquippableBaseBodySize>
@@ -26,6 +26,13 @@
     <EquippableWithGene>
       <li MayRequire="Ludeon.RimWorld.Biotech">Robust</li>
     </EquippableWithGene>
+  </Fortified.HeavyEquippableDef>
+
+  <!-- 架設型機槍（T74）：體型 1.1 即可手持，豁免條件相同。 -->
+  <Fortified.HeavyEquippableDef ParentName="ROCA_HeavySupportWeapon">
+    <defName>ROCA_CrewServedMachineGun</defName>
+    <label>crew-served machine gun</label>
+    <EquippableBaseBodySize>1.1</EquippableBaseBodySize>
   </Fortified.HeavyEquippableDef>
 
 </Defs>

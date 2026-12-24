@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Turret_T74GPMG.label>T74排用機槍</ROCA_Turret_T74GPMG.label>
+  <ROCA_Turret_T74GPMG.description>發射全威力彈藥的彈鏈供彈通用機槍。一般士兵只能收在背包裡攜帶，架起兩腳架後才能射擊；體型夠大，或有義肢、動力裝甲輔助的人才能直接提在手上開火。\n\n架設後射程更遠、瞄準更快也更穩。徵召後可架設到相鄰格，用後可再拾起。</ROCA_Turret_T74GPMG.description>
+  <ROCA_Turret_T74GPMG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_T74GPMG.comps.CompUsable.useLabel>
+  <ROCA_T74GPMG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_T74GPMG.comps.CompUsable.useLabel>
+  <ROCA_Gun_T74GPMG.label>T74排用機槍</ROCA_Gun_T74GPMG.label>
+  <ROCA_Gun_T74GPMG.description>架設在兩腳架上的通用機槍。</ROCA_Gun_T74GPMG.description>
+</LanguageData>

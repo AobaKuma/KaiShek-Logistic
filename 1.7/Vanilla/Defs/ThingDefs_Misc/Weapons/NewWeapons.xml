@@ -21,6 +21,23 @@
     </projectile>
   </ThingDef>
 
+  <!-- 7.62 全威力機槍彈：T74 與 FN MAG。比 5.56 傷害與穿甲高，以較少的連發數平衡。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_762</defName>
+    <label>7.62 mm bullet</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>13</damageAmountBase>
+      <armorPenetrationBase>0.24</armorPenetrationBase>
+      <stoppingPower>1</stoppingPower>
+      <speed>70</speed>
+    </projectile>
+  </ThingDef>
+
   <!-- ============ T65K2 突擊步槍 (5.56) ============ -->
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>ROCA_T65K2AR</defName>
@@ -90,51 +107,45 @@
   </ThingDef>
 
   <!-- ============ T74 通用機槍 (7.62) ============ -->
-  <ThingDef ParentName="BaseHumanMakeableGun">
+  <!-- 手持型態；整體說明見 1.7/Defs/ROCA_T74GPMG.xml。 -->
+  <ThingDef ParentName="FFF_MinifiedTurretEquippable">
     <defName>ROCA_T74GPMG</defName>
     <label>T74 general-purpose machine gun</label>
-    <description>A belt-fed general-purpose machine gun firing a full-power round. Heavy and unwieldy, but it lays down a withering volume of fire from a fixed position.</description>
-    <modExtensions>
-      <li Class="Fortified.HeavyEquippableExtension">
-        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
-      </li>
-    </modExtensions>
+    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armour, can fire it from the hands.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Turret_T74GPMG</ThingDef>
+    </descriptionHyperlinks>
+    <tradeability>Sellable</tradeability>
+    <generateAllowChance>0</generateAllowChance> <!-- 生成器做出來的會是空殼 -->
+    <thingCategories Inherit="False">
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>1.25</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
-    <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
-      <skillRequirements>
-        <Crafting>7</Crafting>
-      </skillRequirements>
-    </recipeMaker>
-    <thingSetMakerTags>
-      <li>RewardStandardQualitySuper</li>
-    </thingSetMakerTags>
     <statBases>
-      <WorkToMake>52000</WorkToMake>
       <Mass>11.0</Mass>
       <AccuracyTouch>0.35</AccuracyTouch>
       <AccuracyShort>0.46</AccuracyShort>
       <AccuracyMedium>0.55</AccuracyMedium>
       <AccuracyLong>0.42</AccuracyLong>
-      <RangedWeapon_Cooldown>2.40</RangedWeapon_Cooldown>
+      <RangedWeapon_Cooldown>2.60</RangedWeapon_Cooldown>
+      <MaxHitPoints>100</MaxHitPoints>
     </statBases>
-    <costList>
-      <Steel>90</Steel>
-      <ComponentIndustrial>9</ComponentIndustrial>
-    </costList>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
-        <warmupTime>1.6</warmupTime>
-        <range>34.9</range>
-        <burstShotCount>10</burstShotCount>
+        <defaultProjectile>ROCA_Bullet_762</defaultProjectile>
+        <warmupTime>1.8</warmupTime>
+        <range>31.9</range>
+        <burstShotCount>8</burstShotCount>
         <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
         <soundCast>Shot_AssaultRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
@@ -143,8 +154,6 @@
     </verbs>
     <weaponTags>
       <li>ROCA_Gun</li>
-      <li>ROCA_InfantrySupport</li>
-      <li>IndustrialGunAdvanced</li>
     </weaponTags>
     <tools>
       <li>
@@ -160,6 +169,46 @@
         <cooldownTime>2</cooldownTime>
       </li>
     </tools>
+    <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_CrewServedMachineGun</EquippableDef>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 架設槍身。CE 切換型態時會搬運彈匣，彈藥組與彈匣容量必須和手持型態相同。 -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>ROCA_Gun_T74GPMG</defName>
+    <label>T74 general-purpose machine gun</label>
+    <description>A general-purpose machine gun, set up on its bipod.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T74_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.42</AccuracyTouch>
+      <AccuracyShort>0.54</AccuracyShort>
+      <AccuracyMedium>0.60</AccuracyMedium>
+      <AccuracyLong>0.48</AccuracyLong>
+      <RangedWeapon_Cooldown>2.4</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_762</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>36.9</range>
+        <burstShotCount>10</burstShotCount>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
   </ThingDef>
 
   <!-- ============ M249 班用機槍 (5.56) ============ -->
@@ -276,10 +325,10 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_762</defaultProjectile>
         <warmupTime>1.7</warmupTime>
-        <range>36.9</range>
-        <burstShotCount>11</burstShotCount>
+        <range>33.9</range>
+        <burstShotCount>9</burstShotCount>
         <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
         <soundCast>Shot_AssaultRifle</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
@@ -328,11 +377,8 @@
         <Crafting>6</Crafting>
       </skillRequirements>
     </recipeMaker>
-    <thingSetMakerTags>
-      <li>RewardStandardQualitySuper</li>
-    </thingSetMakerTags>
     <statBases>
-      <WorkToMake>22000</WorkToMake>
+      <WorkToMake>6000</WorkToMake>
       <Mass>3.5</Mass>
       <AccuracyTouch>0.50</AccuracyTouch>
       <AccuracyShort>0.65</AccuracyShort>
@@ -341,13 +387,13 @@
       <RangedWeapon_Cooldown>3.60</RangedWeapon_Cooldown>
     </statBases>
     <costList>
-      <Steel>50</Steel>
-      <ComponentIndustrial>4</ComponentIndustrial>
-      <Chemfuel>20</Chemfuel>
+      <Steel>25</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+      <Chemfuel>10</Chemfuel>
     </costList>
     <verbs>
       <li>
-        <verbClass>Verb_Shoot</verbClass>
+        <verbClass>Verb_ShootOneUse</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>ROCA_Bullet_Rocket66mm</defaultProjectile>
         <warmupTime>2.2</warmupTime>
@@ -363,7 +409,7 @@
     <weaponTags>
       <li>ROCA_Gun</li>
       <li>ROCA_InfantrySupport</li>
-      <li>IndustrialGunAdvanced</li>
+      <li>GunSingleUse</li>
     </weaponTags>
     <tools>
       <li>

@@ -16,6 +16,17 @@
         <oldDefName>ROCA_Apparel_GarrisonCap</oldDefName>
         <newDefName>ROCA_Apparel_FieldCap</newDefName>
       </li>
+      <!-- 機器人形併入人形機兵 -->
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Mech_Robot</oldDefName>
+        <newDefName>ROCA_Mech_PLANSynthroid</newDefName>
+      </li>
+      <li>
+        <defType>PawnKindDef</defType>
+        <oldDefName>ROCA_Mech_Robot</oldDefName>
+        <newDefName>ROCA_Mech_PLANSynthroid_Rifle</newDefName>
+      </li>
     </renames>
   </Fortified.DefRenameDef>
 </Defs>

@@ -26,5 +26,5 @@ fill = (poly(cover, KD) + poly([(178, 278), (178, 284), (118, 316), (115, 311)],
     + shade(housing, OL, O, OD) + box(206, 231, 302, 236, OD) + poly(boot, K) + box(242, 197, 262, 201, KL)
     # markings: a few quiet blocks, not letters
     + box(236, 248, 284, 263, '#73765a') + box(398, 248, 456, 252, MARK) + box(398, 256, 440, 260, MARK))
-d, n = document('M72', 512, [('Outline', outline(shapes, edge(1)), 'scale(1)'), ('Fill', fill, 'scale(1)')])
+d, n = document('M72', 512, [stroked('Launcher', shapes, vanilla(1), 'scale(1)', ('Fill', fill, 'scale(1)'))])
 export(d, n, TEX + '/Item/Equipment/WeaponRanged/ROCA/Gun_M72Rocket.png'); save(d, n, 'M72')

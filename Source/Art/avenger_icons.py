@@ -18,5 +18,4 @@ def on(base, gun, cells, x, y, angle=0):
     layer.paste(gun, (round(x - gun.width / 2), round(y - gun.height / 2)))
     return Image.alpha_composite(base, layer)
 icon(load(OUT + 'RocketPod_south.png'), 'RocketPod')
-icon(on(load(OUT + 'GrenadeMG_east.png'), load(OUT + 'GrenadeMG_Gun_east.png'), 1.35, 395, 314), 'GrenadeMG')
 icon(on(load(OUT + 'Autocannon_east.png'), load(ROOT + '/Item/Equipment/WeaponRanged/ROCA/Gun_T82.png'), 2, 424, 342, -12), 'Autocannon')

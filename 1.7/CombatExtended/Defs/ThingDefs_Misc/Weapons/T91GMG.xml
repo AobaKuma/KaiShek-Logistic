@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- T91 榴彈機槍的槍身（CE）。原版在 1.7/Vanilla 的同名檔案。 -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>ROCA_Gun_T91GMG</defName>
+    <label>T91 grenade machine gun</label>
+    <description>A 40 mm grenade machine gun, set up on its tripod.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T91GMG_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <weaponTags>
+      <li>TurretGun</li>
+    </weaponTags>
+    <statBases>
+      <SightsEfficiency>1</SightsEfficiency>
+      <ShotSpread>0.1</ShotSpread>
+      <SwayFactor>0.8</SwayFactor>
+      <Bulk>20</Bulk>
+      <RangedWeapon_Cooldown>1</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_40x53mmGrenade_HE</defaultProjectile>
+        <recoilAmount>1.5</recoilAmount>
+        <recoilPattern>Mounted</recoilPattern>
+        <warmupTime>2</warmupTime>
+        <minRange>5</minRange>
+        <range>75</range>
+        <burstShotCount>5</burstShotCount>
+        <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <!-- 48 發彈鏈 -->
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>48</magazineSize>
+        <reloadTime>8</reloadTime>
+        <ammoSet>AmmoSet_40x53mmGrenade</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aiAimMode>AimedShot</aiAimMode>
+        <noSnapshot>true</noSnapshot>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

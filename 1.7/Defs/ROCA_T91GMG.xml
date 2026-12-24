@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    T91 榴彈機槍：架設型步兵武器，做法與拖式（ROCA_TOW.xml）相同。
+    - 建築 ROCA_Turret_T91GMG（CompProperties_FoldIntoApparel）⇄ 腰帶層的衣服 ROCA_Apparel_T91GMG（ModExtension_FoldedTurret）。
+    - 槍身與投射物分別在 1.7/Vanilla 與 1.7/CombatExtended 的 Weapons/T91GMG.xml。原版與其他槍一樣不耗彈藥；CE 用它自己的 40x53 mm 榴彈。
+    - 不塗裝。貼圖由 Source/Art/krita_t91gmg.py 產生。
+  -->
+  <ThingDef ParentName="BaseArtilleryBuilding">
+    <defName>ROCA_Turret_T91GMG</defName>
+    <label>T91 grenade machine gun</label>
+    <description>A belt-fed 40 mm grenade machine gun on a tripod, crewed by one soldier. It lobs bursts of high-explosive grenades that break up groups of infantry at long range, but do little to heavy armour.\n\nIt needs a clear line of sight and cannot hit close targets. A soldier can pick it up and carry it folded on the back.</description>
+    <techLevel>Industrial</techLevel>
+    <uiIconPath>Things/Building/Security/ROCA/T91GMG_Icon</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T91GMG_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>(1.6,1.6)</drawSize>
+      <damageData Inherit="False" />
+      <shadowData Inherit="False">
+        <volume>(0.4,0.3,0.3)</volume>
+        <offset>(0,0,-0.2)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef IsNull="True" /> <!-- folds into ROCA_Apparel_T91GMG, see CompProperties_FoldIntoApparel below -->
+    <designationCategory Inherit="False" />
+    <inspectorTabs Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <costList Inherit="False">
+      <Steel>150</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <WorkToBuild>2000</WorkToBuild>
+      <Mass>30</Mass>
+      <Beauty>-5</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="ROCALogistic.CompProperties_FoldIntoApparel">
+        <apparel>ROCA_Apparel_T91GMG</apparel>
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>ROCA_Gun_T91GMG</turretGunDef>
+      <turretBurstWarmupTime>2</turretBurstWarmupTime>
+      <turretBurstCooldownTime>3.5</turretBurstCooldownTime>
+      <turretTopDrawSize>1.5</turretTopDrawSize>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <placeWorkers Inherit="False">
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Building/Security/ROCA/T91GMG_Icon</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <shaderType>Cutout</shaderType>
+          <drawSize>(1.6,1.6)</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 收起型態：穿在腰帶層。 -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>ROCA_Apparel_T91GMG</defName>
+    <label>T91 grenade machine gun (folded)</label>
+    <description>A belt-fed 40 mm grenade machine gun, folded with its tripod to be carried on the back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nIt lobs bursts of high-explosive grenades that break up groups of infantry at long range, but do little to heavy armour. It needs a clear line of sight and cannot hit close targets.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Turret_T91GMG</ThingDef>
+    </descriptionHyperlinks>
+    <thingClass>ROCALogistic.Apparel_FoldedTurret</thingClass>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <tickerType>Never</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T91GMG_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>Cutout</shaderType>
+      <drawSize>1.6</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>25000</WorkToMake>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Mass>30</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.5</MoveSpeed>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <researchPrerequisites>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <ignoredByNonViolent>true</ignoredByNonViolent>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Building/Security/ROCA/T91GMG_Worn</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <scale>1</scale>
+          <offset>(0.04,0)</offset>
+          <hulk><offset>(0.03,-0.08)</offset></hulk>
+          <fat><offset>(0.03,-0.08)</offset></fat>
+        </north>
+        <south>
+          <scale>1</scale>
+          <offset>(0.10,0.15)</offset>
+          <hulk><offset>(0.06,0)</offset></hulk>
+          <fat><offset>(0.06,0)</offset></fat>
+        </south>
+        <east>
+          <offset>(-0.29,0)</offset>
+          <scale>1</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(-0.08,0)</offset></hulk>
+          <fat><offset>(-0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </east>
+        <west>
+          <offset>(0.29,0)</offset>
+          <scale>1</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(0.08,0)</offset></hulk>
+          <fat><offset>(0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </west>
+      </wornGraphicData>
+    </apparel>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_FoldedTurret">
+        <turret>ROCA_Turret_T91GMG</turret>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

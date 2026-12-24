@@ -32,28 +32,6 @@
         </value>
       </li>
 
-      <!-- ===================== 機器人形 ===================== -->
-      <li Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/statBases/ArmorRating_Sharp</xpath>
-        <value><ArmorRating_Sharp>7</ArmorRating_Sharp></value>
-      </li>
-      <li Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/statBases/ArmorRating_Blunt</xpath>
-        <value><ArmorRating_Blunt>18</ArmorRating_Blunt></value>
-      </li>
-      <li Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/statBases/ArmorRating_Heat</xpath>
-        <value><ArmorRating_Heat>0.15</ArmorRating_Heat></value>
-      </li>
-      <li Class="PatchOperationAddModExtension">
-        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]</xpath>
-        <value>
-          <li Class="CombatExtended.RacePropertiesExtensionCE">
-            <bodyShape>Humanoid</bodyShape>
-          </li>
-        </value>
-      </li>
-
       <!-- ===================== 輕型機器狗 ===================== -->
       <li Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/statBases/ArmorRating_Sharp</xpath>
@@ -289,37 +267,6 @@
 
       <!-- ===================== 近戰（CE 的穿甲） ===================== -->
       <li Class="PatchOperationReplace">
-        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/tools</xpath>
-        <value>
-          <tools>
-            <li Class="CombatExtended.ToolCE">
-              <label>head</label>
-              <capacities><li>Blunt</li></capacities>
-              <power>8</power>
-              <cooldownTime>2</cooldownTime>
-              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
-              <armorPenetrationBlunt>1.5</armorPenetrationBlunt>
-            </li>
-            <li Class="CombatExtended.ToolCE">
-              <label>left fist</label>
-              <capacities><li>Blunt</li></capacities>
-              <power>10</power>
-              <cooldownTime>2</cooldownTime>
-              <linkedBodyPartsGroup>LeftHand</linkedBodyPartsGroup>
-              <armorPenetrationBlunt>4.788</armorPenetrationBlunt>
-            </li>
-            <li Class="CombatExtended.ToolCE">
-              <label>right fist</label>
-              <capacities><li>Blunt</li></capacities>
-              <power>10</power>
-              <cooldownTime>2</cooldownTime>
-              <linkedBodyPartsGroup>RightHand</linkedBodyPartsGroup>
-              <armorPenetrationBlunt>4.788</armorPenetrationBlunt>
-            </li>
-          </tools>
-        </value>
-      </li>
-      <li Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="ROCA_Drone_LightDogge"]/tools</xpath>
         <value>
           <tools Inherit="False">
@@ -395,24 +342,6 @@
 
       <!-- ===================== 護甲耐久（數值比照 CE 對原版機兵與合成機兵的補丁） ===================== -->
       <li Class="PatchOperationAdd">
-        <xpath>Defs/ThingDef[defName="ROCA_Mech_Robot"]/comps</xpath>
-        <value>
-          <li Class="CombatExtended.CompProperties_ArmorDurability">
-            <Durability>850</Durability>
-            <Regenerates>true</Regenerates>
-            <RegenInterval>1250</RegenInterval>
-            <RegenValue>5</RegenValue>
-            <Repairable>true</Repairable>
-            <RepairIngredients>
-              <Steel>10</Steel>
-            </RepairIngredients>
-            <RepairTime>300</RepairTime>
-            <RepairValue>200</RepairValue>
-            <MinArmorPct>0.5</MinArmorPct>
-          </li>
-        </value>
-      </li>
-      <li Class="PatchOperationAdd">
         <xpath>Defs/ThingDef[defName="ROCA_Mech_MGWalker"]/comps</xpath>
         <value>
           <li Class="CombatExtended.CompProperties_ArmorDurability">
@@ -479,7 +408,7 @@
 
       <!-- ===================== 敵方生成時攜帶彈藥 ===================== -->
       <li Class="PatchOperationAddModExtension">
-        <xpath>Defs/PawnKindDef[defName="ROCA_Mech_MGCarrier" or defName="ROCA_Mech_ArmouredWalker" or defName="ROCA_Mech_MGWalker" or defName="ROCA_Mech_Robot"]</xpath>
+        <xpath>Defs/PawnKindDef[defName="ROCA_Mech_MGCarrier" or defName="ROCA_Mech_ArmouredWalker" or defName="ROCA_Mech_MGWalker"]</xpath>
         <value>
           <li Class="CombatExtended.LoadoutPropertiesExtension">
             <primaryMagazineCount>

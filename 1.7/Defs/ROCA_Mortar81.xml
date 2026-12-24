@@ -8,7 +8,7 @@
     - 與原版迫砲相比：最小射程短、射擊間隔短；散布大、射程短、耐久低。不使用加強砲管。
     - 不掛 Artillery 類 buildingTags，避免敵方圍攻與據點生成使用它。
     - CE 的彈藥、射控見 1.7/CombatExtended/Patches/ROCA_Mortar81_CE.xml。
-    - 貼圖暫用 Fortification: Industrial 的迫砲。
+    - 貼圖由 Source/Art/krita_mortar81.py 產生（外形參考 M29）；砲身圖以座鈑中心為轉軸。
   -->
   <ThingDef ParentName="BaseArtilleryBuilding">
     <defName>ROCA_Turret_Mortar81</defName>
@@ -16,7 +16,6 @@
     <description>A muzzle-loaded 81mm mortar that an infantry crew carries into the field. Folded, it travels in a soldier's inventory; a drafted soldier can set it up on an adjacent cell and pick it up again afterwards. It fires standard mortar shells.\n\nIt reaches closer targets and fires faster than a fixed mortar, but has less range, scatters more and is less sturdy.</description>
     <techLevel>Industrial</techLevel>
     <uiIconPath>Things/Building/Security/ROCA/Mortar81_Icon</uiIconPath>
-    <uiIconScale>1.6</uiIconScale>
     <graphicData>
       <texPath>Things/Building/Security/ROCA/Mortar81_Base</texPath>
       <drawSize>(2,2)</drawSize>
@@ -88,7 +87,7 @@
         <graphicData>
           <texPath>Things/Building/Security/ROCA/Mortar81_Icon</texPath>
           <graphicClass>Graphic_Single</graphicClass>
-          <drawSize>(1.5,1.5)</drawSize>
+          <drawSize>(1.3,1.3)</drawSize>
         </graphicData>
       </li>
     </modExtensions>

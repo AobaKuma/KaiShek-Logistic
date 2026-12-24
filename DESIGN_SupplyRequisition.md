@@ -128,7 +128,7 @@
 |---|---|---|---|
 | 步槍 | `ROCA_T65K2AR` | `ROCA_T86AR` | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 | 同左 | — |
-| 專用武器 | `ROCA_T74GPMG`、`ROCA_M72Rocket` | `ROCA_M249SAW` | `ROCA_FNMAG` |
+| 專用武器 | `ROCA_Turret_T74GPMG`、`ROCA_M72Rocket` | `ROCA_M249SAW` | `ROCA_FNMAG`、`ROCA_Apparel_T91GMG` |
 
 **迫砲連**（等級 3 起）
 
@@ -186,7 +186,7 @@
 |---|---|
 | 步行框架 | `ROCA_Module_Avenger` |
 | 武器架 | `ROCA_Module_WeaponRack` |
-| 肩部模塊 | `ROCA_Module_AvengerAirDefense`、`ROCA_Module_AvengerLoaderArm`、`ROCA_Module_AvengerJavelin`、`ROCA_Module_AvengerRocketPod`、`ROCA_Module_AvengerGrenadeMG`、`ROCA_Module_AvengerAutocannon` |
+| 肩部模塊 | `ROCA_Module_AvengerAirDefense`、`ROCA_Module_AvengerLoaderArm`、`ROCA_Module_AvengerJavelin`、`ROCA_Module_AvengerRocketPod`、`ROCA_Module_AvengerAutocannon` |
 | 專用武器 | `ROCA_FNMAG` |
 | 步槍 | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 |
@@ -203,7 +203,7 @@
 
 | 類型 | 專用欄位 | 其他裝備 |
 |---|---|---|
-| 守備連（等級 3 起） | 步槍 `ROCA_T65AR`、`ROCA_T57R`（1，4～24）；等級 4 加 `ROCA_T74GPMG`（0.125，1～3） | M1 鋼盔、BDU、面具（1，4～24） |
+| 守備連（等級 3 起） | 步槍 `ROCA_T65AR`、`ROCA_T57R`（1，4～24）；等級 4 加 `ROCA_Turret_T74GPMG`（0.125，1～3） | M1 鋼盔、BDU、面具（1，4～24） |
 | 衛生連（等級 3 起） | 醫藥 `MedicineIndustrial`，等級 4 加 `Penoxycyline`（2，10～40）；病床 `Bedroll`，等級 4 加 `HospitalBed`（0.25，1～6） | 手槍、步槍（0.25，1～6）；鋼盔、BDU、面具（0.5） |
 | 化學兵連（等級 4 起） | 面具（1，4～24）；發射器 `Gun_SmokeLauncher`，等級 5 加 `Gun_IncendiaryLauncher`（0.125，1～3）；`Apparel_SmokepopBelt`、`Apparel_FirefoampopPack`（0.25，1～6） | 步槍（0.25）；鋼盔、BDU、背心（0.5） |
 | 保修連（等級 5 起） | `ComponentIndustrial`（1，5～20）；`ROCA_Apparel_MechanicCoverall`；`Steel`（10，100～300）；等級 6 加 `ComponentSpacer`（0.05，1～2） | 手槍、步槍（0.25）；鋼盔、面具（0.5） |
@@ -232,11 +232,11 @@ CE 移除了 `Gun_SmokeLauncher`，所以 CE 下化學兵連改為等級 4 就�
 | 砲管 | 不使用原版的加強砲管耗損，避免野外無法補充 |
 | 製作 | `TableMachining`；配方掛在建築上，掛在攜帶形態上只會做出空殼 |
 | CE | 砲塔改用 `Building_TurretGunCE`，彈藥組 `AmmoSet_81mmMortarShell`；CE 沿用原版砲彈的 defName，裝備表不必分兩份 |
-| 貼圖 | 需要新圖：架設、砲身、攜帶、圖示。先用占位圖 |
+| 貼圖 | 已完成：座鈑、砲身、攜帶（兼圖示），由 `Source/Art/krita_mortar81.py` 產生 |
 
 可參考 `Dead-Man-Switch/1.7/Defs/Things_Building/DMS_DeployableTurret.xml`。已裝填的砲彈在拾起後會保留（已測）。
 
-實作在 `1.7/Defs/ROCA_Mortar81.xml` 與 `1.7/CombatExtended/Patches/ROCA_Mortar81_CE.xml`。貼圖暫用 Fortification: Industrial 的迫砲。配額：迫砲為人數 × 0.125（1～3 門），砲彈為人數 × 1（6～24 發，各彈種共用）。
+實作在 `1.7/Defs/ROCA_Mortar81.xml` 與 `1.7/CombatExtended/Patches/ROCA_Mortar81_CE.xml`。貼圖見 `Source/Art/krita_mortar81.py`。配額：迫砲為人數 × 0.125（1～3 門），砲彈為人數 × 1（6～24 發，各彈種共用）。
 
 CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制擋不住。因此沒有品質、又列在任何補給清單上的物品一律拒收捐贈，玩家自製的也一樣。
 
@@ -322,7 +322,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 | 刺針飛彈（枚） | 0.25 | 2 | 6 | 2 | 3 | 4 |
 | 步兵搜索雷達 | 0 | 1 | 1 | 1 | 1 | 1 |
 | 步行框架、武器架 | 0.05 | 1 | 2 | — | — | — |
-| 肩部模塊（六種共用） | 0.1 | 2 | 4 | — | — | — |
+| 肩部模塊（五種共用） | 0.1 | 2 | 4 | — | — | — |
 
 步行框架在 20 人時每期 1 具，21 人以上 2 具。一般欄位一次可補充半個部隊，兩期可換裝一輪。合作等級只開放品項，不增加數量。
 
@@ -461,7 +461,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
       <minCount>1</minCount>
       <maxCount>6</maxCount>
       <items>
-        <li><thingDef>ROCA_T74GPMG</thingDef><minCooperationLevel>3</minCooperationLevel></li>
+        <li><thingDef>ROCA_Turret_T74GPMG</thingDef><minCooperationLevel>3</minCooperationLevel></li>
         <li><thingDef>ROCA_M72Rocket</thingDef><minCooperationLevel>3</minCooperationLevel></li>
         <li><thingDef>ROCA_M249SAW</thingDef><minCooperationLevel>4</minCooperationLevel></li>
         <li><thingDef>ROCA_FNMAG</thingDef><minCooperationLevel>5</minCooperationLevel></li>

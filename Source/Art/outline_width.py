@@ -3,7 +3,8 @@
     python outline_width.py <drawSize> <picture.png> [...]          measure
     python outline_width.py --set <drawSize> <picture.png> [...]    trim or widen the outline in place
     python outline_width.py --soft <drawSize> <picture.png> [...]   only turn black lines inside into a dark shade of the colours around them
-    python outline_width.py --drawn                                 inner lines of the pictures drawn by the krita_*.py scripts; run after them
+    python outline_width.py --drawn [part of a name ...]            inner lines of the pictures drawn by the krita_*.py scripts; run after them,
+                                                                    once and only for what was redrawn (a second pass changes pixels again)
     python outline_width.py --all                                   both, for every weapon in WEAPONS, from the pictures in WeaponOriginals
 
 Width is the usual dark run inward from the silhouette. A mask (_m) needs no change.
@@ -129,8 +130,9 @@ if __name__ == '__main__':
         with Pool(4) as pool:
             print('\n'.join(pool.imap(finish_file, names)))
         sys.exit()
-    if args == ['--drawn']:
+    if args[:1] == ['--drawn']:
         for name, draw in DRAWN.items():
+            if args[1:] and not any(part in name for part in args[1:]): continue
             p = os.path.join(HERE, '../../Textures/Things', name + '.png')
             im = Image.open(p).convert('RGBA')
             kept(soften(im, VANILLA * im.width / draw), im, KEEP_AREA.get(name, [])).save(p, optimize=True)

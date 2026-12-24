@@ -29,13 +29,6 @@
   <ROCA_Apparel_AvengerRocketPod.comps.CompApparelReloadable.chargeNoun>火箭</ROCA_Apparel_AvengerRocketPod.comps.CompApparelReloadable.chargeNoun>
   <ROCA_Bullet_AerialRocket.label>航空火箭弹</ROCA_Bullet_AerialRocket.label>
 
-  <ROCA_Module_AvengerGrenadeMG.label>复仇者榴弹机枪（模块）</ROCA_Module_AvengerGrenadeMG.label>
-  <ROCA_Module_AvengerGrenadeMG.description>装在电动枪架上的 40 毫米榴弹机枪，供复仇者步行框架使用。安装在右肩。\n\n枪架会自行转动，并对射程内的敌人开火，驾驶员可以同时使用其他武器。也可以手动指定目标，或命令它停火。以高爆炮弹供弹，每次连射用一发。</ROCA_Module_AvengerGrenadeMG.description>
-  <ROCA_Apparel_AvengerGrenadeMG.label>复仇者榴弹机枪</ROCA_Apparel_AvengerGrenadeMG.label>
-  <ROCA_Apparel_AvengerGrenadeMG.description>装在电动枪架上的 40 毫米榴弹机枪，供复仇者步行框架使用。安装在右肩。\n\n枪架会自行转动，并对射程内的敌人开火，驾驶员可以同时使用其他武器。也可以手动指定目标，或命令它停火。以高爆炮弹供弹，每次连射用一发。</ROCA_Apparel_AvengerGrenadeMG.description>
-  <ROCA_Apparel_AvengerGrenadeMG.verbs.grenade_machine_gun.label>榴弹机枪</ROCA_Apparel_AvengerGrenadeMG.verbs.grenade_machine_gun.label>
-  <ROCA_Bullet_GrenadeMG.label>40 毫米榴弹</ROCA_Bullet_GrenadeMG.label>
-
   <ROCA_Module_AvengerAutocannon.label>复仇者机炮（模块）</ROCA_Module_AvengerAutocannon.label>
   <ROCA_Module_AvengerAutocannon.description>一套安装了 T82 20 毫米机炮武器系统的模块，能够有效对付轻装甲单位并压制步兵。安装在右肩。\n\n驾驶员可以随时把机炮拿到手上，或放回机体。离开机体后无法使用。以铀装填，每次连射用两个。</ROCA_Module_AvengerAutocannon.description>
   <ROCA_Apparel_AvengerAutocannon.label>复仇者机炮</ROCA_Apparel_AvengerAutocannon.label>

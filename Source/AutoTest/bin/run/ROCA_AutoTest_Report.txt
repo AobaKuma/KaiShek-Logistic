@@ -1,41 +1,9 @@
 ROCA auto test - UI screenshots
-Written 2026-12-24 21:48:20, 56 s after mod load, world seed "rocaautotest"
-FINISHED - 16 passed, 0 failed, 0 errors and 1 warnings logged
+Written 2026-12-25 04:25:36, 0 s after mod load, world seed "rocaautotest"
+IN PROGRESS (phase: loading mods) - 0 passed, 0 failed, 0 errors and 0 warnings logged
 
-== Arrival
-PASS  The scenario's start dialog is shown
-      Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Elliott (ROCA_Rank_Trooper), Dwarf (ROCA_Rank_Trooper), Manuel (ROCA_Rank_Trooper), Andrei (ROCA_Rank_Trooper), TieChui (ROCA_Rank_Trooper)
-PASS  At least two colonists on the map   [5]
-PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
-PASS  The squad starts between 16 and 25 years old   [20, 22, 25, 23, 16]
-PASS  Nobody in the starting squad is incapable of violence
-PASS  In contact with the Defense Mobilization Command from the start
-PASS  The DMC faction exists   [防禦動員司令部]
-
-== Officer and NCO setup
-PASS  Elliott is an infantry lieutenant
-PASS  Manuel is a sergeant
-PASS  Elliott wears ROCA_Apparel_MaskPouch
-PASS  Manuel wears ROCA_Apparel_RadioBackpack
-
-== Character card
-      Screenshot 04d_Card_Rank_Officer.png (PrintWindow)
-PASS  The character card shows the rank   [少尉]
-      Screenshot 04d_Card_Rank_NCO.png (PrintWindow)
-PASS  The character card shows the rank   [中士]
-PASS  No rank on the card after discharge
-      Screenshot 04e_Card_NoRank.png (PrintWindow)
-PASS  Every screenshot was written   [4 taken]
-PASS  No errors from this mod   [0]
-
-== Screenshots (4) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
-      01_StartDialog.png
-      04d_Card_Rank_Officer.png
-      04d_Card_Rank_NCO.png
-      04e_Card_NoRank.png
+== Screenshots (0) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
 
 == Errors logged (0)
 
-== Warnings logged (1)
-      [loading mods] Translation data for language Traditional Chinese has 360 errors. Generate translation report for more info.
+== Warnings logged (0)

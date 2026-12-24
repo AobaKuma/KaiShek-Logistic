@@ -124,9 +124,9 @@ namespace ROCALogistic
                 return "ROCA_DMC_Reject_Tech".Translate(d.minTechLevel.ToStringHuman(), t.def.techLevel.ToStringHuman());
             }
             bool hasQuality = t.TryGetQuality(out QualityCategory q);
-            if (!hasQuality && ROCA_UnitTypeDef.IssuesAnywhere(t.def))
+            if (!hasQuality && ROCA_UnitTypeDef.IssuesAnywhere(t.GetInnerIfMinified().def))
             {
-                // Shells and the like carry no quality that could tell the command's own issue from the colony's work.
+                // Shells, folded guns and the like carry no quality that could tell the command's own issue from the colony's work.
                 return "ROCA_DMC_Reject_OwnIssue".Translate();
             }
             if (hasQuality && q < d.minQuality)

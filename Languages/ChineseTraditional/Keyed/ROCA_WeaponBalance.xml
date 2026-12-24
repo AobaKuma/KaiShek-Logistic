@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- Dev mode: weapon balance table -->
+  <ROCA_Balance_Title>武器平衡表</ROCA_Balance_Title>
+  <ROCA_Balance_AllMods>所有模組</ROCA_Balance_AllMods>
+  <ROCA_Balance_SelectAll>全選</ROCA_Balance_SelectAll>
+  <ROCA_Balance_SelectNone>全不選</ROCA_Balance_SelectNone>
+  <ROCA_Balance_Seconds>每項 {0} 秒</ROCA_Balance_Seconds>
+  <ROCA_Balance_Measure>實測（{0} 把）</ROCA_Balance_Measure>
+  <ROCA_Balance_Measuring>正在實測{0}… {1}</ROCA_Balance_Measuring>
+  <ROCA_Balance_Export>匯出 CSV</ROCA_Balance_Export>
+  <ROCA_Balance_Exported>已寫入 {0}</ROCA_Balance_Exported>
+  <ROCA_Balance_Confirm>靶場會借用這張地圖上的一塊空地，結束後會清掉自己放的東西；但遊戲時間會真的推進 {0}，殖民者會餓，也可能發生事件。請在測試用的存檔進行。\n\n要開始嗎？</ROCA_Balance_Confirm>
+  <ROCA_Balance_NoCE>靶場以原版的射擊規則為準，啟用 Combat Extended 時無法使用。</ROCA_Balance_NoCE>
+  <ROCA_Balance_NoRoom>這張地圖上找不到 {0}x{1} 格的空地。</ROCA_Balance_NoRoom>
+  <ROCA_Balance_NoEnemy>沒有敵對的人類派系可以當靶子。</ROCA_Balance_NoEnemy>
+  <ROCA_Balance_Turret>{0}（架設）</ROCA_Balance_Turret>
+  <ROCA_Balance_OneUse>{0}（一次性）</ROCA_Balance_OneUse>
+  <ROCA_Balance_CycleTip>瞄準 {0} 秒，冷卻 {1} 秒，每輪 {2} 發</ROCA_Balance_CycleTip>
+  <ROCA_Balance_DifficultyTip>自製 {0}／補給 {1}／購買 {2}，取最容易的一種。</ROCA_Balance_DifficultyTip>
+  <ROCA_Balance_Note>強度與性價比以{0}為 100。每秒傷害未計護甲，射手的射擊技能為 {1}，武器為普通品質。實測過的武器，強度改以實測值計算。</ROCA_Balance_Note>
+  <ROCA_Balance_Damage>傷害／穿甲</ROCA_Balance_Damage>
+  <ROCA_Balance_DamageDesc>每發的傷害與護甲穿透。</ROCA_Balance_DamageDesc>
+  <ROCA_Balance_Cycle>連發／週期</ROCA_Balance_Cycle>
+  <ROCA_Balance_CycleDesc>每輪發數，以及兩輪之間的秒數。</ROCA_Balance_CycleDesc>
+  <ROCA_Balance_Range>射程</ROCA_Balance_Range>
+  <ROCA_Balance_RangeDesc>射程（格）。</ROCA_Balance_RangeDesc>
+  <ROCA_Balance_Expected>理論 DPS</ROCA_Balance_Expected>
+  <ROCA_Balance_ExpectedDesc>對單一目標在 12／24 格的理論每秒傷害。</ROCA_Balance_ExpectedDesc>
+  <ROCA_Balance_Measured>實測 DPS</ROCA_Balance_Measured>
+  <ROCA_Balance_MeasuredDesc>靶場實測：對單一目標在 12／24 格的每秒傷害。</ROCA_Balance_MeasuredDesc>
+  <ROCA_Balance_Group>群體</ROCA_Balance_Group>
+  <ROCA_Balance_GroupDesc>靶場實測：24 格外五個間隔一格的人，合計的每秒傷害。</ROCA_Balance_GroupDesc>
+  <ROCA_Balance_Materials>材料</ROCA_Balance_Materials>
+  <ROCA_Balance_MaterialsDesc>材料的市場價值。</ROCA_Balance_MaterialsDesc>
+  <ROCA_Balance_Work>工時</ROCA_Balance_Work>
+  <ROCA_Balance_WorkDesc>工作速度 100% 時所需的遊戲小時。</ROCA_Balance_WorkDesc>
+  <ROCA_Balance_Value>市值</ROCA_Balance_Value>
+  <ROCA_Balance_ValueDesc>市場價值，已含材料與工時。</ROCA_Balance_ValueDesc>
+  <ROCA_Balance_Skill>技能</ROCA_Balance_Skill>
+  <ROCA_Balance_SkillDesc>配方要求的最高技能等級。</ROCA_Balance_SkillDesc>
+  <ROCA_Balance_Research>研究</ROCA_Balance_Research>
+  <ROCA_Balance_ResearchDesc>從零開始的研究總量，含前置與工作臺。</ROCA_Balance_ResearchDesc>
+  <ROCA_Balance_Supply>補給</ROCA_Balance_Supply>
+  <ROCA_Balance_SupplyDesc>國防動員司令部配發所需的最低合作等級。</ROCA_Balance_SupplyDesc>
+  <ROCA_Balance_Buy>可購</ROCA_Balance_Buy>
+  <ROCA_Balance_BuyDesc>商隊是否販售。</ROCA_Balance_BuyDesc>
+  <ROCA_Balance_Body>體型</ROCA_Balance_Body>
+  <ROCA_Balance_BodyDesc>手持所需的體型。</ROCA_Balance_BodyDesc>
+  <ROCA_Balance_Difficulty>取得難度</ROCA_Balance_Difficulty>
+  <ROCA_Balance_DifficultyDesc>0～100。自製：研究 40%（8000 為滿）、技能 20%（15）、市值 40%（1200）。補給：每級合作等級 20。購買：25 加上最多 75 的價格分（2000）。取最容易的一種；有體型限制再加 15。</ROCA_Balance_DifficultyDesc>
+  <ROCA_Balance_Strength>強度</ROCA_Balance_Strength>
+  <ROCA_Balance_StrengthDesc>與基準相比的每秒傷害，取各距離（實測後含群體）的平均，一半以 50% 護甲計，再乘上射程比的平方根。</ROCA_Balance_StrengthDesc>
+  <ROCA_Balance_Worth>性價比</ROCA_Balance_Worth>
+  <ROCA_Balance_WorthDesc>強度除以成本；成本一半固定（總要一個人來用），一半是與基準相比的取得難度。高於 150 為紅色，低於 70 為藍色。</ROCA_Balance_WorthDesc>
+</LanguageData>

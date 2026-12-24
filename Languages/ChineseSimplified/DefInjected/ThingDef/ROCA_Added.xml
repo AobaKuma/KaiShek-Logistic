@@ -75,7 +75,7 @@
   <ROCA_T65K2AR.tools.barrel.label>枪管</ROCA_T65K2AR.tools.barrel.label>
   <ROCA_T65K2AR.tools.stock.label>枪托</ROCA_T65K2AR.tools.stock.label>
   <ROCA_T74GPMG.label>T74通用机枪</ROCA_T74GPMG.label>
-  <ROCA_T74GPMG.description>发射全威力弹药的弹链供弹通用机枪。笨重难以操作，但在固定阵地能倾泻猛烈火力。</ROCA_T74GPMG.description>
+  <ROCA_T74GPMG.description>发射全威力弹药的弹链供弹通用机枪。普通士兵只能收在背包里携带，架起两脚架后才能射击；体型够大，或有义肢、动力装甲辅助的人才能直接提在手上开火。</ROCA_T74GPMG.description>
   <ROCA_T74GPMG.tools.barrel.label>枪管</ROCA_T74GPMG.tools.barrel.label>
   <ROCA_T74GPMG.tools.stock.label>枪托</ROCA_T74GPMG.tools.stock.label>
 </LanguageData>

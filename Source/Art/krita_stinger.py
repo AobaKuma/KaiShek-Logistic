@@ -5,10 +5,12 @@ HELD = TEX + '/Weapon/ROCA_Stinger/Launcher.png'
 WEB, WEBD, STITCH = '#6a6040', '#514a31', '#746a49'
 
 
-def sling(d, buckle):
+def sling(d, buckle, at_):
+    """The strap and its buckle, each with its own outline, as groups for document()."""
     x, y, a = buckle
-    return (line(d, '#000000', 16 + edge(1.35, .94)) + line(d, WEBD, 16) + line(d, WEB, 10) + '<path d="%s" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="6 5"/>' % (d, STITCH)
-            + '<g transform="translate(%g %g) rotate(%g)">' % (x, y, a) + box(-17, -13, 17, 13, '#000000', 4) + box(-11, -8, 11, 8, '#6f6f6d', 2) + box(-7, -3, 7, 3, '#2c2c2a') + '</g>')
+    web = (line(d, WEBD, 16) + line(d, WEB, 10) + '<path d="%s" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="6 5"/>' % (d, STITCH))
+    clip = ('<g transform="translate(%g %g) rotate(%g)">' % (x, y, a) + box(-11, -8, 11, 8, '#6f6f6d', 2) + box(-7, -3, 7, 3, '#2c2c2a') + '</g>')
+    return [stroked('Sling', [], vanilla(1.35), at_, ('Web', web, at_)), stroked('Buckle', [], 5.6, at_, ('Clip', clip, at_))]
 
 
 # Side view, in the held picture's own pixels (512): along the tube is x (muzzle right), across is y with the axis at 261.
@@ -29,8 +31,8 @@ TUBE_FILL = (seg(20, 29, 26, GL, None, G) + seg(29, 35, 19, SD) + seg(35, 452, 1
 PLATES = [corners(296, 233, 451, 246), corners(296, 276, 451, 289), corners(296, 233, 322, 289)]
 PLATE_FILL = (box(296, 233, 322, 289, SD) + ''.join(line('M %g 236 L %g 261 L %g 286' % (x, x + 9, x), '#525250', 2.2) + line('M %g 236 L %g 261 L %g 286' % (x + 9, x, x + 9), '#525250', 2.2) for x in (299, 310))
     + ''.join(box(296, y, 451, y + 13, S) + box(296, y, 451, y + 4, SL) + box(296, y + 10, 451, y + 13, SD) + ''.join(box(x, y + 4, x + 9, y + 10, '#383836') for x in range(338, 445, 16)) for y in (233, 276))
-    + box(306, 233, 320, 289, S) + box(306, 233, 320, 238, SL) + box(310, 252, 316, 270, '#383836')
-    + box(330, 249, 440, 253, SL) + box(330, 269, 440, 273, SD))
+    + box(306, 233, 320, 289, S) + box(306, 233, 320, 238, SL) + box(310, 252, 316, 270, '#383836'))
+RODS = box(330, 249, 440, 253, SL) + box(330, 269, 440, 273, SD)   # on the tube between the plates, without an outline
 
 # Muzzle up, tilted across the back.
 def slung(tilt, scale, mirror=False):
@@ -44,11 +46,10 @@ back = ('translate(256 256) scale(%g 1) rotate(-12) scale(0.93) translate(-256 -
 STRAP_BACK = 'M 344 86 C 432 150 430 330 282 422'
 for view, mirror in (('north', False), ('south', True)):
     s = back % (-1 if mirror else 1)
-    d, n = document('Stinger_Worn_' + view, 512, [('Sling', sling(STRAP_BACK, (398, 290, 105)), s), ('Launcher', HELD, slung(-12, 0.93, mirror))])
+    d, n = document('Stinger_Worn_' + view, 512, sling(STRAP_BACK, (398, 290, 105), s) + [('Launcher', HELD, slung(-12, 0.93, mirror))])
     export(d, n, TEX + '/Weapon/ROCA_Stinger/Worn_%s.png' % view); save(d, n, 'Stinger_Worn_' + view)
 
 side = 'translate(256 256) rotate(8) scale(0.95) rotate(-90) translate(-256 -261)'
-d, n = document('Stinger_Worn_east', 512, [
-    ('Sling', sling('M 268 236 C 318 280 318 372 284 424', (309, 330, 96)), 'translate(256 256) rotate(8) scale(0.95) translate(-256 -256)'),
-    ('Outline', outline(TUBE + PLATES, edge(1.35, .95)), side), ('Tube', TUBE_FILL, side), ('Antenna outline', outline(PLATES, 7), side), ('Antenna', PLATE_FILL, side)])
+d, n = document('Stinger_Worn_east', 512, sling('M 268 236 C 318 280 318 372 284 424', (309, 330, 96), 'translate(256 256) rotate(8) scale(0.95) translate(-256 -256)') + [
+    stroked('Tube', TUBE + PLATES, vanilla(1.35), side, ('Tube fill', TUBE_FILL, side)), stroked('Antenna', PLATES, 3.3, side, ('Antenna fill', PLATE_FILL, side)), ('Rods', RODS, side)])
 export(d, n, TEX + '/Weapon/ROCA_Stinger/Worn_east.png'); save(d, n, 'Stinger_Worn_east')

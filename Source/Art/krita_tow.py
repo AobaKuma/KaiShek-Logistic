@@ -30,5 +30,5 @@ fill = (bands(202, 104, 310, 430, K) + shade([(214, 60), (298, 60), (310, 104), 
     + shade([(202, 430), (310, 430), (318, 470), (194, 470)], '#586057', '#454a44', '#343731', True) + box(195, 452, 317, 464, '#566358') + box(200, 464, 312, 471, '#2a2a29')
     + ''.join(bands(202, y, 310, y + 30, ['#d9b716', '#dcb917', '#f4d63c', '#e9c519', '#b3950f']) for y in (156, 372)) + ''.join(box(226, y, 232, y + 62, '#a8a49c') for y in (236,)) + box(238, 236, 243, 280, '#a8a49c'))
 lay = 'translate(256 256) rotate(35) scale(0.98) translate(-256 -265)'
-d, n = document('TOW_Missile', 512, [('Outline', outline(body, edge(1.2, .98)), lay), ('Fill', fill, lay)])
+d, n = document('TOW_Missile', 512, [stroked('Missile', body, vanilla(1.2), lay, ('Fill', fill, lay))])
 export(d, n, TEX + '/Weapon/ROCA_AntiArmor/TOW_Missile.png'); save(d, n, 'TOW_Missile')

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ROCA_HeavySupportWeapon.label>重型支援武器</ROCA_HeavySupportWeapon.label>
+  <ROCA_CrewServedMachineGun.label>班组机枪</ROCA_CrewServedMachineGun.label>
 </LanguageData>

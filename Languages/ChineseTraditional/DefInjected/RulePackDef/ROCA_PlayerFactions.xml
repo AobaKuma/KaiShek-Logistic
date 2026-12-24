@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  
+
   <ROCA_PlayerBase.rulePack.rulesStrings>
-  <li>name->臨時駐地</li>
+    <li>name->臨時駐地</li>
   </ROCA_PlayerBase.rulePack.rulesStrings>
 
   <ROCA_PlayerFaction.rulePack.rulesStrings>
     <li>r_name->[Name0][Name1]部隊</li>
     <li>r_brigade->[BrigadeType]第[BrigadeNum0][BrigadeNum1][BrigadeNum2]旅 [Name0][Name1]部隊</li>
-	
-	
+
+
     <li>BrigadeNum0->一</li>
     <li>BrigadeNum0->二</li>
     <li>BrigadeNum0->三</li>
@@ -20,8 +20,8 @@
     <li>BrigadeNum0->八</li>
     <li>BrigadeNum0->九</li>
 
-	<li>BrigadeNum1->〇</li>	
-	<li>BrigadeNum1->一</li>
+    <li>BrigadeNum1->〇</li>
+    <li>BrigadeNum1->一</li>
     <li>BrigadeNum1->二</li>
     <li>BrigadeNum1->三</li>
     <li>BrigadeNum1->四</li>
@@ -31,8 +31,8 @@
     <li>BrigadeNum1->八</li>
     <li>BrigadeNum1->九</li>
 
-	<li>BrigadeNum2->〇</li>	
-	<li>BrigadeNum2->一</li>
+    <li>BrigadeNum2->〇</li>
+    <li>BrigadeNum2->一</li>
     <li>BrigadeNum2->二</li>
     <li>BrigadeNum2->三</li>
     <li>BrigadeNum2->四</li>
@@ -41,7 +41,7 @@
     <li>BrigadeNum2->七</li>
     <li>BrigadeNum2->八</li>
     <li>BrigadeNum2->九</li>
-	
+
     <li>Name0->前</li>
     <li>Name0->金</li>
     <li>Name0->龍</li>
@@ -67,7 +67,7 @@
     <li>Name0->海</li>
     <li>Name0->鎮</li>
     <li>Name0->甲</li>
-	
+
     <li>Name1->龍</li>
     <li>Name1->鷹</li>
     <li>Name1->獅</li>
@@ -85,7 +85,7 @@
     <li>Name1->疆</li>
     <li>Name1->東</li>
     <li>Name1->鋒</li>
-	<li>Name1->華</li>
+    <li>Name1->華</li>
     <li>Name1->騰</li>
     <li>Name1->嘯</li>
     <li>Name1->雷</li>
@@ -97,9 +97,9 @@
     <li>Name1->山</li>
     <li>Name1->魂</li>
     <li>Name1->威</li>
-    <li>Name1->踐</li>	
+    <li>Name1->踐</li>
     <li>Name1->甲</li>
-	
+
   </ROCA_PlayerFaction.rulePack.rulesStrings>
-  
+
 </LanguageData>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Turret_T91GMG.label>T91 榴弹机枪</ROCA_Turret_T91GMG.label>
+  <ROCA_Turret_T91GMG.description>以三脚架架设、弹链供弹的 40 毫米榴弹机枪，由一名步兵操作。能在远距离以连发高爆榴弹压制成群的步兵，但对重装甲效果有限。\n\n它需要清楚的视线，无法攻击太近的目标。步兵可以拾起并连同脚架收在背上携带。</ROCA_Turret_T91GMG.description>
+  <ROCA_Turret_T91GMG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_T91GMG.comps.CompUsable.useLabel>
+  <ROCA_Apparel_T91GMG.label>T91 榴弹机枪（收起）</ROCA_Apparel_T91GMG.label>
+  <ROCA_Apparel_T91GMG.description>弹链供弹的 40 毫米榴弹机枪，连同脚架收起后由步兵背负。它相当沉重，会拖慢背负者的速度。征召后可部署到相邻格，用完再拾起背上。\n\n能在远距离以连发高爆榴弹压制成群的步兵，但对重装甲效果有限。它需要清楚的视线，无法攻击太近的目标。</ROCA_Apparel_T91GMG.description>
+  <ROCA_Gun_T91GMG.label>T91 榴弹机枪</ROCA_Gun_T91GMG.label>
+  <ROCA_Gun_T91GMG.description>架设在三脚架上的 40 毫米榴弹机枪。</ROCA_Gun_T91GMG.description>
+</LanguageData>

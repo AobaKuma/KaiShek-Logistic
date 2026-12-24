@@ -96,15 +96,22 @@
   </ThingDef>
 
   <!-- ============ T74 通用機槍 (7.62) ============ -->
-  <ThingDef ParentName="BaseMakeableGun">
+  <!-- 手持型態；整體說明見 1.7/Defs/ROCA_T74GPMG.xml。 -->
+  <ThingDef ParentName="FFF_MinifiedTurretEquippable">
     <defName>ROCA_T74GPMG</defName>
     <label>T74 general-purpose machine gun</label>
-    <description>A belt-fed general-purpose machine gun firing a full-power 7.62mm round. Heavy and best fired from its bipod, it lays down a withering volume of fire.</description>
-    <modExtensions>
-      <li Class="Fortified.HeavyEquippableExtension">
-        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
-      </li>
-    </modExtensions>
+    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armour, can fire it from the hands.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Turret_T74GPMG</ThingDef>
+    </descriptionHyperlinks>
+    <tradeability>Sellable</tradeability>
+    <generateAllowChance>0</generateAllowChance> <!-- 生成器做出來的會是空殼 -->
+    <thingCategories Inherit="False">
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -118,19 +125,8 @@
       <ShotSpread>0.07</ShotSpread>
       <SwayFactor>2.30</SwayFactor>
       <Bulk>18.0</Bulk>
-      <WorkToMake>52000</WorkToMake>
+      <MaxHitPoints>100</MaxHitPoints>
     </statBases>
-    <costList>
-      <Steel>90</Steel>
-      <ComponentIndustrial>9</ComponentIndustrial>
-      <Chemfuel>25</Chemfuel>
-    </costList>
-    <weaponTags>
-      <li>ROCA_Gun</li>
-      <li>ROCA_InfantrySupport</li>
-      <li>CE_AI_AR</li>
-      <li>Bipod_LMG</li>
-    </weaponTags>
     <verbs>
       <li Class="CombatExtended.VerbPropertiesCE">
         <recoilAmount>2.10</recoilAmount>
@@ -158,9 +154,9 @@
         <aiAimMode>SuppressFire</aiAimMode>
       </li>
     </comps>
-    <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
-    </recipeMaker>
+    <weaponTags>
+      <li>ROCA_Gun</li>
+    </weaponTags>
     <tools>
       <li Class="CombatExtended.ToolCE">
         <label>stock</label>
@@ -189,11 +185,66 @@
       </li>
     </tools>
     <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_CrewServedMachineGun</EquippableDef>
+      </li>
       <li Class="CombatExtended.GunDrawExtension">
         <DrawSize>1.25,1.25</DrawSize>
         <DrawOffset>0,0</DrawOffset>
       </li>
     </modExtensions>
+  </ThingDef>
+
+  <!-- 架設槍身。CE 切換型態時會搬運彈匣，彈藥組與彈匣容量必須和手持型態相同。 -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>ROCA_Gun_T74GPMG</defName>
+    <label>T74 general-purpose machine gun</label>
+    <description>A general-purpose machine gun, set up on its bipod.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T74_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <weaponTags>
+      <li>TurretGun</li>
+    </weaponTags>
+    <statBases>
+      <SightsEfficiency>1.1</SightsEfficiency>
+      <ShotSpread>0.05</ShotSpread>
+      <SwayFactor>0.9</SwayFactor>
+      <Bulk>18</Bulk>
+      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <recoilAmount>1.2</recoilAmount>
+        <recoilPattern>Mounted</recoilPattern>
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_762x51mmNATO_FMJ</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>75</range>
+        <burstShotCount>15</burstShotCount>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>100</magazineSize>
+        <reloadTime>7</reloadTime>
+        <ammoSet>AmmoSet_762x51mmNATO</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aimedBurstShotCount>8</aimedBurstShotCount>
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>SuppressFire</aiAimMode>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- ============ M249 班用機槍 (5.56) ============ -->

@@ -10,7 +10,8 @@
          - 移除 USAC 專屬元件（MechReadiness、USAC 交易標籤、USAC 生命階段）。
          - 渲染樹移除「頭部斷頸」節點：原版 HasHead 只認 BodyPartDefOf.Head，
            改成 MechanicalHead 後斷頸貼圖會永遠被畫出；FFF 的頭部節點本身不檢查 HasHead。
-       貼圖 Things/Pawn/Mechanoid/ROCA/PLANSynthroid(Head) 目前為 Rocky 原圖的佔位複本。
+       貼圖 Things/Pawn/Mechanoid/ROCA/PLANSynthroid(Head) 目前為 Rocky 原圖的佔位複本，
+       塗裝遮罩由 Source/Art/plan_synthroid_masks.py 產生。原本另外定義的機器人形（ROCA_Mech_Robot）已併入本檔。
   ==================================================================== -->
 
   <!-- ==================== 身體：純機械人形 ==================== -->
@@ -396,8 +397,11 @@
         </li>
         <li>
           <debugLabel>Head</debugLabel>
-          <nodeClass>Fortified.PawnRenderNode_Head</nodeClass>
+          <!-- FFF 的頭部節點不套塗裝，所以改用塗裝節點直接畫頭部貼圖；路徑要與下方 headGraphic 相同 -->
+          <nodeClass>Fortified.PawnRenderNode_Painting</nodeClass>
           <workerClass>Fortified.PawnRenderNodeWorker_Head</workerClass>
+          <texPath>Things/Pawn/Mechanoid/ROCA/PLANSynthroidHead</texPath>
+          <shaderTypeDef>CutoutComplex</shaderTypeDef>
           <tagDef>Head</tagDef>
           <skipFlag>Head</skipFlag>
           <baseLayer>50</baseLayer>
@@ -441,7 +445,7 @@
   <ThingDef ParentName="BaseMechanoid">
     <defName>ROCA_Mech_PLANSynthroid</defName>
     <label>NORIMCO synthroid</label>
-    <description>A humanoid combat machine fielded by NORIMCO. Built around a fully mechanical chassis, it handles standard infantry weapons and wears human armour, filling out the infantry line between the heavier assault mechs.</description>
+    <description>A humanoid robot built to use human weapons. It became a standard military product in the old Earth era, after the United Nations failed to legislate against killer robots. High-output servomotors give it the same cross-country mobility as a human soldier, and its good cost-effectiveness makes it the usual choice for dangerous jobs such as urban street fighting and explosive ordnance disposal.\n\nIt can use any weapon a human can.</description>
     <thingClass>Fortified.HumanlikeMech</thingClass>
     <tradeability>None</tradeability>
     <statBases>
@@ -533,14 +537,10 @@
         </headGraphic>
         <headOffset>(0,0,0)</headOffset>
       </li>
+      <!-- 沒有武器系統限制：關閉標籤與科技等級篩選 -->
       <li Class="Fortified.MechWeaponExtension">
         <EnableWeaponFilter>false</EnableWeaponFilter>
-        <EnableTechLevelFilter>true</EnableTechLevelFilter>
-        <UsableTechLevels>
-          <li>Spacer</li>
-          <li>Industrial</li>
-          <li>Medieval</li>
-        </UsableTechLevels>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
       </li>
     </modExtensions>
     <butcherProducts>

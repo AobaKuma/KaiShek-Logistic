@@ -100,20 +100,13 @@
       </operations>
     </match>
   </Operation>
-  <!-- 三種模塊的裝填物與原版相同（66 火箭彈、高爆砲彈、鈾），投射物用 CE 的：70 mm 火箭、40x53 mm、20x102 mm -->
+  <!-- 兩種模塊的裝填物與原版相同（66 火箭彈、鈾），投射物用 CE 的：70 mm 火箭、20x102 mm -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]</xpath>
     <match Class="PatchOperationSequence">
       <operations>
         <li Class="PatchOperationAdd">
           <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]/statBases</xpath>
-          <value>
-            <Bulk>80</Bulk>
-            <WornBulk>0</WornBulk>
-          </value>
-        </li>
-        <li Class="PatchOperationAdd">
-          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerGrenadeMG"]/statBases</xpath>
           <value>
             <Bulk>80</Bulk>
             <WornBulk>0</WornBulk>
@@ -163,43 +156,6 @@
             <ShotSpread>1.2</ShotSpread>
             <SwayFactor>1.5</SwayFactor>
             <SightsEfficiency>1</SightsEfficiency>
-          </value>
-        </li>
-        <li Class="PatchOperationAdd">
-          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerGrenadeMG"]/statBases</xpath>
-          <value>
-            <SightsEfficiency>1</SightsEfficiency>
-            <ShotSpread>0.1</ShotSpread>
-            <SwayFactor>1.5</SwayFactor>
-            <RangedWeapon_Cooldown>1</RangedWeapon_Cooldown>
-          </value>
-        </li>
-        <li Class="PatchOperationReplace">
-          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerGrenadeMG"]/verbs</xpath>
-          <value>
-            <verbs>
-              <li Class="CombatExtended.VerbPropertiesCE">
-                <label>grenade machine gun</label>
-                <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG_Icon</commandIcon>
-                <recoilAmount>1.5</recoilAmount>
-                <verbClass>ROCAExosuit.CE.AsyncShootVerbCE_ModuleAmmo</verbClass>
-                <hasStandardCommand>true</hasStandardCommand>
-                <defaultProjectile>Bullet_40x53mmGrenade_HE</defaultProjectile>
-                <!-- 框架的 CE 砲塔不套用連射後的冷卻，所以把間隔放進預熱 -->
-                <warmupTime>3</warmupTime>
-                <burstShotCount>4</burstShotCount>
-                <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
-                <minRange>5</minRange>
-                <range>62</range>
-                <soundCast>InfernoCannon_Fire</soundCast>
-                <soundCastTail>GunTail_Heavy</soundCastTail>
-                <muzzleFlashScale>9</muzzleFlashScale>
-                <targetParams>
-                  <canTargetLocations>true</canTargetLocations>
-                </targetParams>
-                <recoilPattern>Mounted</recoilPattern>
-              </li>
-            </verbs>
           </value>
         </li>
         <!-- CE 只會自動移除原版的射擊動詞，這把槍用的是自己的 -->

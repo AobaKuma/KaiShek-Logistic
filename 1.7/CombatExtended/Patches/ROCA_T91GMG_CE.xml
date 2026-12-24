@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- T91 榴彈機槍的體積與射擊間隔。槍身見 Defs 的 Weapons/T91GMG.xml。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_T91GMG"]/statBases</xpath>
+    <value><Bulk>25</Bulk><WornBulk>10</WornBulk></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_T91GMG"]/building/turretBurstCooldownTime</xpath>
+    <value><turretBurstCooldownTime>2</turretBurstCooldownTime></value>
+  </Operation>
+</Patch>
