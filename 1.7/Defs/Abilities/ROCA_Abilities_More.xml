@@ -9,6 +9,7 @@
     <description>For a short time, aim and reload at a frantic pace. The rough handling costs the weapon some durability. Requires a ROCA firearm.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>300000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
     <showWhenDrafted>true</showWhenDrafted>
     <verbProperties>
       <verbClass>Verb_CastAbility</verbClass>
@@ -43,6 +44,8 @@
     <description>Order nearby soldiers to lay down concentrated fire. They shoot far faster but are rooted in place for the duration. Requires squadmates nearby.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>600000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <canUseAoeToGetTargets>false</canUseAoeToGetTargets>
     <showWhenDrafted>true</showWhenDrafted>
     <statBases>
       <Ability_EffectRadius>9.9</Ability_EffectRadius>
@@ -81,6 +84,8 @@
     <description>Order nearby soldiers to charge. They move far faster for a short time. Requires squadmates nearby.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>600000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <canUseAoeToGetTargets>false</canUseAoeToGetTargets>
     <showWhenDrafted>true</showWhenDrafted>
     <statBases>
       <Ability_EffectRadius>9.9</Ability_EffectRadius>
@@ -119,6 +124,8 @@
     <description>Call on the enemy to lay down their arms. Usable only when your force on the map outnumbers theirs. Hostiles nearby may break and flee, dropping their weapons - more likely if they are wounded and the speaker is persuasive.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>900000</cooldownTicksRange>
+    <targetRequired>false</targetRequired>
+    <canUseAoeToGetTargets>false</canUseAoeToGetTargets>
     <showWhenDrafted>true</showWhenDrafted>
     <statBases>
       <Ability_EffectRadius>12</Ability_EffectRadius>

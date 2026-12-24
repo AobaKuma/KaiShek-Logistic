@@ -11,8 +11,8 @@ namespace ROCALogistic
     //
     // A signal mast the player builds next to the depot. It marks a landing pad in front of it and a staging apron
     // around the pad. Supply cargo lifters (supply contracts, long-term storage pickup) land on the pad when it is
-    // clear, and while a lifter stands there the dock crew loads whatever it asked for from the apron: crates and goods
-    // only need to be brought to the apron, not carried aboard. A lifter that leaves the pad leaves no platform behind.
+    // clear, and while a lifter stands there the dock crew loads whatever goods it asked for from the apron: they only
+    // need to be brought to the apron, not carried aboard. (Storage crates are taken in by the lifter itself, on or off a dock.) A lifter that leaves the pad leaves no platform behind.
 
     /// <summary>
     /// Vanilla puts a skyfaller's building beside its cell when a pawn or item stands there on impact. The dock only
@@ -118,6 +118,9 @@ namespace ROCALogistic
         /// <summary>Whether this cell is the centre of a dock pad (the lifter then leaves no platform behind).</summary>
         public static bool IsPadCenter(Map map, IntVec3 cell) => DocksOn(map).Any(d => d.PadCenter == cell);
 
+        /// <summary>A lifter cannot stand on mud or in a marsh: it would be pushed off the pad at touchdown.</summary>
+        public static bool FirmGround(IntVec3 c, Map map) => c.SupportsStructureType(map, TerrainAffordanceDefOf.Light);
+
         /// <summary>Null when a lifter can land; otherwise why not.</summary>
         public string PadBlockedReason()
         {
@@ -131,6 +134,10 @@ namespace ROCALogistic
                 if (!c.InBounds(map) || !c.Walkable(map))
                 {
                     return "ROCA_Dock_PadImpassable".Translate();
+                }
+                if (!FirmGround(c, map))
+                {
+                    return "ROCA_Dock_PadSoft".Translate();
                 }
                 if (map.roofGrid.Roofed(c))
                 {
@@ -179,7 +186,7 @@ namespace ROCALogistic
         public bool TryLoadOne()
         {
             CompROCASupplyRequest pod = LifterOnPad();
-            if (pod == null)
+            if (pod == null || pod.WaitsForCrates)
             {
                 return false;
             }
@@ -205,7 +212,6 @@ namespace ROCALogistic
                     {
                         continue;
                     }
-                    // A crate set down partly on the pad still counts: any cell of it on the apron will do.
                     Thing cargo = Load(pod, t, need);
                     if (cargo != null)
                     {
@@ -220,22 +226,6 @@ namespace ROCALogistic
         private static Thing Load(CompROCASupplyRequest pod, Thing t, int need)
         {
             ThingOwner hold = pod.GetDirectlyHeldThings();
-            if (t is Building && t.def.Minifiable)
-            {
-                // An installed crate: the crew uninstalls it and wheels it aboard.
-                t.TryGetComp<CompROCAStoredCargo>()?.CancelMove();
-                MinifiedThing m = t.MakeMinified();
-                if (m == null)
-                {
-                    return null;
-                }
-                if (!hold.TryAdd(m))
-                {
-                    GenPlace.TryPlaceThing(m, pod.parent.Position, pod.parent.Map, ThingPlaceMode.Near);
-                    return null;
-                }
-                return m;
-            }
             Thing part = t.stackCount > need ? t.SplitOff(need) : t;
             if (part.Spawned)
             {
@@ -246,11 +236,8 @@ namespace ROCALogistic
                 GenPlace.TryPlaceThing(part, t.PositionHeld, pod.parent.Map, ThingPlaceMode.Near);
                 return null;
             }
-            (Inner(part).TryGetComp<CompROCAStoredCargo>())?.CancelMove();
             return part;
         }
-
-        private static Thing Inner(Thing t) => t is MinifiedThing m ? m.InnerThing : t;
 
         public override string CompInspectStringExtra()
         {
@@ -307,9 +294,14 @@ namespace ROCALogistic
                 return true;
             }
             CellRect pad = CompROCALoadingDock.PadRectFor(loc, rot, p);
-            if (!pad.Cells.All(c => c.InBounds(map)))
+            // Crates cannot be set down in the no-build strip along the map edge, so the lifter must not stand in it either.
+            if (!pad.Cells.All(c => c.InBounds(map) && !c.InNoBuildEdgeArea(map)))
             {
                 return "ROCA_Dock_PadOffMap".Translate();
+            }
+            if (!pad.Cells.All(c => CompROCALoadingDock.FirmGround(c, map)))
+            {
+                return "ROCA_Dock_PadOnSoftGround".Translate();
             }
             return true;
         }

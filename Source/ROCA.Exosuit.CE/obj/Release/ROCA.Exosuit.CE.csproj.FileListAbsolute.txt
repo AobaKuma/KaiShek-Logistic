@@ -1,0 +1,9 @@
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\1.7\ExosuitCE\Assemblies\ROCA.Exosuit.CE.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ROCA.Exosuit.CE.csproj.AssemblyReference.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ROCA.Exosuit.CE.GeneratedMSBuildEditorConfig.editorconfig
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ROCA.Exosuit.CE.AssemblyInfoInputs.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ROCA.Exosuit.CE.AssemblyInfo.cs
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ROCA.Exosuit.CE.csproj.CoreCompileInputs.cache
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ROCA.Exosuit.CE.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\refint\ROCA.Exosuit.CE.dll
+D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.Exosuit.CE\obj\Release\ref\ROCA.Exosuit.CE.dll

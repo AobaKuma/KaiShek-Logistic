@@ -38,7 +38,6 @@
   <ROCA_SupplyPod_AlreadyDesignated>The requested amount is already loaded or marked for loading.</ROCA_SupplyPod_AlreadyDesignated>
   <ROCA_SupplyPod_Designated>Cargo marked for loading.</ROCA_SupplyPod_Designated>
   <ROCA_SupplyPod_NoneFound>No haulable {0} found on this map.</ROCA_SupplyPod_NoneFound>
-  <ROCA_SupplyPod_UninstallMarked>Installed cargo marked for uninstalling. Press again once it is uninstalled to mark it for loading.</ROCA_SupplyPod_UninstallMarked>
   <ROCA_SupplyPod_SelectLabel>cargo lifter</ROCA_SupplyPod_SelectLabel>
 
   <ROCA_SupplyChain_DeadlineTitle>Delivery deadline</ROCA_SupplyChain_DeadlineTitle>

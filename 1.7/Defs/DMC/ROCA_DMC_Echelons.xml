@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    編制層級（DESIGN_SupplyRequisition.md §3.2）。全殖民地共用，依 order 逐級升級，只升不降。
+    條件只在升級當下檢查：合作等級、軍人數、有人持有 minRankHeld 或同軌道更高軍銜。
+    用來解鎖部隊類型（ROCA_UnitTypeDef.minEchelon）與下一級的三個虛編單位。
+    - commanderRank／commanderSkills：主官須為此軍銜以上並具備技能（技能只在委任時檢查）。
+      營長只要求上尉：營級 13 人、旅級 20 人時，校官員額各只有一名（要留給上一級），要求少校會讓職位長期空缺。
+    - choosesType：本隊在這一層選擇部隊類型（排，之後是連；營、旅跟隨連）。
+    - reorganizeDocuments／reorganizeWork：改編這一層的已編成單位時的文書份數與總工作量（研究速度 100% 的 tick）。
+  -->
+
+  <ROCALogistic.ROCA_EchelonDef>
+    <defName>ROCA_Echelon_Platoon</defName>
+    <label>platoon</label>
+    <sizeMark>UI/ROCA_UnitSymbols/Size_Platoon</sizeMark>
+    <description>A small force of a few soldiers, led by senior NCOs or a junior officer.</description>
+    <order>0</order>
+    <unitNoun>platoon</unitNoun>
+    <commanderTitle>platoon leader</commanderTitle>
+    <commanderRank>ROCA_Rank_Sergeant</commanderRank>
+    <commanderSkills>
+      <li><skill>Shooting</skill><minLevel>6</minLevel></li>
+      <li><skill>Social</skill><minLevel>3</minLevel></li>
+    </commanderSkills>
+    <choosesType>true</choosesType>
+    <reorganizeDocuments>2</reorganizeDocuments>
+    <reorganizeWork>15000</reorganizeWork>
+  </ROCALogistic.ROCA_EchelonDef>
+
+  <ROCALogistic.ROCA_EchelonDef>
+    <defName>ROCA_Echelon_Company</defName>
+    <label>company</label>
+    <sizeMark>UI/ROCA_UnitSymbols/Size_Company</sizeMark>
+    <description>A company with its own officers. It can be reorganized as a specialised company.</description>
+    <order>10</order>
+    <minCooperationLevel>3</minCooperationLevel>
+    <minSoldiers>8</minSoldiers>
+    <minRankHeld>ROCA_Rank_FirstLieutenant</minRankHeld>
+    <unitNoun>company</unitNoun>
+    <commanderTitle>company commander</commanderTitle>
+    <commanderRank>ROCA_Rank_FirstLieutenant</commanderRank>
+    <commanderSkills>
+      <li><skill>Shooting</skill><minLevel>6</minLevel></li>
+      <li><skill>Social</skill><minLevel>6</minLevel></li>
+    </commanderSkills>
+    <choosesType>true</choosesType>
+    <reorganizeDocuments>3</reorganizeDocuments>
+    <reorganizeWork>30000</reorganizeWork>
+  </ROCALogistic.ROCA_EchelonDef>
+
+  <ROCALogistic.ROCA_EchelonDef>
+    <defName>ROCA_Echelon_Battalion</defName>
+    <label>battalion</label>
+    <sizeMark>UI/ROCA_UnitSymbols/Size_Battalion</sizeMark>
+    <description>A battalion-sized force, able to take on specialised duties.</description>
+    <order>20</order>
+    <minCooperationLevel>4</minCooperationLevel>
+    <minSoldiers>13</minSoldiers>
+    <minRankHeld>ROCA_Rank_Major</minRankHeld>
+    <unitNoun>battalion</unitNoun>
+    <commanderTitle>battalion commander</commanderTitle>
+    <commanderRank>ROCA_Rank_Captain</commanderRank>
+    <commanderSkills>
+      <li><skill>Social</skill><minLevel>7</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>7</minLevel></li>
+    </commanderSkills>
+    <reorganizeDocuments>4</reorganizeDocuments>
+    <reorganizeWork>45000</reorganizeWork>
+  </ROCALogistic.ROCA_EchelonDef>
+
+  <ROCALogistic.ROCA_EchelonDef>
+    <defName>ROCA_Echelon_Brigade</defName>
+    <label>brigade</label>
+    <sizeMark>UI/ROCA_UnitSymbols/Size_Brigade</sizeMark>
+    <description>A brigade-sized force under a colonel, the mainstay of its sector.</description>
+    <order>30</order>
+    <minCooperationLevel>5</minCooperationLevel>
+    <minSoldiers>20</minSoldiers>
+    <minRankHeld>ROCA_Rank_Colonel</minRankHeld>
+    <unitNoun>brigade</unitNoun>
+    <commanderTitle>brigade commander</commanderTitle>
+    <commanderRank>ROCA_Rank_Colonel</commanderRank>
+    <commanderSkills>
+      <li><skill>Social</skill><minLevel>10</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>10</minLevel></li>
+    </commanderSkills>
+  </ROCALogistic.ROCA_EchelonDef>
+
+</Defs>

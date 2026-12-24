@@ -10,8 +10,12 @@
     <value><projectileDef>Bullet_81mmMortarShell_HE</projectileDef></value>
   </Operation>
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/ROCALogistic.ROCA_SupportDef[defName="ROCA_Support_MortarSmoke"]/projectileDef</xpath>
+    <xpath>Defs/ROCALogistic.ROCA_SupportDef[defName="ROCA_Support_MortarSmoke" or defName="ROCA_Support_SmokeWall"]/projectileDef</xpath>
     <value><projectileDef>Bullet_81mmMortarShell_Smoke</projectileDef></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_SupportDef[defName="ROCA_Support_Firefoam"]/projectileDef</xpath>
+    <value><projectileDef>Bullet_81mmMortarShell_Firefoam</projectileDef></value>
   </Operation>
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ROCALogistic.ROCA_SupportDef[defName="ROCA_Support_Mortar120"]/projectileDef</xpath>

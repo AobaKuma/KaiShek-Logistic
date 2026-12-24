@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ======================= 貨盤、油壓拖板車、貨箱落地（Pallets.cs；DESIGN_LogisticsQuest.md §3.4） =======================
+       倉儲任務的貨箱只能整個放在同一塊貨盤上（PlaceWorker_ROCAOnPallet，寫法同 FFF 的 UAV 停機坪），不能拆裝，
+       用 FFF 的 CompRelocatable 搬移；2x2 以上的貨箱一定要有拖板車（CompTowCart，標籤 ROCA_PalletJack）。
+       貼圖：Source/Art/krita_pallets.py → pallets_slice.py。畫布比佔地多一格，所以 drawSize＝尺寸＋1。 -->
+
+  <DesignatorDropdownGroupDef>
+    <defName>ROCA_Pallets</defName>
+    <label>cargo pallet</label>
+  </DesignatorDropdownGroupDef>
+
+  <!-- 同機庫停機坪：地面層、非 edifice、可走過，貨箱才能疊在上面 -->
+  <ThingDef Name="ROCA_PalletBase" ParentName="BuildingBase" Abstract="True">
+    <description>A sturdy wooden pallet that keeps cargo off the ground and leaves room underneath for the forks of a pallet jack. Sealed storage crates can only be set down on a pallet, with the whole crate on the same one. Several small crates can share a larger pallet.</description>
+    <thingClass>ROCALogistic.Building_ROCAPallet</thingClass>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+    </graphicData>
+    <rotatable>true</rotatable>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <blocksAltitudes>
+      <li>FloorEmplacement</li>
+    </blocksAltitudes>
+    <passability>Standable</passability>
+    <pathCost>6</pathCost>
+    <fillPercent>0</fillPercent>
+    <canOverlapZones>true</canOverlapZones>
+    <blockWind>false</blockWind>
+    <clearBuildingArea>false</clearBuildingArea>
+    <blockPlants>true</blockPlants>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <constructEffect>ConstructWood</constructEffect>
+    <designationCategory>Misc</designationCategory>
+    <designatorDropdown>ROCA_Pallets</designatorDropdown>
+    <uiOrder>2601</uiOrder>
+    <statBases>
+      <Flammability>0.8</Flammability>
+      <Beauty>-1</Beauty>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+      <destroySound>BuildingDestroyed_Wood_Small</destroySound>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <placeWorkers>
+      <li>ROCALogistic.PlaceWorker_ROCAPallet</li>
+    </placeWorkers>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PalletBase">
+    <defName>ROCA_Pallet_Small</defName>
+    <label>small cargo pallet</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/Pallet_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <WorkToBuild>200</WorkToBuild>
+    </statBases>
+    <costList>
+      <WoodLog>8</WoodLog>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PalletBase">
+    <defName>ROCA_Pallet_Medium</defName>
+    <label>cargo pallet</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/Pallet_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>350</WorkToBuild>
+    </statBases>
+    <costList>
+      <WoodLog>15</WoodLog>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PalletBase">
+    <defName>ROCA_Pallet_Large</defName>
+    <label>large cargo pallet</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/Pallet_Large</texPath>
+      <drawSize>(4,3)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>140</MaxHitPoints>
+      <WorkToBuild>500</WorkToBuild>
+    </statBases>
+    <costList>
+      <WoodLog>22</WoodLog>
+    </costList>
+  </ThingDef>
+
+  <!-- ========== 手動油壓拖板車 ==========
+       殖民者搬貨箱時自己去取，用完停回停放點。貨箱前緣頂到牙叉根部（loadGap＝負的牙叉長度），車頭露在貨箱前面。
+       貼圖自己就有立起的把手，所以不用 FFF 畫的拖桿與握把。 -->
+  <ThingDef ParentName="FFF_TowCartBase">
+    <defName>ROCA_PalletJack</defName>
+    <label>hand pallet jack</label>
+    <description>A hand-pumped hydraulic pallet jack. Its forks slide into a pallet and lift the cargo just clear of it. Colonists fetch the jack on their own when a storage crate has to be moved, and put it away afterwards.
+
+Large crates (2x2 and up) cannot be moved without one. Smaller crates can be pushed by hand, but the jack is faster.
+
+It is returned to the nearest free jack parking spot, or to where it was taken from if there is none.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/PalletJack</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2602</uiOrder>
+    <statBases>
+      <WorkToBuild>1600</WorkToBuild>
+      <Mass>75</Mass>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+    <comps>
+      <li Class="Fortified.CompProperties_TowCart">
+        <tags>
+          <li>ROCA_PalletJack</li>
+        </tags>
+        <capacity>1</capacity>
+        <loadedSpeedFactor>0.65</loadedSpeedFactor>
+        <workFactor>0.6</workFactor>
+        <mount>Carry</mount>
+        <draw>
+          <handleTexPath></handleTexPath>
+          <gripTexPath></gripTexPath>
+          <handleLength>0.3</handleLength>
+          <frontFraction>0.27</frontFraction>
+          <rearFraction>0.3</rearFraction>
+          <hitchFraction>0.2</hitchFraction>
+          <loadGap>-0.8</loadGap>
+          <carryAtFront>true</carryAtFront>
+        </draw>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_TowCartSpotBase">
+    <defName>ROCA_PalletJackSpot</defName>
+    <label>pallet jack parking spot</label>
+    <description>Marks where colonists park a pallet jack after use. The jack is parked facing the direction of the spot.</description>
+    <graphicData>
+      <texPath>Things/Building/FFF_TowCartSpot_1x2</texPath>
+      <drawSize>(1,2)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2603</uiOrder>
+    <comps Inherit="False">
+      <li Class="Fortified.CompProperties_TowCartSpot">
+        <acceptTags>
+          <li>ROCA_PalletJack</li>
+        </acceptTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== 貨箱空投 ==========
+       沒有自己的貼圖，直接畫裡面的貨箱；落地就是建築（Skyfaller_ROCACrate）。落點由 ROCACrates.TryFindLanding 選。 -->
+  <ThingDef>
+    <defName>ROCA_StorageCrateIncoming</defName>
+    <label>sealed cargo (incoming)</label>
+    <thingClass>ROCALogistic.Skyfaller_ROCACrate</thingClass>
+    <category>Ethereal</category>
+    <useHitPoints>false</useHitPoints>
+    <drawOffscreen>true</drawOffscreen>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Skyfaller</altitudeLayer>
+    <drawerType>RealtimeOnly</drawerType>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
+      <shadowSize>(2,2)</shadowSize>
+      <anticipationSound>DropPod_Fall</anticipationSound>
+      <anticipationSoundTicks>100</anticipationSoundTicks>
+      <impactSound>DropPod_Impact</impactSound>
+      <ticksToImpactRange>140~260</ticksToImpactRange>
+      <motesPerCell>3</motesPerCell>
+      <hitRoof>false</hitRoof>
+    </skyfaller>
+  </ThingDef>
+
+</Defs>

@@ -1,262 +1,48 @@
 ROCA auto test - UI screenshots
-Written 2026-12-23 03:19:08, 127 s after mod load, world seed "rocaautotest"
-FINISHED - 183 passed, 0 failed, 0 errors and 1 warnings logged
+Written 2026-12-24 17:41:44, 52 s after mod load, world seed "rocaautotest"
+FINISHED - 21 passed, 2 failed, 0 errors and 1 warnings logged
 
 == Arrival
 PASS  The scenario's start dialog is shown
       Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Desy (ROCA_Rank_Trooper), Sylvain (ROCA_Rank_Trooper), Flo (ROCA_Rank_Trooper), Good (ROCA_Rank_Trooper), Dezz (ROCA_Rank_Trooper)
+      Colonists: Daz (ROCA_Rank_Trooper), Bates (ROCA_Rank_Trooper), Meyer (ROCA_Rank_Trooper), Jimenez (ROCA_Rank_Trooper), Kilroy (ROCA_Rank_Trooper)
 PASS  At least two colonists on the map   [5]
 PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
+PASS  The squad starts between 16 and 25 years old   [23, 25, 20, 24, 18]
+PASS  Nobody in the starting squad is incapable of violence
 PASS  In contact with the Defense Mobilization Command from the start
 PASS  The DMC faction exists   [防禦動員司令部]
 
 == Officer and NCO setup
-PASS  Desy is an infantry lieutenant
-PASS  Sylvain is a sergeant
-PASS  Desy wears ROCA_Apparel_MaskPouch
-PASS  Sylvain wears ROCA_Apparel_RadioBackpack
+PASS  Daz is an infantry lieutenant
+PASS  Bates is a sergeant
+PASS  Daz wears ROCA_Apparel_MaskPouch
+PASS  Bates wears ROCA_Apparel_RadioBackpack
 
-== PLAN synthroid
-PASS  The PLAN faction exists
-PASS  ROCA_Mech_PLANSynthroid exists
-PASS  The synthroid body has no living parts
-PASS  The synthroid is a tool-using mechanoid
-PASS  PLAN raids can field synthroids
-PASS  ROCA_Mech_PLANSynthroid_Rifle exists
-PASS  ROCA_Mech_PLANSynthroid_Rifle: is a Fortified.HumanlikeMech   [Fortified.HumanlikeMech]
-PASS  ROCA_Mech_PLANSynthroid_Rifle: carries a weapon   [Gun_HeavySMG]
-PASS  ROCA_Mech_PLANSynthroid_Rifle: wears apparel   [Apparel_FlakVest, Apparel_FlakPants, Apparel_SimpleHelmet]
-PASS  ROCA_Mech_PLANSynthroid_Rifle: has an artificial brain
-PASS  ROCA_Mech_PLANSynthroid_Rifle: can move, manipulate and see   [moving 100%, manipulation 100%, sight 100%]
-PASS  ROCA_Mech_PLANSynthroid_LMG exists
-PASS  ROCA_Mech_PLANSynthroid_LMG: is a Fortified.HumanlikeMech   [Fortified.HumanlikeMech]
-PASS  ROCA_Mech_PLANSynthroid_LMG: carries a weapon   [Gun_LMG]
-PASS  ROCA_Mech_PLANSynthroid_LMG: wears apparel   [Apparel_FlakVest, Apparel_FlakPants, Apparel_AdvancedHelmet]
-PASS  ROCA_Mech_PLANSynthroid_LMG: has an artificial brain
-PASS  ROCA_Mech_PLANSynthroid_LMG: can move, manipulate and see   [moving 100%, manipulation 100%, sight 100%]
-PASS  ROCA_Mech_PLANSynthroid_DMR exists
-PASS  ROCA_Mech_PLANSynthroid_DMR: is a Fortified.HumanlikeMech   [Fortified.HumanlikeMech]
-PASS  ROCA_Mech_PLANSynthroid_DMR: carries a weapon   [Gun_SniperRifle]
-PASS  ROCA_Mech_PLANSynthroid_DMR: wears apparel   [Apparel_FlakVest, Apparel_FlakPants, Apparel_SimpleHelmet]
-PASS  ROCA_Mech_PLANSynthroid_DMR: has an artificial brain
-PASS  ROCA_Mech_PLANSynthroid_DMR: can move, manipulate and see   [moving 100%, manipulation 100%, sight 100%]
-      Screenshot 23_PLANSynthroid_South.png (PrintWindow)
-      Screenshot 23_PLANSynthroid_East.png (PrintWindow)
-      Screenshot 23_PLANSynthroid_North.png (PrintWindow)
-PASS  The synthroid has a health tab
-PASS  The health tab opens
-      Screenshot 24_PLANSynthroid_Health.png (PrintWindow)
-PASS  Losing the mechanical head takes a synthroid out   [dead]
-PASS  A killed synthroid leaves a corpse
-      Screenshot 25_PLANSynthroid_Down.png (PrintWindow)
-
-== NORIMCO mechs
-PASS  The NORIMCO faction exists   [鎢斯瞿機械巢]
-PASS  ROCA_Mech_Robot exists
-PASS  ROCA_Mech_Robot: NORIMCO raids can field it
-PASS  ROCA_Mech_Robot: generates and spawns without errors
-      ROCA_Mech_Robot: class Fortified.HumanlikeMech, weapon ROCA_T91AR_Bayonet, inventory [], abilities [], comps [CompAttachBase, CompMechanoid, CompWakeUpDormant, CompOverseerSubject, CompMechRepairable, CompMechDeactivate, CompPaintable, CompMechApparel]
-PASS  ROCA_Mech_Robot: can move and see   [moving 100%, sight 100%]
-PASS  ROCA_Mech_Robot: carries a weapon   [ROCA_T91AR_Bayonet]
-PASS  ROCA_Drone_LightDogge exists
-PASS  ROCA_Drone_LightDogge: NORIMCO raids can field it
-PASS  ROCA_Drone_LightDogge: generates and spawns without errors
-      ROCA_Drone_LightDogge: class Fortified.WeaponUsableMech, weapon none, inventory [Shell_HighExplosivex1], abilities [], comps [CompMechRepairable, CompCanBeDormant, CompWakeUpDormant, CompDrone, CompRecycleable, CompExplosiveOnMelee, CompMechPowerCell, CompPaintable]
-PASS  ROCA_Drone_LightDogge: can move and see   [moving 100%, sight 100%]
-PASS  ROCA_Drone_LightDogge: has CompExplosiveOnMelee
-PASS  ROCA_Drone_LightDogge: carries explosives
-PASS  ROCA_Mech_MGWalker exists
-PASS  ROCA_Mech_MGWalker: NORIMCO raids can field it
-PASS  ROCA_Mech_MGWalker: generates and spawns without errors
-      ROCA_Mech_MGWalker: class Fortified.WeaponUsableMech, weapon ROCA_T65AR, inventory [], abilities [], comps [CompAttachBase, CompMechanoid, CompWakeUpDormant, CompOverseerSubject, CompMechRepairable, CompMechDeactivate, CompPaintable, CompVehicleWeapon]
-PASS  ROCA_Mech_MGWalker: can move and see   [moving 100%, sight 100%]
-PASS  ROCA_Mech_MGWalker: carries a weapon   [ROCA_T65AR]
-PASS  ROCA_Mech_MGWalker_AT exists
-PASS  ROCA_Mech_MGWalker_AT: NORIMCO raids can field it
-PASS  ROCA_Mech_MGWalker_AT: generates and spawns without errors
-      ROCA_Mech_MGWalker_AT: class Fortified.WeaponUsableMech, weapon ROCA_M72Rocket, inventory [], abilities [], comps [CompAttachBase, CompMechanoid, CompWakeUpDormant, CompOverseerSubject, CompMechRepairable, CompMechDeactivate, CompPaintable, CompVehicleWeapon]
-PASS  ROCA_Mech_MGWalker_AT: can move and see   [moving 100%, sight 100%]
-PASS  ROCA_Mech_MGWalker_AT: carries the M72 rocket   [ROCA_M72Rocket]
-PASS  ROCA_Mech_MGCarrier exists
-PASS  ROCA_Mech_MGCarrier: NORIMCO raids can field it
-PASS  ROCA_Mech_MGCarrier: generates and spawns without errors
-      ROCA_Mech_MGCarrier: class Fortified.WeaponUsableMech, weapon ROCA_MechGun_CarrierHMG, inventory [], abilities [ROCA_Ability_MechATGM 2/2], comps [CompAttachBase, CompMechanoid, CompWakeUpDormant, CompOverseerSubject, CompMechRepairable, CompMechDeactivate, CompPaintable, CompVehicleWeapon]
-PASS  ROCA_Mech_MGCarrier: can move and see   [moving 100%, sight 100%]
-PASS  ROCA_Mech_MGCarrier: mounts the heavy machine gun   [ROCA_MechGun_CarrierHMG]
-PASS  ROCA_Mech_MGCarrier: has the ATGM ability
-PASS  ROCA_Mech_ArmouredWalker exists
-PASS  ROCA_Mech_ArmouredWalker: NORIMCO raids can field it
-PASS  ROCA_Mech_ArmouredWalker: generates and spawns without errors
-      ROCA_Mech_ArmouredWalker: class Fortified.WeaponUsableMech, weapon ROCA_MechGun_LowPressureCannon, inventory [], abilities [ROCA_Ability_MechAPGrenade 0/0], comps [CompAttachBase, CompMechanoid, CompWakeUpDormant, CompOverseerSubject, CompMechRepairable, CompMechDeactivate, CompPaintable, CompVehicleWeapon, CompMultipleTurretGun]
-PASS  ROCA_Mech_ArmouredWalker: can move and see   [moving 100%, sight 100%]
-PASS  ROCA_Mech_ArmouredWalker: mounts the low-pressure cannon   [ROCA_MechGun_LowPressureCannon]
-PASS  ROCA_Mech_ArmouredWalker: has a sub-turret comp   [CompAttachBase, CompMechanoid, CompWakeUpDormant, CompOverseerSubject, CompMechRepairable, CompMechDeactivate, CompPaintable, CompVehicleWeapon, CompMultipleTurretGun]
-PASS  ROCA_Mech_ArmouredWalker: has the AP grenade ability
-      Screenshot 26_NORIMCOMechs_南方.png (PrintWindow)
-      Screenshot 26_NORIMCOMechs_東方.png (PrintWindow)
-      Screenshot 26_NORIMCOMechs_北方.png (PrintWindow)
-      Screenshot 26_NORIMCOMechs_西方.png (PrintWindow)
-      Screenshot 27_NORIMCOMechs_Selected.png (PrintWindow)
-PASS  The carrier's ATGM has a missile magazine
-PASS  The magazine starts full   [2/2]
-PASS  An empty magazine disables the ATGM   [花光能力次數。]
-PASS  Loading guided missiles refills the magazine   [loaded 2, charges 2/2, left in stack 3]
-PASS  A loaded magazine no longer blocks the ATGM
-PASS  Found open ground for the carriers
-PASS  The carrier's gun is paintable
-PASS  A new gun has the default paint
-      Turret shader Fortified/StandardPaintable, default colour RGBA(104, 112, 84, 255)
-      Screenshot 29_Carrier_DefaultPaint.png (PrintWindow)
-PASS  The turret takes the hull's paint   [RGBA(191, 140, 64, 255)]
-      Screenshot 30_Carrier_HullPainted.png (PrintWindow)
-PASS  A gun painted on its own keeps its colour   [RGBA(51, 89, 204, 255)]
-      Screenshot 31_Carrier_GunPainted.png (PrintWindow)
-PASS  Found room for the wall and the dogge
-PASS  The light dogge has a melee verb
-      Melee verb RimWorld.Verb_MeleeAttackDamage(HeadAttackTool/Thing_ROCA_Drone_LightDogge14230_0_Smash) started: True, adjacent True
-      Dogge last at (96, 0, 44), wall at (97, 0, 44) (distance 1.0), carried [], explosive radius 2.9, wall Wall stuff WoodLog, corpse True
-PASS  A light dogge's melee hit detonates it   [0 ticks, job ]
-PASS  The blast damages the target   [destroyed]
-PASS  No errors during the detonation
-      Screenshot 28_LightDogge_Detonated.png (PrintWindow)
-
-== Uniform paint
-PASS  Uniform: the old separate camouflage and black defs are gone
-PASS  Uniform: the field cap and helmets are paintable   [ROCA_Apparel_FieldCap, ROCA_Apparel_Helmet, ROCA_Apparel_HelmetCover, ROCA_Apparel_HelmetEyeCover, ROCA_Apparel_HelmetGasMask]
-PASS  Uniform: the camo texture loads   [Repeat]
-PASS  Uniform: 17 pawn kinds wear it   [17: ROCA_DMC_Recruiter, ROCA_Gar_Grenadier, ROCA_Gar_Gunner, ROCA_Gar_Marksman, ROCA_Gar_Officer, ROCA_Gar_Quartermaster, ROCA_Gar_Reservist, ROCA_Gar_Sergeant, ROCA_Grenadier, ROCA_LiangshanSapper, ROCA_LiangshanSniper, ROCA_LiangshanTrooper, ROCA_MilitaryPolice, ROCA_MilitaryPoliceSapper, ROCA_MilitaryPoliceSniper, ROCA_SupportGunner, ROCA_Trooper]
-PASS  Uniform: 12 of them wear the tactical vest   [12]
-PASS  Uniform: every kind paints the field cap and every helmet
-PASS  Uniform: ROCA_DMC_Recruiter wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_Gar_Grenadier wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_Gar_Gunner wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_Gar_Marksman wears black   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_Gar_Officer wears black   [ROCA_Apparel_BDU]
-PASS  Uniform: ROCA_Gar_Quartermaster wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest, ROCA_Apparel_HelmetEyeCover]
-PASS  Uniform: ROCA_Gar_Reservist wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_Gar_Sergeant wears black   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_Grenadier wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_LiangshanSapper wears black   [ROCA_Apparel_BDU, ROCA_Apparel_Helmet]
-PASS  Uniform: ROCA_LiangshanSniper wears black   [ROCA_Apparel_BDU]
-PASS  Uniform: ROCA_LiangshanTrooper wears black   [ROCA_Apparel_BDU]
-PASS  Uniform: ROCA_MilitaryPolice wears black   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_MilitaryPoliceSapper wears black   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_MilitaryPoliceSniper wears black   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: ROCA_SupportGunner wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest, ROCA_Apparel_HelmetGasMask]
-PASS  Uniform: ROCA_Trooper wears camouflage   [ROCA_Apparel_BDU, ROCA_Apparel_TacVest]
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: the ground icon of ROCA_Apparel_BDU has its mask (ROCA_Paint_Camo)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_TacVest has its mask (ROCA_Paint_Camo)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_FieldCap has its mask (ROCA_Paint_Camo)   [Fortified/StandardPaintable]
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: the ground icon of ROCA_Apparel_BDU has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_TacVest has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_Helmet has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: the ground icon of ROCA_Apparel_BDU has its mask (unpainted)   [CutoutComplex]
-PASS  Uniform: the ground icon of ROCA_Apparel_TacVest has its mask (unpainted)   [CutoutComplex]
-PASS  Uniform: the ground icon of ROCA_Apparel_HelmetCover has its mask (unpainted)   [CutoutComplex]
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: the ground icon of ROCA_Apparel_BDU has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_TacVest has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_HelmetEyeCover has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: the ground icon of ROCA_Apparel_BDU has its mask (ROCA_Paint_Camo)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_TacVest has its mask (ROCA_Paint_Camo)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_HelmetGasMask has its mask (ROCA_Paint_Camo)   [Fortified/StandardPaintable]
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: headgear, vest and BDU are worn together
-PASS  Uniform: the ground icon of ROCA_Apparel_BDU has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_TacVest has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-PASS  Uniform: the ground icon of ROCA_Apparel_FieldCap has its mask (ROCA_Paint_Black)   [Fortified/StandardPaintable]
-      Screenshot 19_UniformPaint.png (PrintWindow)
-
-== Night vision
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: wearing the pouch adds the hediff
-PASS  Night vision: stowed while undrafted by day   [0.1 @ 1.00, 0.1 @ 1.00, 0.1 @ 1.00, 0.1 @ 1.00, 0.1 @ 1.00, 0.1 @ 1.00, 0.1 @ 1.00, 0.1 @ 1.00]
-      Screenshot 20a_NightVision_Undrafted.png (PrintWindow)
-PASS  Night vision: worn as soon as drafted, without a tick   [0.5 @ 1.00, 0.5 @ 1.00, 0.5 @ 1.00, 0.5 @ 1.00, 0.5 @ 1.00, 0.5 @ 1.00, 0.5 @ 1.00, 0.5 @ 1.00]
-PASS  Night vision: no bonus in daylight   [ShootingAccuracyPawn 0.85]
-      Screenshot 20b_NightVision_Drafted_Day.png (PrintWindow)
-PASS  Night vision: not active at exactly 50% light   [0.5 @ 0.50, 0.5 @ 0.50, 0.5 @ 0.50, 0.5 @ 0.50, 0.5 @ 0.50, 0.5 @ 0.50, 0.5 @ 0.50, 0.5 @ 0.50]
-PASS  Night vision: active when drafted below 50% light   [1 @ 0.49, 1 @ 0.49, 1 @ 0.49, 1 @ 0.49, 1 @ 0.49, 1 @ 0.49, 1 @ 0.49, 1 @ 0.49]
-PASS  Night vision: the bonus applies in the dark   [ShootingAccuracyPawn +1, final 0.86]
-      Screenshot 20c_NightVision_Drafted_Night.png (PrintWindow)
-      Screenshot 20d_NightVision_Drafted_Night_Far.png (PrintWindow)
-PASS  Night vision: stowed again when undrafted   [0.1 @ 0.00, 0.1 @ 0.00, 0.1 @ 0.00, 0.1 @ 0.00, 0.1 @ 0.00, 0.1 @ 0.00, 0.1 @ 0.00, 0.1 @ 0.00]
-PASS  Night vision: taking the pouch off removes the hediff
-
-== Footlocker
-PASS  Locker: costs steel only
-PASS  Locker: cannot be painted or tinted
-PASS  Locker: the texture loads
-PASS  Locker: never draws the mannequin or clothes
-PASS  Locker: the swap-outfit icon is loaded
-      Locker allows by default: ROCA_Apparel_BDU, ROCA_Apparel_FieldUniform, ROCA_Apparel_ServiceDress, ROCA_Apparel_MechanicCoverall, ROCA_Apparel_OfficerDress, ROCA_Apparel_FieldCap, ROCA_Apparel_GarrisonCap, ROCA_Apparel_OfficerCap, ROCA_BDUPants
-PASS  Locker: allows only ROCA uniforms and caps by default   [9]
-PASS  Locker: every default is storable
-PASS  ROCA_Footlocker 北方 takes ROCA_Apparel_FieldUniform
-PASS  ROCA_Footlocker 北方 takes ROCA_Apparel_GarrisonCap
-PASS  ROCA_Footlocker 東方 takes ROCA_Apparel_FieldUniform
-PASS  ROCA_Footlocker 東方 takes ROCA_Apparel_GarrisonCap
-PASS  ROCA_Footlocker 南方 takes ROCA_Apparel_FieldUniform
-PASS  ROCA_Footlocker 南方 takes ROCA_Apparel_GarrisonCap
-PASS  ROCA_Footlocker 西方 takes ROCA_Apparel_FieldUniform
-PASS  ROCA_Footlocker 西方 takes ROCA_Apparel_GarrisonCap
-PASS  Building_OutfitStand 南方 takes ROCA_Apparel_FieldUniform
-PASS  Building_OutfitStand 南方 takes ROCA_Apparel_GarrisonCap
-PASS  Bed links to one locker and gains comfort   [1 linked, +0.05]
-PASS  ROCA_BunkBed_Aluminium links to one locker and gains comfort   [1 linked, +0.05]
-      Screenshot 18_Footlocker.png (PrintWindow)
-PASS  Locker: has shadow and damage data
-      Screenshot 18c_Footlocker_Damaged.png (PrintWindow)
-      Screenshot 18b_Footlocker_BuildMenu.png (PrintWindow)
-PASS  Every screenshot was written   [23 taken]
+== Long-term storage (M7)
+PASS  The storage quest has its quest part
+PASS  The storage order describes its conditions   [ROCA_StorageCrate_Missile_Medium x1]
+PASS  The order says that a pallet jack is needed
+PASS  A pallet stands ready in the open
+PASS  The crates come down as themselves
+      Screenshot 17_Storage_Arrival.png (PrintWindow)
+PASS  The containers were dropped   [1 / 1]
+PASS  The crates arrive as buildings   [(99, 0, 72)]
+FAIL  One crate lands on the free pallet
+PASS  Integrity drops while a container is not stored to standard   [98%]
+FAIL  Phase "Long-term storage (M7)" ran without an exception   [System.InvalidOperationException: Sequence contains no matching element
+[Ref A20F2B9E]
+   at System.Linq.ThrowHelper.ThrowNoMatchException() in System.Linq.dll:token 0x600055a+0xa
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source, Func`2 predicate) in System.Linq.dll:token 0x600006a+0x0
+   at ROCA_AutoTest.AutoTest.LongStorageFlow(Map map, Pawn officer)+MoveNext() in ROCA_AutoTest.dll:token 0x6000044+0x543
+   at ROCA_AutoTest.AutoTest.Script()+MoveNext() in ROCA_AutoTest.dll:token 0x600000d+0xcd3
+   at ROCA_AutoTest.AutoTest.Update() in ROCA_AutoTest.dll:token 0x600000c+0x84]
+PASS  Every screenshot was written   [2 taken]
 PASS  No errors from this mod   [0]
 
-== Screenshots (23) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+== Screenshots (2) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
       01_StartDialog.png
-      23_PLANSynthroid_South.png
-      23_PLANSynthroid_East.png
-      23_PLANSynthroid_North.png
-      24_PLANSynthroid_Health.png
-      25_PLANSynthroid_Down.png
-      26_NORIMCOMechs_南方.png
-      26_NORIMCOMechs_東方.png
-      26_NORIMCOMechs_北方.png
-      26_NORIMCOMechs_西方.png
-      27_NORIMCOMechs_Selected.png
-      29_Carrier_DefaultPaint.png
-      30_Carrier_HullPainted.png
-      31_Carrier_GunPainted.png
-      28_LightDogge_Detonated.png
-      19_UniformPaint.png
-      20a_NightVision_Undrafted.png
-      20b_NightVision_Drafted_Day.png
-      20c_NightVision_Drafted_Night.png
-      20d_NightVision_Drafted_Night_Far.png
-      18_Footlocker.png
-      18c_Footlocker_Damaged.png
-      18b_Footlocker_BuildMenu.png
+      17_Storage_Arrival.png
 
 == Errors logged (0)
 

@@ -2,17 +2,18 @@
 <Defs>
 
   <!-- ======================= 長期倉儲（DESIGN_LogisticsQuest.md；DMC 任務 M7） =======================
-       接受後封存貨箱以「未安裝」狀態空投；玩家重新安裝到符合儲存標準的倉庫，守護一段時間。
+       接受後封存貨箱直接空投落地（建築，不可拆裝）；玩家把貨箱搬到倉庫裡的貨盤上，守護一段時間。
+       貨箱只能放在貨盤上，用 FFF 的 CompRelocatable 搬移，2x2 以上要拖板車（ROCA_Pallets.xml、Pallets.cs）。
        不符標準的每小時扣貨物完整度（CompROCAStoredCargo，由 QuestPart_ROCALongStorage 驅動）。
        變體 A（督察來訪評分）與 B（劫貨襲擊）由 QuestPart_ROCALongStorage 隨機觸發。
-       期滿補給貨運艙降落：把貨箱拆下、裝艙、按「確認交付」。平均完整度不足則拒收（失敗）。
-       貼圖為佔位：貨箱暫用 ROCA_SupplyLifter_Pod，貨盤地板暫用原版木地板貼圖。 -->
+       期滿補給貨運艙降落：把貨箱搬到艙旁，貨運艙自行裝上，按「確認交付」。平均完整度不足則拒收（失敗）。
+       貨箱貼圖由 Source/Art/krita_crates.py 產生。 -->
 
-  <!-- ========== 貨盤地板（嚴格標準要求貨箱整個落在上面） ========== -->
+  <!-- ========== 貨盤地板：已由貨盤建築（ROCA_Pallets.xml）取代，不再能建造；保留 Def 讓舊存檔裡鋪好的地板還在。 ========== -->
   <TerrainDef ParentName="FloorBase">
     <defName>ROCA_PalletFloor</defName>
     <label>cargo pallet deck</label>
-    <description>Rows of sturdy wooden cargo pallets laid edge to edge. Keeps stored crates off the ground, which strict military storage standards require.</description>
+    <description>Rows of sturdy wooden cargo pallets laid edge to edge as a floor. It does not count as a pallet for storage crates.</description>
     <texturePath>Terrain/Surfaces/WoodFloor</texturePath>
     <color>(150,120,80)</color>
     <renderPrecedence>251</renderPrecedence>
@@ -26,19 +27,16 @@
       <WoodLog>4</WoodLog>
     </costList>
     <constructEffect>ConstructWood</constructEffect>
-    <uiOrder>2001</uiOrder>
+    <designationCategory IsNull="True" />
   </TerrainDef>
 
-  <!-- ========== 封存貨箱 ========== -->
+  <!-- ========== 封存貨箱 ==========
+       貼圖 Crates/<種類>_<尺寸>：Tiny 1x1、Small 1x2、Medium 2x2、Large 3x2。畫布比佔地多一格，所以 drawSize＝尺寸＋1。 -->
   <ThingDef Name="ROCA_StorageCrateBase" ParentName="BuildingBase" Abstract="True">
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Pod</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <shadowData>
-        <volume>(0.9, 0.6, 0.9)</volume>
-      </shadowData>
+      <graphicClass>Graphic_Multi</graphicClass>
     </graphicData>
     <altitudeLayer>Building</altitudeLayer>
     <passability>Impassable</passability>
@@ -49,10 +47,10 @@
     <selectable>true</selectable>
     <useHitPoints>true</useHitPoints>
     <tradeability>None</tradeability>
-    <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>BuildingsMisc</li>
-    </thingCategories>
+    <!-- 不可拆裝：沒有 minifiedDef。只能放在貨盤上，CompRelocatable 的每次搬移都套用 -->
+    <placeWorkers>
+      <li>ROCALogistic.PlaceWorker_ROCAOnPallet</li>
+    </placeWorkers>
     <statBases>
       <WorkToBuild>600</WorkToBuild>
       <Flammability>0.4</Flammability>
@@ -65,51 +63,507 @@
       <claimable>false</claimable>
     </building>
     <comps>
+      <li Class="CompProperties_Forbiddable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="ROCA_StorageCrateGeneralBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
+    <comps>
       <li Class="ROCALogistic.CompProperties_ROCAStoredCargo" />
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="ROCA_StorageCrateBase">
+  <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
+    <defName>ROCA_StorageCrate_Tiny</defName>
+    <label>sealed small cargo crate</label>
+    <description>A sealed military crate in long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Tiny</texPath>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>18</Mass>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>90</workTicksPickup>
+        <workTicksPlace>90</workTicksPlace>
+        <moveSpeedFactor>0.65</moveSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Small</defName>
     <label>sealed cargo crate</label>
-    <description>A sealed military crate in long-term storage. It must be kept installed in a store that meets its storage standard until its owner collects it. Uninstall it to move or hand it over; destroying it fails the storage order.</description>
+    <description>A sealed military crate in long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
     <size>(1,2)</size>
     <graphicData>
-      <drawSize>(1.2,2.2)</drawSize>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 1.9)</volume>
+      </shadowData>
     </graphicData>
     <statBases>
       <MaxHitPoints>250</MaxHitPoints>
       <Mass>35</Mass>
     </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
   </ThingDef>
 
-  <ThingDef ParentName="ROCA_StorageCrateBase">
+  <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Medium</defName>
     <label>sealed cargo container</label>
-    <description>A sealed military container in long-term storage. It must be kept installed in a store that meets its storage standard until its owner collects it. Uninstall it to move or hand it over; destroying it fails the storage order.</description>
+    <description>A sealed military container in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
     <size>(2,2)</size>
     <graphicData>
-      <drawSize>(2.2,2.2)</drawSize>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.5, 1.9)</volume>
+      </shadowData>
     </graphicData>
     <statBases>
       <MaxHitPoints>350</MaxHitPoints>
       <Mass>60</Mass>
     </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
   </ThingDef>
 
-  <ThingDef ParentName="ROCA_StorageCrateBase">
+  <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Large</defName>
     <label>sealed freight container</label>
-    <description>A large sealed military freight container in long-term storage. It must be kept installed in a store that meets its storage standard until its owner collects it. Uninstall it to move or hand it over; destroying it fails the storage order.</description>
+    <description>A large sealed military freight container in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
     <size>(3,2)</size>
     <graphicData>
-      <drawSize>(3.2,2.2)</drawSize>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Large</texPath>
+      <drawSize>(4,3)</drawSize>
+      <shadowData>
+        <volume>(2.9, 0.5, 1.9)</volume>
+      </shadowData>
     </graphicData>
     <statBases>
       <MaxHitPoints>500</MaxHitPoints>
       <Mass>90</Mass>
       <WorkToBuild>900</WorkToBuild>
     </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ========== 依內容物分類的貨箱：彈藥、槍枝、飛彈、儀器。cargoKind 決定駐軍任務說明裡的存放理由（storageReason）。 ========== -->
+  <ThingDef Name="ROCA_StorageCrateAmmoBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCAStoredCargo">
+        <cargoKind>ammo</cargoKind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateAmmoBase">
+    <defName>ROCA_StorageCrate_Ammo_Tiny</defName>
+    <label>sealed ammunition can set</label>
+    <description>Military ammunition, sealed and marked for long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Ammo_Tiny</texPath>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>25</Mass>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>90</workTicksPickup>
+        <workTicksPlace>90</workTicksPlace>
+        <moveSpeedFactor>0.65</moveSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateAmmoBase">
+    <defName>ROCA_StorageCrate_Ammo_Small</defName>
+    <label>sealed ammunition crate</label>
+    <description>Military ammunition, sealed and marked for long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Ammo_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>50</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateAmmoBase">
+    <defName>ROCA_StorageCrate_Ammo_Medium</defName>
+    <label>sealed ammunition crate stack</label>
+    <description>Military ammunition, sealed and marked for long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Ammo_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Mass>85</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="ROCA_StorageCrateGunBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCAStoredCargo">
+        <cargoKind>gun</cargoKind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateGunBase">
+    <defName>ROCA_StorageCrate_Gun_Tiny</defName>
+    <label>sealed carbine crate</label>
+    <description>Service rifles, greased and packed in wooden crates for long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Gun_Tiny</texPath>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>20</Mass>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>90</workTicksPickup>
+        <workTicksPlace>90</workTicksPlace>
+        <moveSpeedFactor>0.65</moveSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateGunBase">
+    <defName>ROCA_StorageCrate_Gun_Small</defName>
+    <label>sealed rifle crate</label>
+    <description>Service rifles, greased and packed in wooden crates for long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Gun_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>35</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateGunBase">
+    <defName>ROCA_StorageCrate_Gun_Medium</defName>
+    <label>sealed rifle crate stack</label>
+    <description>Service rifles, greased and packed in wooden crates for long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Gun_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Mass>65</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="ROCA_StorageCrateMissileBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCAStoredCargo">
+        <cargoKind>missile</cargoKind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateMissileBase">
+    <defName>ROCA_StorageCrate_Missile_Tiny</defName>
+    <label>sealed small missile case</label>
+    <description>Guided missiles in moulded grey-green plastic cases with a humidity gauge, in long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Missile_Tiny</texPath>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>18</Mass>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>90</workTicksPickup>
+        <workTicksPlace>90</workTicksPlace>
+        <moveSpeedFactor>0.65</moveSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateMissileBase">
+    <defName>ROCA_StorageCrate_Missile_Small</defName>
+    <label>sealed missile case</label>
+    <description>Guided missiles in moulded grey-green plastic cases with a humidity gauge, in long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Missile_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>30</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateMissileBase">
+    <defName>ROCA_StorageCrate_Missile_Medium</defName>
+    <label>sealed missile case stack</label>
+    <description>Guided missiles in moulded grey-green plastic cases with a humidity gauge, in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Missile_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Mass>70</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef Name="ROCA_StorageCrateInstrumentBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCAStoredCargo">
+        <cargoKind>instrument</cargoKind>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateInstrumentBase">
+    <defName>ROCA_StorageCrate_Instrument_Tiny</defName>
+    <label>sealed small instrument case</label>
+    <description>Radios and precision instruments in shock-proof dark grey plastic cases, in long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,1)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Instrument_Tiny</texPath>
+      <drawSize>(2,2)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 0.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <Mass>15</Mass>
+    </statBases>
+    <costList>
+      <Steel>10</Steel>
+    </costList>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>90</workTicksPickup>
+        <workTicksPlace>90</workTicksPlace>
+        <moveSpeedFactor>0.65</moveSpeedFactor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateInstrumentBase">
+    <defName>ROCA_StorageCrate_Instrument_Small</defName>
+    <label>sealed instrument case</label>
+    <description>Radios and precision instruments in shock-proof dark grey plastic cases, in long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Instrument_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>28</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StorageCrateInstrumentBase">
+    <defName>ROCA_StorageCrate_Instrument_Medium</defName>
+    <label>sealed instrument rack case</label>
+    <description>Radios and precision instruments in shock-proof dark grey plastic cases, in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Instrument_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Mass>60</Mass>
+    </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- ========== M7 長期倉儲 ========== -->
@@ -128,14 +582,27 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Operational order from the Defense Mobilization Command: the rear depots are full, and command needs somewhere safe to hold war stocks close to the front. It asks us to store [containerCount] [containerLabel] for [storageDays] days.\n\nIf we accept, the cargo is dropped by pod near [map_definite], uninstalled. Install it in a store that meets the [storageStandard] standard:\n[storageConditions]\n\nEvery hour the cargo is not installed to standard, its integrity drops. NORIMCO may learn of the depot and raid it; some raiders will go straight for the cargo. Command may also send an inspector to check the store: keep the inspector safe and the cargo to standard while they are here.\n\nWhen the storage period ends, a cargo lifter lands. Uninstall the cargo, load it aboard and confirm the handover within [deliveryDays] days. Average integrity must be at least [minIntegrity].\n\nIf any of the cargo is destroyed or lost, spoils completely, misses the lifter, or is rejected for low integrity, the order fails and the front suffers a [frontLoss] setback.</li>
+        <li>questDescription->Operational order from the Defense Mobilization Command: the rear depots are full, and command needs somewhere safe to hold war stocks close to the front. It asks us to store [containerCount] [containerLabel] for [storageDays] days.\n\nIf we accept, the cargo is dropped near [map_definite]. Move it onto cargo pallets in a store that meets the [storageStandard] standard:\n[storageConditions]\n\n[handlingNote]\n\nEvery hour the cargo is not stored to standard, its integrity drops. NORIMCO may learn of the depot and raid it; some raiders will go straight for the cargo. Command may also send an inspector to check the store: keep the inspector safe and the cargo to standard while they are here.\n\nWhen the storage period ends, a cargo lifter lands. Move the cargo up to it, let it winch the crates aboard and confirm the handover within [deliveryDays] days. Average integrity must be at least [minIntegrity].\n\nIf any of the cargo is destroyed or lost, spoils completely, misses the lifter, or is rejected for low integrity, the order fails and the front suffers a [frontLoss] setback.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="ROCALogistic.QuestNode_Root_ROCALongStorage">
       <containerDefs>
+        <li>ROCA_StorageCrate_Tiny</li>
         <li>ROCA_StorageCrate_Small</li>
         <li>ROCA_StorageCrate_Medium</li>
         <li>ROCA_StorageCrate_Large</li>
+        <li>ROCA_StorageCrate_Ammo_Tiny</li>
+        <li>ROCA_StorageCrate_Ammo_Small</li>
+        <li>ROCA_StorageCrate_Ammo_Medium</li>
+        <li>ROCA_StorageCrate_Gun_Tiny</li>
+        <li>ROCA_StorageCrate_Gun_Small</li>
+        <li>ROCA_StorageCrate_Gun_Medium</li>
+        <li>ROCA_StorageCrate_Missile_Tiny</li>
+        <li>ROCA_StorageCrate_Missile_Small</li>
+        <li>ROCA_StorageCrate_Missile_Medium</li>
+        <li>ROCA_StorageCrate_Instrument_Tiny</li>
+        <li>ROCA_StorageCrate_Instrument_Small</li>
+        <li>ROCA_StorageCrate_Instrument_Medium</li>
       </containerDefs>
       <containerCount>1~3</containerCount>
       <storageDays>15~30</storageDays>
@@ -156,7 +623,6 @@
       <inspectionPenalty>0.15</inspectionPenalty>
       <inspectorKind>ROCA_Gar_Officer</inspectorKind>
       <escortKind>ROCA_Gar_Sergeant</escortKind>
-      <palletTerrain>ROCA_PalletFloor</palletTerrain>
       <lifterDef>ROCA_SupplyLifter</lifterDef>
       <lifterSkyfaller>ROCA_SupplyLifterIncoming</lifterSkyfaller>
       <standards>
@@ -180,7 +646,6 @@
           <indoors>true</indoors>
           <temperature>true</temperature>
           <temperatureRange>0~30</temperatureRange>
-          <pallet>true</pallet>
           <clean>true</clean>
         </li>
       </standards>
@@ -213,18 +678,34 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->[asker_nameFull], a quartermaster with [issuerFactionName], is short of depot space and needs somewhere safe to keep [storageReason]. [asker_pronoun] asks us to store [containerCount] [containerLabel] for [storageDays] days.\n\nIf we accept, the cargo is dropped by pod near [map_definite], uninstalled. Install it in a store that meets the [storageStandard] standard:\n[storageConditions]\n\nEvery hour the cargo is not installed to standard, its integrity drops. NORIMCO may learn of the depot and raid it; some raiders will go straight for the cargo. The garrison may also send an inspector to check the store: keep the inspector safe and the cargo to standard while they are here.\n\nWhen the storage period ends, a cargo lifter lands. Uninstall the cargo, load it aboard and confirm the handover within [deliveryDays] days. Average integrity must be at least [minIntegrity].\n\nIf any of the cargo is destroyed or lost, spoils completely, misses the lifter, or is rejected for low integrity, the order fails and [issuerFactionName] will think less of us (goodwill -[goodwillOnFail]).</li>
-        <li>storageReason->spare ammunition for the garrison</li>
-        <li>storageReason->replacement parts for the motor pool</li>
-        <li>storageReason->field rations set aside for the winter</li>
-        <li>storageReason->medical stores waiting for the next convoy</li>
+        <li>questDescription->[asker_nameFull], a quartermaster with [issuerFactionName], is short of depot space and needs somewhere safe to keep [storageReason]. [asker_pronoun] asks us to store [containerCount] [containerLabel] for [storageDays] days.\n\nIf we accept, the cargo is dropped near [map_definite]. Move it onto cargo pallets in a store that meets the [storageStandard] standard:\n[storageConditions]\n\n[handlingNote]\n\nEvery hour the cargo is not stored to standard, its integrity drops. NORIMCO may learn of the depot and raid it; some raiders will go straight for the cargo. The garrison may also send an inspector to check the store: keep the inspector safe and the cargo to standard while they are here.\n\nWhen the storage period ends, a cargo lifter lands. Move the cargo up to it, let it winch the crates aboard and confirm the handover within [deliveryDays] days. Average integrity must be at least [minIntegrity].\n\nIf any of the cargo is destroyed or lost, spoils completely, misses the lifter, or is rejected for low integrity, the order fails and [issuerFactionName] will think less of us (goodwill -[goodwillOnFail]).</li>
+        <li>storageReason(cargoKind==ammo)->spare ammunition for the garrison</li>
+        <li>storageReason(cargoKind==general)->replacement parts for the motor pool</li>
+        <li>storageReason(cargoKind==general)->field rations set aside for the winter</li>
+        <li>storageReason(cargoKind==general)->medical stores waiting for the next convoy</li>
+        <li>storageReason(cargoKind==gun)->rifles handed in by units being re-equipped</li>
+        <li>storageReason(cargoKind==missile)->missiles held in reserve for the air defense and anti-armor companies</li>
+        <li>storageReason(cargoKind==instrument)->radios and fire control instruments waiting for their next calibration</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="ROCALogistic.QuestNode_Root_ROCALongStorage">
       <containerDefs>
+        <li>ROCA_StorageCrate_Tiny</li>
         <li>ROCA_StorageCrate_Small</li>
         <li>ROCA_StorageCrate_Medium</li>
         <li>ROCA_StorageCrate_Large</li>
+        <li>ROCA_StorageCrate_Ammo_Tiny</li>
+        <li>ROCA_StorageCrate_Ammo_Small</li>
+        <li>ROCA_StorageCrate_Ammo_Medium</li>
+        <li>ROCA_StorageCrate_Gun_Tiny</li>
+        <li>ROCA_StorageCrate_Gun_Small</li>
+        <li>ROCA_StorageCrate_Gun_Medium</li>
+        <li>ROCA_StorageCrate_Missile_Tiny</li>
+        <li>ROCA_StorageCrate_Missile_Small</li>
+        <li>ROCA_StorageCrate_Missile_Medium</li>
+        <li>ROCA_StorageCrate_Instrument_Tiny</li>
+        <li>ROCA_StorageCrate_Instrument_Small</li>
+        <li>ROCA_StorageCrate_Instrument_Medium</li>
       </containerDefs>
       <containerCount>1~2</containerCount>
       <storageDays>10~20</storageDays>
@@ -250,7 +731,6 @@
       <askerKind>ROCA_Gar_Quartermaster</askerKind>
       <rewardValuePerContainerDay>12</rewardValuePerContainerDay>
       <goodwillOnFail>-15</goodwillOnFail>
-      <palletTerrain>ROCA_PalletFloor</palletTerrain>
       <lifterDef>ROCA_SupplyLifter</lifterDef>
       <lifterSkyfaller>ROCA_SupplyLifterIncoming</lifterSkyfaller>
       <standards>
@@ -277,35 +757,10 @@
           <indoors>true</indoors>
           <temperature>true</temperature>
           <temperatureRange>0~30</temperatureRange>
-          <pallet>true</pallet>
           <clean>true</clean>
         </li>
       </standards>
     </root>
   </QuestScriptDef>
-
-  <!-- ========== 扛箱搬運（CrateCarry.cs；DESIGN_LogisticsQuest.md §3.4） ==========
-       貨箱上的「搬移貨箱」指令指定目標位置（或補給貨運艙），搬運工作的殖民者整箱扛過去。
-       扛箱時移速依貨箱重量與體型下降（StatPart_ROCACarriedCargo，由 Patches/ROCA_CarryCrate.xml 掛到 MoveSpeed）。
-       工作中斷時，貨箱在原地附近重新放下成建築。 -->
-  <JobDef>
-    <defName>ROCA_CarryCrate</defName>
-    <driverClass>ROCALogistic.JobDriver_ROCACarryCrate</driverClass>
-    <reportString>carrying TargetA.</reportString>
-    <casualInterruptible>false</casualInterruptible>
-  </JobDef>
-
-  <WorkGiverDef>
-    <defName>ROCA_CarryCrate</defName>
-    <label>carry storage crates</label>
-    <giverClass>ROCALogistic.WorkGiver_ROCACarryCrate</giverClass>
-    <workType>Hauling</workType>
-    <priorityInType>60</priorityInType>
-    <verb>carry</verb>
-    <gerund>carrying</gerund>
-    <requiredCapacities>
-      <li>Manipulation</li>
-    </requiredCapacities>
-  </WorkGiverDef>
 
 </Defs>

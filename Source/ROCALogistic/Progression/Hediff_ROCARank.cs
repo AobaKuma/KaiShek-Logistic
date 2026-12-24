@@ -20,6 +20,11 @@ namespace ROCALogistic
         public List<ROCA_RankDef> history = new List<ROCA_RankDef>();
         private Dictionary<ROCA_SupportDef, int> supportLastUsed = new Dictionary<ROCA_SupportDef, int>();
 
+        /// <summary>Notice of the service age limit was given. / Was already over it when the rule was introduced to this save.</summary>
+        public bool serviceAgeWarned;
+        public bool serviceAgeExempt;
+        private bool serviceAgeKnown = true;
+
         private HediffStage cachedStage;
 
         // scribe work lists
@@ -129,12 +134,12 @@ namespace ROCALogistic
         private bool anySupportReady;
 
         /// <summary>Whether any of the pawn's supports can be called, up to half a second old. For display only.</summary>
-        public bool AnySupportReady(List<ROCA_SupportDef> supports)
+        public bool AnySupportReady(List<(DMCSupportUnit unit, ROCA_SupportDef support)> supports)
         {
             if (Time.realtimeSinceStartup >= nextSupportCheck)
             {
                 nextSupportCheck = Time.realtimeSinceStartup + SupportCheckSeconds;
-                anySupportReady = supports.Any(s => ROCARankUtil.CanCallSupport(pawn, s).Accepted);
+                anySupportReady = supports.Any(s => ROCARankUtil.CanCallSupport(pawn, s.support, s.unit).Accepted);
             }
             return anySupportReady;
         }
@@ -162,6 +167,9 @@ namespace ROCALogistic
             base.ExposeData();
             Scribe_Defs.Look(ref rank, "rocaRank");
             Scribe_Defs.Look(ref branch, "rocaBranch");
+            Scribe_Values.Look(ref serviceAgeWarned, "rocaServiceAgeWarned");
+            Scribe_Values.Look(ref serviceAgeExempt, "rocaServiceAgeExempt");
+            Scribe_Values.Look(ref serviceAgeKnown, "rocaServiceAgeKnown");
             Scribe_Values.Look(ref tickRankAchieved, "rocaTickRankAchieved", -1);
             Scribe_Collections.Look(ref history, "rocaRankHistory", LookMode.Def);
             Scribe_Collections.Look(ref supportLastUsed, "rocaSupportLastUsed", LookMode.Def, LookMode.Value,
@@ -179,6 +187,11 @@ namespace ROCALogistic
                 {
                     if (pawn != null && !pawn.Destroyed)
                     {
+                        if (!serviceAgeKnown)
+                        {
+                            serviceAgeKnown = true;
+                            serviceAgeExempt = DMCServiceAge.TooOld(pawn);
+                        }
                         ROCARankUtil.SyncAbilities(pawn);
                     }
                 });

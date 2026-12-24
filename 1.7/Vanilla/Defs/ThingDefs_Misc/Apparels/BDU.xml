@@ -116,32 +116,6 @@
 		</apparel>
 	</ThingDef>
 
-	<!-- 迷彩與黑色共用一件，顏色由 FFF 塗裝決定；沒塗裝時是素色橄欖綠 -->
-	<ThingDef ParentName="ROCABDUBase">
-		<defName>ROCA_Apparel_BDU</defName>
-		<label>BDU</label>
-		<description>Standard-issue battle dress uniform. It can be painted: line units wear the army's digital camouflage, while special forces and military police wear black.</description>
-		<graphicData>
-			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU_Male_south</texPath>
-			<shaderType>CutoutComplex</shaderType>
-			<color>(104, 112, 84)</color>
-		</graphicData>
-		<apparel>
-			<wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU</wornGraphicPath>
-			<useWornGraphicMask>true</useWornGraphicMask>
-			<tags>
-				<li>ROCA_Infantry</li>
-				<li>ROCA_MilitaryPolice</li>
-				<li>ROCA_SpecialForce</li>
-			</tags>
-		</apparel>
-		<comps>
-			<li Class="Fortified.CompProperties_Paintable">
-				<defaultColor>(104, 112, 84)</defaultColor>
-			</li>
-		</comps>
-	</ThingDef>
-
 	<ThingDef ParentName="ArmorHelmetMakeableBase" Name="ROCAHelmetBase" Abstract ="true">
 		<techLevel>Industrial</techLevel>
 		<recipeMaker>
@@ -192,7 +166,7 @@
 		</apparel>
 	</ThingDef>
 
-	<!-- 與 BDU 相同：迷彩與黑色共用，顏色由 FFF 塗裝決定；鏡片、面罩等配件不上色 -->
+	<!-- 與野戰服（ROCA_Apparel_FieldUniform）相同：迷彩與黑色共用，顏色由 FFF 塗裝決定；鏡片、面罩等配件不上色 -->
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_Helmet</defName>
 		<label>EMBH105 helmet</label>
@@ -279,7 +253,7 @@
 				<Crafting>8</Crafting>
 			</skillRequirements>
 		</recipeMaker>
-		<costList inherit="false">
+		<costList Inherit="False">
 			<Chemfuel>10</Chemfuel>
 			<Steel>40</Steel>
 			<ComponentIndustrial>4</ComponentIndustrial>

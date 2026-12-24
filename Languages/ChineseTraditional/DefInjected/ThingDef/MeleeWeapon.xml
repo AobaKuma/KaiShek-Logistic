@@ -4,7 +4,7 @@
   <!-- EN: M7L bayonet -->
   <ROCA_M7LBayonet.label>M7L刺刀</ROCA_M7LBayonet.label>
   <!-- EN: A bayonet without a gun, or a knife. -->
-  <ROCA_M7LBayonet.description>部隊制式裝備,能安裝在步槍上使用.</ROCA_M7LBayonet.description>
+  <ROCA_M7LBayonet.description>一種步兵部隊制式使用的金屬刺刀，通常佩掛在腰帶上，能夠安裝在步槍上也能夠作為應急使用的生存工具。</ROCA_M7LBayonet.description>
   <!-- EN: handle -->
   <ROCA_M7LBayonet.tools.handle.label>握把</ROCA_M7LBayonet.tools.handle.label>
   <!-- EN: blade -->
@@ -15,7 +15,7 @@
   <!-- EN: sapper showel -->
   <ROCA_SapperShowel.label>工兵鏟</ROCA_SapperShowel.label>
   <!-- EN: A showel, good at removing dirt, wall, or head. -->
-  <ROCA_SapperShowel.description>一個制式輕量化折疊鏟,從設計之初就沒有太多改變了.</ROCA_SapperShowel.description>
+  <ROCA_SapperShowel.description>一款用於挖掘戰壕的制式輕量化折疊鏟，上面的洞主要是用來減輕重量但也導致鏟土會漏一地，但從開始生產之後就都沒有改過。</ROCA_SapperShowel.description>
   <!-- EN: handle -->
   <ROCA_SapperShowel.tools.handle.label>握把</ROCA_SapperShowel.tools.handle.label>
   <!-- EN: head -->
@@ -26,7 +26,7 @@
     <!-- EN: sapper showel -->
   <ROCA_Weeder.label>割草機</ROCA_Weeder.label>
   <!-- EN: A showel, good at removing dirt, wall, or head. -->
-  <ROCA_Weeder.description>國軍序列中使用頻率僅次於掃把的制式裝備.</ROCA_Weeder.description>
+  <ROCA_Weeder.description>在部隊序列中使用頻率僅次於掃把的制式裝備，但由於大部分除草工作如今都外包給民間企業了，因此裝備庫存裡的除草機缺乏穩定的供應商而數量稀少。</ROCA_Weeder.description>
   <!-- EN: handle -->
   <ROCA_Weeder.tools.handle.label>握把</ROCA_Weeder.tools.handle.label>
   <!-- EN: edge -->

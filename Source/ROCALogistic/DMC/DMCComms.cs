@@ -114,7 +114,22 @@ namespace ROCALogistic
         // ================================================================== enlistment
 
         /// <summary>Player colonists who could report for duty now.</summary>
-        public static IEnumerable<Pawn> EnlistCandidates()
+        public static IEnumerable<Pawn> EnlistCandidates() => Civilians().Where(p => EnlistBlocker(p) == null);
+
+        /// <summary>Why this colonist can never report for duty as things stand, or null. Soldiers already serving are not judged by it.</summary>
+        public static string EnlistBlocker(Pawn p)
+        {
+            if (DMCServiceAge.TooOld(p))
+            {
+                return "ROCA_DMC_EnlistTooOld".Translate(DMCServiceAge.Limit);
+            }
+            return CannotFight(p) ? "ROCA_DMC_EnlistNonviolent".Translate().ToString() : null;
+        }
+
+        public static bool CannotFight(Pawn p) => p.WorkTagIsDisabled(WorkTags.Violent);
+
+        /// <summary>Every colonist without a rank, including those who may not enlist.</summary>
+        public static IEnumerable<Pawn> Civilians()
         {
             foreach (Map m in Find.Maps)
             {
@@ -128,12 +143,27 @@ namespace ROCALogistic
             }
         }
 
+        /// <summary>Enlists them as privates and drops their first issue. Returns how many got one.</summary>
+        public static int Enlist(IEnumerable<Pawn> pawns)
+        {
+            List<Pawn> recruits = pawns.Where(p => !ROCARankUtil.IsSoldier(p) && EnlistBlocker(p) == null).ToList();
+            foreach (Pawn p in recruits)
+            {
+                ROCARankUtil.Enlist(p);
+            }
+            return DMCIssue.IssueToRecruits(recruits);
+        }
+
         public static void OpenEnlistWindow()
         {
             List<Pawn> pawns = EnlistCandidates().ToList();
             if (pawns.Count > 0)
             {
                 Find.WindowStack.Add(new Dialog_DMCEnlist(pawns));
+            }
+            else if (Civilians().Any())
+            {
+                Messages.Message("ROCA_DMC_EnlistNoneFit".Translate(), MessageTypeDefOf.RejectInput, false);
             }
         }
     }
@@ -163,8 +193,10 @@ namespace ROCALogistic
             Text.Font = GameFont.Medium;
             Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 36f), "ROCA_DMC_EnlistTitle".Translate());
             Text.Font = GameFont.Small;
-            Rect desc = new Rect(inRect.x, inRect.y + 40f, inRect.width, 48f);
-            Widgets.Label(desc, "ROCA_DMC_EnlistDesc".Translate(ROCARankUtil.LowestRank?.LabelCap ?? ""));
+            Rect desc = new Rect(inRect.x, inRect.y + 40f, inRect.width, 24f);
+            float y = desc.y;
+            Dialog_DMC.Line(desc, ref y, "ROCA_DMC_EnlistDesc".Translate(ROCARankUtil.LowestRank?.LabelCap ?? "") + (DMCServiceAge.Limit > 0 ? "ROCA_DMC_EnlistAge".Translate(DMCServiceAge.Limit).ToString() : ""), Color.white,
+                ROCA_DMCSettingsDef.Settings.enlistmentIssue.NullOrEmpty() ? null : "ROCA_DMC_EnlistIssueDesc".Translate(DMCIssue.EnlistmentIssueText()).ToString());
 
             Rect outRect = new Rect(inRect.x, desc.yMax + 6f, inRect.width, inRect.height - desc.yMax - 50f);
             Rect viewRect = new Rect(0f, 0f, outRect.width - 16f, pawns.Count * RowHeight);
@@ -202,17 +234,15 @@ namespace ROCALogistic
             }
             if (Widgets.ButtonText(buttons.RightHalf().ContractedBy(4f), "ROCA_DMC_EnlistConfirm".Translate(chosen.Count)))
             {
-                foreach (Pawn p in chosen)
-                {
-                    if (!ROCARankUtil.IsSoldier(p))
-                    {
-                        ROCARankUtil.Enlist(p);
-                    }
-                }
+                int issued = DMCComms.Enlist(chosen);
                 if (chosen.Count > 0)
                 {
                     Messages.Message("ROCA_DMC_Enlisted".Translate(chosen.Count, ROCARankUtil.LowestRank?.label ?? ""),
                         new LookTargets(chosen), MessageTypeDefOf.PositiveEvent);
+                    if (issued > 0)
+                    {
+                        Messages.Message("ROCA_DMC_EnlistIssued".Translate(issued), MessageTypeDefOf.PositiveEvent, false);
+                    }
                 }
                 Close();
             }

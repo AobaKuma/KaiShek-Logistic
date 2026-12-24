@@ -4,13 +4,13 @@
   <!-- ======================= 裝卸場（LoadingDock.cs；DESIGN_LogisticsQuest.md §2.3／§3.2） =======================
        玩家自建的信號桅杆。正前方標出 3×3 降落坪（間隔 1 格），四周 2 格為待運區。
        補給貨運艙（供應合約、長期倉儲取貨）優先降落在空著的降落坪上；
-       貨運艙停在坪上時，裝卸班每 250 tick 從待運區裝上一件要求的貨物（已安裝的貨箱也會直接拆上艙）。
+       貨運艙停在坪上時，裝卸班每 250 tick 從待運區裝上一件要求的貨物。倉儲貨箱由貨運艙自己裝（有沒有裝卸場都一樣）。
        停在坪上的貨運艙起飛後不留底座。
        貼圖為佔位：暫用原版軌道貿易信標貼圖。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_LoadingDock</defName>
     <label>loading dock mast</label>
-    <description>A signal mast with landing lights and a cargo crew's shelter, marking out a landing pad and a staging apron in front of it. Supply cargo lifters land on the pad when it is clear and open to the sky. While a lifter stands on the pad, the dock crew loads whatever it is waiting for from the apron: bring crates and goods to the apron and they will be put aboard without anyone carrying them in. A lifter that takes off from the pad leaves no platform behind.</description>
+    <description>A signal mast with landing lights and a cargo crew's shelter, marking out a landing pad and a staging apron in front of it. Supply cargo lifters land on the pad when it is clear and open to the sky. While a lifter stands on the pad, the dock crew loads whatever it is waiting for from the apron: bring the goods to the apron and they will be put aboard without anyone carrying them in. A lifter that takes off from the pad leaves no platform behind.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>

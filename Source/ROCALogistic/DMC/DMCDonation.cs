@@ -123,7 +123,13 @@ namespace ROCALogistic
             {
                 return "ROCA_DMC_Reject_Tech".Translate(d.minTechLevel.ToStringHuman(), t.def.techLevel.ToStringHuman());
             }
-            if (t.TryGetQuality(out QualityCategory q) && q < d.minQuality)
+            bool hasQuality = t.TryGetQuality(out QualityCategory q);
+            if (!hasQuality && ROCA_UnitTypeDef.IssuesAnywhere(t.def))
+            {
+                // Shells and the like carry no quality that could tell the command's own issue from the colony's work.
+                return "ROCA_DMC_Reject_OwnIssue".Translate();
+            }
+            if (hasQuality && q < d.minQuality)
             {
                 return "ROCA_DMC_Reject_Quality".Translate(d.minQuality.GetLabel(), q.GetLabel());
             }
@@ -236,12 +242,12 @@ namespace ROCALogistic
             chosen.RemoveWhere(t => t.Destroyed || !entries.Any(e => e.thing == t && e.accepted.Accepted));
         }
 
-        public void Draw(Rect rect, WorldComponent_DMC c, System.Func<Rect, float, string, Color, float> line)
+        public void Draw(Rect rect, WorldComponent_DMC c)
         {
             float y = rect.y;
             if (!DMCDonation.HasPoweredBeacon(map))
             {
-                y = line(rect, y, "ROCA_DMC_DonateNoBeacon".Translate(), Color.white);
+                Dialog_DMC.Line(rect, ref y, "ROCA_DMC_DonateNoBeacon".Translate(), new Color(1f, 0.55f, 0.45f));
                 return;
             }
             if (entries == null)
@@ -250,12 +256,11 @@ namespace ROCALogistic
             }
 
             float threshold = c.DonationThreshold;
-            y = line(rect, y, "ROCA_DMC_DonateMonth".Translate(c.donatedThisMonth.ToString("0"), threshold.ToString("0"),
-                ROCA_DMCSettingsDef.Settings.donationOverflowEfficiency.ToStringPercent()), Color.white);
+            Dialog_DMC.Line(rect, ref y, "ROCA_DMC_DonateMonth".Translate(c.donatedThisMonth.ToString("0"), threshold.ToString("0")), Color.white,
+                "ROCA_DMC_DonateMonthTip".Translate(ROCA_DMCSettingsDef.Settings.donationOverflowEfficiency.ToStringPercent()));
 
             float raw = entries.Where(e => chosen.Contains(e.thing)).Sum(e => e.points);
             float eff = DMCDonation.Effective(raw, c.donatedThisMonth, threshold);
-            y = line(rect, y, "ROCA_DMC_DonateSelected".Translate(chosen.Count, raw.ToString("0.#"), eff.ToString("0.#")), Color.white);
             y += 4f;
 
             Rect buttons = new Rect(rect.x, rect.yMax - 34f, rect.width, 34f);
@@ -289,6 +294,10 @@ namespace ROCALogistic
                 }
             }
             Rect confirm = new Rect(buttons.xMax - 220f, buttons.y, 220f, buttons.height);
+            if (chosen.Count > 0)
+            {
+                TooltipHandler.TipRegion(confirm, "ROCA_DMC_DonateSelected".Translate(chosen.Count, raw.ToString("0.#"), eff.ToString("0.#")));
+            }
             if (chosen.Count == 0)
             {
                 GUI.color = Color.gray;

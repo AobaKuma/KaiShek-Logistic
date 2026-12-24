@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       M11 飛行員搜救（DESIGN §6.2）：跳傘落地、雙腿骨折的飛行員倒在世界地圖的一處地點。
+       地點本身沒有守軍；我方人員或機械體走近飛行員就會觸發無人軍團追兵，
+       由 1～4 個地圖邊緣依序進場，方向數由威脅點數決定（也就是任務難度星數）。
+       把活著的飛行員帶回任一據點即完成。
+  ==================================================================== -->
+
+  <PawnKindDef ParentName="ROCA_GarBase">
+    <defName>ROCA_Gar_Pilot</defName>
+    <label>air force pilot</label>
+    <combatPower>60</combatPower>
+    <!-- 成年背景只抽飛官專用的，童年背景沿用軍旅分類 -->
+    <minGenerationAge>24</minGenerationAge>
+    <maxGenerationAge>45</maxGenerationAge>
+    <backstoryFiltersOverride Inherit="False">
+      <li>
+        <categoriesChildhood>
+          <li>ROCA_Military</li>
+        </categoriesChildhood>
+        <categoriesAdulthood>
+          <li>ROCA_Pilot</li>
+        </categoriesAdulthood>
+      </li>
+    </backstoryFiltersOverride>
+    <weaponMoney>0~0</weaponMoney>
+    <apparelMoney>0~0</apparelMoney>
+    <apparelIgnoreSeasons>true</apparelIgnoreSeasons>
+    <apparelRequired>
+      <li>ROCA_Apparel_FlightSuit</li>
+      <li>ROCA_Apparel_FlightHelmetOxygen</li>
+    </apparelRequired>
+    <apparelTags>
+      <li>ROCA_Pilot</li>
+    </apparelTags>
+    <skills>
+      <li>
+        <skill>Shooting</skill>
+        <range>4~9</range>
+      </li>
+      <li>
+        <skill>Intellectual</skill>
+        <range>6~11</range>
+      </li>
+    </skills>
+    <initialResistanceRange>8~16</initialResistanceRange>
+    <initialWillRange>5~10</initialWillRange>
+  </PawnKindDef>
+
+  <SitePartDef>
+    <defName>ROCA_DMC_PilotCrash</defName>
+    <label>downed pilot</label>
+    <description>The last position of a pilot who bailed out.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/DownedRefugee</expandingIconTexture>
+    <approachOrderString>Search for the pilot at {0}</approachOrderString>
+    <approachingReportString>Searching for the pilot at {0}.</approachingReportString>
+    <arrivedLetter>We have reached the pilot's last known position. No machines in sight yet, but NORIMCO is listening for the same beacon we are: once somebody gets close to the pilot, expect pursuers.</arrivedLetter>
+    <arrivedLetterDef>NeutralEvent</arrivedLetterDef>
+    <tags>
+      <li>ROCA_DMC_PilotCrash</li>
+    </tags>
+  </SitePartDef>
+
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M11_PilotRescue</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>1~2</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Pilot down</li>
+        <li>questName->Combat search and rescue</li>
+        <li>questName->The orange suit</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: one of our pilots has bailed out not far from [map_definite]. The rescue beacon is still transmitting, but the pilot is not moving.\n\nIf we accept, the pilot's position will be marked on the world map. Nobody is guarding the area, but NORIMCO can hear the beacon too: as soon as our people get close to the pilot, pursuers will close in from [edges]. The pilot cannot walk. Carry them out and bring them back alive to any of our settlements; a medevac will take over there.\n\nIf the pilot dies or is left behind, the order fails and the front suffers a [frontLoss] setback. The beacon will not last: if we do not get there in time, NORIMCO will.</li>
+        <li>edges(directions==1)->one side of the area</li>
+        <li>edges(directions==2)->up to two sides of the area</li>
+        <li>edges(directions==3)->up to three sides of the area</li>
+        <li>edges(directions==4)->every side of the area</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+        <li Class="ROCALogistic.QuestNode_DMCPilotSetup">
+          <sitePart>ROCA_DMC_PilotCrash</sitePart>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(5,9)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label>Quest expired: [resolvedQuestName]</label>
+                <text>The rescue beacon has gone silent. NORIMCO got to the pilot first. The quest [resolvedQuestName] has expired.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="ROCALogistic.QuestNode_DMCPilotRescue">
+          <pilotKind>ROCA_Gar_Pilot</pilotKind>
+          <!-- 追兵總點數 = 威脅點數 × pointsFactor，平分給各方向 -->
+          <pointsFactor>1</pointsFactor>
+          <!-- 達到幾項就多幾個方向：未滿 250 = 1 個、250 起 2 個、500 起 3 個、900 起 4 個。
+               這裡比的是遠征修正後的點數：襲擊點數 1200 約為 325、2500 約為 563、9000 約為 1180 -->
+          <extraDirectionPoints>
+            <li>250</li>
+            <li>500</li>
+            <li>900</li>
+          </extraDirectionPoints>
+          <!-- 我方靠近飛行員幾格內觸發 -->
+          <triggerRadius>12</triggerRadius>
+          <!-- 觸發後第一批的延遲、各方向之間的間隔（60 = 1 秒） -->
+          <firstGroupDelayTicks>240</firstGroupDelayTicks>
+          <groupIntervalTicks>600</groupIntervalTicks>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Pilot rescue</label>
+        <tier>2</tier>
+        <frontReward>35</frontReward>
+        <meritReward>35</meritReward>
+        <frontPenaltyOnFail>10</frontPenaltyOnFail>
+        <commonality>0.9</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+</Defs>

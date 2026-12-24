@@ -16,4 +16,59 @@
     </value>
   </Operation>
 
+  <!-- 彈藥申請：所有部隊類型都能申請槍枝彈藥，三種口徑共用配額，以彈匣（30 發）為單位。目前只提供 FMJ；
+       日後要開放其他彈種時，在 items 加上品項與較高的 minCooperationLevel。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_DMCSettingsDef[defName="ROCA_DMC_Settings"]/ammoSlots</xpath>
+    <value>
+      <ammoSlots>
+        <li>
+          <key>Rounds</key>
+          <ammo>true</ammo>
+          <step>30</step>
+          <perSoldier>180</perSoldier>
+          <minCount>360</minCount>
+          <maxCount>3600</maxCount>
+          <items>
+            <li><thingDef>Ammo_556x45mmNATO_FMJ</thingDef><minCooperationLevel>2</minCooperationLevel></li>
+            <li><thingDef>Ammo_762x51mmNATO_FMJ</thingDef><minCooperationLevel>2</minCooperationLevel></li>
+            <li><thingDef>Ammo_9x19mmPara_FMJ</thingDef><minCooperationLevel>2</minCooperationLevel></li>
+          </items>
+        </li>
+      </ammoSlots>
+    </value>
+  </Operation>
+
+  <!-- 化學兵連：CE 移除了煙幕發射器。改為加發全罩式 CBRN 面具，並為燃燒發射器提供燃料彈（燃燒、泡沫）。 -->
+  <Operation Class="PatchOperationRemove">
+    <xpath>Defs/ROCALogistic.ROCA_UnitTypeDef[defName="ROCA_Unit_Chemical"]/supplySlots/li[key="Launcher"]/items/li[thingDef="Gun_SmokeLauncher"]</xpath>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_UnitTypeDef[defName="ROCA_Unit_Chemical"]/supplySlots/li[key="Launcher"]/items/li[thingDef="Gun_IncendiaryLauncher"]/minCooperationLevel</xpath>
+    <value><minCooperationLevel>4</minCooperationLevel></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ROCALogistic.ROCA_UnitTypeDef[defName="ROCA_Unit_Chemical"]/supplySlots/li[key="Mask"]/items</xpath>
+    <value>
+      <li><thingDef>ROCA_Apparel_CBRNMask</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ROCALogistic.ROCA_UnitTypeDef[defName="ROCA_Unit_Chemical"]/supplySlots</xpath>
+    <value>
+      <li>
+        <key>Fuel</key>
+        <ammo>true</ammo>
+        <step>5</step>
+        <perSoldier>2</perSoldier>
+        <minCount>20</minCount>
+        <maxCount>60</maxCount>
+        <items>
+          <li><thingDef>Ammo_30x64mmFuel_Incendiary</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+          <li><thingDef>Ammo_30x64mmFuel_Foam</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+        </items>
+      </li>
+    </value>
+  </Operation>
+
 </Patch>

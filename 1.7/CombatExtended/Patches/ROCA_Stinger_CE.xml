@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 刺針與步兵雷達的 CE 數值，同 DMSE。發射具自帶裝填，不使用 CE 彈藥。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_StingerLauncher"]/statBases</xpath>
+    <value>
+      <Bulk>9</Bulk>
+      <WornBulk>3.5</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Missile_Stinger"]/statBases</xpath>
+    <value><Bulk>8</Bulk></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_InfantrySearchRadar"]/statBases</xpath>
+    <value><Bulk>15</Bulk></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/Fortified.MissileBodyDef[defName="ROCA_MissileBody_Stinger"]</xpath>
+    <value>
+      <li Class="FortifiedCE.ModExtension_CEExplosion">
+        <armorPenetration>62</armorPenetration>
+        <fragments>
+          <Fragment_Large>7</Fragment_Large>
+          <Fragment_Small>21</Fragment_Small>
+        </fragments>
+      </li>
+    </value>
+  </Operation>
+  <!--
+    CE 把 ShootingAccuracyPawn 改成「武器操控」（一般約 2～2.8，原版約 0.9～1），而 FFF 的攔截命中率直接乘上它，
+    不調整會讓命中率到頂。0.6 ÷ 2.5 = 0.24，結果與原版接近。FFF 若日後自行換算，要移除這一段。
+  -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_StingerLauncher"]/comps/li[@Class="Fortified.CompProperties_ManPortableSAM"]/seeker/maxHitChance</xpath>
+    <value><maxHitChance>0.24</maxHitChance></value>
+  </Operation>
+</Patch>

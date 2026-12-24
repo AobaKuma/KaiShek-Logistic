@@ -260,11 +260,14 @@
     <label>NORIMCO supply container</label>
     <description>A sealed NORIMCO logistics container: spare parts, fuel cells and stores for the machines holding the post. Unlock it to get at the contents.</description>
     <thingClass>Fortified.Building_ListedContainer</thingClass>
-    <size>(2,2)</size>
+    <size>(2,3)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
     <graphicData>
-      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Pod</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <texPath>Things/Building/Misc/ROCA/Containers/Container_Medium</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(116,60,50)</color>
+      <drawSize>(3,4)</drawSize>
     </graphicData>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>

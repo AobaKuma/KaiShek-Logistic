@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_DMC_M11_PilotRescue.questNameRules.rulesStrings>
+    <li>questName->飛官落地</li>
+    <li>questName->戰鬥搜救</li>
+    <li>questName->橘色飛行服</li>
+  </ROCA_DMC_M11_PilotRescue.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M11_PilotRescue.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：一名我軍飛行員在[map_definite]附近跳傘。求救信標仍在發訊，但飛行員沒有移動。\n\n接受後，飛行員的位置會標示在世界地圖上。當地沒有守軍，但無人軍團同樣收得到信標：我們的人一靠近飛行員，追兵就會從[edges]逼近。飛行員無法行走，請把人揹出來，活著帶回我們任一據點，後送人員會在那裡接手。\n\n若飛行員死亡或被留下，命令失敗，戰線後退：[frontLoss]。信標撐不了太久：若沒有及時趕到，先到的就會是無人軍團。</li>
+    <li>edges(directions==1)->單一方向</li>
+    <li>edges(directions==2)->最多兩個方向</li>
+    <li>edges(directions==3)->最多三個方向</li>
+    <li>edges(directions==4)->四面八方</li>
+  </ROCA_DMC_M11_PilotRescue.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.label.slateRef>任務過期：[resolvedQuestName]</ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.label.slateRef>
+  <ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.text.slateRef>求救信標已經沉寂，無人軍團先找到了飛行員。任務「[resolvedQuestName]」已過期。</ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.text.slateRef>
+
+  <ROCA_DMC_M11_PilotRescue.modExtensions.0.label>飛行員搜救</ROCA_DMC_M11_PilotRescue.modExtensions.0.label>
+</LanguageData>

@@ -54,7 +54,7 @@
     <combatPower>65</combatPower>
     <apparelMoney>5000~8000</apparelMoney>
     <apparelRequired>
-      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_FieldUniform</li>
       <li>ROCA_Apparel_TacVest</li>
       <li>ROCA_BDUPants</li>
     </apparelRequired>
@@ -62,9 +62,12 @@
       <li Class="ROCALogistic.ModExtension_UniformPaint">
         <paint>ROCA_Paint_Camo</paint>
         <apparel>
-          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_FieldUniform</li>
           <li>ROCA_Apparel_TacVest</li>
           <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_M1Helmet</li>
+          <li>ROCA_Apparel_HelmetPASGT</li>
+          <li>ROCA_Apparel_NVGPouch</li>
           <li>ROCA_Apparel_Helmet</li>
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>
@@ -141,7 +144,7 @@
       <li>ROCA_MilitaryPolice</li>
     </apparelTags>
     <apparelRequired>
-      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_FieldUniform</li>
       <li>ROCA_Apparel_TacVest</li>
       <li>Apparel_FlakPants</li>
     </apparelRequired>
@@ -149,9 +152,12 @@
       <li Class="ROCALogistic.ModExtension_UniformPaint">
         <paint>ROCA_Paint_Black</paint>
         <apparel>
-          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_FieldUniform</li>
           <li>ROCA_Apparel_TacVest</li>
           <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_M1Helmet</li>
+          <li>ROCA_Apparel_HelmetPASGT</li>
+          <li>ROCA_Apparel_NVGPouch</li>
           <li>ROCA_Apparel_Helmet</li>
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>
@@ -222,7 +228,7 @@
     <apparelMoney>10000~18000</apparelMoney>
     <apparelRequired>
       <li>ROCA_Apparel_BallisticMask</li>
-      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_FieldUniform</li>
       <li>ROCA_Apparel_ProtectiveVestBlack</li>
       <li>Apparel_FlakPants</li>
     </apparelRequired>
@@ -230,9 +236,12 @@
       <li Class="ROCALogistic.ModExtension_UniformPaint">
         <paint>ROCA_Paint_Black</paint>
         <apparel>
-          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_FieldUniform</li>
           <li>ROCA_Apparel_TacVest</li>
           <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_M1Helmet</li>
+          <li>ROCA_Apparel_HelmetPASGT</li>
+          <li>ROCA_Apparel_NVGPouch</li>
           <li>ROCA_Apparel_Helmet</li>
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Module_AvengerAirDefense.label>復仇者防空系統（模塊）</ROCA_Module_AvengerAirDefense.label>
+  <ROCA_Module_AvengerAirDefense.description>一套供復仇者步行框架使用的集成發射系統，由光電瞄準系統與兩側的刺針防空飛彈莢艙組成，並配有一挺 .50 航向機槍，用於測距與近距離自保。占用兩側肩部，可裝八枚飛彈。\n\n本地圖有運作中的我方搜索雷達時，敵方空投會在落地前被偵測到，可以將其擊落。沒有雷達時，只能接戰正在末端俯衝的飛彈。飛彈也能對地面目標射擊，機槍則可以掃射機體前方的區域。</ROCA_Module_AvengerAirDefense.description>
+  <ROCA_Apparel_AvengerAirDefense.label>復仇者防空系統</ROCA_Apparel_AvengerAirDefense.label>
+  <ROCA_Apparel_AvengerAirDefense.description>一套供復仇者步行框架使用的集成發射系統，由光電瞄準系統與兩側的刺針防空飛彈莢艙組成，並配有一挺 .50 航向機槍，用於測距與近距離自保。占用兩側肩部，可裝八枚飛彈。\n\n本地圖有運作中的我方搜索雷達時，敵方空投會在落地前被偵測到，可以將其擊落。沒有雷達時，只能接戰正在末端俯衝的飛彈。飛彈也能對地面目標射擊，機槍則可以掃射機體前方的區域。</ROCA_Apparel_AvengerAirDefense.description>
+  <ROCA_Apparel_AvengerAirDefense.verbs.fire_missile.label>發射飛彈</ROCA_Apparel_AvengerAirDefense.verbs.fire_missile.label>
+  <ROCA_Apparel_AvengerAirDefense.comps.CompManPortableSAM.chargeNoun>飛彈</ROCA_Apparel_AvengerAirDefense.comps.CompManPortableSAM.chargeNoun>
+  <ROCA_Apparel_AvengerAirDefense.comps.CompManPortableSAM.cooldownGerund>冷卻中</ROCA_Apparel_AvengerAirDefense.comps.CompManPortableSAM.cooldownGerund>
+
+  <ROCA_Module_AvengerLoaderArm.label>復仇者裝載臂（模塊）</ROCA_Module_AvengerLoaderArm.label>
+  <ROCA_Module_AvengerLoaderArm.description>一套復仇者步行框架使用的液壓裝載臂，使其能勝任二線後勤支援部隊的裝載工作，填補堆高機妥善率不足、普遍缺乏備用零件的問題。\n\n占用兩側肩部。大幅提高機體的搬運量，也有助於建造。</ROCA_Module_AvengerLoaderArm.description>
+  <ROCA_Apparel_AvengerLoaderArm.label>復仇者裝載臂</ROCA_Apparel_AvengerLoaderArm.label>
+  <ROCA_Apparel_AvengerLoaderArm.description>一套復仇者步行框架使用的液壓裝載臂，使其能勝任二線後勤支援部隊的裝載工作，填補堆高機妥善率不足、普遍缺乏備用零件的問題。\n\n占用兩側肩部。大幅提高機體的搬運量，也有助於建造。</ROCA_Apparel_AvengerLoaderArm.description>
+
+  <ROCA_Module_AvengerJavelin.label>復仇者標槍發射器（模塊）</ROCA_Module_AvengerJavelin.label>
+  <ROCA_Module_AvengerJavelin.description>供復仇者步行框架使用的箱式發射器，發射標槍反戰車飛彈。安裝在左肩，可裝兩枚。\n\n飛彈彈出發射筒後點火爬升，離開畫面後從上方俯衝目標。尋標頭會鎖定瞄準點附近露天處最危險的敵人並持續追蹤；附近沒有敵人時，直接命中瞄準點。射後不理，駕駛員發射後可立刻移動。發射時需要清楚的視線；無法在山體下發射，也打不到山體下的目標。</ROCA_Module_AvengerJavelin.description>
+  <ROCA_Apparel_AvengerJavelin.label>復仇者標槍發射器</ROCA_Apparel_AvengerJavelin.label>
+  <ROCA_Apparel_AvengerJavelin.description>供復仇者步行框架使用的箱式發射器，發射標槍反戰車飛彈。安裝在左肩，可裝兩枚。\n\n飛彈彈出發射筒後點火爬升，離開畫面後從上方俯衝目標。尋標頭會鎖定瞄準點附近露天處最危險的敵人並持續追蹤；附近沒有敵人時，直接命中瞄準點。射後不理，駕駛員發射後可立刻移動。發射時需要清楚的視線；無法在山體下發射，也打不到山體下的目標。</ROCA_Apparel_AvengerJavelin.description>
+  <ROCA_Apparel_AvengerJavelin.verbs.fire_missile.label>發射飛彈</ROCA_Apparel_AvengerJavelin.verbs.fire_missile.label>
+  <ROCA_Apparel_AvengerJavelin.comps.CompJavelinLauncher.chargeNoun>飛彈</ROCA_Apparel_AvengerJavelin.comps.CompJavelinLauncher.chargeNoun>
+  <ROCA_Apparel_AvengerJavelin.comps.CompJavelinLauncher.cooldownGerund>冷卻中</ROCA_Apparel_AvengerJavelin.comps.CompJavelinLauncher.cooldownGerund>
+
+  <ROCA_Module_AvengerRocketPod.label>復仇者火箭炮（模塊）</ROCA_Module_AvengerRocketPod.label>
+  <ROCA_Module_AvengerRocketPod.description>一套專供復仇者機甲的改良發射系統，能夠裝載最多七枚航空火箭彈，用來進行遠程火力壓制。安裝在左肩。\n\n一次下令就會把莢艙內的火箭全數射出。彈著會散布在目標周圍，適合對付人群、掩體與陣地，而不是單一敵人。以 66mm 火箭彈裝填，每枚用一支發射器。</ROCA_Module_AvengerRocketPod.description>
+  <ROCA_Apparel_AvengerRocketPod.label>復仇者火箭炮</ROCA_Apparel_AvengerRocketPod.label>
+  <ROCA_Apparel_AvengerRocketPod.description>一套專供復仇者機甲的改良發射系統，能夠裝載最多七枚航空火箭彈，用來進行遠程火力壓制。安裝在左肩。\n\n一次下令就會把莢艙內的火箭全數射出。彈著會散布在目標周圍，適合對付人群、掩體與陣地，而不是單一敵人。以 66mm 火箭彈裝填，每枚用一支發射器。</ROCA_Apparel_AvengerRocketPod.description>
+  <ROCA_Apparel_AvengerRocketPod.verbs.fire_rockets.label>發射火箭</ROCA_Apparel_AvengerRocketPod.verbs.fire_rockets.label>
+  <ROCA_Apparel_AvengerRocketPod.comps.CompApparelReloadable.chargeNoun>火箭</ROCA_Apparel_AvengerRocketPod.comps.CompApparelReloadable.chargeNoun>
+  <ROCA_Bullet_AerialRocket.label>航空火箭彈</ROCA_Bullet_AerialRocket.label>
+
+  <ROCA_Module_AvengerGrenadeMG.label>復仇者榴彈機槍（模塊）</ROCA_Module_AvengerGrenadeMG.label>
+  <ROCA_Module_AvengerGrenadeMG.description>裝在電動槍架上的 40 毫米榴彈機槍，供復仇者步行框架使用。安裝在右肩。\n\n槍架會自行轉動，並對射程內的敵人開火，駕駛員可以同時使用其他武器。也可以手動指定目標，或命令它停火。以高爆砲彈供彈，每次連射用一發。</ROCA_Module_AvengerGrenadeMG.description>
+  <ROCA_Apparel_AvengerGrenadeMG.label>復仇者榴彈機槍</ROCA_Apparel_AvengerGrenadeMG.label>
+  <ROCA_Apparel_AvengerGrenadeMG.description>裝在電動槍架上的 40 毫米榴彈機槍，供復仇者步行框架使用。安裝在右肩。\n\n槍架會自行轉動，並對射程內的敵人開火，駕駛員可以同時使用其他武器。也可以手動指定目標，或命令它停火。以高爆砲彈供彈，每次連射用一發。</ROCA_Apparel_AvengerGrenadeMG.description>
+  <ROCA_Apparel_AvengerGrenadeMG.verbs.grenade_machine_gun.label>榴彈機槍</ROCA_Apparel_AvengerGrenadeMG.verbs.grenade_machine_gun.label>
+  <ROCA_Bullet_GrenadeMG.label>40 毫米榴彈</ROCA_Bullet_GrenadeMG.label>
+
+  <ROCA_Module_AvengerAutocannon.label>復仇者機炮（模塊）</ROCA_Module_AvengerAutocannon.label>
+  <ROCA_Module_AvengerAutocannon.description>一套安裝了 T82 20 毫米機炮武器系統的模塊，能夠有效對付輕裝甲單位並壓制步兵。安裝在右肩。\n\n駕駛員可以隨時把機炮拿到手上，或放回機體。離開機體後無法使用。以鈾裝填，每次連射用兩個。</ROCA_Module_AvengerAutocannon.description>
+  <ROCA_Apparel_AvengerAutocannon.label>復仇者機炮</ROCA_Apparel_AvengerAutocannon.label>
+  <ROCA_Apparel_AvengerAutocannon.description>一套安裝了 T82 20 毫米機炮武器系統的模塊，能夠有效對付輕裝甲單位並壓制步兵。安裝在右肩。\n\n駕駛員可以隨時把機炮拿到手上，或放回機體。離開機體後無法使用。以鈾裝填，每次連射用兩個。</ROCA_Apparel_AvengerAutocannon.description>
+  <ROCA_Gun_T82.label>T82 機炮</ROCA_Gun_T82.label>
+  <ROCA_Gun_T82.description>取自 T82 雙管防空機炮的 20 毫米轉膛炮，加裝攜行框架與彈箱，讓步行框架能夠手持。能有效對付輕裝甲單位並壓制步兵。</ROCA_Gun_T82.description>
+  <ROCA_Gun_T82.tools.barrel.label>砲管</ROCA_Gun_T82.tools.barrel.label>
+  <ROCA_Bullet_T82.label>20 毫米機炮彈</ROCA_Bullet_T82.label>
+</LanguageData>

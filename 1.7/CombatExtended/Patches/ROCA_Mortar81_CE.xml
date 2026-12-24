@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--
+    便攜式 81mm 迫砲的 CE 數值，做法同 CE 自己對 Artillery_Mortar 的補丁。
+    建築本體繼承 BaseArtilleryBuilding，CE 已把它改成 Building_TurretGunCE 並移除砲彈分頁。
+  -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_Mortar81"]/statBases</xpath>
+    <value><Bulk>20</Bulk></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_Mortar81"]/building/turretBurstCooldownTime</xpath>
+    <value><turretBurstCooldownTime>2</turretBurstCooldownTime></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]</xpath>
+    <value>
+      <statBases>
+        <SightsEfficiency>0.4</SightsEfficiency>
+      </statBases>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]</xpath>
+    <value>
+      <weaponTags>
+        <li>TurretGun</li>
+      </weaponTags>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]/comps</xpath>
+    <value>
+      <li Class="CombatExtended.CompProperties_Charges">
+        <chargeSpeeds>
+          <li>30</li>
+          <li>50</li>
+          <li>70</li>
+        </chargeSpeeds>
+      </li>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>1</magazineSize>
+        <reloadTime>4</reloadTime>
+        <ammoSet>AmmoSet_81mmMortarShell</ammoSet>
+      </li>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]/verbs</xpath>
+    <value>
+      <verbs>
+        <li Class="CombatExtended.VerbPropertiesCE">
+          <verbClass>CombatExtended.Verb_ShootMortarCE</verbClass>
+          <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+          <hasStandardCommand>true</hasStandardCommand>
+          <requireLineOfSight>false</requireLineOfSight>
+          <defaultProjectile>Bullet_81mmMortarShell_HE</defaultProjectile>
+          <warmupTime>4.5</warmupTime>
+          <minRange>20</minRange>
+          <range>400</range>
+          <burstShotCount>1</burstShotCount>
+          <soundCast>Mortar_LaunchA</soundCast>
+          <muzzleFlashScale>14</muzzleFlashScale>
+          <circularError>1.3</circularError>
+          <indirectFirePenalty>0.25</indirectFirePenalty>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+        </li>
+      </verbs>
+    </value>
+  </Operation>
+</Patch>

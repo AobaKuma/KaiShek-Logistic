@@ -26,17 +26,18 @@
 所以我们在招募当地人。只要加入，你的人就会以二等兵身份入伍：有薪饷、有训练、有晋升管道，也会收到作战命令与上级支援。你们替我们执行的任务能把战线推回去，送来的武器装备也一样有帮助。"</ROCA_DMC_Contact2>
   <ROCA_DMC_AcceptMobilization>"我们加入。"（将殖民者编为二等兵）</ROCA_DMC_AcceptMobilization>
 
-  <ROCA_DMC_StatusHeader>战况报告。目前战况：{0}。</ROCA_DMC_StatusHeader>
-  <ROCA_DMC_StatusFront>战线进度：{0} / {1}（{2}）</ROCA_DMC_StatusFront>
-  <ROCA_DMC_StatusDecay>损耗：每作战月（{1} 天）{0}（每日 {2}）</ROCA_DMC_StatusDecay>
-  <ROCA_DMC_StatusForecast>若没有新的作战，防线约在 {0} 天后崩溃。</ROCA_DMC_StatusForecast>
-  <ROCA_DMC_StatusLog>近期战报：</ROCA_DMC_StatusLog>
-  <ROCA_DMC_EnlistPersonnel>办理入伍（可编入 {0} 人）</ROCA_DMC_EnlistPersonnel>
+  <ROCA_DMC_StatusHeader>战况：{0}</ROCA_DMC_StatusHeader>
+  <ROCA_DMC_StatusDecay>每月损耗：{0}</ROCA_DMC_StatusDecay>
+  <ROCA_DMC_StatusDecayTip>每作战月 {0} 天，每日 {1}。</ROCA_DMC_StatusDecayTip>
+  <ROCA_DMC_StatusForecast>防线约可撑：{0} 天</ROCA_DMC_StatusForecast>
+  <ROCA_DMC_StatusForecastTip>以没有新的作战推进战线计算。</ROCA_DMC_StatusForecastTip>
+  <ROCA_DMC_StatusLog>近期战报</ROCA_DMC_StatusLog>
+  <ROCA_DMC_EnlistPersonnel>办理入伍（{0} 人）</ROCA_DMC_EnlistPersonnel>
   <ROCA_DMC_NoCandidates>所有殖民者皆已入伍</ROCA_DMC_NoCandidates>
 
   <!-- 入伍窗口 -->
   <ROCA_DMC_EnlistTitle>向司令部报到</ROCA_DMC_EnlistTitle>
-  <ROCA_DMC_EnlistDesc>选取的殖民者将以"{0}"的军衔编入防御动员司令部。</ROCA_DMC_EnlistDesc>
+  <ROCA_DMC_EnlistDesc>入伍军衔：{0}</ROCA_DMC_EnlistDesc>
   <ROCA_DMC_EnlistConfirm>编入（{0} 人）</ROCA_DMC_EnlistConfirm>
   <ROCA_DMC_Enlisted>{0} 名殖民者已编入，军衔为{1}。</ROCA_DMC_Enlisted>
 
@@ -72,21 +73,21 @@
 
   <!-- 合作等级 -->
   <ROCA_Block_Cooperation>需合作等级 {0}（目前 {1}）</ROCA_Block_Cooperation>
-  <ROCA_Record_CoopCap>合作等级 {0} 可晋升至：{1}</ROCA_Record_CoopCap>
+  <ROCA_Record_CoopCap>合作等级 {0} 上限：{1}</ROCA_Record_CoopCap>
   <ROCA_DMC_LevelLabel>Lv.{0} {1}</ROCA_DMC_LevelLabel>
   <ROCA_DMC_LevelMax>已是最高合作等级</ROCA_DMC_LevelMax>
   <ROCA_DMC_LevelNeedMerit>战功 {0} / {1}</ROCA_DMC_LevelNeedMerit>
   <ROCA_DMC_NoCommission>不可任官</ROCA_DMC_NoCommission>
   <ROCA_DMC_CapsText>士官兵 {0}／军官 {1}</ROCA_DMC_CapsText>
 
-  <ROCA_DMC_StatusGrace>过渡期：还有 {0} 天损耗减半。</ROCA_DMC_StatusGrace>
+  <ROCA_DMC_StatusGrace>损耗减半，还有 {0} 天</ROCA_DMC_StatusGrace>
   <ROCA_DMC_StatusLevel>合作等级：{0}（{1}）</ROCA_DMC_StatusLevel>
-  <ROCA_DMC_StatusMeritNext>战功 {0} / {1} 可申请下一级</ROCA_DMC_StatusMeritNext>
+  <ROCA_DMC_StatusMeritNext>战功 {0} / {1}</ROCA_DMC_StatusMeritNext>
   <ROCA_DMC_StatusMeritMax>战功 {0}，已达最高等级</ROCA_DMC_StatusMeritMax>
   <ROCA_DMC_StatusCaps>晋升上限：{0}</ROCA_DMC_StatusCaps>
 
   <ROCA_DMC_RequestLevelUp>申请提升合作等级至 {0}</ROCA_DMC_RequestLevelUp>
-  <ROCA_DMC_LevelUpConfirm>"你们申请的是 {0}。"\n\n{1}\n\n晋升上限：{2} → {3}\n每月损耗：{4} → {5}\n防线约可撑：{6} → {7} 天\n\n司令部会把更大一段战线交给你们负责。此决定无法撤回。</ROCA_DMC_LevelUpConfirm>
+  <ROCA_DMC_LevelUpConfirm>要申请 {0} 吗？\n\n晋升上限：{1} → {2}\n每月损耗：{3} → {4}\n防线约可撑：{5} → {6} 天\n\n此决定无法撤回。</ROCA_DMC_LevelUpConfirm>
   <ROCA_DMC_LevelUpAccept>"我们接下这份责任。"（提升合作等级）</ROCA_DMC_LevelUpAccept>
   <ROCA_DMC_LevelUpBack>"还不是时候。"（返回）</ROCA_DMC_LevelUpBack>
 
@@ -101,14 +102,11 @@
   <ROCA_DMC_LevelUpText>防御动员司令部现已将你们的部队核定为 {0}。\n\n晋升上限：{1}。\n每月战线损耗：{2}。若没有新的作战，防线约可撑 {3} 天。</ROCA_DMC_LevelUpText>
 
   <!-- 司令部界面（阶段 C） -->
-  <ROCA_DMC_OnTheLine>通话者：{0}</ROCA_DMC_OnTheLine>
   <ROCA_DMC_Tab_Front>战况</ROCA_DMC_Tab_Front>
   <ROCA_DMC_Tab_Coop>合作</ROCA_DMC_Tab_Coop>
   <ROCA_DMC_Tab_Orders>作战命令</ROCA_DMC_Tab_Orders>
   <ROCA_DMC_Tab_Donate>后勤捐赠</ROCA_DMC_Tab_Donate>
   <ROCA_DMC_Tab_Personnel>人事</ROCA_DMC_Tab_Personnel>
-  <ROCA_DMC_OrdersPending>目前没有作战命令。\n司令部将在之后的更新中开始派发任务。</ROCA_DMC_OrdersPending>
-  <ROCA_DMC_DonatePending>后勤组尚未开始接收捐赠。\n此功能将在之后的更新中开放。</ROCA_DMC_DonatePending>
   <ROCA_DMC_BandEffect_Advantage>优势：支援呼叫冷却缩短 20%。</ROCA_DMC_BandEffect_Advantage>
   <ROCA_DMC_BandEffect_Stalemate>胶着：无修正。</ROCA_DMC_BandEffect_Stalemate>
   <ROCA_DMC_BandEffect_Disadvantage>劣势：目前尚无修正，但防线正在动摇。</ROCA_DMC_BandEffect_Disadvantage>
@@ -118,15 +116,13 @@
   <ROCA_DMC_Donation_Tech>科技等级"{0}"以上</ROCA_DMC_Donation_Tech>
   <ROCA_DMC_Donation_HP>耐久至少 {0}</ROCA_DMC_Donation_HP>
   <ROCA_DMC_Donation_NoTainted>不收沾染衣物</ROCA_DMC_Donation_NoTainted>
-  <ROCA_DMC_NextPreview>下一级：{0}。每月损耗 {1} → {2}；防线约可撑 {3} → {4} 天。</ROCA_DMC_NextPreview>
+  <ROCA_DMC_NextPreview>每月损耗：{0} → {1}\n防线约可撑：{2} → {3} 天</ROCA_DMC_NextPreview>
   <ROCA_DMC_Col_Level>等级</ROCA_DMC_Col_Level>
   <ROCA_DMC_Col_Merit>战功门槛</ROCA_DMC_Col_Merit>
   <ROCA_DMC_Col_Decay>每月损耗</ROCA_DMC_Col_Decay>
   <ROCA_DMC_Col_Enlisted>士官兵上限</ROCA_DMC_Col_Enlisted>
   <ROCA_DMC_Col_Officer>军官上限</ROCA_DMC_Col_Officer>
-  <ROCA_DMC_CapNote>晋升需同时满足两个条件：殖民地军人数足够，且合作等级足够。</ROCA_DMC_CapNote>
-  <ROCA_DMC_NotEnlisted>尚未入伍：</ROCA_DMC_NotEnlisted>
-  <ROCA_DMC_Civilian>平民</ROCA_DMC_Civilian>
+  <ROCA_DMC_NotEnlisted>尚未入伍</ROCA_DMC_NotEnlisted>
   <ROCA_DMC_JumpTo>点击以关闭窗口并选取此殖民者。</ROCA_DMC_JumpTo>
 
   <ROCA_DMC_AlertLabel>战线危急</ROCA_DMC_AlertLabel>
@@ -136,7 +132,7 @@
 
   <ROCA_DMC_LevelNeedFront>战线 {0} / {1}（需胶着以上）</ROCA_DMC_LevelNeedFront>
   <ROCA_DMC_LevelNeedRank>需有人持有{0}或更高军衔</ROCA_DMC_LevelNeedRank>
-  <ROCA_DMC_NextRequirements>申请条件：战功 {0}、战线至少 {1}，且需有人持有{2}或更高军衔。</ROCA_DMC_NextRequirements>
+  <ROCA_DMC_NextRequirements>申请条件：\n- 战功 {0}\n- 战线至少 {1}\n- 有人持有{2}以上军衔</ROCA_DMC_NextRequirements>
   <ROCA_DMC_ScenPartSummary>殖民者开局即以"{0}"身份在防御动员司令部服役（合作等级 1，不需招募官）。</ROCA_DMC_ScenPartSummary>
 
   <!-- Recruiter visit (DESIGN §3.1) -->
@@ -166,15 +162,16 @@
   <ROCA_DMC_Log_ScreeningPenalty>新兵安全审查</ROCA_DMC_Log_ScreeningPenalty>
 
   <!-- Donations (DESIGN §7) -->
-  <ROCA_DMC_DonateHowTo>物品必须在通电的轨道贸易信标范围内，由后勤穿梭机收取。捐赠会推进战线，但不给战功。</ROCA_DMC_DonateHowTo>
-  <ROCA_DMC_DonateNoBeacon>这张地图上没有通电的轨道贸易信标。后勤穿梭机只能收取信标范围内的物品。</ROCA_DMC_DonateNoBeacon>
-  <ROCA_DMC_DonateMonth>本作战月已捐赠：{0} / {1}（超过后效率 {2}）</ROCA_DMC_DonateMonth>
-  <ROCA_DMC_DonateSelected>已选：{0} 件，{1} 点 → 递减后战线 +{2}</ROCA_DMC_DonateSelected>
+  <ROCA_DMC_DonateHowTo>后勤穿梭机会收取通电轨道贸易信标范围内的物品。\n\n捐赠会推进战线，但不给战功。</ROCA_DMC_DonateHowTo>
+  <ROCA_DMC_DonateNoBeacon>需要通电的轨道贸易信标</ROCA_DMC_DonateNoBeacon>
+  <ROCA_DMC_DonateMonth>本月已捐赠：{0} / {1}</ROCA_DMC_DonateMonth>
+  <ROCA_DMC_DonateMonthTip>超过此数量后，捐赠效率为 {0}。</ROCA_DMC_DonateMonthTip>
+  <ROCA_DMC_DonateSelected>{0} 件，共 {1} 点\n递减后战线 +{2}</ROCA_DMC_DonateSelected>
   <ROCA_DMC_DonateNothing>信标范围内没有武器或军用装备。</ROCA_DMC_DonateNothing>
   <ROCA_DMC_DonateRefresh>刷新</ROCA_DMC_DonateRefresh>
   <ROCA_DMC_DonateSelectAll>全选</ROCA_DMC_DonateSelectAll>
   <ROCA_DMC_DonateConfirm>捐赠（战线 +{0}）</ROCA_DMC_DonateConfirm>
-  <ROCA_DMC_DonateConfirmText>要把选取的 {0} 件物品交给防御动员司令部吗？物品不会归还。战线将推进 {1}。</ROCA_DMC_DonateConfirmText>
+  <ROCA_DMC_DonateConfirmText>要捐赠 {0} 件物品吗？物品不会归还。\n\n战线 +{1}</ROCA_DMC_DonateConfirmText>
   <ROCA_DMC_DonatePoints>+{0} 点</ROCA_DMC_DonatePoints>
   <ROCA_DMC_Reject_NotMilitary>不是军用装备</ROCA_DMC_Reject_NotMilitary>
   <ROCA_DMC_Reject_Biocoded>已生物编码</ROCA_DMC_Reject_Biocoded>
@@ -183,6 +180,7 @@
   <ROCA_DMC_Reject_Quest>任务物品</ROCA_DMC_Reject_Quest>
   <ROCA_DMC_Reject_Tech>科技等级不足：需要{0}以上（目前{1}）</ROCA_DMC_Reject_Tech>
   <ROCA_DMC_Reject_Quality>品质不足：需要「{0}」以上（目前「{1}」）</ROCA_DMC_Reject_Quality>
+  <ROCA_DMC_Reject_OwnIssue>司令部配发的物资，不收回</ROCA_DMC_Reject_OwnIssue>
   <ROCA_DMC_Reject_HP>耐久不足：需要 {0}（目前 {1}）</ROCA_DMC_Reject_HP>
   <ROCA_DMC_Reject_Tainted>沾染（死者穿过）</ROCA_DMC_Reject_Tainted>
   <ROCA_DMC_DonationReceiptLabel>捐赠收据</ROCA_DMC_DonationReceiptLabel>
@@ -199,17 +197,16 @@
   <ROCA_DMC_Mission_ROCA_DMC_M3_Casualties>伤兵收容</ROCA_DMC_Mission_ROCA_DMC_M3_Casualties>
   <ROCA_DMC_Mission_ROCA_SupplyChain>物资运补</ROCA_DMC_Mission_ROCA_SupplyChain>
   <ROCA_DMC_Mission_ROCA_PLANOutpostAssault>前哨拔除</ROCA_DMC_Mission_ROCA_PLANOutpostAssault>
-  <ROCA_DMC_OrdersTiming>下一份作战命令约 {0} 天后下达。待命清单 {1} 天后更新。</ROCA_DMC_OrdersTiming>
-  <ROCA_DMC_OrdersRewardNote>目前战况（{1}）奖励 ×{0}；从待命清单接取的命令奖励少 10%。目前合作等级可接的最高任务等级：T{2}。</ROCA_DMC_OrdersRewardNote>
+  <ROCA_DMC_OrdersTiming>下一份命令：约 {0} 天后　清单更新：{1} 天后</ROCA_DMC_OrdersTiming>
+  <ROCA_DMC_OrdersRewardNote>当前战况（{1}）奖励 ×{0}。\n从待命清单接取的命令奖励少 10%。\n当前合作等级最高可接 T{2} 任务。</ROCA_DMC_OrdersRewardNote>
   <ROCA_DMC_OrdersBoard>待命命令</ROCA_DMC_OrdersBoard>
-  <ROCA_DMC_OrdersBoardEmpty>目前没有待命命令，清单会定期更新。</ROCA_DMC_OrdersBoardEmpty>
-  <ROCA_DMC_OrdersReward>战线推进：{0}，战功 +{1}（失败时战线后退：{2}）</ROCA_DMC_OrdersReward>
-  <ROCA_DMC_OrdersRewardOwn>战线与战功依目标而定（失败时战线后退：{0}）</ROCA_DMC_OrdersRewardOwn>
+  <ROCA_DMC_OrdersReward>战线推进：{0}　战功 +{1}</ROCA_DMC_OrdersReward>
+  <ROCA_DMC_OrdersRewardOwn>依目标而定</ROCA_DMC_OrdersRewardOwn>
+  <ROCA_DMC_OrdersFailTip>失败时战线后退：{0}</ROCA_DMC_OrdersFailTip>
   <ROCA_DMC_OrdersTake>接取命令</ROCA_DMC_OrdersTake>
   <ROCA_DMC_OrdersTaken>已收到命令。请到任务页接受后开始执行。</ROCA_DMC_OrdersTaken>
   <ROCA_DMC_OrderCannotRun>这份命令目前无法执行。</ROCA_DMC_OrderCannotRun>
   <ROCA_DMC_OrdersActive>已下达的命令</ROCA_DMC_OrdersActive>
-  <ROCA_DMC_OrdersActiveEmpty>目前没有已下达的命令。</ROCA_DMC_OrdersActiveEmpty>
   <ROCA_DMC_OrdersStateOffered>待接受</ROCA_DMC_OrdersStateOffered>
   <ROCA_DMC_OrdersStateOngoing>执行中</ROCA_DMC_OrdersStateOngoing>
   <ROCA_DMC_OrdersView>查看任务</ROCA_DMC_OrdersView>
@@ -224,6 +221,15 @@
   <!-- M5 -->
   <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>情报回收</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
   <ROCA_DMC_M5_Delivered>防御动员司令部的传令已取走无人军团数据核心。</ROCA_DMC_M5_Delivered>
+
+  <!-- M11 -->
+  <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>飞行员搜救</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
+  <ROCA_DMC_M11_PursuitLabel>追兵来袭</ROCA_DMC_M11_PursuitLabel>
+  <ROCA_DMC_M11_PursuitText>无人军团察觉到{PAWN_nameDef}周围的动静，追兵正从以下方向逼近：{EDGES}。\n\n{PAWN_nameDef}无法行走，暂时由我们照料。可以直接把飞行员背出地图边缘，也可以守住阵地、解决追兵后再组成远行队离开。</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_GroupArrived>无人军团追兵已进入本区，方向：{EDGE}。</ROCA_DMC_M11_GroupArrived>
+  <ROCA_DMC_M11_Delivered>后送人员已接走{PAWN_nameDef}。</ROCA_DMC_M11_Delivered>
+  <ROCA_DMC_M11_PilotDied>{PAWN_nameDef}已死亡，搜救失败。</ROCA_DMC_M11_PilotDied>
+  <ROCA_DMC_M11_PilotLost>{PAWN_nameDef}已不在我们手上，搜救失败。</ROCA_DMC_M11_PilotLost>
 
   <!-- Phase F: front events and missions -->
   <ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>紧急求援</ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>
@@ -283,4 +289,137 @@
   <ROCA_Reward_DMCNoOfficerTip>据点陷落时若没有军官在场，只记 {0} 的战果。</ROCA_Reward_DMCNoOfficerTip>
   <ROCA_Reward_DMCDescription>防御动员司令部。战线推进：{0}，战功 +{1}</ROCA_Reward_DMCDescription>
 
+
+  <!-- Echelon and unit type -->
+  <ROCA_DMC_Tab_Unit>编制</ROCA_DMC_Tab_Unit>
+  <ROCA_DMC_EchelonNext>下一级：{0}</ROCA_DMC_EchelonNext>
+  <ROCA_DMC_EchelonPromote>升级为{0}</ROCA_DMC_EchelonPromote>
+  <ROCA_DMC_EchelonMax>已是最高编制层级</ROCA_DMC_EchelonMax>
+  <ROCA_DMC_EchelonUpLabel>编制扩编：{0}</ROCA_DMC_EchelonUpLabel>
+  <ROCA_DMC_EchelonUpText>防御动员司令部现已承认你们的部队为{0}编制。\n\n新开放的部队类型：{1}。\n\n之后即使人员减少，编制也会保留。</ROCA_DMC_EchelonUpText>
+  <ROCA_DMC_Log_Echelon>部队扩编为{0}</ROCA_DMC_Log_Echelon>
+  <ROCA_DMC_Req_Cooperation>合作等级 {0}</ROCA_DMC_Req_Cooperation>
+  <ROCA_DMC_Req_Soldiers>{0} 名军人（目前 {1}）</ROCA_DMC_Req_Soldiers>
+  <ROCA_DMC_Req_Officer>一名{0}以上的军人</ROCA_DMC_Req_Officer>
+  <ROCA_DMC_Req_OfficerBranch>一名{0}以上、兵科为{1}的军官</ROCA_DMC_Req_OfficerBranch>
+  <ROCA_DMC_Req_Echelon>编制层级：{0}</ROCA_DMC_Req_Echelon>
+  <ROCA_DMC_UnitCurrent>目前的部队类型</ROCA_DMC_UnitCurrent>
+  <ROCA_DMC_Reorganize>改编为{0}</ROCA_DMC_Reorganize>
+  <ROCA_DMC_Log_Reorganized>部队改编：{0}</ROCA_DMC_Log_Reorganized>
+  <ROCA_DMC_Slot_Rifle>步枪</ROCA_DMC_Slot_Rifle>
+  <ROCA_DMC_Slot_Sidearm>手枪</ROCA_DMC_Slot_Sidearm>
+  <ROCA_DMC_Slot_Helmet>头盔</ROCA_DMC_Slot_Helmet>
+  <ROCA_DMC_Slot_Uniform>制服</ROCA_DMC_Slot_Uniform>
+  <ROCA_DMC_Slot_Mask>面具</ROCA_DMC_Slot_Mask>
+  <ROCA_DMC_Slot_Vest>背心</ROCA_DMC_Slot_Vest>
+  <ROCA_DMC_Slot_Goggles>护目镜</ROCA_DMC_Slot_Goggles>
+  <ROCA_DMC_Slot_NightVision>夜视装备</ROCA_DMC_Slot_NightVision>
+  <ROCA_DMC_Slot_Special>专用武器</ROCA_DMC_Slot_Special>
+  <ROCA_DMC_Slot_Mortar>迫击炮</ROCA_DMC_Slot_Mortar>
+  <ROCA_DMC_Slot_Shell>炮弹</ROCA_DMC_Slot_Shell>
+  <ROCA_DMC_Slot_Launcher>发射器</ROCA_DMC_Slot_Launcher>
+  <ROCA_WarheadShapedCharge>对落点最大的目标造成 {0} 点{1}伤害。</ROCA_WarheadShapedCharge>
+  <ROCA_DMC_Slot_Missile>导弹</ROCA_DMC_Slot_Missile>
+  <ROCA_DMC_Slot_Radar>雷达</ROCA_DMC_Slot_Radar>
+  <ROCA_DMC_Slot_Frame>步行框架</ROCA_DMC_Slot_Frame>
+  <ROCA_DMC_Slot_Rack>武器架</ROCA_DMC_Slot_Rack>
+  <ROCA_DMC_Slot_Module>肩部模块</ROCA_DMC_Slot_Module>
+  <ROCA_DMC_Slot_Medicine>医药</ROCA_DMC_Slot_Medicine>
+  <ROCA_DMC_Slot_Bed>病床</ROCA_DMC_Slot_Bed>
+  <ROCA_DMC_Slot_Protective>烟幕与灭火装备</ROCA_DMC_Slot_Protective>
+  <ROCA_DMC_Slot_Parts>零部件</ROCA_DMC_Slot_Parts>
+  <ROCA_DMC_Slot_AdvancedParts>高级零部件</ROCA_DMC_Slot_AdvancedParts>
+  <ROCA_DMC_Slot_Material>材料</ROCA_DMC_Slot_Material>
+  <ROCA_DMC_Slot_Fuel>燃料弹</ROCA_DMC_Slot_Fuel>
+  <ROCA_DMC_NodeLabel>第{0}{1}</ROCA_DMC_NodeLabel>
+  <ROCA_DMC_NodeLocked>{0}开放</ROCA_DMC_NodeLocked>
+  <ROCA_DMC_NodeEmpty>空槽位</ROCA_DMC_NodeEmpty>
+  <ROCA_DMC_NodeReorganizing>改编中</ROCA_DMC_NodeReorganizing>
+  <ROCA_DMC_NodeSupport>支援 {0} / {1}</ROCA_DMC_NodeSupport>
+  <ROCA_DMC_SupportUnitLabel>{0}（{1}）</ROCA_DMC_SupportUnitLabel>
+  <ROCA_DMC_SupportUnitDesc>驻扎在其他地方的友军单位，只提供地图外支援，不提供人员与装备。</ROCA_DMC_SupportUnitDesc>
+  <ROCA_DMC_SupportReady>可用</ROCA_DMC_SupportReady>
+  <ROCA_DMC_SupportCaller>可由 {0} 或更上级的主官以无线电呼叫。</ROCA_DMC_SupportCaller>
+  <ROCA_DMC_SupportOption>{0}　{1}</ROCA_DMC_SupportOption>
+  <ROCA_DMC_SupportNotCommander>未指挥该单位</ROCA_DMC_SupportNotCommander>
+  <ROCA_DMC_SupportReorganizing>单位改编中</ROCA_DMC_SupportReorganizing>
+  <ROCA_DMC_EchelonUpSlots>现在可以委任{0}，并编成另外 {1} 个{2}级单位提供地图外支援。</ROCA_DMC_EchelonUpSlots>
+  <ROCA_DMC_Req_Commander>{0}须为：{1}</ROCA_DMC_Req_Commander>
+  <ROCA_DMC_PostVacant>{0}空缺</ROCA_DMC_PostVacant>
+  <ROCA_DMC_PostRequires>{0}以上；{1}</ROCA_DMC_PostRequires>
+  <ROCA_DMC_PostNeedRank>需要{0}以上</ROCA_DMC_PostNeedRank>
+  <ROCA_DMC_PostNeedSkill>需要{0} {1}，目前 {2}</ROCA_DMC_PostNeedSkill>
+  <ROCA_DMC_Appoint>任命…</ROCA_DMC_Appoint>
+  <ROCA_DMC_AppointLeaves>（将卸任{0}）</ROCA_DMC_AppointLeaves>
+  <ROCA_DMC_Relieve>免职</ROCA_DMC_Relieve>
+  <ROCA_DMC_PostVacantLabel>{0}空缺</ROCA_DMC_PostVacantLabel>
+  <ROCA_DMC_PostVacantText>{0}已无法继续担任{1}。请在防御动员司令部的“编制”分页任命接替者。</ROCA_DMC_PostVacantText>
+  <ROCA_DMC_AlertVacantLabel>主官空缺</ROCA_DMC_AlertVacantLabel>
+  <ROCA_DMC_AlertVacantDesc>以下主官职位空缺，且已有合格人选：\n\n{0}\n\n请联络防御动员司令部，在“编制”分页任命。</ROCA_DMC_AlertVacantDesc>
+  <ROCA_DMC_Log_Appointed>{0}就任{1}</ROCA_DMC_Log_Appointed>
+  <ROCA_DMC_FormNeedCommander>需要先任命{0}</ROCA_DMC_FormNeedCommander>
+  <ROCA_DMC_TypeHeading>部队类型：{0}</ROCA_DMC_TypeHeading>
+  <ROCA_DMC_TypeChoose>部队类型</ROCA_DMC_TypeChoose>
+  <ROCA_DMC_TypeFollows>部队类型依照本队的{0}：{1}。</ROCA_DMC_TypeFollows>
+  <ROCA_DMC_Form>编成{0}</ROCA_DMC_Form>
+  <ROCA_DMC_FormConfirm>要将{0}编成为{1}吗？\n\n之后改编需要完成文书。</ROCA_DMC_FormConfirm>
+  <ROCA_DMC_ReorganizeConfirm>要将{0}改编为{1}吗？\n\n须先在研究台处理 {2} 份文件。</ROCA_DMC_ReorganizeConfirm>
+  <ROCA_DMC_ReorganizeEquipment>新增配发：{0}\n\n不再配发：{1}</ROCA_DMC_ReorganizeEquipment>
+  <ROCA_DMC_ReorganizePending>另一项改编正在进行</ROCA_DMC_ReorganizePending>
+  <ROCA_DMC_ReorganizeProgress>改编为{0}：文书 {1} / {2}</ROCA_DMC_ReorganizeProgress>
+  <ROCA_DMC_ReorganizeCancel>取消改编</ROCA_DMC_ReorganizeCancel>
+  <ROCA_DMC_ReorganizeCancelConfirm>要取消改编吗？剩余的文件会收回，单位维持原编制。</ROCA_DMC_ReorganizeCancelConfirm>
+  <ROCA_DMC_Log_ReorganizeStarted>申请改编：{0} → {1}</ROCA_DMC_Log_ReorganizeStarted>
+  <ROCA_DMC_ReorganizeStartedLabel>改编文书送达</ROCA_DMC_ReorganizeStartedLabel>
+  <ROCA_DMC_ReorganizeStartedText>将{0}改编为{1}的文书已空投送达。共 {2} 份，须在研究台处理。任何一份损毁，改编就会作废。</ROCA_DMC_ReorganizeStartedText>
+  <ROCA_DMC_ReorganizeDoneLabel>改编完成：{0}</ROCA_DMC_ReorganizeDoneLabel>
+  <ROCA_DMC_ReorganizeDoneText>改编文书已全部完成，{0}现已改编为{1}。</ROCA_DMC_ReorganizeDoneText>
+  <ROCA_DMC_ReorganizeFailedLabel>改编作废</ROCA_DMC_ReorganizeFailedLabel>
+  <ROCA_DMC_ReorganizeFailedText>部分文书遗失，{0}维持原编制。可以重新申请改编。</ROCA_DMC_ReorganizeFailedText>
+  <ROCA_DMC_NameBrigade>为旅命名…</ROCA_DMC_NameBrigade>
+  <ROCA_DMC_NameBrigadeTip>建议名称中的部队类型会随编制改变。</ROCA_DMC_NameBrigadeTip>
+  <ROCA_DMC_BrigadeUnnamed>尚未命名的旅</ROCA_DMC_BrigadeUnnamed>
+  <ROCA_DMC_NameBrigadeMessage>{0}提议为本旅取个正式名称。</ROCA_DMC_NameBrigadeMessage>
+  <ROCA_DMC_NameBrigadeDone>本旅命名为{0}。</ROCA_DMC_NameBrigadeDone>
+  <ROCA_DMC_Slot_Rounds>枪械弹药</ROCA_DMC_Slot_Rounds>
+  <ROCA_DMC_SupplyKindEquipment>装备</ROCA_DMC_SupplyKindEquipment>
+  <ROCA_DMC_SupplyKindAmmo>弹药</ROCA_DMC_SupplyKindAmmo>
+  <ROCA_DMC_AmmoNone>此部队类型没有可申请的弹药。</ROCA_DMC_AmmoNone>
+  <ROCA_DMC_AmmoArrivedLabel>弹药送达</ROCA_DMC_AmmoArrivedLabel>
+  <ROCA_DMC_Log_AmmoRequested>申请弹药：{0} 发</ROCA_DMC_Log_AmmoRequested>
+
+  <!-- Supply requisition and enlistment issue -->
+  <ROCA_DMC_Tab_Supply>补给申请</ROCA_DMC_Tab_Supply>
+  <ROCA_DMC_SupplyTerms>每 {0} 天一次，{1}～{2} 天送达</ROCA_DMC_SupplyTerms>
+  <ROCA_DMC_SupplyTermsTip>可申请的项目取决于部队类型（{0}）与合作等级（{1}），数量取决于军人数（{2}）。\n\n装备与弹药分开申请、分开计算冷却。</ROCA_DMC_SupplyTermsTip>
+  <ROCA_DMC_SupplyTermsQuality>，品质：{0}</ROCA_DMC_SupplyTermsQuality>
+  <ROCA_DMC_SupplyOnTheWay>运送中：{0}</ROCA_DMC_SupplyOnTheWay>
+  <ROCA_DMC_SupplyInStock>现有 {0}</ROCA_DMC_SupplyInStock>
+  <ROCA_DMC_SupplyClear>清除</ROCA_DMC_SupplyClear>
+  <ROCA_DMC_SupplySubmit>送出申请（{0} 件）</ROCA_DMC_SupplySubmit>
+  <ROCA_DMC_SupplyConfirm>要申请以下项目吗？\n\n{0}\n\n{1} 天后才能再次申请。</ROCA_DMC_SupplyConfirm>
+  <ROCA_DMC_SupplySent>补给申请已核准，将在 {0}～{1} 天后送达。</ROCA_DMC_SupplySent>
+  <ROCA_DMC_SupplyNeedLevel>需要合作等级 {0}</ROCA_DMC_SupplyNeedLevel>
+  <ROCA_DMC_SupplyNoSoldiers>没有已入伍的军人</ROCA_DMC_SupplyNoSoldiers>
+  <ROCA_DMC_SupplyCooldown>{0} 天后可再次申请</ROCA_DMC_SupplyCooldown>
+  <ROCA_DMC_SupplyInTransit>上一批补给仍在运送中</ROCA_DMC_SupplyInTransit>
+  <ROCA_DMC_SupplyNoHome>没有可送达的据点</ROCA_DMC_SupplyNoHome>
+  <ROCA_DMC_SupplyNothingChosen>尚未选择任何装备</ROCA_DMC_SupplyNothingChosen>
+  <ROCA_DMC_Log_SupplyRequested>申请补给：{0} 件</ROCA_DMC_Log_SupplyRequested>
+  <ROCA_DMC_SupplyArrivedLabel>补给送达</ROCA_DMC_SupplyArrivedLabel>
+  <ROCA_DMC_SupplyArrivedText>向防御动员司令部申请的装备已装在{0}中空投送达。安装后打开即可取出。\n\n内容：\n{1}</ROCA_DMC_SupplyArrivedText>
+  <ROCA_DMC_SupplyLostLabel>补给未能送达</ROCA_DMC_SupplyLostLabel>
+  <ROCA_DMC_SupplyLostText>防御动员司令部已经覆灭，运送中的补给不会送达：\n\n{0}</ROCA_DMC_SupplyLostText>
+  <ROCA_DMC_EnlistIssueDesc>首次入伍者每人配发：{0}。</ROCA_DMC_EnlistIssueDesc>
+  <ROCA_DMC_EnlistIssued>{0} 名新兵的制服正在空投。</ROCA_DMC_EnlistIssued>
+
+  <ROCA_DMC_EnlistAge>　年龄：未满 {0} 岁</ROCA_DMC_EnlistAge>
+  <ROCA_DMC_EnlistTooOld>已满 {0} 岁，不可入伍</ROCA_DMC_EnlistTooOld>
+  <ROCA_DMC_EnlistNoneFit>没有符合入伍资格的殖民者。</ROCA_DMC_EnlistNoneFit>
+  <ROCA_DMC_EnlistNonviolent>无法从事暴力，不可入伍</ROCA_DMC_EnlistNonviolent>
+  <ROCA_DMC_AgeDischargeLabel>届龄退伍</ROCA_DMC_AgeDischargeLabel>
+  <ROCA_DMC_AgeDischargeText>下列军人年满 {0} 岁仍未升上少尉，防御动员司令部已强制退伍：\n{1}\n\n他们仍留在殖民地，但不能再入伍。</ROCA_DMC_AgeDischargeText>
+  <ROCA_DMC_AgeWarnLabel>即将届龄</ROCA_DMC_AgeWarnLabel>
+  <ROCA_DMC_AgeWarnText>下列军人须在年满 {0} 岁前升上少尉，否则将被强制退伍：\n{1}</ROCA_DMC_AgeWarnText>
+  <ROCA_DMC_AgeWarnRow>{0}：剩 {1} 天</ROCA_DMC_AgeWarnRow>
 </LanguageData>

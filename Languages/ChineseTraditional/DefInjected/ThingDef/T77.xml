@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <!-- EN: T77 submachine gun -->
+  <ROCA_T77SMG.label>T77衝鋒槍</ROCA_T77SMG.label>
+  <!-- EN: A compact 9mm submachine gun with a folding stock, built by the 205th Armory for vehicle crews and guards. It empties its magazine in a blink and is only accurate up close. -->
+  <ROCA_T77SMG.description>聯勤205廠為車組員與警衛生產的9公厘折疊托衝鋒槍。彈匣轉眼就打空，只有近距離才打得準。</ROCA_T77SMG.description>
+  <ROCA_T77SMG.tools.stock.label>槍托</ROCA_T77SMG.tools.stock.label>
+  <ROCA_T77SMG.tools.barrel.label>槍管</ROCA_T77SMG.tools.barrel.label>
+</LanguageData>

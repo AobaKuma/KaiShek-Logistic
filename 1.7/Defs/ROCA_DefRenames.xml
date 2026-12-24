@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 改名或合併過的 Def：舊存檔讀取時由 FFF 轉成新名稱 -->
+  <Fortified.DefRenameDef>
+    <defName>ROCA_DefRenames</defName>
+    <renames>
+      <!-- 作戰制服併入野戰服 -->
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Apparel_BDU</oldDefName>
+        <newDefName>ROCA_Apparel_FieldUniform</newDefName>
+      </li>
+      <!-- 軍便帽併入野戰小帽 -->
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Apparel_GarrisonCap</oldDefName>
+        <newDefName>ROCA_Apparel_FieldCap</newDefName>
+      </li>
+    </renames>
+  </Fortified.DefRenameDef>
+</Defs>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Turret_TOW.label>拖式飛彈發射架</ROCA_Turret_TOW.label>
+  <ROCA_Turret_TOW.description>一種能夠發射線導反戰車飛彈的發射平台。收起後由步兵背負筒身及腳架，徵召後可部署到相鄰格並在用後可快速收起。\n\n串聯彈頭能直接擊穿反應裝甲。飛彈需要與目標的視線可見並且無法攻擊距離太近的目標，一次只能裝填一枚飛彈。</ROCA_Turret_TOW.description>
+  <ROCA_Turret_TOW.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_TOW.comps.CompUsable.useLabel>
+  <ROCA_Gun_TOW.label>拖式飛彈發射架</ROCA_Gun_TOW.label>
+  <ROCA_Gun_TOW.description>拖式飛彈發射架的發射管與瞄準具。</ROCA_Gun_TOW.description>
+  <ROCA_Bullet_TOW.label>拖式飛彈</ROCA_Bullet_TOW.label>
+  <ROCA_Bullet_Kestrel.label>紅隼火箭彈</ROCA_Bullet_Kestrel.label>
+  <ROCA_Kestrel.label>紅隼反裝甲火箭</ROCA_Kestrel.label>
+  <ROCA_Kestrel.description>一種一次性肩射反裝甲火箭，發射後即拋棄發射筒。威力大於 66mm 火箭彈，但單一彈頭會被反應裝甲擋下。</ROCA_Kestrel.description>
+  <ROCA_Kestrel.tools.tube.label>發射管</ROCA_Kestrel.tools.tube.label>
+  <ROCA_Kestrel2.label>紅隼二型反裝甲火箭</ROCA_Kestrel2.label>
+  <ROCA_Kestrel2.description>紅隼的第二代：更輕、瞄準鏡更好、射程更遠，火箭彈也能打穿更厚的裝甲。但單一彈頭會被反應裝甲擋下。</ROCA_Kestrel2.description>
+  <ROCA_Kestrel2.tools.tube.label>發射管</ROCA_Kestrel2.tools.tube.label>
+  <ROCA_Bullet_Kestrel2.label>紅隼二型火箭彈</ROCA_Bullet_Kestrel2.label>
+  <ROCA_Apparel_JavelinLauncher.label>標槍飛彈發射具</ROCA_Apparel_JavelinLauncher.label>
+  <ROCA_Apparel_JavelinLauncher.description>可重複使用的發射控制單元，配有熱像瞄準具，從肩上發射標槍反戰車飛彈，可裝一枚。\n\n飛彈彈出發射筒後點火爬升，離開畫面後從上方俯衝目標。尋標頭會鎖定瞄準點附近露天處最危險的敵人並持續追蹤；附近沒有敵人時，直接命中瞄準點。射後不理，士兵發射後可立刻移動。發射時需要清楚的視線；無法在山體下發射，也打不到山體下的目標。</ROCA_Apparel_JavelinLauncher.description>
+  <ROCA_Apparel_JavelinLauncher.verbs.fire_missile.label>發射飛彈</ROCA_Apparel_JavelinLauncher.verbs.fire_missile.label>
+  <ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.chargeNoun>飛彈</ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.chargeNoun>
+  <ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.cooldownGerund>冷卻中</ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.cooldownGerund>
+  <ROCA_Projectile_Javelin.label>標槍飛彈</ROCA_Projectile_Javelin.label>
+  <ROCA_Missile_Javelin.label>標槍飛彈</ROCA_Missile_Javelin.label>
+  <ROCA_Missile_Javelin.description>裝在發射筒內的反戰車飛彈，供標槍飛彈發射具使用。能夠在發射後以高彈道從上方進行攻頂打擊，串聯彈頭能有效直接貫穿反應裝甲。</ROCA_Missile_Javelin.description>
+  <ROCA_Incoming_Javelin.label>標槍飛彈（來襲）</ROCA_Incoming_Javelin.label>
+  <ROCA_Launch_Javelin.label>標槍飛彈（升空）</ROCA_Launch_Javelin.label>
+</LanguageData>

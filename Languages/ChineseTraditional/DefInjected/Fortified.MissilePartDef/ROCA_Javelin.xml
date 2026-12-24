@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Javelin_Warhead.label>標槍串聯彈頭</ROCA_Javelin_Warhead.label>
+  <ROCA_Javelin_Warhead.description>前後兩個聚能裝藥：第一個引爆反應裝甲，第二個擊穿後方的裝甲。</ROCA_Javelin_Warhead.description>
+  <ROCA_Javelin_Guidance.label>標槍影像尋標頭</ROCA_Javelin_Guidance.label>
+  <ROCA_Javelin_Guidance.description>紅外線影像尋標頭。鎖定露天處最危險的敵方生物，其次為體型最大者，並跟著它移動。看不到屋頂下的目標。</ROCA_Javelin_Guidance.description>
+</LanguageData>

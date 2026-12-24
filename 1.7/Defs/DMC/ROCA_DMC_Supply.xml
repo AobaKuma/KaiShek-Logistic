@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    補給貨櫃（DESIGN_SupplyRequisition.md §6）。外觀同長期倉儲的封存貨箱，但可開啟並裝有內容物，且不帶倉儲任務的 comp。
+    與倉儲貨箱不同：可以拆裝，不必放在貨盤上。
+    由 WorldComponent_DMCSupply 裝入申請的裝備後空投；安裝後打開即可取出。
+  -->
+  <ThingDef Name="ROCA_SupplyCrateBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
+    <thingClass>ROCALogistic.Building_ROCASupplyCrate</thingClass>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <description>A sealed container of equipment issued by the Defense Mobilization Command. Install it, then open it to take out the contents. The empty container can be deconstructed for steel.</description>
+    <building>
+      <openingStartedSound>CrateOpeningStarted</openingStartedSound>
+    </building>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <placeWorkers Inherit="False" />
+    <comps Inherit="False" />
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupplyCrateBase">
+    <defName>ROCA_SupplyCrate_Small</defName>
+    <label>supply crate</label>
+    <size>(1,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+      <shadowData>
+        <volume>(0.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <Mass>35</Mass>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupplyCrateBase">
+    <defName>ROCA_SupplyCrate_Medium</defName>
+    <label>supply container</label>
+    <size>(2,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+      <shadowData>
+        <volume>(1.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>350</MaxHitPoints>
+      <Mass>60</Mass>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_SupplyCrateBase">
+    <defName>ROCA_SupplyCrate_Large</defName>
+    <label>large supply container</label>
+    <size>(3,2)</size>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Large</texPath>
+      <drawSize>(4,3)</drawSize>
+      <shadowData>
+        <volume>(2.9, 0.5, 1.9)</volume>
+      </shadowData>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>500</MaxHitPoints>
+      <Mass>90</Mass>
+    </statBases>
+  </ThingDef>
+
+</Defs>

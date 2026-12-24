@@ -125,4 +125,26 @@
   <ROCA_BS_GrizzledVeteran.titleShort>老兵</ROCA_BS_GrizzledVeteran.titleShort>
   <ROCA_BS_GrizzledVeteran.description>在军中待了数十年，什么样的战争[PAWN_pronoun]都见过。如今行动慢了，脾气也更慢，却稳如磐石——在炮弹开始落下时，安抚年轻人的那道沉稳嗓音。</ROCA_BS_GrizzledVeteran.description>
 
+  <!-- ===== 飞官专用 5 个 ===== -->
+
+  <ROCA_BS_AlertPilot.title>战备飞官</ROCA_BS_AlertPilot.title>
+  <ROCA_BS_AlertPilot.titleShort>战备飞官</ROCA_BS_AlertPilot.titleShort>
+  <ROCA_BS_AlertPilot.description>[PAWN_nameDef]在警戒室里穿着飞行服睡了好几年，警铃一响，几分钟内就得让战机离开跑道。拦截过多少目标[PAWN_pronoun]早就懒得数，倒是清楚记得值班时吃完过几碗泡面：一碗也没有。</ROCA_BS_AlertPilot.description>
+
+  <ROCA_BS_FlightInstructor.title>飞行教官</ROCA_BS_FlightInstructor.title>
+  <ROCA_BS_FlightInstructor.titleShort>飞行教官</ROCA_BS_FlightInstructor.titleShort>
+  <ROCA_BS_FlightInstructor.description>[PAWN_nameDef]坐在教练机后座，把一批又一批学生教到能自己降落。进场再怎么歪，[PAWN_pronoun]在机内通话里的语气也从不起伏，只是有只手始终搁在操纵杆旁——[PAWN_pronoun]相信学生，但更相信自己的手。</ROCA_BS_FlightInstructor.description>
+
+  <ROCA_BS_EjectionSurvivor.title>弹射生还者</ROCA_BS_EjectionSurvivor.title>
+  <ROCA_BS_EjectionSurvivor.titleShort>弹射生还</ROCA_BS_EjectionSurvivor.titleShort>
+  <ROCA_BS_EjectionSurvivor.description>弹射座椅救了[PAWN_nameDef]一命，也让[PAWN_pronoun]矮了一厘米。[PAWN_pronoun]在海上漂了两天，搜救队才看见那件橙色飞行服。体检通过复飞之后，[PAWN_pronoun]检查救生背心比谁都仔细，只是那份座机损失报告到现在还没写完。</ROCA_BS_EjectionSurvivor.description>
+
+  <ROCA_BS_ReconPilot.title>侦照飞官</ROCA_BS_ReconPilot.title>
+  <ROCA_BS_ReconPilot.titleShort>侦照飞官</ROCA_BS_ReconPilot.titleShort>
+  <ROCA_BS_ReconPilot.description>[PAWN_nameDef]的座机上只有相机，没有一发炮弹。[PAWN_possessive]工作是独自飞到敌人防空最密集的地方，保持平飞直到照片拍完，然后尽快离开。照片每次都很清晰，[PAWN_possessive]手总是落地之后才开始抖。</ROCA_BS_ReconPilot.description>
+
+  <ROCA_BS_TransportPilot.title>运输机飞官</ROCA_BS_TransportPilot.title>
+  <ROCA_BS_TransportPilot.titleShort>运输飞官</ROCA_BS_TransportPilot.titleShort>
+  <ROCA_BS_TransportPilot.description>弹药、口粮、伤员、将军的沙发，[PAWN_nameDef]全都载过。从完好的飞机上往下跳的伞兵总是被人传颂，把那架飞机开回来的则是[PAWN_pronoun]。[PAWN_possessive]机身上没有击坠标志，只有一本除了[PAWN_pronoun]以外没人对得上的载货清册。</ROCA_BS_TransportPilot.description>
+
 </LanguageData>

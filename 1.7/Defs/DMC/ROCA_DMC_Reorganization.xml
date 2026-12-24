@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 改編文書（DESIGN_SupplyRequisition.md §3.4）。只由編制圖上的「改編」發出並立即接受；文件沿用司令部文書的物品與工作。
+       份數與工作量在 ROCA_EchelonDef；[unitName]、[newTypeName]、[documentCount] 由 WorldComponent_DMC.Form 提供。 -->
+  <QuestScriptDef>
+    <defName>ROCA_ReorganizationPaperwork</defName>
+    <isRootSpecial>true</isRootSpecial>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Reorganization: [newTypeName]</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->The Defense Mobilization Command has approved the reorganization of our [unitName] into: [newTypeName].\n\nBefore it takes effect, [documentCount] sets of transfer orders and strength returns must be completed. They arrive by drop pod. Colonists assigned to research will work through them at a research bench.\n\nThe unit stays as it is until the last form is done. If any form is destroyed, the reorganization is void and must be requested again.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCAReorganization" />
+  </QuestScriptDef>
+
+</Defs>

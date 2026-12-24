@@ -5,7 +5,6 @@
   <ROCA_FNMAG.tools.muzzle.label>枪口</ROCA_FNMAG.tools.muzzle.label>
   <ROCA_M249SAW.verbs.Verb_ShootCE.label>M249班用自动武器</ROCA_M249SAW.verbs.Verb_ShootCE.label>
   <ROCA_M249SAW.tools.muzzle.label>枪口</ROCA_M249SAW.tools.muzzle.label>
-  <ROCA_M72Rocket.verbs.Verb_ShootCE.label>66mm火箭弹发射器</ROCA_M72Rocket.verbs.Verb_ShootCE.label>
   <ROCA_T65K2AR.verbs.Verb_ShootCE.label>T65K2突击步枪</ROCA_T65K2AR.verbs.Verb_ShootCE.label>
   <ROCA_T65K2AR.tools.muzzle.label>枪口</ROCA_T65K2AR.tools.muzzle.label>
   <ROCA_T74GPMG.verbs.Verb_ShootCE.label>T74通用机枪</ROCA_T74GPMG.verbs.Verb_ShootCE.label>

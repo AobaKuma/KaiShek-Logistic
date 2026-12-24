@@ -2,12 +2,16 @@
 <LanguageData>
   <ROCA_Apparel_Balaclava.label>巴拉克拉瓦头套</ROCA_Apparel_Balaclava.label>
   <ROCA_Apparel_Balaclava.description>编织的全罩式头套，完全遮住穿戴者的面容与表情，但毫无防护作用，只是让你的特种部队看起来很像回事。</ROCA_Apparel_Balaclava.description>
-  <ROCA_Apparel_FieldCap.label>迷彩小帽</ROCA_Apparel_FieldCap.label>
-  <ROCA_Apparel_FieldCap.description>营区里戴的软质迷彩帽，没有实际防护力，但帽檐能遮阳，减轻烈日的炎热。</ROCA_Apparel_FieldCap.description>
+  <ROCA_Apparel_FieldCap.label>野战小帽</ROCA_Apparel_FieldCap.label>
+  <ROCA_Apparel_FieldCap.description>营区和非战斗场合戴的软帽，有迷彩款，也有代表穿戴者军种的单色款。没有实际防护力，但帽檐能遮阳，减轻烈日的炎热。</ROCA_Apparel_FieldCap.description>
   <ROCA_Apparel_FieldUniform.label>野战服</ROCA_Apparel_FieldUniform.label>
-  <ROCA_Apparel_FieldUniform.description>制式迷彩上衣与长裤，即规定的战斗服装。耐磨、口袋众多，但在烈日下穿着很闷热。</ROCA_Apparel_FieldUniform.description>
-  <ROCA_Apparel_GarrisonCap.label>船形帽</ROCA_Apparel_GarrisonCap.label>
-  <ROCA_Apparel_GarrisonCap.description>非战斗场合戴的军便帽，颜色代表穿戴者的军种。</ROCA_Apparel_GarrisonCap.description>
+  <ROCA_Apparel_FieldUniform.description>制式野战服，可以涂装。一般部队使用数码迷彩，特战与宪兵部队则使用黑色。</ROCA_Apparel_FieldUniform.description>
+  <ROCA_Apparel_FlightSuit.label>飞行服</ROCA_Apparel_FlightSuit.label>
+  <ROCA_Apparel_FlightSuit.description>空勤人员穿的阻燃连体服，外罩抗荷裤、救生背心与伞具背带。训练用的是鲜艳的橙色，好让搜救队找得到跳伞的飞行员；作战任务则涂成橄榄绿，理由正好相反。</ROCA_Apparel_FlightSuit.description>
+  <ROCA_Apparel_FlightHelmet.label>飞行头盔</ROCA_Apparel_FlightHelmet.label>
+  <ROCA_Apparel_FlightHelmet.description>附深色遮阳镜与内置耳机的轻量空勤头盔。设计用来在座舱内与弹射时保护头部免受碰撞，不是用来挡子弹的。</ROCA_Apparel_FlightHelmet.description>
+  <ROCA_Apparel_FlightHelmetOxygen.label>飞行头盔（氧气面罩）</ROCA_Apparel_FlightHelmetOxygen.label>
+  <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮阳镜的轻量空勤头盔，并扣上了氧气面罩。在地面上多少也能隔绝一些脏空气，只是那条软管已经没接在任何东西上了。</ROCA_Apparel_FlightHelmetOxygen.description>
   <ROCA_Apparel_HelmetPASGT.label>PASGT头盔</ROCA_Apparel_HelmetPASGT.label>
   <ROCA_Apparel_HelmetPASGT.description>过渡时期的复合材料头盔。采用较新的材料，重量与钢盔相近，但稳定性与正面防护更好。</ROCA_Apparel_HelmetPASGT.description>
   <ROCA_Apparel_M1Helmet.label>M1钢盔</ROCA_Apparel_M1Helmet.label>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Missile_TOW.label>陶式导弹</ROCA_Missile_TOW.label>
+  <ROCA_Missile_TOW.description>装在发射筒内的线导反坦克导弹，供陶式导弹发射架使用。串联弹头可击穿反应装甲。受损时会爆炸。</ROCA_Missile_TOW.description>
+</LanguageData>

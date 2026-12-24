@@ -31,4 +31,6 @@
   <ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>車載重機槍</ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>
   <ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>低壓加農砲</ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>
   <ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>
+  <ROCA_T57R.verbs.Verb_Shoot.label>T57步槍</ROCA_T57R.verbs.Verb_Shoot.label>
+  <ROCA_T77SMG.verbs.Verb_Shoot.label>T77衝鋒槍</ROCA_T77SMG.verbs.Verb_Shoot.label>
 </LanguageData>

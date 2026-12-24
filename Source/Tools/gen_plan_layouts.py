@@ -1,5 +1,5 @@
 """
-Generates 1.6/Defs/Quests/ROCA_PLANOutpost_Layouts.xml (FFF_StructureDef layouts for the PLAN outposts)
+Generates 1.7/Defs/Quests/ROCA_PLANOutpost_Layouts.xml (FFF_StructureDef layouts for the PLAN outposts)
 from the ASCII maps below. Edit the maps, then run:  python Source/Tools/gen_plan_layouts.py
 
 Top row of a map = north edge. Legend (one cell each unless noted):
@@ -12,11 +12,12 @@ Top row of a map = north edge. Legend (one cell each unless noted):
   'c'  wall camera: must touch exactly one wall; it is rotated to face that wall and watches away from it
   'F'  fire support uplink (powered)       'R'  reinforcement uplink (powered)
   'G'  field generator, 2x2: write 'G' at the top-left cell and 'g' in the other three
-  'K'  supply container, 2x2: write 'K' at the top-left cell and 'k' in the other three
+  'K'  supply container, 2x3 (two wide, three deep), doors to the south: write 'K' at the top-left cell and 'k' in the other five
+  'Q'  the same container with its doors to the north (also filled with 'k')
 Enclosed cells (not reachable from outside without passing a wall or door) get a constructed roof and steel tile.
 
 Checks: every powered building must sit within 5 cells of the generator's conduit network, and every
-2x2 marker must be complete.
+block marker must be complete.
 """
 import os
 import sys
@@ -36,7 +37,8 @@ SINGLE = {
     'F': ('ROCA_PLAN_FireSupportUplink', None),
     'R': ('ROCA_PLAN_ReinforcementUplink', None),
 }
-BLOCKS = {'G': ('ROCA_PLAN_FieldGenerator', 'g'), 'K': ('ROCA_PLAN_SupplyContainer', 'k')}
+# marker: (def, filler, depth, rotation); all are two cells wide
+BLOCKS = {'G': ('ROCA_PLAN_FieldGenerator', 'g', 2, None), 'K': ('ROCA_PLAN_SupplyContainer', 'k', 3, 2), 'Q': ('ROCA_PLAN_SupplyContainer', 'k', 3, 0)}
 POWER_REACH = 5.0
 
 LAYOUTS = [
@@ -82,20 +84,20 @@ LAYOUTS = [
         "x...........................x",
         "x.M.......................M.x",
         "x.....##############........x",
-        "x.....#............#........x",
         "x.....#.Kk.Kk.Kk.Kk#........x",
         "x.....#.kk.kk.kk.kk#........x",
+        "x.....#.kk.kk.kk.kk#........x",
         "x.....#............#........x",
-        "x.....#.Kk.Kk.Kk...#........x",
-        "x.....#.kk.kk.kk...#........x",
-        "x.....#............#........x",
+        "x.....#Qk.Qk...Qk..#........x",
+        "x.....#kk.kk...kk..#........x",
+        "x.....#kk.kk...kk..#........x",
         "x.....######DD######........x",
         "x.......c..........c........x",
-        "x.......-----------.........x",
-        "x....Kk.......Gg-R.....Kk...x",
+        "x....Kk.-----------....Kk...x",
+        "x....kk.......Gg-R.....kk...x",
         "x....kk.......gg.......kk...x",
-        "x...ooo....ooo....F.........x",
-        "x...........................x",
+        "x..........ooo....F.........x",
+        "x...ooo.....................x",
         "x..s.s...................s.sx",
         "x.M.......................M.x",
         "x...........................x",
@@ -112,7 +114,7 @@ LAYOUTS = [
         "x.....-.#.......#.........#.-...x",
         "x.....-c#.Kk....#...Kk....#c-...x",
         "x.....-.#.kk....#...kk....#.-...x",
-        "x.....-.#.......D.........#.-...x",
+        "x.....-.#.kk....D...kk....#.-...x",
         "x.....-.#.......#.........#.-...x",
         "x.....-.####D####.........#.-...x",
         "x.....-.#.................#.-...x",
@@ -121,10 +123,10 @@ LAYOUTS = [
         "x.....-.#########D#########.-...x",
         "x.....-----------------------...x",
         "x....ooo.....F-R.........ooo....x",
-        "x.............Gg................x",
-        "x.............gg................x",
-        "x..Kk...........................x",
+        "x..Kk.........Gg................x",
+        "x..kk.........gg................x",
         "x..kk...........................x",
+        "x...............................x",
         " x..M.....s.s.........s.s...M..x ",
         "  x...........................x  ",
         "   xxxxxxxxxxxx.....xxxxxxxxxx   ",
@@ -159,21 +161,22 @@ def build(name, tag, rows):
     pos = lambda r, c: (c, h - 1 - r)  # (x, z)
     els = []
 
-    # 2x2 blocks
+    # blocks
     claimed = set()
     blocks = []
     for r in range(h):
         for c in range(width):
             ch = at(r, c)
             if ch in BLOCKS:
-                d, filler = BLOCKS[ch]
-                for (rr, cc) in ((r, c + 1), (r + 1, c), (r + 1, c + 1)):
+                d, filler, depth, rot = BLOCKS[ch]
+                for (rr, cc) in [(r + i, c + j) for i in range(depth) for j in (0, 1) if i or j]:
                     if at(rr, cc) != filler:
                         fail(f'{name}: {ch} at row {r} col {c} needs {filler!r} at row {rr} col {cc}')
                     claimed.add((rr, cc))
                 claimed.add((r, c))
-                x, z = pos(r + 1, c)  # bottom-left cell anchors an even-sized building
-                blocks.append((d, x, z, ch, r, c))
+                # A building turned south has its anchor in the right of its two columns, otherwise in the left; both depths put it in the second row.
+                x, z = pos(r + 1, c + (rot == 2))
+                blocks.append((d, x, z, ch, r, c, rot))
     for r in range(h):
         for c in range(width):
             if at(r, c) in ('g', 'k') and (r, c) not in claimed:
@@ -196,7 +199,7 @@ def build(name, tag, rows):
     interior = {(r, c) for r in range(h) for c in range(width) if (r, c) not in outside and at(r, c) not in WALLISH}
 
     # power network: generator footprint + conduits connected to it
-    gens = [(r, c) for (d, x, z, ch, r, c) in blocks if ch == 'G']
+    gens = [(r, c) for (d, x, z, ch, r, c, rot) in blocks if ch == 'G']
     net = set()
     q = deque()
     for (r, c) in gens:
@@ -244,8 +247,8 @@ def build(name, tag, rows):
             elif ch in SINGLE:
                 d, stuff = SINGLE[ch]
                 els.append(('Thing', d, x, z, None, None, stuff, None))
-    for (d, x, z, ch, r, c) in blocks:
-        els.append(('Thing', d, x, z, None, None, None, None))
+    for (d, x, z, ch, r, c, rot) in blocks:
+        els.append(('Thing', d, x, z, None, None, None, rot))
     return width, h, merge(els), rows
 
 
@@ -306,7 +309,7 @@ def xml_for(name, tag, width, h, els, rows):
 
 def main():
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    out = os.path.join(root, '1.6', 'Defs', 'Quests', 'ROCA_PLANOutpost_Layouts.xml')
+    out = os.path.join(root, '1.7', 'Defs', 'Quests', 'ROCA_PLANOutpost_Layouts.xml')
     parts = ['<?xml version="1.0" encoding="utf-8"?>',
              '<!-- GENERATED by Source/Tools/gen_plan_layouts.py from its ASCII maps. Edit the script, not this file.',
              '     In the map comments below, "=" is a power conduit (the script writes "-"). -->',

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 駕駛員的頭與身體移進駕駛艙；位移寫在機體的 PilotOffsetExt -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[workerClass="PawnRenderNodeWorker_Body"]/subworkerClasses</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[workerClass="PawnRenderNodeWorker_Body"]</xpath>
+      <value>
+        <subworkerClasses />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[workerClass="PawnRenderNodeWorker_Body"]/subworkerClasses</xpath>
+    <value>
+      <li>ROCALogistic.PawnRenderSubWorker_PilotOffset</li>
+    </value>
+  </Operation>
+
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[workerClass="PawnRenderNodeWorker_Head"]/subworkerClasses</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[workerClass="PawnRenderNodeWorker_Head"]</xpath>
+      <value>
+        <subworkerClasses />
+      </value>
+    </nomatch>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnRenderTreeDef[defName="Humanlike"]/root/children/li[workerClass="PawnRenderNodeWorker_Head"]/subworkerClasses</xpath>
+    <value>
+      <li>ROCALogistic.PawnRenderSubWorker_PilotOffset</li>
+    </value>
+  </Operation>
+</Patch>

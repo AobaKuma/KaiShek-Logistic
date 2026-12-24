@@ -16,8 +16,8 @@
   <ROCA_Block_Billet>編制員額已滿（{0}/{1}）</ROCA_Block_Billet>
   <ROCA_Block_Incapable>無法行動</ROCA_Block_Incapable>
 
-  <ROCA_Record_Soldiers>殖民地軍人數：{0}</ROCA_Record_Soldiers>
-  <ROCA_Record_MaxRank>兵力允許的最高官階：士官兵 {0}／軍官 {1}</ROCA_Record_MaxRank>
+  <ROCA_Record_Soldiers>軍人數：{0}</ROCA_Record_Soldiers>
+  <ROCA_Record_MaxRank>兵力上限：士官兵 {0}／軍官 {1}</ROCA_Record_MaxRank>
 
   <ROCA_CallSupport>呼叫支援</ROCA_CallSupport>
   <ROCA_CallSupportDesc>向所屬部隊申請地圖外支援。需要電台：呼叫者或附近友軍穿著通訊背包，或殖民地有通電的通訊台。</ROCA_CallSupportDesc>
@@ -40,10 +40,8 @@
   <ROCA_Tab_Eligible>符合資格</ROCA_Tab_Eligible>
   <ROCA_Tab_Strength>部隊兵力</ROCA_Tab_Strength>
   <ROCA_Tab_RowSoldiers>軍人數</ROCA_Tab_RowSoldiers>
-  <ROCA_Tab_RowStrengthCap>兵力上限</ROCA_Tab_RowStrengthCap>
+  <ROCA_Tab_RowLimit>晉升上限</ROCA_Tab_RowLimit>
   <ROCA_Tab_RowNextRank>下一階</ROCA_Tab_RowNextRank>
-  <ROCA_Tab_RowCoop>合作等級</ROCA_Tab_RowCoop>
-  <ROCA_Tab_RowCoopCap>合作上限</ROCA_Tab_RowCoopCap>
   <ROCA_Tab_NextRankValue>{0}（需 {1} 人）</ROCA_Tab_NextRankValue>
   <ROCA_Tab_Career>經歷</ROCA_Tab_Career>
   <ROCA_Tab_Abilities>技能</ROCA_Tab_Abilities>
@@ -54,4 +52,6 @@
   <ROCA_Tab_EligibleDesc>請至集合場下達晉升命令。</ROCA_Tab_EligibleDesc>
   <ROCA_Assembly_NoSoldiers>此地圖上沒有軍人。</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}：{1}</ROCA_Assembly_RosterEntry>
+  <ROCA_Tab_ServiceAge>服役至 {0} 歲</ROCA_Tab_ServiceAge>
+  <ROCA_Tab_ServiceAgeTip>年滿 {0} 歲仍未升上少尉就會強制退伍。剩餘 {1} 年。</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

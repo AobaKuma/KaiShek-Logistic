@@ -185,6 +185,15 @@ namespace ROCALogistic
                 chips.Add(new Chip(h.branch.LabelCap, h.branch.description) { icon = h.branch.Icon });
             }
             chips.Add(new Chip(h.TimeInRankText));
+            if (DMCServiceAge.Bound(h))
+            {
+                float left = DMCServiceAge.YearsLeft(h.pawn);
+                chips.Add(new Chip("ROCA_Tab_ServiceAge".Translate(DMCServiceAge.Limit),
+                    "ROCA_Tab_ServiceAgeTip".Translate(DMCServiceAge.Limit, ROCARankUtil.YearsText(Mathf.Max(0f, left))))
+                {
+                    color = left <= ROCA_DMCSettingsDef.Settings.serviceAgeWarnYears ? ColorLibrary.Orange : Color.white,
+                });
+            }
             DrawChips(new Rect(x, 34f, width - x, RowHeight), chips);
             return insignia.yMax;
         }
@@ -305,20 +314,13 @@ namespace ROCALogistic
         {
             Title(column, ref y, "ROCA_Tab_Strength");
             Row(column, ref y, "ROCA_Tab_RowSoldiers", soldiers.ToString());
-            Row(column, ref y, "ROCA_Tab_RowStrengthCap", "ROCA_DMC_CapsText".Translate(
-                ROCARankUtil.HighestAttainable(ROCARankTrack.Enlisted, soldiers)?.LabelCap.ToString() ?? "-",
-                ROCARankUtil.HighestAttainable(ROCARankTrack.Officer, soldiers)?.LabelCap.ToString() ?? "-"));
+            float top = y;
+            Row(column, ref y, "ROCA_Tab_RowLimit", ROCARankUtil.PromotionLimit(soldiers));
+            Dialog_DMC.Tip(new Rect(column.x, top, column.width, y - top), ROCARankUtil.PromotionLimitTip(soldiers));
             ROCA_RankDef next = ROCARankUtil.RanksAscending.FirstOrDefault(r => r.requiredColonySoldiers > soldiers);
             if (next != null)
             {
                 Row(column, ref y, "ROCA_Tab_RowNextRank", "ROCA_Tab_NextRankValue".Translate(next.LabelCap, next.requiredColonySoldiers));
-            }
-            // Second, independent cap: the cooperation level with the Defense Mobilization Command.
-            WorldComponent_DMC dmc = WorldComponent_DMC.Get;
-            if (dmc?.level != null)
-            {
-                Row(column, ref y, "ROCA_Tab_RowCoop", WorldComponent_DMC.LevelLabel(dmc.level));
-                Row(column, ref y, "ROCA_Tab_RowCoopCap", WorldComponent_DMC.CapsText(dmc.level));
             }
             y += SectionGap;
         }

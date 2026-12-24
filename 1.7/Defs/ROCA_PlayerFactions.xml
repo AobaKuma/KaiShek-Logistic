@@ -1,17 +1,14 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
   <RulePackDef>
     <defName>ROCA_PlayerFaction</defName>
     <rulePack>
       <rulesStrings>
-        <li>r_name->[BrigadeNum0][BrigadeNum1][BrigadeNum2] [BrigadeType] [RegimentNum]-[PlatNum]-[Number]</li>
+        <!-- r_name：開局時的部隊名稱。r_brigade：升為旅級後的旅名，BrigadeType 由程式依部隊類型（ROCA_UnitTypeDef.brigadeTag）提供。 -->
+        <li>r_name->[RegimentNum]-[PlatNum]-[Number] Detachment</li>
+        <li>r_brigade->[BrigadeNum0][BrigadeNum1][BrigadeNum2] [BrigadeType] [RegimentNum]-[PlatNum]-[Number]</li>
 
-        <li>BrigadeType->IR</li>
-        <li>BrigadeType->FAB</li>
-        <li>BrigadeType->ECB</li>
-        <li>BrigadeType->MB</li>
-        <li>BrigadeType->MPP</li>
 
         <li>BrigadeNum0->1</li>
         <li>BrigadeNum0->2</li>

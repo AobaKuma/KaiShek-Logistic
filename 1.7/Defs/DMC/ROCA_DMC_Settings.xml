@@ -5,6 +5,11 @@
     防禦動員司令部的全域參數（單例，defName 固定為 ROCA_DMC_Settings）。
     - frontMax / frontInitial：戰線進度上限與首次接觸時的值。
     - decayPeriodDays：一個「作戰月」的天數（預設 15 = 一季）。
+    - unitSupportCooldownFactor：透過虛編單位呼叫支援時，冷卻相對於軍官自身支援的倍率。
+    - ammo*：彈藥申請的間隔，與所有部隊類型共用的彈藥欄位（原版槍枝不用彈藥，留空；CE 由 1.7/CombatExtended/Patches/ROCA_DMC_CE.xml 填入 FMJ）。
+    - supply*：補給申請（DESIGN_SupplyRequisition.md）。開放等級、申請間隔、送達天數；supplyCrates 由小到大，用第一個裝得下的
+      （maxStacks = 最多堆數，0 = 不限）。
+    - enlistmentIssue / enlistmentPaint：殖民者首次入伍時空投配發的物品與塗裝（每人只發一次）。
     - monthlyDecay：每作戰月的基礎損耗。只在沒有合作等級時使用（實際值由 ROCA_DMC_CooperationLevels.xml 提供）。
     - supportCooldown*：優勢／危急時的支援冷卻倍率（膠著、劣勢 = 1）。
     - decayByThreatScale：依敘事者難度 threatScale 縮放損耗。
@@ -26,6 +31,32 @@
     <frontMax>1000</frontMax>
     <frontInitial>500</frontInitial>
     <decayPeriodDays>15</decayPeriodDays>
+    <unitSupportCooldownFactor>2</unitSupportCooldownFactor>
+    <supplyMinCooperationLevel>2</supplyMinCooperationLevel>
+    <supplyCooldownDays>30</supplyCooldownDays>
+    <ammoCooldownDays>30</ammoCooldownDays>
+    <ammoSlots />
+    <supplyDeliveryDays>7~15</supplyDeliveryDays>
+    <supplyCrates>
+      <li>
+        <crateDef>ROCA_SupplyCrate_Small</crateDef>
+        <maxStacks>8</maxStacks>
+      </li>
+      <li>
+        <crateDef>ROCA_SupplyCrate_Medium</crateDef>
+        <maxStacks>24</maxStacks>
+      </li>
+      <li>
+        <crateDef>ROCA_SupplyCrate_Large</crateDef>
+      </li>
+    </supplyCrates>
+    <enlistmentIssue>
+      <ROCA_Apparel_FieldUniform>2</ROCA_Apparel_FieldUniform>
+      <ROCA_Apparel_FieldCap>1</ROCA_Apparel_FieldCap>
+    </enlistmentIssue>
+    <enlistmentPaint>ROCA_Paint_Camo</enlistmentPaint>
+    <serviceAgeLimit>30</serviceAgeLimit>
+    <serviceAgeWarnYears>1</serviceAgeWarnYears>
     <monthlyDecay>40</monthlyDecay>
     <decayByThreatScale>
       <points>

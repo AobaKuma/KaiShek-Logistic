@@ -10,12 +10,14 @@
   <ROCA_DMC_M7_LongStorage.questDescriptionRules.rulesStrings>
     <li>questDescription->防禦動員司令部作戰命令：後方倉庫已經滿載，司令部需要在前線附近找個安全的地方存放戰備物資，請我們保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。
 
-接受後，貨物會以未安裝狀態空投到[map_definite]附近。請安裝到符合「[storageStandard]」標準的倉庫：
+接受後，貨物會空投到[map_definite]附近。請把貨箱搬到符合「[storageStandard]」標準的倉庫裡，放在貨盤上：
 [storageConditions]
 
-貨物每有一小時未依標準安裝，完整度就會下降。無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。司令部也可能派督察來查庫：督察在場期間，請確保其人身安全並讓貨物合乎標準。
+[handlingNote]
 
-儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內拆下貨物、裝艙並確認交付。平均完整度須達 [minIntegrity]。
+貨物每有一小時未依標準存放，完整度就會下降。無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。司令部也可能派督察來查庫：督察在場期間，請確保其人身安全並讓貨物合乎標準。
+
+儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內把貨物搬到貨運艙旁，由貨運艙吊裝上艙，再確認交付。平均完整度須達 [minIntegrity]。
 
 若有任何貨物被摧毀或遺失、完全損壞、趕不上貨運艙，或因完整度不足被拒收，命令即失敗，戰線後退：[frontLoss]。</li>
   </ROCA_DMC_M7_LongStorage.questDescriptionRules.rulesStrings>
@@ -29,18 +31,23 @@
   <ROCA_Garrison_LongStorage.questDescriptionRules.rulesStrings>
     <li>questDescription->[asker_nameFull]是[issuerFactionName]的軍需官，補給庫空間不足，需要找個安全的地方存放[storageReason]，請我們保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。
 
-接受後，貨物會以未安裝狀態空投到[map_definite]附近。請安裝到符合「[storageStandard]」標準的倉庫：
+接受後，貨物會空投到[map_definite]附近。請把貨箱搬到符合「[storageStandard]」標準的倉庫裡，放在貨盤上：
 [storageConditions]
 
-貨物每有一小時未依標準安裝，完整度就會下降。無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。駐軍也可能派督察來查庫：督察在場期間，請確保其人身安全並讓貨物合乎標準。
+[handlingNote]
 
-儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內拆下貨物、裝艙並確認交付。平均完整度須達 [minIntegrity]。
+貨物每有一小時未依標準存放，完整度就會下降。無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。駐軍也可能派督察來查庫：督察在場期間，請確保其人身安全並讓貨物合乎標準。
+
+儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內把貨物搬到貨運艙旁，由貨運艙吊裝上艙，再確認交付。平均完整度須達 [minIntegrity]。
 
 若有任何貨物被摧毀或遺失、完全損壞、趕不上貨運艙，或因完整度不足被拒收，命令即失敗，[issuerFactionName]對我們的好感 −[goodwillOnFail]。</li>
-    <li>storageReason->駐軍的備用彈藥</li>
-    <li>storageReason->車隊的替換零件</li>
-    <li>storageReason->留著過冬的野戰口糧</li>
-    <li>storageReason->等候下一批車隊的醫療物資</li>
+    <li>storageReason(cargoKind==ammo)->駐軍的備用彈藥</li>
+    <li>storageReason(cargoKind==general)->車隊的替換零件</li>
+    <li>storageReason(cargoKind==general)->留著過冬的野戰口糧</li>
+    <li>storageReason(cargoKind==general)->等候下一批車隊的醫療物資</li>
+    <li>storageReason(cargoKind==gun)->換裝部隊繳回的步槍</li>
+    <li>storageReason(cargoKind==missile)->防空連與反裝甲連的備用飛彈</li>
+    <li>storageReason(cargoKind==instrument)->等候校正的無線電與射控儀器</li>
   </ROCA_Garrison_LongStorage.questDescriptionRules.rulesStrings>
 
 </LanguageData>

@@ -16,8 +16,8 @@
   <ROCA_Block_Billet>billet full ({0}/{1})</ROCA_Block_Billet>
   <ROCA_Block_Incapable>incapacitated</ROCA_Block_Incapable>
 
-  <ROCA_Record_Soldiers>Soldiers in colony: {0}</ROCA_Record_Soldiers>
-  <ROCA_Record_MaxRank>Highest rank allowed by strength: enlisted {0} / officer {1}</ROCA_Record_MaxRank>
+  <ROCA_Record_Soldiers>Soldiers: {0}</ROCA_Record_Soldiers>
+  <ROCA_Record_MaxRank>By strength: enlisted {0} / officer {1}</ROCA_Record_MaxRank>
 
   <ROCA_CallSupport>Call support</ROCA_CallSupport>
   <ROCA_CallSupportDesc>Request off-map support from the unit this officer belongs to. Requires a radio (radio backpack on the caller or a nearby ally) or a powered comms console.</ROCA_CallSupportDesc>
@@ -40,10 +40,8 @@
   <ROCA_Tab_Eligible>Eligible</ROCA_Tab_Eligible>
   <ROCA_Tab_Strength>Unit strength</ROCA_Tab_Strength>
   <ROCA_Tab_RowSoldiers>Soldiers</ROCA_Tab_RowSoldiers>
-  <ROCA_Tab_RowStrengthCap>Strength cap</ROCA_Tab_RowStrengthCap>
+  <ROCA_Tab_RowLimit>Promotion limit</ROCA_Tab_RowLimit>
   <ROCA_Tab_RowNextRank>Next rank</ROCA_Tab_RowNextRank>
-  <ROCA_Tab_RowCoop>Cooperation</ROCA_Tab_RowCoop>
-  <ROCA_Tab_RowCoopCap>Coop. cap</ROCA_Tab_RowCoopCap>
   <ROCA_Tab_NextRankValue>{0} (at {1} soldiers)</ROCA_Tab_NextRankValue>
   <ROCA_Tab_Career>Career</ROCA_Tab_Career>
   <ROCA_Tab_Abilities>Abilities</ROCA_Tab_Abilities>
@@ -54,4 +52,6 @@
   <ROCA_Tab_EligibleDesc>Give the promotion order at the assembly ground.</ROCA_Tab_EligibleDesc>
   <ROCA_Assembly_NoSoldiers>There are no soldiers on this map.</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}: {1}</ROCA_Assembly_RosterEntry>
+  <ROCA_Tab_ServiceAge>Service until {0}</ROCA_Tab_ServiceAge>
+  <ROCA_Tab_ServiceAgeTip>Discharged at the age of {0} unless promoted to second lieutenant. Years left: {1}.</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

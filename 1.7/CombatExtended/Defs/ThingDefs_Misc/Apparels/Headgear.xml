@@ -46,11 +46,11 @@
     </apparel>
   </ThingDef>
 
-  <!-- 野戰小帽 (field cap) -->
+  <!-- 野戰小帽 (field cap) — 無防護、緩解烈日；軍便帽已併入，軍種色彩由塗裝決定 -->
   <ThingDef ParentName="ROCACapBase">
     <defName>ROCA_Apparel_FieldCap</defName>
     <label>field cap</label>
-    <description>A soft camouflage cap worn around camp. It offers no real protection but its brim shades the eyes and eases the heat of a blazing sun.</description>
+    <description>A soft cap worn around camp and off the battlefield, in camouflage or in the colour of the wearer's branch of service. It offers no real protection but its brim shades the eyes and eases the heat of a blazing sun.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FieldCap/FieldCap_icon</texPath>
       <shaderType>CutoutComplex</shaderType>
@@ -64,6 +64,7 @@
       <useWornGraphicMask>true</useWornGraphicMask>
       <tags>
         <li>ROCA_Infantry</li>
+        <li>ROCA_MilitaryPolice</li>
       </tags>
     </apparel>
     <comps>
@@ -71,23 +72,6 @@
         <defaultColor>(104, 112, 84)</defaultColor>
       </li>
     </comps>
-  </ThingDef>
-
-  <!-- 軍便帽 (garrison cap, dyeable) -->
-  <ThingDef ParentName="ROCACapBase">
-    <defName>ROCA_Apparel_GarrisonCap</defName>
-    <label>garrison cap</label>
-    <description>A service cap worn off the battlefield. Its colour marks the wearer's branch of service.</description>
-    <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetCover_south</texPath>
-    </graphicData>
-    <colorGenerator Class="ColorGenerator_StandardApparel" />
-    <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetCover</wornGraphicPath>
-      <tags>
-        <li>ROCA_MilitaryPolice</li>
-      </tags>
-    </apparel>
   </ThingDef>
 
   <!-- 軍官便帽 (officer cap, dyeable) -->
@@ -121,7 +105,9 @@
     <label>M1 field helmet</label>
     <description>A mass-produced steel helmet of an obsolete pattern. No longer manufactured, but vast stockpiles keep it in service as basic protection for trainees.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASID_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/M1Helmet/M1Helmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104, 112, 84)</color>
     </graphicData>
     <recipeMaker>
       <researchPrerequisite>ROCA_BDU</researchPrerequisite>
@@ -138,16 +124,21 @@
       <ArmorRating_Blunt>8</ArmorRating_Blunt>
       <ArmorRating_Heat>0.30</ArmorRating_Heat>
     </statBases>
-    <costList inherit="false">
+    <costList Inherit="False">
       <Steel>35</Steel>
     </costList>
-    <colorGenerator Class="ColorGenerator_StandardApparel" />
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASID</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/M1Helmet/M1Helmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
     </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 治安戰頭盔 PASGT (dyeable) -->
@@ -156,7 +147,9 @@
     <label>PASGT helmet</label>
     <description>A transitional composite helmet. Using newer materials, it offers better stability and frontal protection than plain steel at a similar weight.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASIDCover_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/HelmetPASGT/HelmetPASGT</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104, 112, 84)</color>
     </graphicData>
     <statBases>
       <WorkToMake>7000</WorkToMake>
@@ -165,17 +158,96 @@
       <ArmorRating_Sharp>6.5</ArmorRating_Sharp>
       <ArmorRating_Blunt>10</ArmorRating_Blunt>
     </statBases>
-    <costList inherit="false">
+    <costList Inherit="False">
       <Steel>30</Steel>
       <ComponentIndustrial>2</ComponentIndustrial>
     </costList>
-    <colorGenerator Class="ColorGenerator_StandardApparel" />
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105HelmetASID/EMBH105HelmetASIDCover</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/HelmetPASGT/HelmetPASGT</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <tags>
         <li>ROCA_MilitaryPolice</li>
       </tags>
     </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 飛行頭盔 (flight helmet) — 盔殼可塗裝；防彈能力差，主要防撞擊 -->
+  <ThingDef ParentName="ROCAHelmetBase">
+    <defName>ROCA_Apparel_FlightHelmet</defName>
+    <label>flight helmet</label>
+    <description>A light aircrew helmet with a tinted visor and built-in earphones. It is made to protect the head from knocks in the cockpit and during ejection, not from bullets.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmet</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(186, 190, 186)</color>
+    </graphicData>
+    <costList Inherit="False">
+      <Steel>25</Steel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>6000</WorkToMake>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1.0</Mass>
+      <ArmorRating_Sharp>2.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+    </statBases>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmet</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <tags Inherit="False">
+        <li>ROCA_Pilot</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(186, 190, 186)</defaultColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCAHelmetBase">
+    <defName>ROCA_Apparel_FlightHelmetOxygen</defName>
+    <label>flight helmet (oxygen mask)</label>
+    <description>A light aircrew helmet with a tinted visor and an oxygen mask clipped in place. The mask keeps out some of the bad air on the ground too, though its hose is no longer connected to anything.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmetOxygen</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(186, 190, 186)</color>
+    </graphicData>
+    <costList Inherit="False">
+      <Steel>25</Steel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>8000</WorkToMake>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1.4</Mass>
+      <ArmorRating_Sharp>2.5</ArmorRating_Sharp>
+      <ArmorRating_Blunt>6</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.30</ArmorRating_Heat>
+    </statBases>
+    <equippedStatOffsets>
+      <ToxicResistance>0.15</ToxicResistance>
+    </equippedStatOffsets>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmetOxygen</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <tags Inherit="False">
+        <li>ROCA_Pilot</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(186, 190, 186)</defaultColor>
+      </li>
+    </comps>
   </ThingDef>
 
 </Defs>

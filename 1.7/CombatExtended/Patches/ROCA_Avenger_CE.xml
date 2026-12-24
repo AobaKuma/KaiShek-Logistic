@@ -34,4 +34,213 @@
       </operations>
     </match>
   </Operation>
+  <!-- 復仇者模塊。命中率與射程的理由見 ROCA_Stinger_CE.xml、ROCA_Javelin_CE.xml；.50 機槍的彈藥視為模塊自帶，只受冷卻限制。 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerAirDefense"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerAirDefense"]/statBases</xpath>
+          <value>
+            <Bulk>120</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerLoaderArm"]/statBases</xpath>
+          <value>
+            <Bulk>100</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerJavelin"]/statBases</xpath>
+          <value>
+            <Bulk>80</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerAirDefense"]/comps/li[@Class="Fortified.CompProperties_ManPortableSAM"]/seeker/maxHitChance</xpath>
+          <value>
+            <maxHitChance>0.24</maxHitChance>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerJavelin"]/verbs/li/range</xpath>
+          <value>
+            <range>75</range>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/AbilityDef[defName="ROCA_Ability_AvengerStrafe"]/verbProperties/verbClass</xpath>
+          <value>
+            <verbClass>FortifiedCE.Verb_CastAbilityArcSprayProjectile</verbClass>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/AbilityDef[defName="ROCA_Ability_AvengerStrafe"]/verbProperties/defaultProjectile</xpath>
+          <value>
+            <defaultProjectile>Bullet_50BMG_FMJ</defaultProjectile>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/AbilityDef[defName="ROCA_Ability_AvengerStrafe"]/verbProperties/range</xpath>
+          <value>
+            <range>40</range>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerLoaderArm"]/equippedStatOffsets</xpath>
+          <value>
+            <CarryWeight>300</CarryWeight>
+            <CarryBulk>200</CarryBulk>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+  <!-- 三種模塊的裝填物與原版相同（66 火箭彈、高爆砲彈、鈾），投射物用 CE 的：70 mm 火箭、40x53 mm、20x102 mm -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]/statBases</xpath>
+          <value>
+            <Bulk>80</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerGrenadeMG"]/statBases</xpath>
+          <value>
+            <Bulk>80</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerAutocannon"]/statBases</xpath>
+          <value>
+            <Bulk>120</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]/verbs</xpath>
+          <value>
+            <verbs>
+              <li Class="CombatExtended.VerbPropertiesCE">
+                <label>fire rockets</label>
+                <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/RocketPod_Icon</commandIcon>
+                <verbClass>CombatExtended.Verb_LaunchProjectileCE</verbClass>
+                <hasStandardCommand>true</hasStandardCommand>
+                <onlyManualCast>true</onlyManualCast>
+                <!-- CE 的 70mmAPKWS 是曲射彈，這裡用直射的 -->
+                <defaultProjectile>ROCA_Bullet_AerialRocket_CE</defaultProjectile>
+                <warmupTime>2.5</warmupTime>
+                <defaultCooldownTime>2</defaultCooldownTime>
+                <burstShotCount>7</burstShotCount>
+                <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+                <minRange>10</minRange>
+                <range>86</range>
+                <soundCast>RocketswarmLauncher_Fire</soundCast>
+                <muzzleFlashScale>14</muzzleFlashScale>
+                <ai_IsWeapon>false</ai_IsWeapon>
+                <ignorePartialLoSBlocker>true</ignorePartialLoSBlocker>
+                <targetParams>
+                  <canTargetLocations>true</canTargetLocations>
+                  <canTargetBuildings>true</canTargetBuildings>
+                  <canTargetPawns>true</canTargetPawns>
+                </targetParams>
+              </li>
+            </verbs>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]/statBases</xpath>
+          <value>
+            <ShotSpread>1.2</ShotSpread>
+            <SwayFactor>1.5</SwayFactor>
+            <SightsEfficiency>1</SightsEfficiency>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerGrenadeMG"]/statBases</xpath>
+          <value>
+            <SightsEfficiency>1</SightsEfficiency>
+            <ShotSpread>0.1</ShotSpread>
+            <SwayFactor>1.5</SwayFactor>
+            <RangedWeapon_Cooldown>1</RangedWeapon_Cooldown>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerGrenadeMG"]/verbs</xpath>
+          <value>
+            <verbs>
+              <li Class="CombatExtended.VerbPropertiesCE">
+                <label>grenade machine gun</label>
+                <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG_Icon</commandIcon>
+                <recoilAmount>1.5</recoilAmount>
+                <verbClass>ROCAExosuit.CE.AsyncShootVerbCE_ModuleAmmo</verbClass>
+                <hasStandardCommand>true</hasStandardCommand>
+                <defaultProjectile>Bullet_40x53mmGrenade_HE</defaultProjectile>
+                <!-- 框架的 CE 砲塔不套用連射後的冷卻，所以把間隔放進預熱 -->
+                <warmupTime>3</warmupTime>
+                <burstShotCount>4</burstShotCount>
+                <ticksBetweenBurstShots>10</ticksBetweenBurstShots>
+                <minRange>5</minRange>
+                <range>62</range>
+                <soundCast>InfernoCannon_Fire</soundCast>
+                <soundCastTail>GunTail_Heavy</soundCastTail>
+                <muzzleFlashScale>9</muzzleFlashScale>
+                <targetParams>
+                  <canTargetLocations>true</canTargetLocations>
+                </targetParams>
+                <recoilPattern>Mounted</recoilPattern>
+              </li>
+            </verbs>
+          </value>
+        </li>
+        <!-- CE 只會自動移除原版的射擊動詞，這把槍用的是自己的 -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/ThingDef[defName="ROCA_Gun_T82"]/verbs/li</xpath>
+        </li>
+        <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+          <defName>ROCA_Gun_T82</defName>
+          <statBases>
+            <Mass>0</Mass>
+            <Bulk>0</Bulk>
+            <RangedWeapon_Cooldown>0.8</RangedWeapon_Cooldown>
+            <SightsEfficiency>1.2</SightsEfficiency>
+            <ShotSpread>0.05</ShotSpread>
+            <SwayFactor>2</SwayFactor>
+          </statBases>
+          <Properties>
+            <recoilAmount>1.9</recoilAmount>
+            <verbClass>ROCAExosuit.CE.Verb_ShootCEModuleAmmo</verbClass>
+            <hasStandardCommand>true</hasStandardCommand>
+            <defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
+            <warmupTime>1.6</warmupTime>
+            <range>78</range>
+            <burstShotCount>10</burstShotCount>
+            <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+            <soundCast>Shot_Autocannon</soundCast>
+            <soundCastTail>GunTail_Heavy</soundCastTail>
+            <muzzleFlashScale>15</muzzleFlashScale>
+          </Properties>
+          <FireModes>
+            <!-- 彈藥按連射計算，所以只有全長連射 -->
+            <noSingleShot>true</noSingleShot>
+            <aiUseBurstMode>TRUE</aiUseBurstMode>
+            <aiAimMode>SuppressFire</aiAimMode>
+          </FireModes>
+          <weaponTags>
+            <li>NoSwitch</li>
+            <li>CE_AI_Suppressive</li>
+          </weaponTags>
+        </li>
+      </operations>
+    </match>
+  </Operation>
 </Patch>

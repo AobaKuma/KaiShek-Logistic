@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_SupplyCrate_Small.label>補給箱</ROCA_SupplyCrate_Small.label>
+  <ROCA_SupplyCrate_Small.description>防禦動員司令部配發的密封裝備貨櫃。安裝後打開，即可取出內容物。空貨櫃可拆解回收鋼鐵。</ROCA_SupplyCrate_Small.description>
+  <ROCA_SupplyCrate_Medium.label>補給貨櫃</ROCA_SupplyCrate_Medium.label>
+  <ROCA_SupplyCrate_Medium.description>防禦動員司令部配發的密封裝備貨櫃。安裝後打開，即可取出內容物。空貨櫃可拆解回收鋼鐵。</ROCA_SupplyCrate_Medium.description>
+  <ROCA_SupplyCrate_Large.label>大型補給貨櫃</ROCA_SupplyCrate_Large.label>
+  <ROCA_SupplyCrate_Large.description>防禦動員司令部配發的密封裝備貨櫃。安裝後打開，即可取出內容物。空貨櫃可拆解回收鋼鐵。</ROCA_SupplyCrate_Large.description>
+</LanguageData>

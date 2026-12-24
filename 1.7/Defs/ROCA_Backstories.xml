@@ -9,6 +9,7 @@
          ROCA_Combat       - front-line fighters
          ROCA_Rookie       - recruits / cadets (also childhood pool)
          ROCA_SpecialForce - elite operators
+         ROCA_Pilot        - air force pilots only (used by ROCA_Gar_Pilot)
          ROCA_PlayerOnly   - joke backstories, never spawn naturally
        Localised titles/descriptions live in Languages/*/DefInjected/BackstoryDef.
   ==================================================================== -->
@@ -758,6 +759,120 @@
     <forcedTraits>
       <Nerves>1</Nerves>
     </forcedTraits>
+    <shuffleable>True</shuffleable>
+  </BackstoryDef>
+
+  <!-- ============ 飛官專用：只有 ROCA_Pilot 分類，只給 ROCA_Gar_Pilot 使用 ============ -->
+
+  <BackstoryDef>
+    <defName>ROCA_BS_AlertPilot</defName>
+    <identifier>ROCA_BS_AlertPilot</identifier>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <title>alert fighter pilot</title>
+    <titleShort>alert pilot</titleShort>
+    <description>[PAWN_nameDef] spent years sleeping in a flight suit in the alert room, where one ring of the bell meant having a fighter off the runway within minutes. [PAWN_pronoun] long ago lost count of the intercepts, but remembers exactly how many cups of instant noodles [PAWN_pronoun] got to finish on duty: none.</description>
+    <skillGains>
+      <Shooting>5</Shooting>
+      <Intellectual>3</Intellectual>
+      <Melee>1</Melee>
+      <Cooking>-2</Cooking>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <spawnCategories>
+      <li>ROCA_Pilot</li>
+    </spawnCategories>
+    <shuffleable>True</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>ROCA_BS_FlightInstructor</defName>
+    <identifier>ROCA_BS_FlightInstructor</identifier>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <title>flight instructor</title>
+    <titleShort>instructor</titleShort>
+    <description>From the back seat of a trainer, [PAWN_nameDef] taught class after class of students to land on their own. [PAWN_possessive] voice on the intercom never rises, however crooked the approach, and one hand never strays far from the stick - [PAWN_pronoun] trusts the students, but trusts that hand more.</description>
+    <skillGains>
+      <Social>5</Social>
+      <Intellectual>4</Intellectual>
+      <Shooting>2</Shooting>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <spawnCategories>
+      <li>ROCA_Pilot</li>
+    </spawnCategories>
+    <forcedTraits>
+      <Nerves>1</Nerves>
+    </forcedTraits>
+    <shuffleable>True</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>ROCA_BS_EjectionSurvivor</defName>
+    <identifier>ROCA_BS_EjectionSurvivor</identifier>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <title>ejection survivor</title>
+    <titleShort>ejectee</titleShort>
+    <description>The ejection seat saved [PAWN_nameDef]'s life and took a centimetre off [PAWN_possessive] height. [PAWN_pronoun] drifted at sea for two days before the search party spotted the orange suit. Cleared to fly again, [PAWN_pronoun] now checks [PAWN_possessive] life preserver more carefully than anyone - and still has not finished the report on the lost aircraft.</description>
+    <skillGains>
+      <Medicine>4</Medicine>
+      <Shooting>3</Shooting>
+      <Plants>2</Plants>
+      <Crafting>2</Crafting>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <spawnCategories>
+      <li>ROCA_Pilot</li>
+    </spawnCategories>
+    <shuffleable>True</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>ROCA_BS_ReconPilot</defName>
+    <identifier>ROCA_BS_ReconPilot</identifier>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <title>reconnaissance pilot</title>
+    <titleShort>recon pilot</titleShort>
+    <description>[PAWN_nameDef]'s aircraft carried cameras and not a single round. The job was to fly alone over the enemy's most crowded air defences, hold straight and level until the pictures were taken, and then leave quickly. The photographs always came out sharp; [PAWN_possessive] hands only started shaking after landing.</description>
+    <skillGains>
+      <Intellectual>5</Intellectual>
+      <Artistic>3</Artistic>
+      <Shooting>2</Shooting>
+      <Social>-1</Social>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <spawnCategories>
+      <li>ROCA_Pilot</li>
+    </spawnCategories>
+    <shuffleable>True</shuffleable>
+  </BackstoryDef>
+
+  <BackstoryDef>
+    <defName>ROCA_BS_TransportPilot</defName>
+    <identifier>ROCA_BS_TransportPilot</identifier>
+    <slot>Adulthood</slot>
+    <bodyTypeMale>Male</bodyTypeMale>
+    <bodyTypeFemale>Female</bodyTypeFemale>
+    <title>transport pilot</title>
+    <titleShort>transporter</titleShort>
+    <description>Ammunition, rations, the wounded, a general's sofa - [PAWN_nameDef] has flown them all. The paratroopers go down in history for jumping out of a perfectly good aircraft; [PAWN_pronoun] is the one who has to bring it home. No kills on the fuselage, only a cargo ledger that nobody else can make add up.</description>
+    <skillGains>
+      <Intellectual>4</Intellectual>
+      <Social>3</Social>
+      <Crafting>3</Crafting>
+      <Shooting>-1</Shooting>
+    </skillGains>
+    <workDisables>None</workDisables>
+    <spawnCategories>
+      <li>ROCA_Pilot</li>
+    </spawnCategories>
     <shuffleable>True</shuffleable>
   </BackstoryDef>
 

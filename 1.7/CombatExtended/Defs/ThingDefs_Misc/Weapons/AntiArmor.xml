@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 反裝甲連的武器（CE）。拖式使用 CE 自己的 BGM-71 彈藥物品，但發射串聯彈頭，見 1.7/Defs/ROCA_TOW.xml。 -->
+
+  <ThingDef ParentName="BaseBGM71_TOW">
+    <defName>ROCA_Bullet_TOW</defName>
+    <label>TOW missile</label>
+    <graphicData>
+      <texPath>Things/Projectile/Missile/TOW2A</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <damageDef>ROCA_TandemHEAT</damageDef>
+      <damageAmountBase>286</damageAmountBase>
+      <armorPenetrationSharp>900</armorPenetrationSharp>
+      <armorPenetrationBlunt>83.747</armorPenetrationBlunt>
+    </projectile>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ExplosiveCE">
+        <damageAmountBase>120</damageAmountBase>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <explosiveRadius>1.5</explosiveRadius>
+        <applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+        <explosionSound>MortarBomb_Explode</explosionSound>
+      </li>
+      <li Class="CombatExtended.CompProperties_Fragments">
+        <fragments>
+          <Fragment_Large>9</Fragment_Large>
+          <Fragment_Small>18</Fragment_Small>
+        </fragments>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseRPG7Grenade">
+    <defName>ROCA_Bullet_Kestrel</defName>
+    <label>Kestrel rocket</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket/M72LAW</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <speed>45</speed>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>270</damageAmountBase>
+      <armorPenetrationSharp>400</armorPenetrationSharp>
+      <armorPenetrationBlunt>36</armorPenetrationBlunt>
+      <soundAmbient>RocketPropelledLoop_Small</soundAmbient>
+    </projectile>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ExplosiveCE">
+        <damageAmountBase>105</damageAmountBase>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <explosiveRadius>1</explosiveRadius>
+        <explosionSound>MortarBomb_Explode</explosionSound>
+        <applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+      </li>
+      <li Class="CombatExtended.CompProperties_Fragments">
+        <fragments>
+          <Fragment_Large>3</Fragment_Large>
+          <Fragment_Small>7</Fragment_Small>
+        </fragments>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <CombatExtended.AmmoSetDef>
+    <defName>ROCA_AmmoSet_TOW</defName>
+    <label>TOW missile</label>
+    <ammoTypes>
+      <Ammo_BGM71_HEAT>ROCA_Bullet_TOW</Ammo_BGM71_HEAT>
+    </ammoTypes>
+  </CombatExtended.AmmoSetDef>
+
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>ROCA_Gun_TOW</defName>
+    <label>TOW missile launcher</label>
+    <description>The launch tube and sight of a TOW missile launcher.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/TOW_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+    </graphicData>
+    <weaponTags>
+      <li>TurretGun</li>
+    </weaponTags>
+    <statBases>
+      <SightsEfficiency>2.5</SightsEfficiency>
+      <ShotSpread>0.01</ShotSpread>
+      <SwayFactor>0.3</SwayFactor>
+      <Bulk>20</Bulk>
+      <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_TOW</defaultProjectile>
+        <warmupTime>2.5</warmupTime>
+        <minRange>10</minRange>
+        <range>86</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>16</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>1</magazineSize>
+        <reloadTime>8</reloadTime>
+        <ammoSet>ROCA_AmmoSet_TOW</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aiAimMode>AimedShot</aiAimMode>
+        <noSnapshot>true</noSnapshot>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_Kestrel</defName>
+    <label>Kestrel rocket launcher</label>
+    <description>A locally made single-shot anti-armour rocket. The tube is thrown away after firing. It hits harder than the 66mm rocket, but its single warhead is stopped by reactive armour, one block at a time.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>7.6</Mass>
+      <Bulk>9</Bulk>
+      <SightsEfficiency>1.1</SightsEfficiency>
+      <ShotSpread>0.12</ShotSpread>
+      <SwayFactor>1.3</SwayFactor>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+      <Chemfuel>20</Chemfuel>
+      <ComponentIndustrial>2</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCEOneUse</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_Kestrel</defaultProjectile>
+        <warmupTime>2.0</warmupTime>
+        <minRange>5</minRange>
+        <range>45</range>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <weaponTags>
+      <li>GunSingleUse</li>
+    </weaponTags>
+    <comps>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aiUseBurstMode>FALSE</aiUseBurstMode>
+        <aiAimMode>AimedShot</aiAimMode>
+      </li>
+    </comps>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>tube</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2.2</cooldownTime>
+        <armorPenetrationBlunt>2.0</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+    </tools>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseRPG7Grenade">
+    <defName>ROCA_Bullet_Kestrel2</defName>
+    <label>Kestrel II rocket</label>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket/M72LAW</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile Class="CombatExtended.ProjectilePropertiesCE">
+      <speed>55</speed>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>345</damageAmountBase>
+      <armorPenetrationSharp>670</armorPenetrationSharp>
+      <armorPenetrationBlunt>36</armorPenetrationBlunt>
+      <soundAmbient>RocketPropelledLoop_Small</soundAmbient>
+    </projectile>
+    <comps>
+      <li Class="CombatExtended.CompProperties_ExplosiveCE">
+        <damageAmountBase>105</damageAmountBase>
+        <explosiveDamageType>Bomb</explosiveDamageType>
+        <explosiveRadius>1</explosiveRadius>
+        <explosionSound>MortarBomb_Explode</explosionSound>
+        <applyDamageToExplosionCellsNeighbors>true</applyDamageToExplosionCellsNeighbors>
+      </li>
+      <li Class="CombatExtended.CompProperties_Fragments">
+        <fragments>
+          <Fragment_Large>3</Fragment_Large>
+          <Fragment_Small>7</Fragment_Small>
+        </fragments>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseMakeableGun">
+    <defName>ROCA_Kestrel2</defName>
+    <label>Kestrel II rocket launcher</label>
+    <description>The second Kestrel: lighter, with a better sight, a longer reach and a rocket that goes through more armour. It is still a single shot with a single warhead, so reactive armour stops it, one block at a time.</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel2</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <statBases>
+      <WorkToMake>12000</WorkToMake>
+      <Mass>5.1</Mass>
+      <Bulk>9</Bulk>
+      <SightsEfficiency>1.4</SightsEfficiency>
+      <ShotSpread>0.08</ShotSpread>
+      <SwayFactor>1.3</SwayFactor>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
+    </statBases>
+    <costList>
+      <Steel>35</Steel>
+      <Chemfuel>20</Chemfuel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <verbClass>CombatExtended.Verb_ShootCEOneUse</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_Kestrel2</defaultProjectile>
+        <warmupTime>1.7</warmupTime>
+        <minRange>5</minRange>
+        <range>55</range>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <weaponTags>
+      <li>GunSingleUse</li>
+    </weaponTags>
+    <comps>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aiUseBurstMode>FALSE</aiUseBurstMode>
+        <aiAimMode>AimedShot</aiAimMode>
+      </li>
+    </comps>
+    <tools>
+      <li Class="CombatExtended.ToolCE">
+        <label>tube</label>
+        <capacities><li>Blunt</li></capacities>
+        <power>9</power>
+        <cooldownTime>2.2</cooldownTime>
+        <armorPenetrationBlunt>2.0</armorPenetrationBlunt>
+        <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

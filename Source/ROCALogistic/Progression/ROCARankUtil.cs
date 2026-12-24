@@ -88,6 +88,30 @@ namespace ROCALogistic
             return RanksAscending.LastOrDefault(r => r.track == track && r.requiredColonySoldiers <= soldiers);
         }
 
+        /// <summary>The highest ranks open now: the lower of what the head count and the cooperation level allow.</summary>
+        public static string PromotionLimit(int soldiers)
+        {
+            ROCA_CooperationLevelDef level = WorldComponent_DMC.Get?.level;
+            ROCA_RankDef enlisted = HighestAttainable(ROCARankTrack.Enlisted, soldiers), officer = HighestAttainable(ROCARankTrack.Officer, soldiers);
+            if (level != null)
+            {
+                enlisted = Lower(enlisted, level.enlistedRankCap);
+                officer = Lower(officer, level.officerRankCap);
+            }
+            return "ROCA_DMC_CapsText".Translate(enlisted?.LabelCap.ToString() ?? "-", officer?.LabelCap.ToString() ?? "ROCA_DMC_NoCommission".Translate().ToString());
+        }
+
+        /// <summary>The two limits behind <see cref="PromotionLimit"/>.</summary>
+        public static string PromotionLimitTip(int soldiers)
+        {
+            string tip = "ROCA_Record_MaxRank".Translate(HighestAttainable(ROCARankTrack.Enlisted, soldiers)?.LabelCap.ToString() ?? "-",
+                HighestAttainable(ROCARankTrack.Officer, soldiers)?.LabelCap.ToString() ?? "-");
+            ROCA_CooperationLevelDef level = WorldComponent_DMC.Get?.level;
+            return level == null ? tip : tip + "\n" + "ROCA_Record_CoopCap".Translate(WorldComponent_DMC.LevelLabel(level), WorldComponent_DMC.CapsText(level));
+        }
+
+        private static ROCA_RankDef Lower(ROCA_RankDef a, ROCA_RankDef b) => a == null || b == null ? null : a.rankOrder <= b.rankOrder ? a : b;
+
         /// <summary>How many soldiers of this rank's track may hold this rank or above. -1 = unlimited.</summary>
         public static int BilletAllowed(ROCA_RankDef rank, int soldiers)
         {
@@ -471,7 +495,8 @@ namespace ROCALogistic
             return false;
         }
 
-        public static AcceptanceReport CanCallSupport(Pawn pawn, ROCA_SupportDef s)
+        /// <param name="unit">The support unit it is asked of; null for a call the soldier has by rank or branch.</param>
+        public static AcceptanceReport CanCallSupport(Pawn pawn, ROCA_SupportDef s, DMCSupportUnit unit = null)
         {
             Hediff_ROCARank h = RankHediff(pawn);
             if (h == null)
@@ -486,10 +511,21 @@ namespace ROCALogistic
             {
                 return "ROCA_Support_DMCCollapsed".Translate();
             }
-            int cd = h.CooldownTicksLeft(s);
-            if (cd > 0)
+            if (unit != null)
             {
-                return "ROCA_Support_Cooldown".Translate(cd.ToStringTicksToPeriod());
+                AcceptanceReport fromUnit = WorldComponent_DMC.Get?.CanCallUnitSupport(pawn, unit, s) ?? false;
+                if (!fromUnit.Accepted)
+                {
+                    return fromUnit;
+                }
+            }
+            else
+            {
+                int cd = h.CooldownTicksLeft(s);
+                if (cd > 0)
+                {
+                    return "ROCA_Support_Cooldown".Translate(cd.ToStringTicksToPeriod());
+                }
             }
             if (s.requiresRadio && CompRadioBackpack.CommsJammed(pawn.MapHeld))
             {
@@ -502,7 +538,18 @@ namespace ROCALogistic
             return s.Worker.CanUseNow(pawn);
         }
 
-        public static void BeginCallSupport(Pawn pawn, ROCA_SupportDef s)
+        /// <summary>Every support call open to the soldier: by rank and branch, then those of the support units they command.</summary>
+        public static List<(DMCSupportUnit unit, ROCA_SupportDef support)> SupportCalls(Pawn pawn)
+        {
+            List<(DMCSupportUnit, ROCA_SupportDef)> calls = GrantedSupports(pawn).Select(s => ((DMCSupportUnit)null, s)).ToList();
+            if (WorldComponent_DMC.Get is WorldComponent_DMC c)
+            {
+                calls.AddRange(c.UnitSupports(pawn));
+            }
+            return calls;
+        }
+
+        public static void BeginCallSupport(Pawn pawn, ROCA_SupportDef s, DMCSupportUnit unit = null)
         {
             TargetingParameters tp = new TargetingParameters
             {
@@ -523,14 +570,21 @@ namespace ROCALogistic
                     }
                     return;
                 }
-                AcceptanceReport can = CanCallSupport(pawn, s);
+                AcceptanceReport can = CanCallSupport(pawn, s, unit);
                 if (!can.Accepted)
                 {
                     return;
                 }
                 if (s.Worker.Execute(pawn, target.Cell))
                 {
-                    RankHediff(pawn)?.Notify_SupportUsed(s);
+                    if (unit != null)
+                    {
+                        unit.Notify_SupportUsed(s);
+                    }
+                    else
+                    {
+                        RankHediff(pawn)?.Notify_SupportUsed(s);
+                    }
                 }
             }, highlightAction: target =>
             {
@@ -762,16 +816,16 @@ namespace ROCALogistic
 
         private static void OpenSupportMenu(Pawn pawn)
         {
-            Hediff_ROCARank h = RankHediff(pawn);
             List<FloatMenuOption> opts = new List<FloatMenuOption>();
-            foreach (ROCA_SupportDef s in GrantedSupports(pawn))
+            foreach ((DMCSupportUnit unit, ROCA_SupportDef sup) in SupportCalls(pawn))
             {
-                ROCA_SupportDef sup = s;
-                AcceptanceReport can = CanCallSupport(pawn, sup);
+                AcceptanceReport can = CanCallSupport(pawn, sup, unit);
+                string label = unit != null ? "ROCA_DMC_SupportOption".Translate(sup.LabelCap, unit.Label).ToString() : sup.LabelCap.ToString();
+                float days = unit != null ? DMCSupportUnit.CooldownDays(sup) : sup.cooldownDays * WorldComponent_DMC.SupportCooldownFactor;
                 FloatMenuOption fmo = can.Accepted
-                    ? new FloatMenuOption(sup.LabelCap, () => BeginCallSupport(pawn, sup))
-                    : new FloatMenuOption(sup.LabelCap + " (" + can.Reason + ")", null);
-                fmo.tooltip = sup.description + "\n\n" + "ROCA_Support_CooldownInfo".Translate((sup.cooldownDays * WorldComponent_DMC.SupportCooldownFactor).ToString("0.#"));
+                    ? new FloatMenuOption(label, () => BeginCallSupport(pawn, sup, unit))
+                    : new FloatMenuOption(label + " (" + can.Reason + ")", null);
+                fmo.tooltip = sup.description + "\n\n" + "ROCA_Support_CooldownInfo".Translate(days.ToString("0.#"));
                 opts.Add(fmo);
             }
             Find.WindowStack.Add(new FloatMenu(opts));
@@ -799,7 +853,7 @@ namespace ROCALogistic
                 yield break;
             }
 
-            List<ROCA_SupportDef> supports = GrantedSupports(pawn);
+            List<(DMCSupportUnit unit, ROCA_SupportDef support)> supports = SupportCalls(pawn);
             if (supports.Count > 0)
             {
                 Command_Action call = new Command_Action

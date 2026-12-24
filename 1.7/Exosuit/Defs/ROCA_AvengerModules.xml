@@ -1,0 +1,1125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    復仇者模塊（DESIGN_AvengerModules.md）。貼圖由 Source/Art/avenger_modules.py（畫稿）與 krita_avenger_modules.py（火箭炮、榴彈機槍、機炮）產生，與機體同一張畫布：drawSize 2.4 就會對齊機體的 1.6，不需要位移。
+    - 占兩側的模塊有 _Near、_Far 兩個節點：側面時一個在機體前、一個在機體後。
+    - 防空系統與標槍沿用單兵發射具的飛彈與程式（../../Defs/ROCA_Stinger.xml、ROCA_Javelin.xml），數值也相同，只有載彈數不同。
+    - .50 機槍是技能，不能寫進 verbs：verbs 每次射擊都會扣一枚飛彈。
+    - 啟用 DMSE 時改用它的刺針：../Patches/ROCA_AvengerModules_DMSE.xml。CE 數值見 1.7/CombatExtended/Patches/ROCA_Avenger_CE.xml。
+  -->
+
+  <!-- ==================== 防空系統（占兩側） ==================== -->
+  <ThingDef ParentName="ModuleItemBase">
+    <defName>ROCA_Module_AvengerAirDefense</defName>
+    <label>Avenger air defense system (module)</label>
+    <description>An integrated launch system for the Avenger walker frame: an electro-optical sight, two pods of Stinger anti-air missiles and a .50 caliber machine gun for ranging and close self-defense. Takes up both shoulders and holds eight missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. The missiles can also be fired at targets on the ground, and the machine gun can sweep an area in front of the frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_AvengerAirDefense</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>60</Mass>
+    </statBases>
+    <costList>
+      <Steel>180</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>30000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_AvengerAirDefense</EquipedThingDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelBase">
+    <defName>ROCA_Apparel_AvengerAirDefense</defName>
+    <label>Avenger air defense system</label>
+    <description>An integrated launch system for the Avenger walker frame: an electro-optical sight, two pods of Stinger anti-air missiles and a .50 caliber machine gun for ranging and close self-defense. Takes up both shoulders and holds eight missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. The missiles can also be fired at targets on the ground, and the machine gun can sweep an area in front of the frame.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerAirDefense</ThingDef>
+      <ThingDef>ROCA_Missile_Stinger</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>60</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.3</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>ExosuitLayer_Utility</li>
+      </layers>
+      <abilities>
+        <li>ROCA_Ability_AvengerStrafe</li>
+      </abilities>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Air defense pods</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Near</texPath>
+          <drawData>
+            <defaultData>
+              <layer>86</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>97</layer>
+            </dataNorth>
+          </drawData>
+        </li>
+        <li>
+          <debugLabel>Air defense pods (far side)</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Far</texPath>
+          <visibleFacing>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+          <drawData>
+            <defaultData>
+              <layer>-9</layer>
+            </defaultData>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <verbs>
+      <li Class="Fortified.VerbProperties_ManPortableMissile">
+        <label>fire missile</label>
+        <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Icon</commandIcon>
+        <verbClass>Fortified.Verb_LaunchManPortableMissile</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Projectile_Stinger</defaultProjectile>
+        <warmupTime>2.5</warmupTime>
+        <accuracyTouch>0.5</accuracyTouch>
+        <accuracyShort>0.7</accuracyShort>
+        <accuracyMedium>0.75</accuracyMedium>
+        <accuracyLong>0.7</accuracyLong>
+        <forcedMissRadius>1.5</forcedMissRadius>
+        <minRange>4.9</minRange>
+        <range>32.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <ai_IsWeapon>false</ai_IsWeapon>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPawns>true</canTargetPawns>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_AvengerAirDefense</ItemDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+      <li Class="Fortified.CompProperties_ManPortableSAM">
+        <maxCharges>8</maxCharges>
+        <ammoDef>ROCA_Missile_Stinger</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>180</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>missile</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+        <interceptorSkyfaller>ROCA_Launch_Stinger</interceptorSkyfaller>
+        <aimTicks>90</aimTicks>
+        <cooldownTicks>300</cooldownTicks>
+        <interceptorTravelTicks>180</interceptorTravelTicks>
+        <maxRangeCells>40</maxRangeCells>
+        <maxEtaTicks>2400</maxEtaTicks>
+        <terminalWindowTicks>600</terminalWindowTicks>
+        <uiIconPath>Things/Weapon/ROCA_Stinger/Missile</uiIconPath>
+        <seeker>
+          <maxTargets>1</maxTargets>
+          <powerLevel>0</powerLevel>
+          <guidanceAccuracyTime>600</guidanceAccuracyTime>
+          <maxRangeTicks>2400</maxRangeTicks>
+          <minInterceptAltitude>30</minInterceptAltitude>
+          <maxInterceptAltitude>5000</maxInterceptAltitude>
+          <maxHitChance>0.6</maxHitChance>
+          <stealthMissFactor>0.5</stealthMissFactor>
+          <lockOnTicks>90</lockOnTicks>
+        </seeker>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <AbilityDef>
+    <defName>ROCA_Ability_AvengerStrafe</defName>
+    <label>machine gun sweep</label>
+    <description>Sweep an area with the .50 caliber machine gun of the air defense system.</description>
+    <iconPath>UI/Abilities/ROCA/AvengerStrafe</iconPath>
+    <cooldownTicksRange>1800</cooldownTicksRange>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>true</disableGizmoWhileUndrafted>
+    <showOnCharacterCard>false</showOnCharacterCard>
+    <warmupStartSound>TurretAcquireTarget</warmupStartSound>
+    <verbProperties>
+      <verbClass>Fortified.Verb_CastAbilityArcSprayProjectile</verbClass>
+      <defaultProjectile>ROCA_Bullet_MechHMG</defaultProjectile>
+      <warmupTime>1.5</warmupTime>
+      <minRange>2.9</minRange>
+      <range>28.9</range>
+      <burstShotCount>24</burstShotCount>
+      <ticksBetweenBurstShots>5</ticksBetweenBurstShots>
+      <sprayWidth>4</sprayWidth>
+      <sprayThicknessCells>3</sprayThicknessCells>
+      <sprayArching>0</sprayArching>
+      <!-- 路徑格數要多於連發數，否則掃射到一半會超出索引 -->
+      <sprayNumExtraCells>27</sprayNumExtraCells>
+      <forcedMissRadius>0.1</forcedMissRadius>
+      <soundCast>Shot_Autocannon</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>10</muzzleFlashScale>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+      </targetParams>
+    </verbProperties>
+  </AbilityDef>
+
+  <!-- ==================== 裝載臂（占兩側） ==================== -->
+  <ThingDef ParentName="ModuleItemBase">
+    <defName>ROCA_Module_AvengerLoaderArm</defName>
+    <label>Avenger loading arms (module)</label>
+    <description>A pair of hydraulic loading arms for the Avenger walker frame. They let it take over loading work in rear support units, where forklifts are often out of service and spare parts are hard to come by.\n\nTakes up both shoulders. The frame can carry far more, and it helps with construction.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_AvengerLoaderArm</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/LoaderArm_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Mass>45</Mass>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>15000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_AvengerLoaderArm</EquipedThingDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelBase">
+    <defName>ROCA_Apparel_AvengerLoaderArm</defName>
+    <label>Avenger loading arms</label>
+    <description>A pair of hydraulic loading arms for the Avenger walker frame. They let it take over loading work in rear support units, where forklifts are often out of service and spare parts are hard to come by.\n\nTakes up both shoulders. The frame can carry far more, and it helps with construction.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerLoaderArm</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/LoaderArm_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>45</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <CarryingCapacity>300</CarryingCapacity>
+      <ConstructionSpeed>0.25</ConstructionSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <bodyPartGroups>
+        <li>Torso</li>
+        <li>Shoulders</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <layers>
+        <li>ExosuitLayer_Utility</li>
+      </layers>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Loading arms</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/LoaderArm_Near</texPath>
+          <drawData>
+            <defaultData>
+              <layer>86</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>97</layer>
+            </dataNorth>
+          </drawData>
+        </li>
+        <li>
+          <debugLabel>Loading arms (far side)</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/LoaderArm_Far</texPath>
+          <visibleFacing>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+          <drawData>
+            <defaultData>
+              <layer>-9</layer>
+            </defaultData>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_AvengerLoaderArm</ItemDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <!-- ==================== 標槍發射器（左肩） ==================== -->
+  <ThingDef ParentName="ModuleItemMountLeft">
+    <defName>ROCA_Module_AvengerJavelin</defName>
+    <label>Avenger Javelin launcher (module)</label>
+    <description>A box launcher for the Avenger walker frame that fires Javelin anti-tank missiles. Fits on the left shoulder and holds two missiles.\n\nThe missile is thrown clear, climbs off the map and dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and follows it; with none in sight it strikes the point itself. Fire and forget: the pilot can move at once. It needs a clear line of sight, and cannot be fired from under a mountain or strike beneath one.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_AvengerJavelin</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Javelin_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>35</Mass>
+    </statBases>
+    <costList>
+      <Steel>120</Steel>
+      <Plasteel>20</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_C</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>30000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_AvengerJavelin</EquipedThingDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelMountLeft">
+    <defName>ROCA_Apparel_AvengerJavelin</defName>
+    <label>Avenger Javelin launcher</label>
+    <description>A box launcher for the Avenger walker frame that fires Javelin anti-tank missiles. Fits on the left shoulder and holds two missiles.\n\nThe missile is thrown clear, climbs off the map and dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and follows it; with none in sight it strikes the point itself. Fire and forget: the pilot can move at once. It needs a clear line of sight, and cannot be fired from under a mountain or strike beneath one.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerJavelin</ThingDef>
+      <ThingDef>ROCA_Missile_Javelin</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Javelin_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>35</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.2</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Javelin launcher</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Javelin</texPath>
+          <drawData>
+            <defaultData>
+              <layer>86</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>97</layer>
+            </dataNorth>
+            <dataEast>
+              <layer>-9</layer>
+            </dataEast>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <verbs>
+      <li Class="Fortified.VerbProperties_ManPortableMissile">
+        <ammoDef>ROCA_Missile_Javelin</ammoDef>
+        <seekRadius>8.9</seekRadius>
+        <reentryDelayTicks>40</reentryDelayTicks>
+        <label>fire missile</label>
+        <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Javelin_Icon</commandIcon>
+        <verbClass>Fortified.Verb_LaunchManPortableLoiter</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Projectile_Javelin</defaultProjectile>
+        <warmupTime>3.5</warmupTime>
+        <forcedMissRadius>1</forcedMissRadius>
+        <minRange>9.9</minRange>
+        <range>44.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+        <ai_IsWeapon>false</ai_IsWeapon>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPawns>true</canTargetPawns>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_AvengerJavelin</ItemDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+        </occupiedSlots>
+      </li>
+      <li Class="Fortified.CompProperties_ManPortableSAM">
+        <compClass>ROCALogistic.CompJavelinLauncher</compClass>
+        <maxCharges>2</maxCharges>
+        <ammoDef>ROCA_Missile_Javelin</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>180</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>missile</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <!-- ==================== 火箭炮（左肩） ==================== -->
+  <ThingDef ParentName="ModuleItemMountLeft">
+    <defName>ROCA_Module_AvengerRocketPod</defName>
+    <label>Avenger rocket pod (module)</label>
+    <description>An improved launch system made for the Avenger walker frame, carrying up to seven unguided aerial rockets for long-range fire suppression. Fits on the left shoulder.\n\nOne order ripples off every rocket in the pod. They scatter around the target, so it is best used on groups, cover and positions rather than on a single enemy. Reloaded with 66mm rockets, one launcher tube for each.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_AvengerRocketPod</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/RocketPod_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>40</Mass>
+    </statBases>
+    <costList>
+      <Steel>140</Steel>
+      <ComponentIndustrial>6</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>22000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_AvengerRocketPod</EquipedThingDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelMountLeft">
+    <defName>ROCA_Apparel_AvengerRocketPod</defName>
+    <label>Avenger rocket pod</label>
+    <description>An improved launch system made for the Avenger walker frame, carrying up to seven unguided aerial rockets for long-range fire suppression. Fits on the left shoulder.\n\nOne order ripples off every rocket in the pod. They scatter around the target, so it is best used on groups, cover and positions rather than on a single enemy. Reloaded with 66mm rockets, one launcher tube for each.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerRocketPod</ThingDef>
+      <ThingDef>ROCA_M72Rocket</ThingDef>
+    </descriptionHyperlinks>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/RocketPod_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>40</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.15</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Rocket pod</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/RocketPod</texPath>
+          <drawData>
+            <defaultData>
+              <layer>86</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>97</layer>
+            </dataNorth>
+            <dataEast>
+              <layer>-9</layer>
+            </dataEast>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <verbs>
+      <li>
+        <label>fire rockets</label>
+        <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/RocketPod_Icon</commandIcon>
+        <verbClass>ROCALogistic.Verb_LaunchProjectileBurst</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <onlyManualCast>true</onlyManualCast>
+        <defaultProjectile>ROCA_Bullet_AerialRocket</defaultProjectile>
+        <warmupTime>2.5</warmupTime>
+        <defaultCooldownTime>2</defaultCooldownTime>
+        <!-- 每發扣一枚，打完為止；不足七枚時連射自動提早結束 -->
+        <burstShotCount>7</burstShotCount>
+        <ticksBetweenBurstShots>12</ticksBetweenBurstShots>
+        <forcedMissRadius>4.9</forcedMissRadius>
+        <minRange>9.9</minRange>
+        <range>54.9</range>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <ai_IsWeapon>false</ai_IsWeapon>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPawns>true</canTargetPawns>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_AvengerRocketPod</ItemDef>
+        <occupiedSlots>
+          <li>MountLeft</li>
+        </occupiedSlots>
+      </li>
+      <li Class="CompProperties_ApparelReloadable">
+        <maxCharges>7</maxCharges>
+        <ammoDef>ROCA_M72Rocket</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>90</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <chargeNoun>rocket</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+      <!-- 原版不更新穿戴武器的連射，沒有這個元件只會射出一枚 -->
+      <li>
+        <compClass>ROCALogistic.CompApparelBurst</compClass>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_AerialRocket</defName>
+    <label>aerial rocket</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Rocket_Swarm</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>28</damageAmountBase>
+      <explosionRadius>2.4</explosionRadius>
+      <speed>55</speed>
+      <arcHeightFactor>0.15</arcHeightFactor>
+      <soundExplode>Explosion_Rocket</soundExplode>
+    </projectile>
+  </ThingDef>
+
+  <!-- ==================== 榴彈機槍（右肩，框架的肩掛自動砲塔） ==================== -->
+  <ThingDef ParentName="ModuleItemMountRight">
+    <defName>ROCA_Module_AvengerGrenadeMG</defName>
+    <label>Avenger grenade machine gun (module)</label>
+    <description>A 40 mm grenade machine gun on a powered mount for the Avenger walker frame. Fits on the right shoulder.\n\nThe mount turns on its own and fires at enemies in range by itself, so the pilot can use another weapon at the same time. It can also be given a target, or told to hold fire. Fed with high-explosive shells, one for each burst.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_AvengerGrenadeMG</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>70</MaxHitPoints>
+      <Mass>45</Mass>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_B</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>7</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>25000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_AvengerGrenadeMG</EquipedThingDef>
+        <occupiedSlots>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelMountRight">
+    <defName>ROCA_Apparel_AvengerGrenadeMG</defName>
+    <label>Avenger grenade machine gun</label>
+    <description>A 40 mm grenade machine gun on a powered mount for the Avenger walker frame. Fits on the right shoulder.\n\nThe mount turns on its own and fires at enemies in range by itself, so the pilot can use another weapon at the same time. It can also be given a target, or told to hold fire. Fed with high-explosive shells, one for each burst.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerGrenadeMG</ThingDef>
+    </descriptionHyperlinks>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>45</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.15</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Grenade machine gun mount</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG</texPath>
+          <drawData>
+            <defaultData>
+              <layer>86</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>97</layer>
+            </dataNorth>
+            <dataWest>
+              <layer>-9</layer>
+            </dataWest>
+          </drawData>
+        </li>
+        <!-- 俯視圖，任何角度都正確。框架固定把位移往下扣 0.5，這裡先加回去 -->
+        <li Class="Mechsuit.PawnRenderNodeProperties_TurretGun">
+          <debugLabel>Grenade machine gun</debugLabel>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>0.9</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG_Gun</texPath>
+          <drawData>
+            <dataSouth>
+              <offset>(-0.88,0,1.07)</offset>
+              <layer>88</layer>
+            </dataSouth>
+            <dataNorth>
+              <offset>(0.87,0,1.05)</offset>
+              <layer>99</layer>
+            </dataNorth>
+            <dataEast>
+              <offset>(0.05,0,0.83)</offset>
+              <layer>88</layer>
+            </dataEast>
+            <dataWest>
+              <offset>(-0.05,0,1.59)</offset>
+              <layer>-8</layer>
+            </dataWest>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <verbs>
+      <li>
+        <label>grenade machine gun</label>
+        <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/GrenadeMG_Icon</commandIcon>
+        <verbClass>ROCAExosuit.AsyncShootVerb_ModuleAmmo</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_GrenadeMG</defaultProjectile>
+        <warmupTime>1.5</warmupTime>
+        <defaultCooldownTime>4</defaultCooldownTime>
+        <burstShotCount>4</burstShotCount>
+        <ticksBetweenBurstShots>14</ticksBetweenBurstShots>
+        <forcedMissRadius>1.9</forcedMissRadius>
+        <minRange>4.9</minRange>
+        <range>31.9</range>
+        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_AvengerGrenadeMG</ItemDef>
+        <occupiedSlots>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+      <li Class="Mechsuit.CompProperties_TurretGun" />
+      <!-- 每次連射用一格彈藥 -->
+      <li Class="ROCAExosuit.CompProperties_ModuleAmmo">
+        <maxCharges>12</maxCharges>
+        <ammoDef>Shell_HighExplosive</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>120</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_GrenadeMG</defName>
+    <label>40 mm grenade</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/LauncherShot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>TransparentPostLight</shaderType>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>16</damageAmountBase>
+      <explosionRadius>1.5</explosionRadius>
+      <speed>45</speed>
+      <arcHeightFactor>0.2</arcHeightFactor>
+      <shadowSize>0.6</shadowSize>
+    </projectile>
+  </ThingDef>
+
+  <!-- ==================== 機炮（右肩，武器模塊） ==================== -->
+  <ThingDef ParentName="ModuleItemMountRight">
+    <defName>ROCA_Module_AvengerAutocannon</defName>
+    <label>Avenger autocannon (module)</label>
+    <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry. Fits on the right shoulder.\n\nThe pilot can take the gun in hand or put it back on the frame at any time. It cannot be used without the frame. Its shells are made up from uranium, two for each burst.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_AvengerAutocannon</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Autocannon_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Mass>70</Mass>
+    </statBases>
+    <costList>
+      <Steel>200</Steel>
+      <Plasteel>30</Plasteel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <researchPrerequisites>
+        <li>WG_HeavyExoskeleton</li>
+        <li>ROCA_Research_C</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <effectWorking>Repair</effectWorking>
+      <soundWorking>Recipe_Machining</soundWorking>
+      <workAmount>35000</workAmount>
+    </recipeMaker>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <EquipedThingDef>ROCA_Apparel_AvengerAutocannon</EquipedThingDef>
+        <occupiedSlots>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <ThingDef ParentName="ModuleApparelMountRight">
+    <defName>ROCA_Apparel_AvengerAutocannon</defName>
+    <label>Avenger autocannon</label>
+    <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry. Fits on the right shoulder.\n\nThe pilot can take the gun in hand or put it back on the frame at any time. It cannot be used without the frame. Its shells are made up from uranium, two for each burst.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerAutocannon</ThingDef>
+      <ThingDef>ROCA_Gun_T82</ThingDef>
+    </descriptionHyperlinks>
+    <tickerType>Normal</tickerType>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Autocannon_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <Mass>70</Mass>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.25</MoveSpeed>
+    </equippedStatOffsets>
+    <apparel>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Autocannon cradle</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>2.4</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Autocannon</texPath>
+          <drawData>
+            <defaultData>
+              <layer>86</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>97</layer>
+            </dataNorth>
+            <dataWest>
+              <layer>-9</layer>
+            </dataWest>
+          </drawData>
+        </li>
+        <!-- 沒拿在手上時把機炮畫在機體上；2 格的武器 = 1.5（人形網格）x 1.33 -->
+        <li Class="Exosuit.PawnRenderNodeProperties_ApparelWeaponHolder">
+          <debugLabel>Autocannon</debugLabel>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawData>
+            <scale>1.33</scale>
+            <dataSouth>
+              <offset>(-0.92,0,0.29)</offset>
+              <layer>88</layer>
+              <rotationOffset>90</rotationOffset>
+            </dataSouth>
+            <dataNorth>
+              <offset>(0.92,0,0.71)</offset>
+              <layer>99</layer>
+              <rotationOffset>270</rotationOffset>
+            </dataNorth>
+            <dataEast>
+              <offset>(0.19,0,0.20)</offset>
+              <layer>88</layer>
+              <rotationOffset>-12</rotationOffset>
+            </dataEast>
+            <dataWest>
+              <offset>(-0.19,0,1.04)</offset>
+              <layer>-8</layer>
+              <rotationOffset>12</rotationOffset>
+            </dataWest>
+          </drawData>
+        </li>
+      </renderNodeProperties>
+    </apparel>
+    <comps>
+      <li Class="Exosuit.CompProperties_ExosuitModule">
+        <ItemDef>ROCA_Module_AvengerAutocannon</ItemDef>
+        <occupiedSlots>
+          <li>MountRight</li>
+        </occupiedSlots>
+      </li>
+      <li Class="Exosuit.CompProperties_ModuleWeapon">
+        <weapon>ROCA_Gun_T82</weapon>
+      </li>
+      <!-- 每次連射用一格彈藥 -->
+      <li Class="ROCAExosuit.CompProperties_ModuleAmmo">
+        <maxCharges>20</maxCharges>
+        <ammoDef>Uranium</ammoDef>
+        <ammoCountPerCharge>2</ammoCountPerCharge>
+        <baseReloadTicks>60</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+    </comps>
+    <colorGenerator Class="ColorGenerator_Options">
+      <options>
+        <li>
+          <only>(106, 120, 104)</only>
+        </li>
+      </options>
+    </colorGenerator>
+  </ThingDef>
+
+  <!-- 只跟著模塊存在：放手就收回機體，不能製作、買賣或掉落 -->
+  <ThingDef ParentName="BaseGun">
+    <defName>ROCA_Gun_T82</defName>
+    <label>T82 autocannon</label>
+    <description>A 20 mm revolver cannon taken from the T82 twin anti-aircraft gun and fitted with a carrying frame and an ammunition box so that a walker frame can hold it. Effective against lightly armored units and for suppressing infantry.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Module_AvengerAutocannon</ThingDef>
+    </descriptionHyperlinks>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <useHitPoints>false</useHitPoints>
+    <smeltable>false</smeltable>
+    <relicChance>0</relicChance>
+    <generateCommonality>0</generateCommonality>
+    <generateAllowChance>0</generateAllowChance>
+    <soundInteract>Interact_Autopistol</soundInteract>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+      <li>LongShots</li>
+    </weaponClasses>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T82</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>2</drawSize>
+    </graphicData>
+    <statBases>
+      <Mass>0</Mass>
+      <MarketValue>1200</MarketValue>
+      <AccuracyTouch>0.5</AccuracyTouch>
+      <AccuracyShort>0.65</AccuracyShort>
+      <AccuracyMedium>0.7</AccuracyMedium>
+      <AccuracyLong>0.62</AccuracyLong>
+      <RangedWeapon_Cooldown>2</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>ROCAExosuit.Verb_ShootModuleAmmo</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_T82</defaultProjectile>
+        <warmupTime>2</warmupTime>
+        <range>42.9</range>
+        <burstShotCount>8</burstShotCount>
+        <ticksBetweenBurstShots>7</ticksBetweenBurstShots>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>13</muzzleFlashScale>
+      </li>
+    </verbs>
+    <tools>
+      <li>
+        <label>barrel</label>
+        <capacities>
+          <li>Blunt</li>
+          <li>Poke</li>
+        </capacities>
+        <power>14</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+    </tools>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li>
+        <compClass>Exosuit.CompApparelForcedWeapon</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_T82</defName>
+    <label>20 mm autocannon shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>24</damageAmountBase>
+      <armorPenetrationBase>0.55</armorPenetrationBase>
+      <stoppingPower>3</stoppingPower>
+      <speed>88</speed>
+    </projectile>
+  </ThingDef>
+
+</Defs>

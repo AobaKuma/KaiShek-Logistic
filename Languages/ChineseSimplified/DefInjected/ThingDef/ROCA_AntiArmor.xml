@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Turret_TOW.label>陶式导弹发射架</ROCA_Turret_TOW.label>
+  <ROCA_Turret_TOW.description>以三脚架架设、发射线导陶式反坦克导弹的发射架。收起后放在士兵的背包，征召后可部署到相邻格，用完再拾起。\n\n串联弹头能直接击穿反应装甲。它需要清楚的视线，无法攻击太近的目标，一次只能装一枚导弹。射手会攻击射程内的任何敌人，要把导弹留给装甲目标时请先停火。</ROCA_Turret_TOW.description>
+  <ROCA_Turret_TOW.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_TOW.comps.CompUsable.useLabel>
+  <ROCA_Gun_TOW.label>陶式导弹发射架</ROCA_Gun_TOW.label>
+  <ROCA_Gun_TOW.description>陶式导弹发射架的发射管与瞄准具。</ROCA_Gun_TOW.description>
+  <ROCA_Bullet_TOW.label>陶式导弹</ROCA_Bullet_TOW.label>
+  <ROCA_Bullet_Kestrel.label>红隼火箭弹</ROCA_Bullet_Kestrel.label>
+  <ROCA_Kestrel.label>红隼反装甲火箭</ROCA_Kestrel.label>
+  <ROCA_Kestrel.description>国产的单发肩射反装甲火箭，发射后即抛弃发射筒。威力大于 66mm 火箭弹，但单一弹头会被反应装甲挡下，一发只能消耗一块。</ROCA_Kestrel.description>
+  <ROCA_Kestrel.tools.tube.label>发射管</ROCA_Kestrel.tools.tube.label>
+  <ROCA_Kestrel2.label>红隼二型反装甲火箭</ROCA_Kestrel2.label>
+  <ROCA_Kestrel2.description>红隼的第二代：更轻、瞄准镜更好、射程更远，火箭弹也能打穿更厚的装甲。仍是单发、单一弹头，会被反应装甲挡下，一发只能消耗一块。</ROCA_Kestrel2.description>
+  <ROCA_Kestrel2.tools.tube.label>发射管</ROCA_Kestrel2.tools.tube.label>
+  <ROCA_Bullet_Kestrel2.label>红隼二型火箭弹</ROCA_Bullet_Kestrel2.label>
+  <ROCA_Apparel_JavelinLauncher.label>标枪导弹发射器</ROCA_Apparel_JavelinLauncher.label>
+  <ROCA_Apparel_JavelinLauncher.description>可重复使用的发射控制单元，配有热成像瞄准具，从肩上发射标枪反坦克导弹，可装一枚。\n\n导弹弹出发射筒后点火爬升，离开画面后从上方俯冲目标。导引头会锁定瞄准点附近露天处最危险的敌人并持续跟踪；附近没有敌人时，直接命中瞄准点。发射后不管，士兵发射后可立刻移动。发射时需要清楚的视线；无法在山体下发射，也打不到山体下的目标。</ROCA_Apparel_JavelinLauncher.description>
+  <ROCA_Apparel_JavelinLauncher.verbs.fire_missile.label>发射导弹</ROCA_Apparel_JavelinLauncher.verbs.fire_missile.label>
+  <ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.chargeNoun>导弹</ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.chargeNoun>
+  <ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.cooldownGerund>冷却中</ROCA_Apparel_JavelinLauncher.comps.CompJavelinLauncher.cooldownGerund>
+  <ROCA_Projectile_Javelin.label>标枪导弹</ROCA_Projectile_Javelin.label>
+  <ROCA_Missile_Javelin.label>标枪导弹</ROCA_Missile_Javelin.label>
+  <ROCA_Missile_Javelin.description>装在发射筒内的反坦克导弹，供标枪导弹发射器使用。从上方攻击，串联弹头能直接击穿反应装甲。空发射筒用完即弃。</ROCA_Missile_Javelin.description>
+  <ROCA_Incoming_Javelin.label>标枪导弹（来袭）</ROCA_Incoming_Javelin.label>
+  <ROCA_Launch_Javelin.label>标枪导弹（升空）</ROCA_Launch_Javelin.label>
+</LanguageData>

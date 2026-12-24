@@ -2,17 +2,69 @@
 <LanguageData>
 
   <ROCA_StorageCrate_Small.label>封存貨箱</ROCA_StorageCrate_Small.label>
-  <ROCA_StorageCrate_Small.description>封存的軍用貨箱，長期儲存中。在物主收回前，必須安裝在符合儲存標準的倉庫內。要移動或交付時請拆下；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Small.description>
+  <ROCA_StorageCrate_Small.description>封存的軍用貨箱，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Small.description>
 
   <ROCA_StorageCrate_Medium.label>封存貨櫃</ROCA_StorageCrate_Medium.label>
-  <ROCA_StorageCrate_Medium.description>封存的軍用貨櫃，長期儲存中。在物主收回前，必須安裝在符合儲存標準的倉庫內。要移動或交付時請拆下；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Medium.description>
+  <ROCA_StorageCrate_Medium.description>封存的軍用貨櫃，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Medium.description>
 
   <ROCA_StorageCrate_Large.label>封存大型貨櫃</ROCA_StorageCrate_Large.label>
-  <ROCA_StorageCrate_Large.description>封存的軍用大型貨櫃，長期儲存中。在物主收回前，必須安裝在符合儲存標準的倉庫內。要移動或交付時請拆下；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Large.description>
+  <ROCA_StorageCrate_Large.description>封存的軍用大型貨櫃，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Large.description>
+
+  <ROCA_StorageCrate_Tiny.label>封存小型貨箱</ROCA_StorageCrate_Tiny.label>
+  <ROCA_StorageCrate_Tiny.description>封存的軍用貨箱，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Tiny.description>
+
+  <ROCA_StorageCrate_Ammo_Tiny.label>封存彈藥罐組</ROCA_StorageCrate_Ammo_Tiny.label>
+  <ROCA_StorageCrate_Ammo_Tiny.description>封存並標示妥當的軍用彈藥，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Ammo_Tiny.description>
+
+  <ROCA_StorageCrate_Ammo_Small.label>封存彈藥箱</ROCA_StorageCrate_Ammo_Small.label>
+  <ROCA_StorageCrate_Ammo_Small.description>封存並標示妥當的軍用彈藥，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Ammo_Small.description>
+
+  <ROCA_StorageCrate_Ammo_Medium.label>封存彈藥箱堆</ROCA_StorageCrate_Ammo_Medium.label>
+  <ROCA_StorageCrate_Ammo_Medium.description>封存並標示妥當的軍用彈藥，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Ammo_Medium.description>
+
+  <ROCA_StorageCrate_Gun_Tiny.label>封存短槍箱</ROCA_StorageCrate_Gun_Tiny.label>
+  <ROCA_StorageCrate_Gun_Tiny.description>上油後裝入木箱的制式步槍，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Gun_Tiny.description>
+
+  <ROCA_StorageCrate_Gun_Small.label>封存步槍箱</ROCA_StorageCrate_Gun_Small.label>
+  <ROCA_StorageCrate_Gun_Small.description>上油後裝入木箱的制式步槍，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Gun_Small.description>
+
+  <ROCA_StorageCrate_Gun_Medium.label>封存步槍箱堆</ROCA_StorageCrate_Gun_Medium.label>
+  <ROCA_StorageCrate_Gun_Medium.description>上油後裝入木箱的制式步槍，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Gun_Medium.description>
+
+  <ROCA_StorageCrate_Missile_Tiny.label>封存小型飛彈箱</ROCA_StorageCrate_Missile_Tiny.label>
+  <ROCA_StorageCrate_Missile_Tiny.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Missile_Tiny.description>
+
+  <ROCA_StorageCrate_Missile_Small.label>封存飛彈儲存箱</ROCA_StorageCrate_Missile_Small.label>
+  <ROCA_StorageCrate_Missile_Small.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Missile_Small.description>
+
+  <ROCA_StorageCrate_Missile_Medium.label>封存飛彈儲存箱堆</ROCA_StorageCrate_Missile_Medium.label>
+  <ROCA_StorageCrate_Missile_Medium.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Missile_Medium.description>
+
+  <ROCA_StorageCrate_Instrument_Tiny.label>封存小型儀器箱</ROCA_StorageCrate_Instrument_Tiny.label>
+  <ROCA_StorageCrate_Instrument_Tiny.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Instrument_Tiny.description>
+
+  <ROCA_StorageCrate_Instrument_Small.label>封存儀器箱</ROCA_StorageCrate_Instrument_Small.label>
+  <ROCA_StorageCrate_Instrument_Small.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Instrument_Small.description>
+
+  <ROCA_StorageCrate_Instrument_Medium.label>封存儀器機櫃箱</ROCA_StorageCrate_Instrument_Medium.label>
+  <ROCA_StorageCrate_Instrument_Medium.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Instrument_Medium.description>
 
 
 
   <!-- 裝卸場 -->
   <ROCA_LoadingDock.label>裝卸場信號桅杆</ROCA_LoadingDock.label>
-  <ROCA_LoadingDock.description>附有降落燈與裝卸班崗亭的信號桅杆，在前方標出一塊降落坪與一圈待運區。降落坪淨空且上方沒有屋頂時，補給貨運艙會降落在這裡。貨運艙停在坪上時，裝卸班會從待運區把它要的貨物裝上艙：把貨箱和貨物送到待運區就好，不必有人扛上艙。從降落坪起飛的貨運艙不會留下底座。</ROCA_LoadingDock.description>
+  <ROCA_LoadingDock.description>附有降落燈與裝卸班崗亭的信號桅杆，在前方標出一塊降落坪與一圈待運區。降落坪淨空且上方沒有屋頂時，補給貨運艙會降落在這裡。貨運艙停在坪上時，裝卸班會從待運區把它要的貨物裝上艙：把貨物送到待運區就好，不必有人扛上艙。從降落坪起飛的貨運艙不會留下底座。</ROCA_LoadingDock.description>
+
+  <!-- 貨盤與拖板車 -->
+  <ROCA_Pallet_Small.label>小型貨盤</ROCA_Pallet_Small.label>
+  <ROCA_Pallet_Small.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。</ROCA_Pallet_Small.description>
+  <ROCA_Pallet_Medium.label>貨盤</ROCA_Pallet_Medium.label>
+  <ROCA_Pallet_Medium.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。</ROCA_Pallet_Medium.description>
+  <ROCA_Pallet_Large.label>大型貨盤</ROCA_Pallet_Large.label>
+  <ROCA_Pallet_Large.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。</ROCA_Pallet_Large.description>
+  <ROCA_PalletJack.label>手動油壓拖板車</ROCA_PalletJack.label>
+  <ROCA_PalletJack.description>用手柄打壓的油壓拖板車。牙叉伸進貨盤，把貨物頂起到剛好離開貨盤的高度。需要搬移倉儲貨箱時，殖民者會自己去取車，用完再停好。\n\n大型貨箱（2×2 以上）一定要有拖板車才能搬。較小的貨箱可以徒手推，但用拖板車比較快。\n\n用完會停到最近的空停放點；沒有停放點就停回原處。</ROCA_PalletJack.description>
+  <ROCA_PalletJackSpot.label>拖板車停放點</ROCA_PalletJackSpot.label>
+  <ROCA_PalletJackSpot.description>標出殖民者用完拖板車後停放的位置。拖板車會朝停放點的方向停好。</ROCA_PalletJackSpot.description>
+  <ROCA_StorageCrateIncoming.label>封存貨物（空投中）</ROCA_StorageCrateIncoming.label>
 </LanguageData>

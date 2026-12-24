@@ -8,6 +8,9 @@
 > 只在啟用 CE 時載入)。它取代了舊的預編譯 `WeaponUtility.dll`;舊組件的名稱與命名空間和 PLA 系列等模組共用,
 > 會依載入順序互相覆蓋。舊的 `WeaponUtilityVanilla.dll`(副武器切換)已無武器使用,一併移除。
 > 編譯:`dotnet build Source/ROCA.CE/ROCA.CE.csproj -c Release`(需要已安裝 1.7 版 Combat Extended)。
+>
+> 需要 Exosuit Framework 型別的程式碼在 `Source/ROCA.Exosuit` 與 `Source/ROCA.Exosuit.CE`,編譯到 `1.7/Exosuit/Assemblies` 與
+> `1.7/ExosuitCE/Assemblies`,先編譯前者。
 
 > 依賴:**Fortified Features Framework** (`AOBA.Framework`)。
 > 本模組的重武器限制 (`HeavyEquippableExtension`)、防彈板 (`CompBulletproofPlate`)、

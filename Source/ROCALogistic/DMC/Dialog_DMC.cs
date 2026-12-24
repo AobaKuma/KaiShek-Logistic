@@ -58,6 +58,8 @@ namespace ROCALogistic
         {
             Front,
             Cooperation,
+            Unit,
+            Supply,
             Orders,
             Donate,
             Personnel,
@@ -73,7 +75,7 @@ namespace ROCALogistic
         private Vector2 scrollLog;
         private Vector2 scrollPersonnel;
 
-        public override Vector2 InitialSize => new Vector2(860f, 660f);
+        public override Vector2 InitialSize => new Vector2(980f, 740f);
 
         public Dialog_DMC(Pawn negotiator)
         {
@@ -104,22 +106,23 @@ namespace ROCALogistic
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.MiddleRight;
             GUI.color = DMCTex.ColorFor(c.Band);
-            Widgets.Label(header, "ROCA_DMC_StatusHeader".Translate(WorldComponent_DMC.BandLabel(c.Band)));
+            // Clear of the close button in the corner.
+            header.xMax -= 24f;
+            string status = "ROCA_DMC_StatusHeader".Translate(WorldComponent_DMC.BandLabel(c.Band));
+            Widgets.Label(header, status);
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
-            if (negotiator != null)
-            {
-                GUI.color = Dim;
-                Widgets.Label(new Rect(inRect.x, header.yMax - 4f, inRect.width, 22f), "ROCA_DMC_OnTheLine".Translate(negotiator.LabelShortCap));
-                GUI.color = Color.white;
-            }
+            float statusW = Text.CalcSize(status).x + 8f;
+            Tip(new Rect(header.xMax - statusW, header.y + 5f, statusW, 24f), ("ROCA_DMC_BandEffect_" + c.Band).Translate());
 
             // tabs
-            Rect body = new Rect(inRect.x, header.yMax + 52f, inRect.width, inRect.height - header.yMax - 52f);
+            Rect body = new Rect(inRect.x, header.yMax + 40f, inRect.width, inRect.height - header.yMax - 40f);
             List<TabRecord> tabs = new List<TabRecord>
             {
                 MakeTab(Tab.Front, "ROCA_DMC_Tab_Front"),
                 MakeTab(Tab.Cooperation, "ROCA_DMC_Tab_Coop"),
+                MakeTab(Tab.Unit, "ROCA_DMC_Tab_Unit"),
+                MakeTab(Tab.Supply, "ROCA_DMC_Tab_Supply"),
                 MakeTab(Tab.Orders, "ROCA_DMC_Tab_Orders"),
                 MakeTab(Tab.Donate, "ROCA_DMC_Tab_Donate"),
                 MakeTab(Tab.Personnel, "ROCA_DMC_Tab_Personnel"),
@@ -134,6 +137,12 @@ namespace ROCALogistic
                     break;
                 case Tab.Cooperation:
                     DrawCooperation(content, c);
+                    break;
+                case Tab.Unit:
+                    (formationPanel ??= new DMCFormationPanel(negotiator?.MapHeld ?? Find.CurrentMap)).Draw(content, c);
+                    break;
+                case Tab.Supply:
+                    (supplyPanel ??= new DMCSupplyPanel(negotiator?.MapHeld ?? Find.CurrentMap)).Draw(content, c);
                     break;
                 case Tab.Orders:
                     DrawOrders(content, c);
@@ -179,14 +188,14 @@ namespace ROCALogistic
             y = bar.yMax + 24f;
 
             // numbers
-            Line(rect, ref y, "ROCA_DMC_StatusDecay".Translate(c.MonthlyDecay.ToString("0"), S.decayPeriodDays.ToString("0"), c.DailyDecay.ToString("0.#")));
+            Line(rect, ref y, "ROCA_DMC_StatusDecay".Translate(c.MonthlyDecay.ToString("0")), Color.white,
+                "ROCA_DMC_StatusDecayTip".Translate(S.decayPeriodDays.ToString("0"), c.DailyDecay.ToString("0.#")));
             Line(rect, ref y, "ROCA_DMC_StatusForecast".Translate(c.ForecastDays.ToString("0")),
-                c.Band == DMCFrontBand.Critical ? Bad : Color.white);
+                c.Band == DMCFrontBand.Critical ? Bad : Color.white, "ROCA_DMC_StatusForecastTip".Translate());
             if (c.InGrace)
             {
                 Line(rect, ref y, "ROCA_DMC_StatusGrace".Translate(c.GraceDaysLeft.ToString("0")), Good);
             }
-            Line(rect, ref y, ("ROCA_DMC_BandEffect_" + c.Band).Translate(), Dim);
             y += 8f;
 
             // log
@@ -233,11 +242,8 @@ namespace ROCALogistic
             Text.Font = GameFont.Medium;
             Widgets.Label(new Rect(rect.x, y, rect.width, 30f), WorldComponent_DMC.LevelLabel(cur));
             Text.Font = GameFont.Small;
+            Tip(new Rect(rect.x, y, rect.width, 30f), LevelTip(cur));
             y += 32f;
-            if (cur != null && !cur.description.NullOrEmpty())
-            {
-                Line(rect, ref y, cur.description, Dim);
-            }
 
             // merit bar toward the next level
             Rect bar = new Rect(rect.x, y + 4f, rect.width, 24f);
@@ -250,42 +256,32 @@ namespace ROCALogistic
             Text.Anchor = TextAnchor.UpperLeft;
             y = bar.yMax + 8f;
 
-            Line(rect, ref y, "ROCA_DMC_StatusCaps".Translate(WorldComponent_DMC.CapsText(cur)));
-            Line(rect, ref y, "ROCA_DMC_DonationStandard".Translate(DonationText(cur)));
             y += 6f;
 
             // level table
             DrawLevelTable(rect, ref y, c);
             y += 10f;
 
-            // next level request
+            // next level request: the bar already says when there is none
             if (next == null)
             {
-                Line(rect, ref y, "ROCA_DMC_LevelMax".Translate().CapitalizeFirst(), Dim);
                 return;
             }
-            Line(rect, ref y, "ROCA_DMC_NextPreview".Translate(WorldComponent_DMC.LevelLabel(next),
-                c.MonthlyDecay.ToString("0"), c.MonthlyDecayAt(next).ToString("0"),
-                c.ForecastDays.ToString("0"), c.ForecastDaysAt(next).ToString("0")));
-            Line(rect, ref y, "ROCA_DMC_NextRequirements".Translate(next.meritRequired, Mathf.RoundToInt(next.minFrontToRequest),
-                next.requiredRankHeld != null ? next.requiredRankHeld.LabelCap.ToString() : "-"), Dim);
+            string terms = "ROCA_DMC_NextRequirements".Translate(next.meritRequired, Mathf.RoundToInt(next.minFrontToRequest),
+                    next.requiredRankHeld != null ? next.requiredRankHeld.LabelCap.ToString() : "-")
+                + "\n\n" + "ROCA_DMC_NextPreview".Translate(c.MonthlyDecay.ToString("0"), c.MonthlyDecayAt(next).ToString("0"),
+                    c.ForecastDays.ToString("0"), c.ForecastDaysAt(next).ToString("0"));
             Rect btn = new Rect(rect.x, y + 4f, 320f, 34f);
-            AcceptanceReport can = c.CanRequestLevelUp();
-            if (can.Accepted)
+            if (ButtonWithReason(rect, btn, "ROCA_DMC_RequestLevelUp".Translate(WorldComponent_DMC.LevelLabel(next)), c.CanRequestLevelUp()))
             {
-                if (Widgets.ButtonText(btn, "ROCA_DMC_RequestLevelUp".Translate(WorldComponent_DMC.LevelLabel(next))))
-                {
-                    ConfirmLevelUp(c, next);
-                }
+                ConfirmLevelUp(c, next);
             }
-            else
-            {
-                Widgets.ButtonText(btn, "ROCA_DMC_RequestLevelUp".Translate(WorldComponent_DMC.LevelLabel(next)), active: false);
-                GUI.color = Dim;
-                Widgets.Label(new Rect(btn.xMax + 10f, btn.y + 7f, rect.width - btn.width - 10f, 24f), can.Reason);
-                GUI.color = Color.white;
-            }
+            TooltipHandler.TipRegion(btn, terms);
         }
+
+        /// <summary>What a level means and which donations it accepts.</summary>
+        private static string LevelTip(ROCA_CooperationLevelDef lv) =>
+            lv == null ? null : lv.description + "\n\n" + "ROCA_DMC_DonationStandard".Translate(DonationText(lv));
 
         private static void DrawLevelTable(Rect rect, ref float y, WorldComponent_DMC c)
         {
@@ -327,6 +323,7 @@ namespace ROCALogistic
                     Widgets.Label(new Rect(rect.x + rect.width * cols[i] + 4f, y + 2f, rect.width * w - 6f, RowH), vals[i].Truncate(rect.width * w - 6f));
                 }
                 GUI.color = Color.white;
+                Tip(row, LevelTip(lv));
                 y += RowH;
             }
         }
@@ -334,7 +331,7 @@ namespace ROCALogistic
         private static void ConfirmLevelUp(WorldComponent_DMC c, ROCA_CooperationLevelDef next)
         {
             string text = "ROCA_DMC_LevelUpConfirm".Translate(
-                WorldComponent_DMC.LevelLabel(next), next.description,
+                WorldComponent_DMC.LevelLabel(next),
                 WorldComponent_DMC.CapsText(c.level), WorldComponent_DMC.CapsText(next),
                 c.MonthlyDecay.ToString("0"), c.MonthlyDecayAt(next).ToString("0"),
                 c.ForecastDays.ToString("0"), c.ForecastDaysAt(next).ToString("0"));
@@ -364,6 +361,47 @@ namespace ROCALogistic
             return string.Join("; ", parts);
         }
 
+        // ================================================================== echelon and unit type
+
+        private DMCFormationPanel formationPanel;
+
+        /// <summary>An action button with the reason it is not available beside it.</summary>
+        internal static bool ButtonWithReason(Rect rect, Rect btn, string label, AcceptanceReport can)
+        {
+            if (!can.Accepted && !can.Reason.NullOrEmpty())
+            {
+                GUI.color = Dim;
+                Text.Anchor = TextAnchor.MiddleLeft;
+                Widgets.Label(new Rect(btn.xMax + 10f, btn.y, rect.xMax - btn.xMax - 10f, btn.height), can.Reason);
+                Text.Anchor = TextAnchor.UpperLeft;
+                GUI.color = Color.white;
+            }
+            return ActionButton(btn, label, can.Accepted);
+        }
+
+        /// <summary>A button that is greyed out and does nothing while not allowed.</summary>
+        internal static bool ActionButton(Rect rect, string label, bool allowed)
+        {
+            GUI.color = allowed ? Color.white : new Color(1f, 1f, 1f, 0.35f);
+            bool clicked = Widgets.ButtonText(rect, label, active: allowed);
+            GUI.color = Color.white;
+            return clicked && allowed;
+        }
+
+        internal static void DrawRequirements(Rect rect, ref float y, IEnumerable<DMCRequirement> requirements)
+        {
+            foreach (DMCRequirement r in requirements)
+            {
+                Line(rect, ref y, "- " + r.text, r.met ? Good : Bad);
+            }
+        }
+
+        internal static string ItemList(IEnumerable<ThingDef> defs)
+        {
+            string s = string.Join(", ", defs.Select(d => d.LabelCap.ToString()));
+            return s.NullOrEmpty() ? "-" : s;
+        }
+
         // ================================================================== donations / orders (later phases)
 
         // ================================================================== orders
@@ -378,9 +416,9 @@ namespace ROCALogistic
                 return;
             }
             float y = rect.y;
-            Line(rect, ref y, "ROCA_DMC_OrdersTiming".Translate(m.DaysUntilOrder.ToString("0.#"), m.DaysUntilBoardRefresh.ToString("0.#")));
-            Line(rect, ref y, "ROCA_DMC_OrdersRewardNote".Translate(WorldComponent_DMCMissions.BandRewardFactor(c.Band).ToStringPercent(),
-                WorldComponent_DMC.BandLabel(c.Band), c.level?.missionTier ?? 0), Dim);
+            Line(rect, ref y, "ROCA_DMC_OrdersTiming".Translate(m.DaysUntilOrder.ToString("0.#"), m.DaysUntilBoardRefresh.ToString("0.#")), Color.white,
+                "ROCA_DMC_OrdersRewardNote".Translate(WorldComponent_DMCMissions.BandRewardFactor(c.Band).ToStringPercent(),
+                    WorldComponent_DMC.BandLabel(c.Band), c.level?.missionTier ?? 0));
             y += 6f;
 
             Rect outRect = new Rect(rect.x, y, rect.width, rect.yMax - y);
@@ -398,7 +436,7 @@ namespace ROCALogistic
             if (m.Board.Count == 0)
             {
                 GUI.color = Dim;
-                Widgets.Label(new Rect(0f, vy, view.width, rowH), "ROCA_DMC_OrdersBoardEmpty".Translate());
+                Widgets.Label(new Rect(0f, vy, view.width, rowH), "ROCA_Tab_None".Translate());
                 GUI.color = Color.white;
                 vy += rowH;
             }
@@ -411,13 +449,13 @@ namespace ROCALogistic
                 Text.Anchor = TextAnchor.MiddleLeft;
                 Widgets.Label(new Rect(row.x + 6f, row.y, row.width * 0.32f, row.height),
                     WorldComponent_DMCMissions.MissionLabel(offer.def) + " (T" + (ext?.tier ?? 0) + ")");
-                string reward = ext == null ? "-" : "ROCA_DMC_OrdersReward".Translate(ROCA_DMCSettingsDef.FrontDegree(ext.frontReward * boardFactor),
-                    Mathf.RoundToInt(ext.meritReward * boardFactor), ROCA_DMCSettingsDef.FrontDegree(ext.frontPenaltyOnFail)).ToString();
-                if (ext != null && ext.paysOwnReward)
+                Rect rewardRect = new Rect(row.x + row.width * 0.33f, row.y, row.width * 0.45f, row.height);
+                if (ext != null)
                 {
-                    reward = "ROCA_DMC_OrdersRewardOwn".Translate(ROCA_DMCSettingsDef.FrontDegree(ext.frontPenaltyOnFail));
+                    Widgets.Label(rewardRect, ext.paysOwnReward ? "ROCA_DMC_OrdersRewardOwn".Translate() : "ROCA_DMC_OrdersReward".Translate(
+                        ROCA_DMCSettingsDef.FrontDegree(ext.frontReward * boardFactor), Mathf.RoundToInt(ext.meritReward * boardFactor)));
+                    Tip(rewardRect, "ROCA_DMC_OrdersFailTip".Translate(ROCA_DMCSettingsDef.FrontDegree(ext.frontPenaltyOnFail)));
                 }
-                Widgets.Label(new Rect(row.x + row.width * 0.33f, row.y, row.width * 0.45f, row.height), reward);
                 Text.Anchor = TextAnchor.UpperLeft;
                 if (Widgets.ButtonText(new Rect(row.xMax - 130f, row.y + 3f, 124f, row.height - 6f), "ROCA_DMC_OrdersTake".Translate()))
                 {
@@ -442,7 +480,7 @@ namespace ROCALogistic
             if (active == 0)
             {
                 GUI.color = Dim;
-                Widgets.Label(new Rect(0f, vy, view.width, rowH), "ROCA_DMC_OrdersActiveEmpty".Translate());
+                Widgets.Label(new Rect(0f, vy, view.width, rowH), "ROCA_Tab_None".Translate());
                 GUI.color = Color.white;
             }
             foreach (DMCMissionRecord rec in m.Records.ToList())
@@ -468,29 +506,16 @@ namespace ROCALogistic
             Widgets.EndScrollView();
         }
 
+        private DMCSupplyPanel supplyPanel;
         private DMCDonationPanel donatePanel;
 
         private void DrawDonate(Rect rect, WorldComponent_DMC c)
         {
             float y = rect.y;
-            Line(rect, ref y, "ROCA_DMC_DonationStandard".Translate(DonationText(c.level)));
-            Line(rect, ref y, "ROCA_DMC_DonateHowTo".Translate(), Dim);
+            Line(rect, ref y, "ROCA_DMC_DonationStandard".Translate(DonationText(c.level)), Color.white, "ROCA_DMC_DonateHowTo".Translate());
             y += 4f;
             donatePanel ??= new DMCDonationPanel(negotiator?.MapHeld ?? Find.CurrentMap);
-            donatePanel.Draw(new Rect(rect.x, y, rect.width, rect.yMax - y), c, (r, yy, text, col) =>
-            {
-                Line(r, ref yy, text, col);
-                return yy;
-            });
-        }
-
-        private static void DrawPending(Rect rect, string text)
-        {
-            GUI.color = Dim;
-            Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(rect, text);
-            Text.Anchor = TextAnchor.UpperLeft;
-            GUI.color = Color.white;
+            donatePanel.Draw(new Rect(rect.x, y, rect.width, rect.yMax - y), c);
         }
 
         // ================================================================== personnel
@@ -499,18 +524,13 @@ namespace ROCALogistic
         {
             float y = rect.y;
             int soldiers = ROCARankUtil.ColonySoldierCount();
-            ROCA_RankDef byStrE = ROCARankUtil.HighestAttainable(ROCARankTrack.Enlisted, soldiers);
-            ROCA_RankDef byStrO = ROCARankUtil.HighestAttainable(ROCARankTrack.Officer, soldiers);
             Line(rect, ref y, "ROCA_Record_Soldiers".Translate(soldiers));
-            Line(rect, ref y, "ROCA_Record_MaxRank".Translate(byStrE != null ? byStrE.LabelCap.ToString() : "-",
-                byStrO != null ? byStrO.LabelCap.ToString() : "-"));
-            Line(rect, ref y, "ROCA_Record_CoopCap".Translate(WorldComponent_DMC.LevelLabel(c.level), WorldComponent_DMC.CapsText(c.level)));
-            Line(rect, ref y, "ROCA_DMC_CapNote".Translate(), Dim);
+            Line(rect, ref y, "ROCA_DMC_StatusCaps".Translate(ROCARankUtil.PromotionLimit(soldiers)), Color.white, ROCARankUtil.PromotionLimitTip(soldiers));
             y += 6f;
 
             List<Pawn> enlisted = ROCARankUtil.AllSoldiers()
                 .OrderByDescending(p => ROCARankUtil.GetRank(p)?.rankOrder ?? -1).ThenBy(p => p.LabelShort).ToList();
-            List<Pawn> candidates = DMCComms.EnlistCandidates().ToList();
+            List<Pawn> civilians = DMCComms.Civilians().OrderBy(p => DMCComms.EnlistBlocker(p) != null).ToList(), candidates = civilians.Where(p => DMCComms.EnlistBlocker(p) == null).ToList();
 
             Rect btn = new Rect(rect.x, y, 260f, 30f);
             if (candidates.Count > 0)
@@ -527,7 +547,7 @@ namespace ROCALogistic
             y = btn.yMax + 8f;
 
             Rect outRect = new Rect(rect.x, y, rect.width, rect.yMax - y);
-            int rows = enlisted.Count + candidates.Count + (candidates.Count > 0 ? 1 : 0);
+            int rows = enlisted.Count + civilians.Count + (civilians.Count > 0 ? 1 : 0);
             Rect view = new Rect(0f, 0f, outRect.width - 16f, rows * RowH);
             Widgets.BeginScrollView(outRect, ref scrollPersonnel, view);
             float ry = 0f;
@@ -536,15 +556,15 @@ namespace ROCALogistic
             {
                 PawnRow(view, ref ry, idx++, p, ROCARankUtil.RankHediff(p)?.Label ?? "-", Color.white);
             }
-            if (candidates.Count > 0)
+            if (civilians.Count > 0)
             {
                 GUI.color = Dim;
                 Widgets.Label(new Rect(4f, ry + 3f, view.width, RowH), "ROCA_DMC_NotEnlisted".Translate());
                 GUI.color = Color.white;
                 ry += RowH;
-                foreach (Pawn p in candidates)
+                foreach (Pawn p in civilians)
                 {
-                    PawnRow(view, ref ry, idx++, p, "ROCA_DMC_Civilian".Translate(), Dim);
+                    PawnRow(view, ref ry, idx++, p, DMCComms.EnlistBlocker(p) ?? "", Dim);
                 }
             }
             Widgets.EndScrollView();
@@ -575,13 +595,29 @@ namespace ROCALogistic
 
         private static void Line(Rect rect, ref float y, string text) => Line(rect, ref y, text, Color.white);
 
-        private static void Line(Rect rect, ref float y, string text, Color color)
+        /// <summary>A line of text. With a tip, only the text itself is the hover area.</summary>
+        internal static void Line(Rect rect, ref float y, string text, Color color, string tip = null)
         {
             float h = Text.CalcHeight(text, rect.width);
+            if (!tip.NullOrEmpty())
+            {
+                Tip(new Rect(rect.x, y, Mathf.Min(rect.width, Text.CalcSize(text).x + 6f), h), tip);
+            }
             GUI.color = color;
             Widgets.Label(new Rect(rect.x, y, rect.width, h), text);
             GUI.color = Color.white;
             y += h + 2f;
+        }
+
+        /// <summary>Details on hover, marked by the highlight vanilla uses for the same.</summary>
+        internal static void Tip(Rect rect, string tip)
+        {
+            if (tip.NullOrEmpty())
+            {
+                return;
+            }
+            Widgets.DrawHighlightIfMouseover(rect);
+            TooltipHandler.TipRegion(rect, tip);
         }
     }
 }

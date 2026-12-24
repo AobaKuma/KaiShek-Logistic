@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_DMC_PilotCrash.label>跳伞飞行员</ROCA_DMC_PilotCrash.label>
+  <ROCA_DMC_PilotCrash.description>一名跳伞飞行员最后回报的位置。</ROCA_DMC_PilotCrash.description>
+  <ROCA_DMC_PilotCrash.approachOrderString>前往{0}搜寻飞行员</ROCA_DMC_PilotCrash.approachOrderString>
+  <ROCA_DMC_PilotCrash.approachingReportString>正在前往{0}搜寻飞行员。</ROCA_DMC_PilotCrash.approachingReportString>
+  <ROCA_DMC_PilotCrash.arrivedLetter>我们已抵达飞行员最后回报的位置。目前没看到机兵，但无人军团也收得到同一个求救信号：只要有人靠近飞行员，追兵就会出现。</ROCA_DMC_PilotCrash.arrivedLetter>
+</LanguageData>

@@ -52,6 +52,11 @@ A weeder
 						</Surface>
 					</connections>
 				</li>
+				<!-- 開局隊員都在籍，30 歲前須升上少尉（ROCA_DMC_Settings 的 serviceAgeLimit）；從二等兵升到少尉的停年約 4 年。 -->
+				<li Class="ScenPart_PawnFilter_Age">
+					<def>PawnFilter_Age</def>
+					<allowedAgeRange>16~25</allowedAgeRange>
+				</li>
 				<li Class="ScenPart_ConfigPage_ConfigureStartingPawns">
 					<def>ConfigPage_ConfigureStartingPawns</def>
 					<pawnCount>5</pawnCount>

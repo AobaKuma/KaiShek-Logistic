@@ -10,6 +10,7 @@
     - enlistedRankCap / officerRankCap：可晉升到的最高軍銜；留空 = 該軌道不可晉升（軍官即不可任官）。
       已持有的軍銜不受影響，只限制「晉升」。
     - donation：可捐贈裝備的標準（階段 D 使用）。
+    - supplyQuality：補給申請與入伍配發的品質；等級 2 起須低於捐贈的 minQuality，避免免費補給被捐回。
     - reinforcementPointsFactor：DMC 增援支援的兵力點數倍率。
     - missionTier：可接到的最高任務等級（階段 E 使用）。
   -->
@@ -28,6 +29,7 @@
       <minHitPointsPct>0</minHitPointsPct>
       <allowTainted>true</allowTainted>
     </donation>
+    <supplyQuality>Poor</supplyQuality>
     <reinforcementPointsFactor>1.0</reinforcementPointsFactor>
     <missionTier>1</missionTier>
   </ROCALogistic.ROCA_CooperationLevelDef>
@@ -48,6 +50,7 @@
       <minHitPointsPct>0.3</minHitPointsPct>
       <allowTainted>false</allowTainted>
     </donation>
+    <supplyQuality>Poor</supplyQuality>
     <reinforcementPointsFactor>1.1</reinforcementPointsFactor>
     <missionTier>2</missionTier>
   </ROCALogistic.ROCA_CooperationLevelDef>
@@ -69,6 +72,7 @@
       <minHitPointsPct>0.5</minHitPointsPct>
       <allowTainted>false</allowTainted>
     </donation>
+    <supplyQuality>Poor</supplyQuality>
     <reinforcementPointsFactor>1.25</reinforcementPointsFactor>
     <missionTier>3</missionTier>
   </ROCALogistic.ROCA_CooperationLevelDef>
@@ -90,6 +94,7 @@
       <minHitPointsPct>0.6</minHitPointsPct>
       <allowTainted>false</allowTainted>
     </donation>
+    <supplyQuality>Normal</supplyQuality>
     <reinforcementPointsFactor>1.4</reinforcementPointsFactor>
     <missionTier>4</missionTier>
   </ROCALogistic.ROCA_CooperationLevelDef>
@@ -111,6 +116,7 @@
       <minHitPointsPct>0.7</minHitPointsPct>
       <allowTainted>false</allowTainted>
     </donation>
+    <supplyQuality>Normal</supplyQuality>
     <reinforcementPointsFactor>1.6</reinforcementPointsFactor>
     <missionTier>5</missionTier>
   </ROCALogistic.ROCA_CooperationLevelDef>
@@ -132,6 +138,7 @@
       <minHitPointsPct>0.8</minHitPointsPct>
       <allowTainted>false</allowTainted>
     </donation>
+    <supplyQuality>Normal</supplyQuality>
     <reinforcementPointsFactor>1.8</reinforcementPointsFactor>
     <missionTier>6</missionTier>
   </ROCALogistic.ROCA_CooperationLevelDef>

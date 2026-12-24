@@ -14,7 +14,7 @@
       </skillRequirements>
     </recipeMaker>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/RadioBackpack/RadioBackpack</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/RadioBackpack/KY38</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <thingCategories>
@@ -43,10 +43,34 @@
       <layers>
         <li>Belt</li>
       </layers>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/TacticalVestBlack/TacticalVestBlack</wornGraphicPath>
-      <!-- Vest art with body-type files: draw it on the body, not as a pack. -->
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/RadioBackpack/KY38</wornGraphicPath>
+      <!-- KY-38：不分體型的背包貼圖。背面蓋在身體上，正面畫在身體後；西側由東側貼圖鏡射。 -->
       <wornGraphicData>
-        <renderUtilityAsPack>false</renderUtilityAsPack>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <offset>(0,-0.1)</offset>
+        </north>
+        <south>
+          <offset>(0,0.2)</offset>
+          <scale>(1.25,1.1)</scale><!-- 不放大就會被頭與身體完全擋住 -->
+        </south>
+        <east>
+          <offset>(-0.3,-0.05)</offset>
+          <thin><offset>(0.05,0)</offset></thin>
+          <hulk><offset>(-0.1,0)</offset></hulk>
+          <fat><offset>(-0.15,0)</offset></fat>
+        </east>
+        <west>
+          <offset>(0.3,-0.05)</offset>
+          <thin><offset>(-0.05,0)</offset></thin>
+          <hulk><offset>(0.1,0)</offset></hulk>
+          <fat><offset>(0.15,0)</offset></fat>
+        </west>
+        <male><scale>(0.75,0.75)</scale></male>
+        <female><scale>(0.75,0.75)</scale></female>
+        <thin><scale>(0.7,0.7)</scale></thin>
+        <hulk><scale>(0.9,0.9)</scale></hulk>
+        <fat><scale>(0.9,0.9)</scale></fat>
       </wornGraphicData>
       <tags>
         <li>ROCA_MilitaryPolice</li>

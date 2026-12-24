@@ -1,30 +1,25 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <!-- EN: BDU -->
-  <ROCA_Apparel_BDU.label>作戰制服</ROCA_Apparel_BDU.label>
-  <!-- EN: Standard-issue battle dress uniform. It can be painted: line units wear the army's digital camouflage, while special forces and military police wear black. -->
-  <ROCA_Apparel_BDU.description>制式作戰制服，可以塗裝。一般部隊使用數位迷彩，特戰與憲兵部隊則使用黑色。</ROCA_Apparel_BDU.description>
-  
 
   <!-- EN: EMBH105 helmet -->
   <ROCA_Apparel_Helmet.label>模組化防彈頭盔</ROCA_Apparel_Helmet.label>
   <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_Helmet.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_Helmet.description>
+  <ROCA_Apparel_Helmet.description>輕量化防彈頭盔，附有安裝模組化裝備的底座，相比鋼盔防禦力更好但是並不耐用。</ROCA_Apparel_Helmet.description>
   
   <!-- EN: EMBH105 helmet (covered) -->
   <ROCA_Apparel_HelmetCover.label>模組化防彈頭盔(覆面)</ROCA_Apparel_HelmetCover.label>
   <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetCover.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetCover.description>
+  <ROCA_Apparel_HelmetCover.description>輕量化防彈頭盔，附有安裝模組化裝備的底座，相比鋼盔防禦力更好但是並不耐用。</ROCA_Apparel_HelmetCover.description>
   
   <!-- EN: EMBH105 helmet (sun glasses) -->
   <ROCA_Apparel_HelmetEyeCover.label>模組化防彈頭盔(目鏡)</ROCA_Apparel_HelmetEyeCover.label>
   <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetEyeCover.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetEyeCover.description>
+  <ROCA_Apparel_HelmetEyeCover.description>輕量化防彈頭盔，附有安裝模組化裝備的底座，相比鋼盔防禦力更好但是並不耐用。</ROCA_Apparel_HelmetEyeCover.description>
   
   <!-- EN: EMBH105 helmet (gas mask) -->
   <ROCA_Apparel_HelmetGasMask.label>模組化防彈頭盔(防毒面具)</ROCA_Apparel_HelmetGasMask.label>
   <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetGasMask.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetGasMask.description>
+  <ROCA_Apparel_HelmetGasMask.description>輕量化防彈頭盔，附有安裝模組化裝備的底座，相比鋼盔防禦力更好但是並不耐用。</ROCA_Apparel_HelmetGasMask.description>
 
 </LanguageData>

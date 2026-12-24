@@ -687,10 +687,82 @@ namespace ROCALogistic
     }
 
     /// <summary>
-    /// The wounded join the colony as quest lodgers: player-controlled, with the DMC kept as their home faction
+    /// DMC soldiers who join the colony as quest lodgers: player-controlled, with the DMC kept as their home faction
     /// through the vanilla extra-faction part this derives from.
     /// </summary>
-    public class QuestPart_DMCCasualties : QuestPart_ExtraFaction
+    public abstract class QuestPart_DMCLodgers : QuestPart_ExtraFaction
+    {
+        protected QuestPart_DMCLodgers()
+        {
+            extraFaction = new ExtraFaction(null, ExtraFactionType.HomeFaction);
+        }
+
+        /// <summary>No weapons for the colony to keep, uniform locked on, and a service record matching the pawn kind.</summary>
+        protected static void PrepareLodger(Pawn p)
+        {
+            p.equipment?.DestroyAllEquipment();
+            if (p.inventory != null)
+            {
+                foreach (Thing t in p.inventory.innerContainer.Where(t => t.def.IsWeapon).ToList())
+                {
+                    t.Destroy();
+                }
+            }
+            p.apparel?.LockAll();
+            if (!ROCARankUtil.IsSoldier(p))
+            {
+                ROCARankUtil.SetRank(p, DMCRemnants.RankFor(p.kindDef), null);
+            }
+        }
+
+        protected void Join(Pawn p, Faction dmc)
+        {
+            if (p.Dead)
+            {
+                return;
+            }
+            // Registered first, so the pawn is already a lodger when it turns into a colonist.
+            extraFaction.faction = dmc;
+            if (!affectedPawns.Contains(p))
+            {
+                affectedPawns.Add(p);
+            }
+            p.guest?.SetGuestStatus(null);
+            p.SetFaction(Faction.OfPlayer);
+        }
+
+        protected bool InOurCare(Pawn p) =>
+            p != null && !p.Dead && !p.Destroyed && affectedPawns.Contains(p) && p.Faction == Faction.OfPlayer
+            && !p.IsPrisoner && !p.IsSlave && !PawnUtility.IsKidnappedPawn(p);
+
+        /// <summary>A medevac takes them off the map, back to the DMC.</summary>
+        protected void Evacuate(Pawn p)
+        {
+            // Being carried, or inside a casket or pod on the map.
+            if (!p.Spawned && p.MapHeld != null)
+            {
+                p.holdingOwner?.TryDrop(p, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near, out Thing _);
+            }
+            ReturnColonyWeapons(p);
+            LeaveQuestPartUtility.MakePawnLeave(p, quest);
+            if (p.Spawned)
+            {
+                p.ExitMap(false, Rot4.Invalid);
+            }
+        }
+
+        /// <summary>They arrive unarmed, so whatever they hold belongs to the colony.</summary>
+        protected static void ReturnColonyWeapons(Pawn p)
+        {
+            if (p.Spawned)
+            {
+                p.equipment?.DropAllEquipment(p.Position, forbid: false);
+            }
+        }
+    }
+
+    /// <summary>M3: the wounded are dropped at the colony and stay until the medevac comes.</summary>
+    public class QuestPart_DMCCasualties : QuestPart_DMCLodgers
     {
         private const int CheckInterval = 250;
 
@@ -701,11 +773,6 @@ namespace ROCALogistic
         private int arrivalTick = -1;
         private bool joined;
         private List<Pawn> pawns = new List<Pawn>();
-
-        public QuestPart_DMCCasualties()
-        {
-            extraFaction = new ExtraFaction(null, ExtraFactionType.HomeFaction);
-        }
 
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
         {
@@ -751,40 +818,6 @@ namespace ROCALogistic
                 LetterDefOf.NeutralEvent, new LookTargets(new TargetInfo(spot, map)), null, quest);
         }
 
-        /// <summary>No weapons for the colony to keep, uniform locked on, and a service record matching the pawn kind.</summary>
-        private static void PrepareLodger(Pawn p)
-        {
-            p.equipment?.DestroyAllEquipment();
-            if (p.inventory != null)
-            {
-                foreach (Thing t in p.inventory.innerContainer.Where(t => t.def.IsWeapon).ToList())
-                {
-                    t.Destroy();
-                }
-            }
-            p.apparel?.LockAll();
-            if (!ROCARankUtil.IsSoldier(p))
-            {
-                ROCARankUtil.SetRank(p, DMCRemnants.RankFor(p.kindDef), null);
-            }
-        }
-
-        private void Join(Pawn p, Faction dmc)
-        {
-            if (p.Dead)
-            {
-                return;
-            }
-            // Registered first, so the pawn is already a lodger when it turns into a colonist.
-            extraFaction.faction = dmc;
-            if (!affectedPawns.Contains(p))
-            {
-                affectedPawns.Add(p);
-            }
-            p.guest?.SetGuestStatus(null);
-            p.SetFaction(Faction.OfPlayer);
-        }
-
         /// <summary>Orders accepted before the wounded joined the colony: turn the armed guests into lodgers.</summary>
         private void UpgradeOldGuests()
         {
@@ -803,10 +836,6 @@ namespace ROCALogistic
                 }
             }
         }
-
-        private bool InOurCare(Pawn p) =>
-            p != null && !p.Dead && !p.Destroyed && affectedPawns.Contains(p) && p.Faction == Faction.OfPlayer
-            && !p.IsPrisoner && !p.IsSlave && !PawnUtility.IsKidnappedPawn(p);
 
         public override void QuestPartTick()
         {
@@ -834,30 +863,11 @@ namespace ROCALogistic
             int evacuated = 0;
             foreach (Pawn p in pawns.Where(InOurCare).ToList())
             {
-                // Being carried, or inside a casket or pod on the map.
-                if (!p.Spawned && p.MapHeld != null)
-                {
-                    p.holdingOwner?.TryDrop(p, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near, out Thing _);
-                }
-                ReturnColonyWeapons(p);
-                LeaveQuestPartUtility.MakePawnLeave(p, quest);
-                if (p.Spawned)
-                {
-                    p.ExitMap(false, Rot4.Invalid);
-                }
+                Evacuate(p);
                 evacuated++;
             }
             Messages.Message("ROCA_DMC_M3_Evacuated".Translate(evacuated), MessageTypeDefOf.PositiveEvent);
             quest.End(QuestEndOutcome.Success);
-        }
-
-        /// <summary>They arrive unarmed, so whatever they hold belongs to the colony.</summary>
-        private static void ReturnColonyWeapons(Pawn p)
-        {
-            if (p.Spawned)
-            {
-                p.equipment?.DropAllEquipment(p.Position, forbid: false);
-            }
         }
 
         public override void Cleanup()

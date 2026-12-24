@@ -100,8 +100,9 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recipeMaker>
@@ -244,8 +245,9 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recipeMaker>
@@ -316,7 +318,7 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T85</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_M72Rocket</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
     <soundInteract>Interact_Shotgun</soundInteract>

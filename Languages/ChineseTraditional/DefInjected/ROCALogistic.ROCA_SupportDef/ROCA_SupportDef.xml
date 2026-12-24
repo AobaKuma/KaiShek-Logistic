@@ -20,4 +20,20 @@
   <ROCA_Support_MortarSmoke.description>六發煙幕彈，遮蔽敵方對目標區的射擊。</ROCA_Support_MortarSmoke.description>
   <ROCA_Support_Mortar120.label>120公厘迫砲射擊</ROCA_Support_Mortar120.label>
   <ROCA_Support_Mortar120.description>六發 120 公厘重迫砲彈射向目標區。</ROCA_Support_Mortar120.description>
+  <ROCA_Support_GuardTeam.label>守備伍</ROCA_Support_GuardTeam.label>
+  <ROCA_Support_GuardTeam.description>防禦動員司令部空降一支守備小組協助固守。人數少於一般增援伍，但冷卻較短。</ROCA_Support_GuardTeam.description>
+  <ROCA_Support_GuardSquad.label>守備班</ROCA_Support_GuardSquad.label>
+  <ROCA_Support_GuardSquad.description>防禦動員司令部空降一個守備班協助固守。人數少於一般增援班，但冷卻較短。</ROCA_Support_GuardSquad.description>
+  <ROCA_Support_MedicalDrop.label>醫藥空投</ROCA_Support_MedicalDrop.label>
+  <ROCA_Support_MedicalDrop.description>空投十份醫療包與五份盤諾沙林。</ROCA_Support_MedicalDrop.description>
+  <ROCA_Support_MedicalDropLarge.label>野戰醫院補給</ROCA_Support_MedicalDropLarge.label>
+  <ROCA_Support_MedicalDropLarge.description>空投二十份醫療包、十份盤諾沙林與兩份高科技藥品。</ROCA_Support_MedicalDropLarge.description>
+  <ROCA_Support_Firefoam.label>滅火彈射擊</ROCA_Support_Firefoam.label>
+  <ROCA_Support_Firefoam.description>四發滅火泡沫彈，撲滅目標區的火勢。</ROCA_Support_Firefoam.description>
+  <ROCA_Support_SmokeWall.label>大面積煙幕</ROCA_Support_SmokeWall.label>
+  <ROCA_Support_SmokeWall.description>十四發煙幕彈，遮蔽廣大區域。</ROCA_Support_SmokeWall.description>
+  <ROCA_Support_PartsDrop.label>零件空投</ROCA_Support_PartsDrop.label>
+  <ROCA_Support_PartsDrop.description>空投五個零件與一百單位鋼鐵。</ROCA_Support_PartsDrop.description>
+  <ROCA_Support_PartsDropLarge.label>維修物資</ROCA_Support_PartsDropLarge.label>
+  <ROCA_Support_PartsDropLarge.description>空投十個零件、兩百單位鋼鐵與三十單位塑鋼。</ROCA_Support_PartsDropLarge.description>
 </LanguageData>

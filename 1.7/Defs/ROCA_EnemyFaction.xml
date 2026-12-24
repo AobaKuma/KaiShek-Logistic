@@ -92,9 +92,15 @@
       </li>
       <!-- Fortified Framework：傷害阻擋（次數制）+ 反應裝甲（每次擋格引爆自傷） -->
       <li Class="Fortified.CompProperties_DamageBlocker">
+        <!-- FFF 的元件只對穿戴的裝甲有效，直接掛在機兵上要用這個版本 -->
+        <compClass>ROCALogistic.CompReactiveArmor</compClass>
         <damageThreshold>20</damageThreshold>
         <thresholdInclusive>true</thresholdInclusive>
         <blockCharges>8</blockCharges>
+        <!-- 反應裝甲擋不住拖式的串聯彈頭 -->
+        <excludedDamageDefs>
+          <li>ROCA_TandemHEAT</li>
+        </excludedDamageDefs>
         <consumeChargeAbove>true</consumeChargeAbove>
         <blockAboveThreshold>true</blockAboveThreshold>
         <eraOnConsumeCharge>true</eraOnConsumeCharge>

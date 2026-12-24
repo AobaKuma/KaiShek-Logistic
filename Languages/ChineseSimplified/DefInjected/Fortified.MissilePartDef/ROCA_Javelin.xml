@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Javelin_Warhead.label>标枪串联弹头</ROCA_Javelin_Warhead.label>
+  <ROCA_Javelin_Warhead.description>前后两个聚能装药：第一个引爆反应装甲，第二个击穿后方的装甲。</ROCA_Javelin_Warhead.description>
+  <ROCA_Javelin_Guidance.label>标枪成像导引头</ROCA_Javelin_Guidance.label>
+  <ROCA_Javelin_Guidance.description>红外成像导引头。锁定露天处最危险的敌方生物，其次为体型最大者，并跟着它移动。看不到屋顶下的目标。</ROCA_Javelin_Guidance.description>
+</LanguageData>

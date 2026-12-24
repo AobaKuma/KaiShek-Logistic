@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Apparel_StingerLauncher.label>毒刺导弹发射器</ROCA_Apparel_StingerLauncher.label>
+  <ROCA_Apparel_StingerLauncher.description>肩射式的毒刺导弹发射器，配有简易敌我识别天线，可装两枚导弹。\n\n本地图有运作中的我方搜索雷达时，敌方空投会在落地前被探测到，可以将其击落。没有雷达时，只能拦截正在末端俯冲的导弹。也能对地面目标射击。</ROCA_Apparel_StingerLauncher.description>
+  <ROCA_Apparel_StingerLauncher.verbs.fire_missile.label>发射导弹</ROCA_Apparel_StingerLauncher.verbs.fire_missile.label>
+  <ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>导弹</ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>
+  <ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>冷却中</ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>
+  <ROCA_Projectile_Stinger.label>毒刺导弹</ROCA_Projectile_Stinger.label>
+  <ROCA_Missile_Stinger.label>毒刺导弹</ROCA_Missile_Stinger.label>
+  <ROCA_Missile_Stinger.description>供毒刺发射器使用的细长红外制导导弹。射程短、弹头小，对付高速目标较吃力。</ROCA_Missile_Stinger.description>
+  <ROCA_Incoming_Stinger.label>毒刺导弹（来袭）</ROCA_Incoming_Stinger.label>
+  <ROCA_Launch_Stinger.label>毒刺导弹（升空）</ROCA_Launch_Stinger.label>
+  <ROCA_InfantrySearchRadar.label>步兵搜索雷达</ROCA_InfantrySearchRadar.label>
+  <ROCA_InfantrySearchRadar.description>轻量化的搜索雷达，能在敌方空投与导弹抵达前发现它们，让毒刺射手接战。探测距离短，无法制导导弹。\n\n可放在背包中携带，征召后部署到相邻的格子。内置电池约可运作 18 小时，部署在电网附近时会自动充电。</ROCA_InfantrySearchRadar.description>
+  <ROCA_InfantrySearchRadar.comps.CompUsable.useLabel>拾起{0_label}</ROCA_InfantrySearchRadar.comps.CompUsable.useLabel>
+</LanguageData>

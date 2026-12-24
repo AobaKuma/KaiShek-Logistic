@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Apparel_StingerLauncher.label>刺針飛彈發射具</ROCA_Apparel_StingerLauncher.label>
+  <ROCA_Apparel_StingerLauncher.description>肩射式的刺針飛彈發射具，配有簡易敵我識別天線，可裝兩枚飛彈。\n\n本地圖有運作中的我方搜索雷達時，敵方空投會在落地前被偵測到，可以將其擊落。沒有雷達時，只能接戰正在末端俯衝的飛彈。也能對地面目標射擊。</ROCA_Apparel_StingerLauncher.description>
+  <ROCA_Apparel_StingerLauncher.verbs.fire_missile.label>發射飛彈</ROCA_Apparel_StingerLauncher.verbs.fire_missile.label>
+  <ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>飛彈</ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.chargeNoun>
+  <ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>冷卻中</ROCA_Apparel_StingerLauncher.comps.CompManPortableSAM.cooldownGerund>
+  <ROCA_Projectile_Stinger.label>刺針飛彈</ROCA_Projectile_Stinger.label>
+  <ROCA_Missile_Stinger.label>刺針飛彈</ROCA_Missile_Stinger.label>
+  <ROCA_Missile_Stinger.description>供刺針發射具使用的細長紅外線導引飛彈。射程短、彈頭小，對付高速目標較吃力。</ROCA_Missile_Stinger.description>
+  <ROCA_Incoming_Stinger.label>刺針飛彈（來襲）</ROCA_Incoming_Stinger.label>
+  <ROCA_Launch_Stinger.label>刺針飛彈（升空）</ROCA_Launch_Stinger.label>
+  <ROCA_InfantrySearchRadar.label>步兵搜索雷達</ROCA_InfantrySearchRadar.label>
+  <ROCA_InfantrySearchRadar.description>輕量化的搜索雷達，能在敵方空投與飛彈抵達前發現它們，讓刺針射手接戰。偵測距離短，無法導引飛彈。\n\n可放在背包中攜帶，徵召後部署到相鄰的格子。內建電池約可運作 18 小時，部署在電網附近時會自動充電。</ROCA_InfantrySearchRadar.description>
+  <ROCA_InfantrySearchRadar.comps.CompUsable.useLabel>拾起{0_label}</ROCA_InfantrySearchRadar.comps.CompUsable.useLabel>
+</LanguageData>

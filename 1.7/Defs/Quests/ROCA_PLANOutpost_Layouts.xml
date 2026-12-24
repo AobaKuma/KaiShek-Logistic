@@ -1062,20 +1062,20 @@
        |x...........................x|
        |x.M.......................M.x|
        |x.....##############........x|
-       |x.....#............#........x|
        |x.....#.Kk.Kk.Kk.Kk#........x|
        |x.....#.kk.kk.kk.kk#........x|
+       |x.....#.kk.kk.kk.kk#........x|
        |x.....#............#........x|
-       |x.....#.Kk.Kk.Kk...#........x|
-       |x.....#.kk.kk.kk...#........x|
-       |x.....#............#........x|
+       |x.....#Qk.Qk...Qk..#........x|
+       |x.....#kk.kk...kk..#........x|
+       |x.....#kk.kk...kk..#........x|
        |x.....######DD######........x|
        |x.......c..........c........x|
-       |x.......===========.........x|
-       |x....Kk.......Gg=R.....Kk...x|
+       |x....Kk.===========....Kk...x|
+       |x....kk.......Gg=R.....kk...x|
        |x....kk.......gg.......kk...x|
-       |x...ooo....ooo....F.........x|
-       |x...........................x|
+       |x..........ooo....F.........x|
+       |x...ooo.....................x|
        |x..s.s...................s.sx|
        |x.M.......................M.x|
        |x...........................x|
@@ -1828,18 +1828,6 @@
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>AncientConcreteBarrier</def>
-        <pos>(4, 0, 5)</pos>
-      </li>
-      <li Class="Fortified.Structures.FFF_Element_Thing">
-        <def>AncientConcreteBarrier</def>
-        <pos>(5, 0, 5)</pos>
-      </li>
-      <li Class="Fortified.Structures.FFF_Element_Thing">
-        <def>AncientConcreteBarrier</def>
-        <pos>(6, 0, 5)</pos>
-      </li>
-      <li Class="Fortified.Structures.FFF_Element_Thing">
-        <def>AncientConcreteBarrier</def>
         <pos>(11, 0, 5)</pos>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
@@ -1861,6 +1849,18 @@
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>AncientRazorWire</def>
         <pos>(0, 0, 4)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>AncientConcreteBarrier</def>
+        <pos>(4, 0, 4)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>AncientConcreteBarrier</def>
+        <pos>(5, 0, 4)</pos>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>AncientConcreteBarrier</def>
+        <pos>(6, 0, 4)</pos>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>AncientRazorWire</def>
@@ -2016,43 +2016,52 @@
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(8, 0, 15)</pos>
+        <pos>(9, 0, 16)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(11, 0, 15)</pos>
+        <pos>(12, 0, 16)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(14, 0, 15)</pos>
+        <pos>(15, 0, 16)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(17, 0, 15)</pos>
+        <pos>(18, 0, 16)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(8, 0, 12)</pos>
+        <pos>(7, 0, 12)</pos>
+        <rot>0</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(11, 0, 12)</pos>
+        <pos>(10, 0, 12)</pos>
+        <rot>0</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(14, 0, 12)</pos>
+        <pos>(15, 0, 12)</pos>
+        <rot>0</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(5, 0, 6)</pos>
+        <pos>(6, 0, 7)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>ROCA_PLAN_SupplyContainer</def>
+        <pos>(24, 0, 7)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_FieldGenerator</def>
         <pos>(14, 0, 6)</pos>
-      </li>
-      <li Class="Fortified.Structures.FFF_Element_Thing">
-        <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(23, 0, 6)</pos>
       </li>
     </elements>
     <tags>
@@ -2070,7 +2079,7 @@
        |x.....=.#.......#.........#.=...x|
        |x.....=c#.Kk....#...Kk....#c=...x|
        |x.....=.#.kk....#...kk....#.=...x|
-       |x.....=.#.......D.........#.=...x|
+       |x.....=.#.kk....D...kk....#.=...x|
        |x.....=.#.......#.........#.=...x|
        |x.....=.####D####.........#.=...x|
        |x.....=.#.................#.=...x|
@@ -2079,10 +2088,10 @@
        |x.....=.#########D#########.=...x|
        |x.....=======================...x|
        |x....ooo.....F=R.........ooo....x|
-       |x.............Gg................x|
-       |x.............gg................x|
-       |x..Kk...........................x|
+       |x..Kk.........Gg................x|
+       |x..kk.........gg................x|
        |x..kk...........................x|
+       |x...............................x|
        | x..M.....s.s.........s.s...M..x |
        |  x...........................x  |
        |   xxxxxxxxxxxx.....xxxxxxxxxx   |
@@ -3426,19 +3435,22 @@
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(10, 0, 16)</pos>
+        <pos>(11, 0, 16)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(20, 0, 16)</pos>
+        <pos>(21, 0, 16)</pos>
+        <rot>2</rot>
+      </li>
+      <li Class="Fortified.Structures.FFF_Element_Thing">
+        <def>ROCA_PLAN_SupplyContainer</def>
+        <pos>(4, 0, 5)</pos>
+        <rot>2</rot>
       </li>
       <li Class="Fortified.Structures.FFF_Element_Thing">
         <def>ROCA_PLAN_FieldGenerator</def>
         <pos>(14, 0, 5)</pos>
-      </li>
-      <li Class="Fortified.Structures.FFF_Element_Thing">
-        <def>ROCA_PLAN_SupplyContainer</def>
-        <pos>(3, 0, 3)</pos>
       </li>
     </elements>
     <tags>

@@ -40,20 +40,13 @@
     </apparel>
   </ThingDef>
 
-  <!-- 面具攜行袋 T3-75 -->
-  <ThingDef ParentName="ROCAPouchBase">
-    <defName>ROCA_Apparel_MaskPouch</defName>
-    <!-- 衣物預設為 Never；CompMaskPouch 靠 tick 計時並戴上面具。 -->
-    <tickerType>Normal</tickerType>
-    <label>mask pouch T3-75</label>
-    <description>A carried protective-mask pouch. The infantryman can draw and don the mask within nine seconds and shed it once the filter is spent. Only basic protection, but enough for the gas threats common on the rim.</description>
+  <!-- 掛在腰側的攜行袋：面具袋與夜視鏡袋共用的穿戴位置與塗裝 -->
+  <ThingDef ParentName="ROCAPouchBase" Name="ROCAHipPouchBase" Abstract="true">
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/MaskPouch_icon</texPath>
       <shaderType>CutoutComplex</shaderType>
       <color>(104, 112, 84)</color>
     </graphicData>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/Apparel</wornGraphicPath>
       <useWornGraphicMask>true</useWornGraphicMask>
       <!-- 腰帶層貼圖不分體型。原版會把正面畫到身體後面，所以自訂圖層：蓋在制服與背心之上。 -->
       <wornGraphicData>
@@ -92,6 +85,26 @@
           <layer>93</layer>
         </dataNorth>
       </drawData>
+    </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 面具攜行袋 T3-75 -->
+  <ThingDef ParentName="ROCAHipPouchBase">
+    <defName>ROCA_Apparel_MaskPouch</defName>
+    <!-- 衣物預設為 Never；CompMaskPouch 靠 tick 計時並戴上面具。 -->
+    <tickerType>Normal</tickerType>
+    <label>mask pouch T3-75</label>
+    <description>A carried protective-mask pouch. The infantryman can draw and don the mask within nine seconds and shed it once the filter is spent. Only basic protection, but enough for the gas threats common on the rim.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/MaskPouch_icon</texPath>
+    </graphicData>
+    <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/Apparel</wornGraphicPath>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
@@ -101,19 +114,16 @@
         <hediffDef>ROCA_Hediff_MaskDeployed</hediffDef>
         <deploySeconds>9</deploySeconds>
       </li>
-      <li Class="Fortified.CompProperties_Paintable">
-        <defaultColor>(104, 112, 84)</defaultColor>
-      </li>
     </comps>
   </ThingDef>
 
-  <!-- 夜視鏡攜行袋 TS-83A2 -->
-  <ThingDef ParentName="ROCAPouchBase">
+  <!-- 夜視鏡攜行袋 TS-83A2：貼圖是面具袋改短，由 Source/Art/nvg_pouch.py 產生 -->
+  <ThingDef ParentName="ROCAHipPouchBase">
     <defName>ROCA_Apparel_NVGPouch</defName>
     <label>NVG pouch TS-83A2</label>
     <description>A carried pouch holding a quick-mount binocular night-vision device. It is worn when drafted. While its battery lasts, it speeds up aiming and improves shooting in the dark.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetNightVision_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/NVGPouch/NVGPouch_icon</texPath>
     </graphicData>
     <recipeMaker>
       <researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
@@ -129,8 +139,9 @@
     <equippedStatOffsets>
       <AimingDelayFactor>-0.05</AimingDelayFactor>
     </equippedStatOffsets>
-    <!-- 不設 wornGraphicPath：穿戴外觀由 ROCA_Hediff_NVGWorn 畫在頭部。 -->
+    <!-- 這裡是腰側的袋子；戴上的夜視鏡由 ROCA_Hediff_NVGWorn 畫在頭部。 -->
     <apparel>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/NVGPouch/Apparel</wornGraphicPath>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Missile_TOW.label>拖式飛彈</ROCA_Missile_TOW.label>
+  <ROCA_Missile_TOW.description>裝在發射筒內的線導反戰車飛彈，供拖式飛彈發射架使用。串聯彈頭可擊穿反應裝甲。受損時會爆炸。</ROCA_Missile_TOW.description>
+</LanguageData>

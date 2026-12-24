@@ -106,8 +106,9 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
@@ -306,8 +307,9 @@
       </li>
     </modExtensions>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.25</drawSize>
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <statBases>
@@ -396,84 +398,139 @@
   </ThingDef>
 
   <!-- ============ 66 火箭彈發射器 (LAW) ============
-       注意：暫用 40mm 榴彈 ammoSet 以確保 CE 下可載入可用。
-       若要真正的反裝甲 HEAT 彈，將 ammoSet/defaultProjectile 換成 CE 的火箭彈組
-       (例如 AmmoSet_RPG7Grenade / Bullet_RPG7_HEAT，需確認該版本 CE 存在)。 -->
-  <ThingDef ParentName="BaseMakeableGun">
+       照 CE 的 M72 LAW（CE_DisposableRocketLauncher）：可堆疊、射完即棄、一次做五支。名稱、貼圖與研究用本模組的。 -->
+  <ThingDef ParentName="BaseEquipment">
     <defName>ROCA_M72Rocket</defName>
     <label>66mm rocket launcher</label>
     <description>A disposable single-shot anti-armour rocket launcher. One shot, then the tube is spent.</description>
-    <modExtensions>
-      <li Class="Fortified.HeavyEquippableExtension">
-        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
-      </li>
-    </modExtensions>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T85</texPath>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_M72Rocket</texPath>
       <graphicClass>Graphic_Single</graphicClass>
     </graphicData>
-    <soundInteract>Interact_Shotgun</soundInteract>
+    <soundInteract>Interact_Rifle</soundInteract>
+    <weaponClasses>
+      <li>RangedHeavy</li>
+    </weaponClasses>
+    <thingClass>ThingWithComps</thingClass>
+    <tickerType>Normal</tickerType>
+    <resourceReadoutPriority>First</resourceReadoutPriority>
+    <techLevel>Industrial</techLevel>
+    <stackLimit>25</stackLimit>
     <statBases>
-      <Mass>3.5</Mass>
-      <RangedWeapon_Cooldown>1.2</RangedWeapon_Cooldown>
-      <ShotSpread>0.10</ShotSpread>
-      <SwayFactor>1.30</SwayFactor>
-      <Bulk>8.0</Bulk>
-      <SightsEfficiency>1</SightsEfficiency>
-      <WorkToMake>22000</WorkToMake>
+      <MarketValue>100</MarketValue>
+      <SightsEfficiency>1.0</SightsEfficiency>
+      <ShotSpread>0.2</ShotSpread>
+      <SwayFactor>1.24</SwayFactor>
+      <Bulk>6.30</Bulk>
+      <Mass>2.5</Mass>
+      <RangedWeapon_Cooldown>1.5</RangedWeapon_Cooldown>
     </statBases>
-    <costList>
-      <Steel>50</Steel>
-      <Chemfuel>20</Chemfuel>
-      <ComponentIndustrial>4</ComponentIndustrial>
-    </costList>
     <weaponTags>
       <li>ROCA_Gun</li>
       <li>ROCA_InfantrySupport</li>
-      <li>CE_AI_BROOM</li>
+      <li>GunHeavy</li>
     </weaponTags>
+    <thingCategories>
+      <li>WeaponsRanged</li>
+    </thingCategories>
+    <tradeTags Inherit="False">
+      <li>CE_HeavyAmmo</li>
+    </tradeTags>
     <verbs>
       <li Class="CombatExtended.VerbPropertiesCE">
-        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <verbClass>CombatExtended.Verb_ShootCEOneUse</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_40x46mmGrenade_HE</defaultProjectile>
-        <warmupTime>2.0</warmupTime>
-        <range>50</range>
-        <minRange>6</minRange>
+        <defaultProjectile>Bullet_M72LAW</defaultProjectile>
+        <ai_IsBuildingDestroyer>false</ai_IsBuildingDestroyer>
+        <warmupTime>1.9</warmupTime>
+        <range>31</range>
+        <minRange>5</minRange>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
         <soundCast>InfernoCannon_Fire</soundCast>
-        <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>14</muzzleFlashScale>
       </li>
     </verbs>
     <comps>
-      <li Class="CombatExtended.CompProperties_AmmoUser">
-        <magazineSize>1</magazineSize>
-        <reloadTime>3</reloadTime>
-        <ammoSet>AmmoSet_40x46mmGrenade</ammoSet>
-      </li>
       <li Class="CombatExtended.CompProperties_FireModes">
         <aiUseBurstMode>FALSE</aiUseBurstMode>
+        <aiAimMode>AimedShot</aiAimMode>
       </li>
     </comps>
-    <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
-    </recipeMaker>
     <tools>
       <li Class="CombatExtended.ToolCE">
         <label>tube</label>
         <capacities><li>Blunt</li></capacities>
-        <power>9</power>
-        <cooldownTime>2.2</cooldownTime>
-        <armorPenetrationBlunt>2.0</armorPenetrationBlunt>
+        <power>8</power>
+        <cooldownTime>1.55</cooldownTime>
+        <armorPenetrationBlunt>2.755</armorPenetrationBlunt>
         <linkedBodyPartsGroup>Stock</linkedBodyPartsGroup>
       </li>
     </tools>
     <modExtensions>
+      <li Class="Fortified.HeavyEquippableExtension">
+        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
+      </li>
       <li Class="CombatExtended.GunDrawExtension">
         <DrawSize>1.2,1.2</DrawSize>
         <DrawOffset>0,0</DrawOffset>
       </li>
     </modExtensions>
   </ThingDef>
+
+  <RecipeDef ParentName="GrenadeRecipeBase">
+    <defName>Make_ROCA_M72Rocket</defName>
+    <label>make 66mm rocket launcher x5</label>
+    <description>Craft 5 disposable 66mm rocket launchers.</description>
+    <jobString>Making 66mm rocket launchers.</jobString>
+    <workAmount>32500</workAmount>
+    <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>100</count></li>
+      <li><filter><thingDefs><li>FSX</li></thingDefs></filter><count>6</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>5</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>FSX</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <ROCA_M72Rocket>5</ROCA_M72Rocket>
+    </products>
+  </RecipeDef>
+
+  <RecipeDef ParentName="GrenadeRecipeBase">
+    <defName>Make_ROCA_M72Rocket_x1</defName>
+    <label>make 66mm rocket launcher x1</label>
+    <description>Craft 1 disposable 66mm rocket launcher.</description>
+    <jobString>Making 66mm rocket launchers.</jobString>
+    <workAmount>8125</workAmount>
+    <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    <skillRequirements>
+      <Crafting>4</Crafting>
+    </skillRequirements>
+    <ingredients>
+      <li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>25</count></li>
+      <li><filter><thingDefs><li>FSX</li></thingDefs></filter><count>2</count></li>
+      <li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>1</count></li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <thingDefs>
+        <li>Steel</li>
+        <li>FSX</li>
+        <li>ComponentIndustrial</li>
+      </thingDefs>
+    </fixedIngredientFilter>
+    <products>
+      <ROCA_M72Rocket>1</ROCA_M72Rocket>
+    </products>
+  </RecipeDef>
 
 </Defs>

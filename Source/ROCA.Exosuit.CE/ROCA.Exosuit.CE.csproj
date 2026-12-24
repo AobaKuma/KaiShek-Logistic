@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Verbs of the gun modules under Combat Extended. Builds to 1.7/ExosuitCE/Assemblies/ROCA.Exosuit.CE.dll, which
+    LoadFolders.xml loads only with both Exosuit Framework and Combat Extended. Build ROCA.Exosuit first.
+
+    Build:  dotnet build Source/ROCA.Exosuit.CE/ROCA.Exosuit.CE.csproj -c Release
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ROCA.Exosuit.CE</AssemblyName>
+    <RootNamespace>ROCAExosuit.CE</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\..\1.7\ExosuitCE\Assemblies\</OutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <ExosuitDll Condition="'$(ExosuitDll)' == ''">$(MSBuildThisFileDirectory)..\..\..\_MechsuitFramework\1.7\Assemblies\Exosuit.dll</ExosuitDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Exosuit">
+      <HintPath>$(ExosuitDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Exosuit_CE">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\..\_MechsuitFramework\1.7\CE\Assemblies\Exosuit_CE.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="CombatExtended">
+      <HintPath>$(RimWorldDir)Mods\CombatExtended\Assemblies\CombatExtended.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ROCA.Exosuit">
+      <HintPath>$(MSBuildThisFileDirectory)..\..\1.7\Exosuit\Assemblies\ROCA.Exosuit.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

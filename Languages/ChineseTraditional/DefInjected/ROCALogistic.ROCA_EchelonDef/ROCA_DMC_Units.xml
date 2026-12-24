@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Echelon_Platoon.label>排級</ROCA_Echelon_Platoon.label>
+  <ROCA_Echelon_Platoon.unitNoun>排</ROCA_Echelon_Platoon.unitNoun>
+  <ROCA_Echelon_Platoon.commanderTitle>排長</ROCA_Echelon_Platoon.commanderTitle>
+  <ROCA_Echelon_Platoon.description>少數軍人組成的小部隊，由資深士官或尉官帶領。</ROCA_Echelon_Platoon.description>
+  <ROCA_Echelon_Company.label>連級</ROCA_Echelon_Company.label>
+  <ROCA_Echelon_Company.unitNoun>連</ROCA_Echelon_Company.unitNoun>
+  <ROCA_Echelon_Company.commanderTitle>連長</ROCA_Echelon_Company.commanderTitle>
+  <ROCA_Echelon_Company.description>具備自己軍官的連隊，可以改編為專業連。</ROCA_Echelon_Company.description>
+  <ROCA_Echelon_Battalion.label>營級</ROCA_Echelon_Battalion.label>
+  <ROCA_Echelon_Battalion.unitNoun>營</ROCA_Echelon_Battalion.unitNoun>
+  <ROCA_Echelon_Battalion.commanderTitle>營長</ROCA_Echelon_Battalion.commanderTitle>
+  <ROCA_Echelon_Battalion.description>營級部隊，可以承擔專門任務。</ROCA_Echelon_Battalion.description>
+  <ROCA_Echelon_Brigade.label>旅級</ROCA_Echelon_Brigade.label>
+  <ROCA_Echelon_Brigade.unitNoun>旅</ROCA_Echelon_Brigade.unitNoun>
+  <ROCA_Echelon_Brigade.commanderTitle>旅長</ROCA_Echelon_Brigade.commanderTitle>
+  <ROCA_Echelon_Brigade.description>由上校指揮的旅級部隊，是防區的主力。</ROCA_Echelon_Brigade.description>
+</LanguageData>

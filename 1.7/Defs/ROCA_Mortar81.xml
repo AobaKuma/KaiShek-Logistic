@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    便攜式 81mm 步兵迫砲（DESIGN_SupplyRequisition.md §3.6）。
+    - 收起時是 FFF_MinifiedTurret：放在背包，徵召後以按鈕部署到相鄰格；部署後可「拾起」。
+    - 配方必須掛在建築上，產物會自動收起；掛在收起型態上只會做出空殼。
+    - 與原版迫砲相比：最小射程短、射擊間隔短；散布大、射程短、耐久低。不使用加強砲管。
+    - 不掛 Artillery 類 buildingTags，避免敵方圍攻與據點生成使用它。
+    - CE 的彈藥、射控見 1.7/CombatExtended/Patches/ROCA_Mortar81_CE.xml。
+    - 貼圖暫用 Fortification: Industrial 的迫砲。
+  -->
+  <ThingDef ParentName="BaseArtilleryBuilding">
+    <defName>ROCA_Turret_Mortar81</defName>
+    <label>81mm infantry mortar</label>
+    <description>A muzzle-loaded 81mm mortar that an infantry crew carries into the field. Folded, it travels in a soldier's inventory; a drafted soldier can set it up on an adjacent cell and pick it up again afterwards. It fires standard mortar shells.\n\nIt reaches closer targets and fires faster than a fixed mortar, but has less range, scatters more and is less sturdy.</description>
+    <techLevel>Industrial</techLevel>
+    <uiIconPath>Things/Building/Security/ROCA/Mortar81_Icon</uiIconPath>
+    <uiIconScale>1.6</uiIconScale>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/Mortar81_Base</texPath>
+      <drawSize>(2,2)</drawSize>
+      <damageData Inherit="False" />
+      <shadowData Inherit="False">
+        <volume>(0.3,0.25,0.3)</volume>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <pathCost>30</pathCost>
+    <fillPercent>0.25</fillPercent>
+    <minifiedDef>FFF_MinifiedTurret</minifiedDef>
+    <designationCategory Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <costList Inherit="False">
+      <Steel>120</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>110</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <WorkToBuild>2000</WorkToBuild>
+      <WorkToMake>15000</WorkToMake>
+      <Mass>18</Mass>
+      <Beauty>-5</Beauty>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>5</Crafting>
+      </skillRequirements>
+      <researchPrerequisites>
+        <li>Mortars</li>
+        <li>ROCA_Research_A</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>ROCA_Gun_Mortar81</turretGunDef>
+      <turretBurstWarmupTime>3</turretBurstWarmupTime>
+      <turretBurstCooldownTime>20</turretBurstCooldownTime>
+      <turretTopDrawSize>2</turretTopDrawSize>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <placeWorkers>
+      <li>PlaceWorker_NotUnderRoof</li>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Building/Security/ROCA/Mortar81_Icon</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>(1.5,1.5)</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseArtilleryWeapon">
+    <defName>ROCA_Gun_Mortar81</defName>
+    <label>81mm infantry mortar</label>
+    <description>The tube of a portable 81mm mortar.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/Mortar81_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <building>
+      <fixedStorageSettings>
+        <filter>
+          <categories>
+            <li>MortarShells</li>
+          </categories>
+        </filter>
+      </fixedStorageSettings>
+      <defaultStorageSettings>
+        <filter>
+          <categories>
+            <li>MortarShells</li>
+          </categories>
+          <disallowedThingDefs>
+            <li>Shell_Firefoam</li>
+            <li>Shell_AntigrainWarhead</li>
+          </disallowedThingDefs>
+        </filter>
+      </defaultStorageSettings>
+    </building>
+    <comps>
+      <li Class="CompProperties_ChangeableProjectile" />
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <forceNormalTimeSpeed>false</forceNormalTimeSpeed>
+        <warmupTime>3</warmupTime>
+        <forcedMissRadius>10</forcedMissRadius>
+        <forcedMissRadiusClassicMortars>14.5</forcedMissRadiusClassicMortars>
+        <isMortar>true</isMortar>
+        <requireLineOfSight>false</requireLineOfSight>
+        <minRange>19.9</minRange>
+        <range>200</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Mortar_LaunchA</soundCast>
+        <muzzleFlashScale>14</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
+</Defs>

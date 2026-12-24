@@ -160,6 +160,7 @@ namespace ROCALogistic
             switch (kind.defName)
             {
                 case "ROCA_Gar_Officer":
+                case "ROCA_Gar_Pilot":
                     pool = ROCARankUtil.RanksAscending.Where(r => r.track == ROCARankTrack.Officer && r.rankOrder <= 11);
                     break;
                 case "ROCA_Gar_Sergeant":

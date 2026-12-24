@@ -26,6 +26,20 @@ namespace ROCALogistic
     {
         public new CompProperties_AbilityQuickFire Props => (CompProperties_AbilityQuickFire)props;
 
+        private bool HasRequiredWeapon =>
+            parent.pawn.equipment?.Primary?.def.weaponTags?.Contains(Props.requiredWeaponTag) ?? false;
+
+        // The ability casts on click with no targeting step, so the weapon requirement shows on the button.
+        public override bool GizmoDisabled(out string reason)
+        {
+            if (!HasRequiredWeapon)
+            {
+                reason = "ROCA_QuickFire_NeedWeapon".Translate();
+                return true;
+            }
+            return base.GizmoDisabled(out reason);
+        }
+
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
             base.Apply(target, dest);
@@ -45,8 +59,7 @@ namespace ROCALogistic
 
         public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
         {
-            ThingWithComps weapon = parent.pawn.equipment?.Primary;
-            bool ok = weapon?.def?.weaponTags != null && weapon.def.weaponTags.Contains(Props.requiredWeaponTag);
+            bool ok = HasRequiredWeapon;
             if (!ok && throwMessages)
             {
                 Messages.Message("ROCA_QuickFire_NeedWeapon".Translate(), parent.pawn, MessageTypeDefOf.RejectInput, historical: false);

@@ -10,6 +10,7 @@
 		<li IfModActive="CETeam.CombatExtended">1.7/CombatExtended</li>
 		<!-- Walker frames require Exosuit Framework -->
 		<li IfModActive="Aoba.Exosuit.Framework">1.7/Exosuit</li>
+		<li IfModActiveAll="Aoba.Exosuit.Framework,CETeam.CombatExtended">1.7/ExosuitCE</li>
 		<!-- Ritual content requires Ideology DLC -->
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.7/Ideology</li>
 	</v1.7>

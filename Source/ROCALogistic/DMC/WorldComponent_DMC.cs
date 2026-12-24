@@ -37,7 +37,7 @@ namespace ROCALogistic
     /// State of the Defense Mobilization Command: first contact, the front-line bar, its daily
     /// attrition and the command's collapse. See DESIGN_DefenseMobilizationCommand.md §3–§4.
     /// </summary>
-    public class WorldComponent_DMC : WorldComponent
+    public partial class WorldComponent_DMC : WorldComponent
     {
         private const int CheckInterval = GenDate.TicksPerHour;
         private const int MaxLog = 30;
@@ -62,6 +62,24 @@ namespace ROCALogistic
 
         /// <summary>Supply disruption (front event): attrition ×1.3 and donations count ×1.5 until this tick.</summary>
         public int supplyDisruptedUntilTick = -1;
+
+        private ROCA_EchelonDef echelon;
+        private ROCA_UnitTypeDef unitType;
+
+        /// <summary>Thing ids of everyone who already drew their enlistment issue.</summary>
+        private HashSet<int> firstIssueDrawn = new HashSet<int>();
+
+        public bool HasDrawnFirstIssue(Pawn p) => firstIssueDrawn.Contains(p.thingIDNumber);
+
+        public void Notify_DrewFirstIssue(Pawn p) => firstIssueDrawn.Add(p.thingIDNumber);
+
+        public QualityCategory SupplyQuality => level?.supplyQuality ?? QualityCategory.Poor;
+
+        /// <summary>Echelon the force has been promoted to. Never lowered; the lowest until promoted.</summary>
+        public ROCA_EchelonDef Echelon => echelon ?? ROCA_EchelonDef.Lowest;
+
+        /// <summary>What the colony is organised as; infantry until reorganised.</summary>
+        public ROCA_UnitTypeDef UnitType => unitType ?? ROCA_UnitTypeDef.Default;
 
         public bool SupplyDisrupted => supplyDisruptedUntilTick > 0 && Find.TickManager.TicksGame < supplyDisruptedUntilTick;
 
@@ -301,6 +319,8 @@ namespace ROCALogistic
                 return;
             }
             EnsureAllied();
+            DMCServiceAge.Check();
+            CheckPosts();
             ProcessAttrition(now);
         }
 
@@ -611,6 +631,62 @@ namespace ROCALogistic
             return true;
         }
 
+        // ================================================================== echelon and unit type
+
+        public AcceptanceReport CanPromoteEchelon()
+        {
+            if (!Active)
+            {
+                return false;
+            }
+            ROCA_EchelonDef next = Echelon?.Next;
+            if (next == null)
+            {
+                return "ROCA_DMC_EchelonMax".Translate();
+            }
+            return DMCRequirement.Report(next.Requirements(this));
+        }
+
+        /// <summary>Raises the echelon by one. Conditions are only checked here; later losses do not lower it.</summary>
+        public bool PromoteEchelon()
+        {
+            if (!CanPromoteEchelon().Accepted)
+            {
+                return false;
+            }
+            ROCA_EchelonDef mainBefore = MainEchelon;
+            echelon = Echelon.Next;
+            if (MainEchelon != mainBefore)
+            {
+                mainFormed = false; // the new company's type is chosen afresh
+            }
+            AddLog(0f, "ROCA_DMC_Log_Echelon".Translate(echelon.LabelCap));
+            string unlocked = string.Join(", ", ROCA_UnitTypeDef.Ordered.Where(u => u.minEchelon == echelon).Select(u => u.LabelCap.ToString()));
+            string text = "ROCA_DMC_EchelonUpText".Translate(echelon.LabelCap, unlocked.NullOrEmpty() ? "-" : unlocked);
+            ROCA_EchelonDef below = ROCA_EchelonDef.Ordered.LastOrDefault(e => e.order < echelon.order);
+            text += "\n\n" + "ROCA_DMC_EchelonUpSlots".Translate(echelon.commanderTitle, UnitsPerParent - 1, below.unitNoun);
+            Find.LetterStack.ReceiveLetter("ROCA_DMC_EchelonUpLabel".Translate(echelon.LabelCap), text, LetterDefOf.PositiveEvent);
+            if (CanNameBrigade)
+            {
+                Find.WindowStack.Add(new Dialog_NameBrigade(this));
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Saved by name: a type or echelon can vanish with the mod that adds it (the armoured company needs
+        /// Exosuit Framework), and the colony then falls back to the default instead of logging a load error.
+        /// </summary>
+        internal static void LookOptionalDef<T>(ref T def, string label) where T : Def
+        {
+            string name = def?.defName;
+            Scribe_Values.Look(ref name, label);
+            if (Scribe.mode == LoadSaveMode.LoadingVars)
+            {
+                def = name.NullOrEmpty() ? null : DefDatabase<T>.GetNamedSilentFail(name);
+            }
+        }
+
         /// <summary>"enlisted X / officer Y" for a level.</summary>
         public static string CapsText(ROCA_CooperationLevelDef lv)
         {
@@ -657,13 +733,15 @@ namespace ROCALogistic
                 LetterDefOf.ThreatBig);
             // §4.4: the client is gone, so its orders end without counting as the player's failure.
             WorldComponent_DMCMissions.Get?.Notify_Collapsed();
+            WorldComponent_DMCSupply.Get?.Notify_Collapsed();
+            PendingReorganization?.Cancel();
             if (ROCALogisticMod.Settings.dmcRemnants)
             {
                 remnantsTick = Find.TickManager.TicksGame + Mathf.RoundToInt(Rand.Range(3f, 10f) * GenDate.TicksPerDay);
             }
         }
 
-        private void AddLog(float delta, string text)
+        internal void AddLog(float delta, string text)
         {
             log.Insert(0, new DMCLogEntry(delta, text));
             while (log.Count > MaxLog)
@@ -690,10 +768,15 @@ namespace ROCALogistic
             Scribe_Collections.Look(ref log, "log", LookMode.Deep);
             Scribe_Defs.Look(ref level, "level");
             Scribe_Values.Look(ref merit, "merit");
+            LookOptionalDef(ref echelon, "echelon");
+            LookOptionalDef(ref unitType, "unitType");
+            ExposeFormation();
+            Scribe_Collections.Look(ref firstIssueDrawn, "firstIssueDrawn", LookMode.Value);
             Scribe_Values.Look(ref graceUntilTick, "graceUntilTick", -1);
             Scribe_Values.Look(ref remnantsTick, "remnantsTick", -1);
             Scribe_Values.Look(ref donatedThisMonth, "donatedThisMonth");
             Scribe_Values.Look(ref supplyDisruptedUntilTick, "supplyDisruptedUntilTick", -1);
+            firstIssueDrawn ??= new HashSet<int>();
             if (Scribe.mode == LoadSaveMode.PostLoadInit && log == null)
             {
                 log = new List<DMCLogEntry>();
@@ -751,8 +834,25 @@ namespace ROCALogistic
             c.hintSent = false;
             c.level = null;
             c.merit = 0;
+            c.echelon = null;
+            c.unitType = null;
+            PendingReorganization?.Cancel();
+            c.posts.Clear();
+            c.supportUnits.Clear();
+            c.mainFormed = false;
+            c.brigadeNameTemplate = null;
             c.graceUntilTick = -1;
             c.log.Clear();
+        }
+
+        [LudeonTK.DebugAction("ROCA DMC", "Echelon +1 (ignore conditions)", allowedGameStates = LudeonTK.AllowedGameStates.Playing)]
+        private static void DebugEchelon()
+        {
+            WorldComponent_DMC c = Get;
+            if (c?.Echelon?.Next != null)
+            {
+                c.echelon = c.Echelon.Next;
+            }
         }
 
         [LudeonTK.DebugAction("ROCA DMC", "Merit +50", allowedGameStates = LudeonTK.AllowedGameStates.Playing)]

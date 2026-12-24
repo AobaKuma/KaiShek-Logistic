@@ -34,12 +34,12 @@ Select an assembly ground and use "Promotion ceremony". If there is none, build 
   <ROCA_Ceremony_RoleCandidate>candidate</ROCA_Ceremony_RoleCandidate>
   <ROCA_Ceremony_RoleAttendees>In formation</ROCA_Ceremony_RoleAttendees>
   <ROCA_Ceremony_WindowTitle>Promotion ceremony</ROCA_Ceremony_WindowTitle>
-  <ROCA_Ceremony_WindowDesc>A superior officer reads the order and pins the new rank on the candidate before the assembled ranks. The presiding officer becomes the candidate's superior from then on.</ROCA_Ceremony_WindowDesc>
+  <ROCA_Ceremony_WindowDesc>The presiding officer becomes the candidate's superior.</ROCA_Ceremony_WindowDesc>
   <ROCA_Ceremony_Begin>Begin ceremony</ROCA_Ceremony_Begin>
   <ROCA_Ceremony_PickCandidate>Drag a soldier to the candidate slot.</ROCA_Ceremony_PickCandidate>
-  <ROCA_Ceremony_PromotionOf>Promotion of {0}:</ROCA_Ceremony_PromotionOf>
-  <ROCA_Ceremony_Duration>Expected duration: {0}, once everyone is in place</ROCA_Ceremony_Duration>
-  <ROCA_Ceremony_AttendeeCount>Soldiers in formation: {0} (up to {1})</ROCA_Ceremony_AttendeeCount>
+  <ROCA_Ceremony_Duration>Duration: {0}</ROCA_Ceremony_Duration>
+  <ROCA_Ceremony_DurationTip>Counted from when everyone is in place.</ROCA_Ceremony_DurationTip>
+  <ROCA_Ceremony_AttendeeCount>In formation: {0} / {1}</ROCA_Ceremony_AttendeeCount>
   <ROCA_Ceremony_NoCeremonyRank>{0} has no rank conferred by ceremony next</ROCA_Ceremony_NoCeremonyRank>
   <ROCA_Ceremony_NotSuperior>{0} does not outrank the rank being conferred</ROCA_Ceremony_NotSuperior>
   <ROCA_Ceremony_FormationFull>the formation is full ({0} soldiers)</ROCA_Ceremony_FormationFull>

@@ -2,6 +2,6 @@
 <LanguageData>
 
   <ROCA_PalletFloor.label>货盘地板</ROCA_PalletFloor.label>
-  <ROCA_PalletFloor.description>一排排紧密铺设的坚固木制货盘。让存放的货箱不直接接触地面，这是严格军用储存标准的要求。</ROCA_PalletFloor.description>
+  <ROCA_PalletFloor.description>一排排紧密铺设的坚固木制货盘，当作地板使用。存放仓储货箱时不算货盘。</ROCA_PalletFloor.description>
 
 </LanguageData>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 標槍的 CE 數值：直擊取 CE 的 127mm Javelin（363 傷害、750 mm RHA）。發射具自帶裝填，不使用 CE 彈藥。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_JavelinLauncher"]/statBases</xpath>
+    <value>
+      <Bulk>10</Bulk>
+      <WornBulk>4</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_JavelinLauncher"]/verbs/li/range</xpath>
+    <value><range>75</range></value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Missile_Javelin"]/statBases</xpath>
+    <value><Bulk>12</Bulk></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/Fortified.MissilePartDef[defName="ROCA_Javelin_Warhead"]/warheadEffect/damageAmount</xpath>
+    <value><damageAmount>363</damageAmount></value>
+  </Operation>
+  <Operation Class="PatchOperationAddModExtension">
+    <xpath>Defs/Fortified.MissilePartDef[defName="ROCA_Javelin_Warhead"]</xpath>
+    <value>
+      <li Class="FortifiedCE.ModExtension_CEExplosion">
+        <armorPenetration>62</armorPenetration>
+        <directArmorPenetration>750</directArmorPenetration>
+        <fragments>
+          <Fragment_Large>2</Fragment_Large>
+          <Fragment_Small>12</Fragment_Small>
+        </fragments>
+      </li>
+    </value>
+  </Operation>
+</Patch>

@@ -15,3 +15,8 @@ ResearchProjectDef: ROCA_BDU.description '...' (placeholder exists in ROCA_Resea
 ResearchProjectDef: ROCA_VestGear.description '...' (placeholder exists in ROCA_Research.xml)
 ResearchProjectDef: ROCA_VestGearAdv.description '...' (placeholder exists in ROCA_Research.xml)
 ThingDef: ROCA_Apparel_BallisticMask.apparel.renderNodeProperties.0.debugLabel 'ROCA ballistic mask'
+ThingDef: ROCA_Gun_TOW.verbs.Verb_Shoot.label 'TOW missile launcher'
+ThingDef: ROCA_Kestrel.verbs.Verb_ShootOneUse.label 'Kestrel rocket launcher'
+ThingDef: ROCA_Kestrel2.verbs.Verb_ShootOneUse.label 'Kestrel II rocket launcher'
+ThingDef: ROCA_Gun_Mortar81.verbs.Verb_Shoot.label '81mm infantry mortar'
+MissileBodyDef: ROCA_MissileBody_Javelin.designWord 'ATGM'

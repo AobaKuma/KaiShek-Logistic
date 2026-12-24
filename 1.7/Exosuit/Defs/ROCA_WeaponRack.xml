@@ -67,25 +67,25 @@
           <debugLabel>Weapon rack</debugLabel>
           <parentTagDef>WGApparelBody</parentTagDef>
           <drawData>
-            <scale>1.2</scale>
+            <scale>1</scale>
             <dataSouth>
-              <offset>(0.75,0,0.1)</offset>
-              <layer>25</layer>
+              <offset>(0.5,0,0.07)</offset>
+              <layer>88</layer>
               <rotationOffset>270</rotationOffset>
             </dataSouth>
             <dataNorth>
-              <offset>(-0.75,0,0.1)</offset>
-              <layer>0</layer>
+              <offset>(-0.5,0,0.07)</offset>
+              <layer>-7</layer>
               <rotationOffset>270</rotationOffset>
             </dataNorth>
             <dataEast>
-              <offset>(-0.2,0,0.1)</offset>
-              <layer>10</layer>
+              <offset>(-0.13,0,0.07)</offset>
+              <layer>-8</layer>
               <rotationOffset>250</rotationOffset>
             </dataEast>
             <dataWest>
-              <offset>(0.2,0,0.1)</offset>
-              <layer>25</layer>
+              <offset>(0.13,0,0.07)</offset>
+              <layer>88</layer>
               <rotationOffset>110</rotationOffset>
             </dataWest>
           </drawData>

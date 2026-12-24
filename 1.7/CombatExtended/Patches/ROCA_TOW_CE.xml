@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 拖式：CE 以自己的傷害計算處理體型，彈藥改發 CE 的 BGM-71。槍身與投射物見 Defs 的 Weapons/AntiArmor.xml。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_TOW"]/statBases</xpath>
+    <value><Bulk>25</Bulk></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_TOW"]/building/turretBurstCooldownTime</xpath>
+    <value><turretBurstCooldownTime>2</turretBurstCooldownTime></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/DamageDef[defName="ROCA_TandemHEAT"]/workerClass</xpath>
+    <value><workerClass>DamageWorker_AddInjury</workerClass></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_UnitTypeDef[defName="ROCA_Unit_AntiArmor"]/supplySlots/li[key="Missile"]/items/li[thingDef="ROCA_Missile_TOW"]/thingDef</xpath>
+    <value><thingDef>Ammo_BGM71_HEAT</thingDef></value>
+  </Operation>
+</Patch>

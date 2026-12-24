@@ -1,11 +1,6 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
 
-  <!-- EN: BDU -->
-  <ROCA_Apparel_BDU.label>作战制服</ROCA_Apparel_BDU.label>
-  <!-- EN: Standard-issue battle dress uniform. It can be painted: line units wear the army's digital camouflage, while special forces and military police wear black. -->
-  <ROCA_Apparel_BDU.description>制式作战制服，可以涂装。一般部队使用数码迷彩，特战与宪兵部队则使用黑色。</ROCA_Apparel_BDU.description>
-  
 
   <!-- EN: EMBH105 helmet -->
   <ROCA_Apparel_Helmet.label>模组化防弹头盔</ROCA_Apparel_Helmet.label>

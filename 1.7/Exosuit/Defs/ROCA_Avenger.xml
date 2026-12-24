@@ -111,22 +111,37 @@
       <layers Inherit="false">
         <li>ExosuitLayer_Core</li>
       </layers>
-      <!-- 貼圖的駕駛艙不透明，所以駕駛員的頭和身體都不畫 -->
-      <renderSkipFlags>
-        <li>Head</li>
-      </renderSkipFlags>
+      <!-- 駕駛員畫在機體後層（座艙內裝）與前層（挖空窗口）之間；背面看不到座艙，前層蓋住全身。
+           drawSize 會再乘上人形網格的 1.5，所以 1.6 = 2.4 格 -->
+      <renderSkipFlags Inherit="false" />
       <renderNodeProperties>
         <li>
-          <debugLabel>Avenger frame</debugLabel>
+          <debugLabel>Avenger frame (behind the pilot)</debugLabel>
           <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
           <parentTagDef>WGApparelBody</parentTagDef>
-          <drawSize>2.4</drawSize>
+          <drawSize>1.6</drawSize>
           <pawnType>Any</pawnType>
           <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Avenger</texPath>
           <drawData>
             <defaultData>
-              <layer>20</layer>
+              <layer>-5</layer>
             </defaultData>
+          </drawData>
+        </li>
+        <li>
+          <debugLabel>Avenger frame (over the pilot)</debugLabel>
+          <nodeClass>Exosuit.PawnRenderNode_ApparelColor</nodeClass>
+          <parentTagDef>WGApparelBody</parentTagDef>
+          <drawSize>1.6</drawSize>
+          <pawnType>Any</pawnType>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/Avenger_Front</texPath>
+          <drawData>
+            <defaultData>
+              <layer>82</layer>
+            </defaultData>
+            <dataNorth>
+              <layer>95</layer>
+            </dataNorth>
           </drawData>
         </li>
       </renderNodeProperties>
@@ -154,23 +169,39 @@
       <li Class="Exosuit.ApparelRenderOffsets">
         <rootData>
           <defaultData>
-            <offset>(0,0,0.35)</offset>
+            <offset>(0,0,0.25)</offset>
           </defaultData>
         </rootData>
         <equipmentOffsetData>
           <dataEast>
-            <offset>(0.3,0,0)</offset>
+            <offset>(0.2,0,0)</offset>
           </dataEast>
           <dataWest>
-            <offset>(-0.3,0,0)</offset>
+            <offset>(-0.2,0,0)</offset>
           </dataWest>
           <dataNorth>
             <offset>(0,0,0)</offset>
           </dataNorth>
           <dataSouth>
-            <offset>(-0.3,0,0)</offset>
+            <offset>(-0.2,0,0)</offset>
           </dataSouth>
         </equipmentOffsetData>
+      </li>
+      <li Class="ROCALogistic.PilotOffsetExt">
+        <drawData>
+          <dataSouth>
+            <offset>(0,0,0.18)</offset>
+          </dataSouth>
+          <dataNorth>
+            <offset>(0,0,0.18)</offset>
+          </dataNorth>
+          <dataEast>
+            <offset>(0.15,0,0.25)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(-0.15,0,0.25)</offset>
+          </dataWest>
+        </drawData>
       </li>
     </modExtensions>
   </ThingDef>

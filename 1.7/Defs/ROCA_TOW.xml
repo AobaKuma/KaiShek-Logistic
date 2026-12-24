@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    拖式飛彈（DESIGN_SupplyRequisition.md §3.8）。
+    - 攜行與部署同 81mm 迫砲：收起時是 FFF_MinifiedTurret，配方必須掛在建築上。
+    - 塗裝：TOW_Gun、TOW_Icon 的遮罩紅色部分可塗裝，由 CompPaintableTurret 套用；三腳架不塗裝（空遮罩）。
+      貼圖由 Source/Art/krita_tow.py 產生。
+    - 砲塔槍身、飛彈與投射物分別在 1.7/Vanilla 與 1.7/CombatExtended 的 Weapons/AntiArmor.xml。CE 直接使用它自己的 BGM-71 彈藥。
+    - ROCA_TandemHEAT：串聯彈頭。59 式的反應裝甲以 excludedDamageDefs 排除它，所以擋不住。
+  -->
+  <DamageDef ParentName="Bullet">
+    <defName>ROCA_TandemHEAT</defName>
+    <label>tandem shaped charge</label>
+    <workerClass>Fortified.DamageWorker_CountByBodysize</workerClass>
+    <deathMessage>{0} has been killed by a tandem shaped charge.</deathMessage>
+  </DamageDef>
+
+  <ThingDef ParentName="BaseArtilleryBuilding">
+    <defName>ROCA_Turret_TOW</defName>
+    <label>TOW missile launcher</label>
+    <description>A tripod-mounted launcher for wire-guided TOW anti-tank missiles. Folded, it travels in a soldier's inventory; a drafted soldier can set it up on an adjacent cell and pick it up again afterwards.\n\nThe tandem warhead goes straight through reactive armour. It needs a clear line of sight, cannot hit close targets, and takes one missile at a time. The gunner fires at any enemy in range, so hold fire to save missiles for armour.</description>
+    <techLevel>Industrial</techLevel>
+    <uiIconPath>Things/Building/Security/ROCA/TOW_IconMenu</uiIconPath>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/TOW_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(1.6,1.6)</drawSize>
+      <damageData Inherit="False" />
+      <shadowData Inherit="False">
+        <volume>(0.4,0.3,0.3)</volume>
+        <offset>(0,0,-0.2)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef>FFF_MinifiedTurret</minifiedDef>
+    <designationCategory Inherit="False" />
+    <inspectorTabs Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <costList Inherit="False">
+      <Steel>140</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <WorkToBuild>2000</WorkToBuild>
+      <WorkToMake>24000</WorkToMake>
+      <Mass>25</Mass>
+      <Beauty>-5</Beauty>
+      <ShootingAccuracyTurret>0.99</ShootingAccuracyTurret>
+    </statBases>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisites>
+        <li>ROCA_Research_C</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+      <li Class="Fortified.CompProperties_Paintable">
+        <compClass>ROCALogistic.CompPaintableTurret</compClass>
+        <defaultColor>(95, 111, 86)</defaultColor>
+        <allowGizmoForBuilding>true</allowGizmoForBuilding>
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>ROCA_Gun_TOW</turretGunDef>
+      <turretBurstWarmupTime>2.5</turretBurstWarmupTime>
+      <turretBurstCooldownTime>4</turretBurstCooldownTime>
+      <turretTopDrawSize>2.4</turretTopDrawSize>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <placeWorkers Inherit="False">
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Building/Security/ROCA/TOW_Icon</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <shaderType>CutoutComplex</shaderType>
+          <drawSize>(1.6,1.6)</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

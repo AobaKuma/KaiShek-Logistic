@@ -4,9 +4,9 @@
   <ROCA_Storage_Cond_Roofed>完全有屋顶</ROCA_Storage_Cond_Roofed>
   <ROCA_Storage_Cond_Indoors>位于封闭的房间内</ROCA_Storage_Cond_Indoors>
   <ROCA_Storage_Cond_Temperature>温度介于 {0} 到 {1}</ROCA_Storage_Cond_Temperature>
-  <ROCA_Storage_Cond_Pallet>每一格都放在货盘地板上</ROCA_Storage_Cond_Pallet>
+  <ROCA_Storage_Cond_Pallet>放在货盘上</ROCA_Storage_Cond_Pallet>
   <ROCA_Storage_Cond_Clean>房间清洁度至少 0</ROCA_Storage_Cond_Clean>
-  <ROCA_Storage_Viol_NotInstalled>未安装</ROCA_Storage_Viol_NotInstalled>
+  <ROCA_Storage_Viol_Moving>搬运中</ROCA_Storage_Viol_Moving>
   <ROCA_Storage_Integrity>货物完整度：{0}</ROCA_Storage_Integrity>
   <ROCA_Storage_Inactive>命令已结束</ROCA_Storage_Inactive>
   <ROCA_Storage_AllMet>储存标准：符合</ROCA_Storage_AllMet>
@@ -18,10 +18,10 @@
   <ROCA_Storage_DescPickup>须在 {0} 内把货物交给货运舱。</ROCA_Storage_DescPickup>
   <ROCA_Storage_DescIntegrity>平均货物完整度：{0}（需要 {1}）。</ROCA_Storage_DescIntegrity>
   <ROCA_Storage_ArrivedLabel>待储存货物</ROCA_Storage_ArrivedLabel>
-  <ROCA_Storage_ArrivedText>{6}已在殖民地附近空投 {0} 个{1}，交由我们长期储存。货物以未安装状态送达：请重新安装到符合“{3}”标准的仓库，保存 {2} 天。\n\n{4}\n\n货箱每有一小时未按标准安装，完整度就会下降。平均完整度低于 {5} 时，{6}会拒收。</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_ArrivedText>{6}已在殖民地附近空投 {0} 个{1}，交由我们长期储存。请把货箱搬到符合“{3}”标准的仓库里，放在货盘上，保存 {2} 天。\n\n{4}\n\n{7}\n\n货箱每有一小时未按标准存放，完整度就会下降。平均完整度低于 {5} 时，{6}会拒收。</ROCA_Storage_ArrivedText>
   <ROCA_Storage_Warning>储存中的货物已不符合储存标准，完整度正在下降。</ROCA_Storage_Warning>
   <ROCA_Storage_PickupLabel>储存货物的货运舱</ROCA_Storage_PickupLabel>
-  <ROCA_Storage_PickupText>储存期已结束，一艘货运舱已降落，准备收回 {0} 个{1}。\n\n请把货物装上货运舱，并在 {2} 天内确认交付。按货运舱的“自动装货”，搬运人员会把货箱扛上舱；若货运舱降落在我们的装卸场，放到装卸场待运区的货箱会由装卸班装上舱。</ROCA_Storage_PickupText>
+  <ROCA_Storage_PickupText>储存期已结束，一艘货运舱已降落，准备收回 {0} 个{1}。\n\n请把货物装上货运舱，并在 {2} 天内确认交付。按货运舱的“自动装货”，搬运人员会把货箱搬到货运舱旁；放在货运舱两格内的货箱，货运舱会自行吊装上舱。</ROCA_Storage_PickupText>
   <ROCA_Storage_RaidLabel>仓库遇袭</ROCA_Storage_RaidLabel>
   <ROCA_Storage_RaidText>无人军团得知殖民地替{0}存放战备物资，一支突击队正前来摧毁它们。</ROCA_Storage_RaidText>
   <ROCA_Storage_Delivered>储存货物已交付，完整度 {0}。</ROCA_Storage_Delivered>
@@ -36,32 +36,32 @@
   <ROCA_Storage_CargoRaidLabel>劫货袭击</ROCA_Storage_CargoRaidLabel>
   <ROCA_Storage_CargoRaidText>一支{0}突击队正在逼近。他们的目标不是殖民地，而是直冲存放的货物，破坏到一定程度就会撤退。\n\n任何一个货箱被毁，储存命令即告失败。</ROCA_Storage_CargoRaidText>
   <ROCA_Storage_InspectionLabel>查库督察</ROCA_Storage_InspectionLabel>
-  <ROCA_Storage_InspectionText>{5}派{0}前来检查存放的货物，督察会在货物旁停留{1}天。\n\n督察在场期间，若货物至少有{2}的时数按标准安装，仓库即获认证，每个货箱恢复{3}完整度；否则每个货箱扣{4}。\n\n请确保督察的安全：督察若遇害，储存命令即告失败。</ROCA_Storage_InspectionText>
+  <ROCA_Storage_InspectionText>{5}派{0}前来检查存放的货物，督察会在货物旁停留{1}天。\n\n督察在场期间，若货物至少有{2}的时数按标准存放，仓库即获认证，每个货箱恢复{3}完整度；否则每个货箱扣{4}。\n\n请确保督察的安全：督察若遇害，储存命令即告失败。</ROCA_Storage_InspectionText>
   <ROCA_Storage_InspectionPassLabel>查库合格</ROCA_Storage_InspectionPassLabel>
   <ROCA_Storage_InspectionPassText>督察认定货物在检查期间有{0}的时数符合标准（要求：{1}）。每个货箱恢复{2}完整度，目前平均完整度{3}。</ROCA_Storage_InspectionPassText>
   <ROCA_Storage_InspectionFailLabel>查库不合格</ROCA_Storage_InspectionFailLabel>
   <ROCA_Storage_InspectionFailText>督察认定货物在检查期间只有{0}的时数符合标准（要求：{1}）。每个货箱扣{2}完整度，目前平均完整度{3}。</ROCA_Storage_InspectionFailText>
   <ROCA_Storage_FailInspector>{0}的督察在我方仓库遇害，储存命令失败。</ROCA_Storage_FailInspector>
 
-  <!-- 扛箱搬運 -->
-  <ROCA_Carry_StatPart>扛着仓储货箱</ROCA_Carry_StatPart>
-  <ROCA_Carry_Move>搬移货箱</ROCA_Carry_Move>
-  <ROCA_Carry_MoveDesc>选择要把货箱搬去的位置。搬运人员会把整个货箱扛过去，货箱越重走得越慢。工作中断时，货箱会在搬运人员所在处放下。</ROCA_Carry_MoveDesc>
-  <ROCA_Carry_Cancel>取消搬移</ROCA_Carry_Cancel>
-  <ROCA_Carry_CancelDesc>取消搬移这个货箱的命令。</ROCA_Carry_CancelDesc>
-  <ROCA_Carry_Blocked>货箱放不进那里。</ROCA_Carry_Blocked>
-  <ROCA_Carry_Pending>等待搬到新位置。</ROCA_Carry_Pending>
-  <ROCA_Carry_PendingLifter>等待扛上货运舱。</ROCA_Carry_PendingLifter>
-  <ROCA_SupplyPod_CarryMarked>仓储货箱将由搬运人员扛上货运舱。</ROCA_SupplyPod_CarryMarked>
+  <!-- 貨盤與搬移 -->
+  <ROCA_Storage_HandlingHand>这批货箱可以徒手推动；1×2 的货箱用手动液压搬运车会更快。</ROCA_Storage_HandlingHand>
+  <ROCA_Storage_HandlingJack>这批货箱太重，推不动，只能用手动液压搬运车搬移。请先造好一台。</ROCA_Storage_HandlingJack>
+  <ROCA_SupplyPod_NoRoom>货运舱旁放不下所有货箱。请清出货运舱周围两格内的空地。</ROCA_SupplyPod_NoRoom>
+  <ROCA_SupplyPod_NeedsJack>已标记货箱，但这些货箱只能用手动液压搬运车搬移，而这张地图上没有。</ROCA_SupplyPod_NeedsJack>
+  <ROCA_Pallet_MustBeOn>必须整个放在同一块货盘上，或放在前来收货的货运舱旁。</ROCA_Pallet_MustBeOn>
+  <ROCA_Pallet_UnderCrate>{0}正放在那里。请把货盘建在别处，再把货箱搬上去。</ROCA_Pallet_UnderCrate>
+  <ROCA_SupplyPod_CarryMarked>仓储货箱将搬到货运舱旁。</ROCA_SupplyPod_CarryMarked>
   <ROCA_Storage_FallbackIssuer>司令部</ROCA_Storage_FallbackIssuer>
 
   <!-- 裝卸場 -->
   <ROCA_Dock_PadImpassable>降落坪有无法通行的地方</ROCA_Dock_PadImpassable>
+  <ROCA_Dock_PadSoft>降落坪有地面太软，货运舱停不住</ROCA_Dock_PadSoft>
+  <ROCA_Dock_PadOnSoftGround>降落坪会落在太软的地面上，货运舱停不住。</ROCA_Dock_PadOnSoftGround>
   <ROCA_Dock_PadRoofed>降落坪上方有屋顶</ROCA_Dock_PadRoofed>
   <ROCA_Dock_PadOccupied>{0}挡住了降落坪</ROCA_Dock_PadOccupied>
   <ROCA_Dock_PadClear>降落坪净空：补给货运舱会降落在这里。</ROCA_Dock_PadClear>
   <ROCA_Dock_PadBlocked>降落坪受阻：{0}。</ROCA_Dock_PadBlocked>
   <ROCA_Dock_Loading>货运舱在坪上：已装 {0} / {1} {2}。装卸班会从待运区装上要求的货物。</ROCA_Dock_Loading>
   <ROCA_Dock_Loaded>已装舱：{0}</ROCA_Dock_Loaded>
-  <ROCA_Dock_PadOffMap>降落坪会超出地图范围。</ROCA_Dock_PadOffMap>
+  <ROCA_Dock_PadOffMap>降落坪太靠近地图边缘。</ROCA_Dock_PadOffMap>
 </LanguageData>

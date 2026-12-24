@@ -43,6 +43,9 @@ namespace ROCALogistic
 
         public ROCA_DonationStandard donation = new ROCA_DonationStandard();
 
+        /// <summary>Quality of equipment the DMC issues. Kept below donation.minQuality so issued gear cannot be donated back.</summary>
+        public QualityCategory supplyQuality = QualityCategory.Poor;
+
         /// <summary>Multiplier on DMC reinforcement support points at this level.</summary>
         public float reinforcementPointsFactor = 1f;
 
@@ -83,6 +86,10 @@ namespace ROCALogistic
             if (officerRankCap != null && officerRankCap.track != ROCARankTrack.Officer)
             {
                 yield return "officerRankCap " + officerRankCap.defName + " is not an officer rank.";
+            }
+            if (level > 1 && supplyQuality >= donation.minQuality)
+            {
+                yield return "supplyQuality " + supplyQuality + " meets the donation standard, so free supplies could be donated back.";
             }
             if (DefDatabase<ROCA_CooperationLevelDef>.AllDefsListForReading.Any(d => d != this && d.level == level))
             {

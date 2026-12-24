@@ -441,9 +441,6 @@ namespace ROCALogistic
 
             Hediff_ROCARank record = ROCARankUtil.RankHediff(candidate);
             ROCA_RankDef newRank = assignments.Option.rank;
-            ls.Label("ROCA_Ceremony_PromotionOf".Translate(candidate.LabelShort));
-            ls.Gap(4f);
-
             Rect insignia = ls.GetRect(88f);
             DrawRank(new Rect(insignia.x, insignia.y, 150f, insignia.height), record.rank);
             using (new TextBlock(GameFont.Medium, TextAnchor.MiddleCenter))
@@ -468,10 +465,8 @@ namespace ROCALogistic
             }
 
             ls.GapLine();
-            ls.Label("ROCA_Ceremony_Duration".Translate(JobDriver_PresidePromotion.CeremonyTicks.ToStringTicksToPeriod()));
+            ls.Label("ROCA_Ceremony_Duration".Translate(JobDriver_PresidePromotion.CeremonyTicks.ToStringTicksToPeriod()), tooltip: "ROCA_Ceremony_DurationTip".Translate());
             ls.Label("ROCA_Ceremony_AttendeeCount".Translate(assignments.SpectatorsForReading.Count, ROCACeremonyUtil.MaxAttendees));
-            ls.Gap(6f);
-            ls.Label(newRank.description);
             ls.End();
         }
 
@@ -482,6 +477,7 @@ namespace ROCALogistic
             {
                 Widgets.Label(new Rect(rect.x, rect.y + 62f, rect.width, 26f), rank.LabelCap);
             }
+            TooltipHandler.TipRegion(rect, rank.description);
         }
     }
 }

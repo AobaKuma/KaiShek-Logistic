@@ -26,6 +26,17 @@ namespace ROCALogistic
     {
         public new CompProperties_AbilitySurrender Props => (CompProperties_AbilitySurrender)props;
 
+        // The ability casts on click with no targeting step, so the requirement shows on the button.
+        public override bool GizmoDisabled(out string reason)
+        {
+            if (!Valid(new LocalTargetInfo(parent.pawn)))
+            {
+                reason = "ROCA_Surrender_Outnumbered".Translate();
+                return true;
+            }
+            return base.GizmoDisabled(out reason);
+        }
+
         public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
         {
             base.Apply(target, dest);

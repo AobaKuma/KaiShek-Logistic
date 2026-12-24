@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_TandemHEAT.label>串联聚能装药</ROCA_TandemHEAT.label>
+  <ROCA_TandemHEAT.deathMessage>{0}被串联聚能装药击毙。</ROCA_TandemHEAT.deathMessage>
+</LanguageData>

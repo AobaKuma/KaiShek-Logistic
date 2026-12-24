@@ -38,7 +38,6 @@
   <ROCA_SupplyPod_AlreadyDesignated>需求量已裝載或已標記待裝。</ROCA_SupplyPod_AlreadyDesignated>
   <ROCA_SupplyPod_Designated>已標記貨物待裝載。</ROCA_SupplyPod_Designated>
   <ROCA_SupplyPod_NoneFound>地圖上找不到可搬運的{0}。</ROCA_SupplyPod_NoneFound>
-  <ROCA_SupplyPod_UninstallMarked>已標記拆除已安裝的貨物。拆下後再按一次，即可標記裝載。</ROCA_SupplyPod_UninstallMarked>
   <ROCA_SupplyPod_SelectLabel>貨運艙</ROCA_SupplyPod_SelectLabel>
 
   <ROCA_SupplyChain_DeadlineTitle>交付期限</ROCA_SupplyChain_DeadlineTitle>

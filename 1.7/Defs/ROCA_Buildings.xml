@@ -94,13 +94,11 @@
       <defaultStorageSettings>
         <filter Inherit="False">
           <thingDefs>
-            <li>ROCA_Apparel_BDU</li>
             <li>ROCA_Apparel_FieldUniform</li>
             <li>ROCA_Apparel_ServiceDress</li>
             <li>ROCA_Apparel_MechanicCoverall</li>
             <li>ROCA_Apparel_OfficerDress</li>
             <li>ROCA_Apparel_FieldCap</li>
-            <li>ROCA_Apparel_GarrisonCap</li>
             <li>ROCA_Apparel_OfficerCap</li>
           </thingDefs>
         </filter>
@@ -127,9 +125,9 @@
     <label>T65 rifle crate</label>
     <description>A sealed shipping crate packed with ten T65 assault rifles. Open it to unpack the rifles.</description>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(1,1)</drawSize>
+      <texPath>Things/Building/Misc/ROCA/Crates/Gun_Tiny</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(2,2)</drawSize>
     </graphicData>
     <statBases>
       <MaxHitPoints>120</MaxHitPoints>
@@ -170,11 +168,14 @@
     <label>supply container</label>
     <description>A sealed military supply container. Unlock it to access the contents, then use it for long-term storage.</description>
     <thingClass>Fortified.Building_ListedContainer</thingClass>
-    <size>(2,2)</size>
+    <size>(2,3)</size>
+    <defaultPlacingRot>South</defaultPlacingRot>
     <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2,2)</drawSize>
+      <texPath>Things/Building/Misc/ROCA/Containers/Container_Medium</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104,114,82)</color>
+      <drawSize>(3,4)</drawSize>
     </graphicData>
     <statBases>
       <MaxHitPoints>300</MaxHitPoints>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <Make_ROCA_M72Rocket.label>製作 66mm 火箭彈發射器 x5</Make_ROCA_M72Rocket.label>
+  <Make_ROCA_M72Rocket.description>製作 5 支拋棄式 66mm 火箭彈發射器。</Make_ROCA_M72Rocket.description>
+  <Make_ROCA_M72Rocket.jobString>正在製作 66mm 火箭彈發射器。</Make_ROCA_M72Rocket.jobString>
+  <Make_ROCA_M72Rocket_x1.label>製作 66mm 火箭彈發射器 x1</Make_ROCA_M72Rocket_x1.label>
+  <Make_ROCA_M72Rocket_x1.description>製作 1 支拋棄式 66mm 火箭彈發射器。</Make_ROCA_M72Rocket_x1.description>
+  <Make_ROCA_M72Rocket_x1.jobString>正在製作 66mm 火箭彈發射器。</Make_ROCA_M72Rocket_x1.jobString>
+</LanguageData>

@@ -41,17 +41,26 @@ namespace ROCALogistic
             }
             foreach (Apparel worn in pawn.apparel.WornApparel)
             {
-                if (!apparel.Contains(worn.def) || worn.GetComp<CompPaintable>() is not { } comp)
+                if (apparel.Contains(worn.def))
                 {
-                    continue;
+                    Apply(paint, worn);
                 }
-                comp.color1 = paint.color1.ToColor;
-                comp.color2 = paint.color2.ToColor;
-                comp.color3 = paint.color3.ToColor;
-                comp.camoDef = paint.camoDef;
-                comp.brightness = paint.brightness;
-                comp.Notify_ColorChanged();
             }
+        }
+
+        /// <summary>Paints one item; does nothing without a paint or on an item that cannot be painted.</summary>
+        public static void Apply(FFF_FactionPaintDef paint, Thing thing)
+        {
+            if (paint == null || thing.TryGetComp<CompPaintable>() is not { } comp)
+            {
+                return;
+            }
+            comp.color1 = paint.color1.ToColor;
+            comp.color2 = paint.color2.ToColor;
+            comp.color3 = paint.color3.ToColor;
+            comp.camoDef = paint.camoDef;
+            comp.brightness = paint.brightness;
+            comp.Notify_ColorChanged();
         }
     }
 }

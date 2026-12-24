@@ -1,3 +1,4 @@
+using Fortified;
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
@@ -29,7 +30,7 @@ namespace ROCALogistic
     {
         public ThingCategoryDef requestedCategory;
         public int requestedCount;
-        /// <summary>Specific-cargo mode (long-term storage pickup): only these things, installed or minified, count.</summary>
+        /// <summary>Specific-cargo mode (long-term storage pickup): only these crates count.</summary>
         public List<Thing> requestedThings;
         /// <summary>Label of the requested goods when not a category (specific-cargo mode).</summary>
         public string requestLabel;
@@ -40,6 +41,100 @@ namespace ROCALogistic
         public bool Sent => sent;
 
         private bool SpecificMode => !requestedThings.NullOrEmpty();
+
+        // ------------------------------------------------------------------ storage crates (Pallets.cs)
+
+        private const int LoadingAreaWidth = 2;
+        private const int CrateLoadInterval = 250;
+
+        /// <summary>Crates set down here (touching it is enough) are taken aboard by the lifter's own winch.</summary>
+        public CellRect LoadingArea => parent.OccupiedRect().ExpandedBy(LoadingAreaWidth);
+
+        /// <summary>This lifter came for particular crates and does not have all of them yet.</summary>
+        public bool WaitsForCrates => SpecificMode && !sent && parent.Spawned && !Satisfied;
+
+        /// <summary>Whether this crate, standing on these cells, would be taken aboard.</summary>
+        public bool TakesCrateAt(Thing crate, CellRect rect) => WaitsForCrates && requestedThings.Contains(crate) && rect.Overlaps(LoadingArea);
+
+        public override void CompTick()
+        {
+            base.CompTick();
+            if (parent.IsHashIntervalTick(CrateLoadInterval) && WaitsForCrates)
+            {
+                TakeCrateAboard();
+            }
+        }
+
+        private void TakeCrateAboard()
+        {
+            foreach (Thing t in requestedThings)
+            {
+                if (t == null || !t.Spawned || t.Map != parent.Map || t.IsForbidden(Faction.OfPlayer) || !TakesCrateAt(t, t.OccupiedRect()))
+                {
+                    continue;
+                }
+                CompRelocatable move = t.TryGetComp<CompRelocatable>();
+                if (move != null && move.HasOrder && !TakesCrateAt(t, GenAdj.OccupiedRect(move.TargetCell, move.TargetRot, t.def.size)))
+                {
+                    continue; // the player wants it elsewhere
+                }
+                IntVec3 at = t.Position;
+                Map map = t.Map;
+                t.DeSpawn();
+                if (!innerContainer.TryAdd(t))
+                {
+                    GenSpawn.Spawn(t, at, map, t.Rotation);
+                    continue;
+                }
+                MoteMaker.ThrowText(parent.DrawPos, map, "ROCA_Dock_Loaded".Translate(t.LabelShort), 4f);
+                return;
+            }
+        }
+
+        /// <summary>Orders a crate moved to a free spot in the loading area. False when there is no room.</summary>
+        private bool OrderToLoadingArea(Thing crate, CompRelocatable move)
+        {
+            Map map = parent.Map;
+            MapComponent_RelocationTransit transit = map.GetComponent<MapComponent_RelocationTransit>();
+            foreach (Rot4 rot in new[] { crate.Rotation, crate.Rotation.Rotated(RotationDirection.Clockwise) })
+            {
+                foreach (IntVec3 c in LoadingArea.ExpandedBy(1).Cells.OrderBy(c => c.DistanceToSquared(crate.Position)))
+                {
+                    CellRect rect = GenAdj.OccupiedRect(c, rot, crate.def.size);
+                    if (TakesCrateAt(crate, rect) && move.CanPlaceAt(c, rot, map).Accepted && transit?.TargetedByOrder(rect, crate) != true)
+                    {
+                        move.SetOrder(c, rot);
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        /// <summary>"Auto-load" for storage crates.</summary>
+        private void DesignateCrates()
+        {
+            int waiting = 0;
+            bool noRoom = false, needsJack = false;
+            foreach (Thing t in requestedThings)
+            {
+                CompRelocatable move = t?.TryGetComp<CompRelocatable>();
+                if (move == null || !t.Spawned || t.Map != parent.Map)
+                {
+                    continue;
+                }
+                waiting++;
+                bool ordered = move.HasOrder && TakesCrateAt(t, GenAdj.OccupiedRect(move.TargetCell, move.TargetRot, t.def.size));
+                if (!ordered && !TakesCrateAt(t, t.OccupiedRect()) && !OrderToLoadingArea(t, move))
+                {
+                    noRoom = true;
+                    continue;
+                }
+                needsJack |= move.HasOrder && TowCartFinder.Decide(null, move, out _) == TowCartDecision.NoCart;
+            }
+            string key = waiting == 0 ? "ROCA_SupplyPod_AlreadyDesignated" : noRoom ? "ROCA_SupplyPod_NoRoom" : needsJack ? "ROCA_SupplyPod_NeedsJack" : "ROCA_SupplyPod_CarryMarked";
+            Messages.Message(key.Translate(), parent, key == "ROCA_SupplyPod_CarryMarked" ? MessageTypeDefOf.TaskCompletion : MessageTypeDefOf.RejectInput, false);
+        }
 
         public string RequestLabel => requestLabel ?? requestedCategory?.label ?? "?";
 
@@ -155,6 +250,11 @@ namespace ROCALogistic
 
         private void AutoDesignate()
         {
+            if (SpecificMode)
+            {
+                DesignateCrates();
+                return;
+            }
             Map map = parent.Map;
             int need = requestedCount - MatchingCount - MatchingPlannedCount;
             if (need <= 0)
@@ -172,33 +272,6 @@ namespace ROCALogistic
                 }
             }
             bool any = false;
-            bool uninstallMarked = false;
-            bool carryMarked = false;
-            if (SpecificMode)
-            {
-                // Installed storage crates are carried aboard whole (CrateCarry.cs); anything else is uninstalled first.
-                foreach (Thing t in requestedThings)
-                {
-                    if (t == null || !t.Spawned || t.Map != map)
-                    {
-                        continue;
-                    }
-                    CompROCAStoredCargo crate = t.TryGetComp<CompROCAStoredCargo>();
-                    if (crate != null)
-                    {
-                        if (crate.moveOnto != parent)
-                        {
-                            crate.OrderLoadOnto(parent);
-                            carryMarked = true;
-                        }
-                    }
-                    else if (t.def.Minifiable && map.designationManager.DesignationOn(t, DesignationDefOf.Uninstall) == null)
-                    {
-                        map.designationManager.AddDesignation(new Designation(t, DesignationDefOf.Uninstall));
-                        uninstallMarked = true;
-                    }
-                }
-            }
             foreach (Thing t in map.listerThings.ThingsInGroup(ThingRequestGroup.HaulableEver))
             {
                 if (need <= 0)
@@ -229,15 +302,7 @@ namespace ROCALogistic
                 }
                 Messages.Message("ROCA_SupplyPod_Designated".Translate(), parent, MessageTypeDefOf.TaskCompletion, false);
             }
-            if (carryMarked)
-            {
-                Messages.Message("ROCA_SupplyPod_CarryMarked".Translate(), parent, MessageTypeDefOf.TaskCompletion, false);
-            }
-            if (uninstallMarked)
-            {
-                Messages.Message("ROCA_SupplyPod_UninstallMarked".Translate(), parent, MessageTypeDefOf.TaskCompletion, false);
-            }
-            else if (!any && !carryMarked)
+            else
             {
                 Messages.Message("ROCA_SupplyPod_NoneFound".Translate(RequestLabel), parent, MessageTypeDefOf.RejectInput, false);
             }
@@ -288,9 +353,14 @@ namespace ROCALogistic
                 return;
             }
 
-            CancelLoad();
             Map map = parent.Map;
             IntVec3 pos = parent.Position;
+            foreach (Thing t in innerContainer.Where(ROCACrates.IsCrate).ToList())
+            {
+                innerContainer.Remove(t);
+                ROCACrates.PutDown(t, pos, t.Rotation, map);
+            }
+            CancelLoad();
             innerContainer.TryDropAll(pos, map, ThingPlaceMode.Near);
             ThingDef leaving = Props.leavingSkyfaller;
             // A lifter on a loading dock pad leaves no platform behind: the pad stays clear for the next one.

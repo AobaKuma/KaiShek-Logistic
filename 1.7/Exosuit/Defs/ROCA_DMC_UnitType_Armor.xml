@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    裝甲連（DESIGN_SupplyRequisition.md §3.3、§3.5）。其他部隊類型在 1.7/Defs/DMC/ROCA_DMC_UnitTypes.xml。
+    只在 Exosuit Framework 啟用時載入；移除框架後，存檔會退回步兵。
+    框架與武器架發的是物品形態（ROCA_Module_*），要在維護龍門架上組裝。
+  -->
+  <ROCALogistic.ROCA_UnitTypeDef>
+    <defName>ROCA_Unit_Armor</defName>
+    <label>armor company</label>
+    <description>The brigade's heavy strike force. Issued Avenger walker frames, weapon racks, shoulder modules and machine guns. The frames arrive as modules and are assembled at a maintenance gantry.</description>
+    <brigadeTag>ARB</brigadeTag>
+    <symbol>UI/ROCA_UnitSymbols/Armor</symbol>
+    <order>60</order>
+    <minEchelon>ROCA_Echelon_Brigade</minEchelon>
+    <requiredOfficerRank>ROCA_Rank_Captain</requiredOfficerRank>
+    <uniformPaint>ROCA_Paint_Camo</uniformPaint>
+    <supplySlots>
+      <li>
+        <key>Frame</key>
+        <perSoldier>0.05</perSoldier>
+        <minCount>1</minCount>
+        <maxCount>2</maxCount>
+        <items>
+          <li><thingDef>ROCA_Module_Avenger</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Rack</key>
+        <perSoldier>0.05</perSoldier>
+        <minCount>1</minCount>
+        <maxCount>2</maxCount>
+        <items>
+          <li><thingDef>ROCA_Module_WeaponRack</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <!-- 肩部模塊共用配額，每具框架兩個（左右肩各一） -->
+      <li>
+        <key>Module</key>
+        <perSoldier>0.1</perSoldier>
+        <minCount>2</minCount>
+        <maxCount>4</maxCount>
+        <items>
+          <li><thingDef>ROCA_Module_AvengerAirDefense</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Module_AvengerLoaderArm</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Module_AvengerJavelin</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Module_AvengerRocketPod</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Module_AvengerGrenadeMG</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Module_AvengerAutocannon</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Special</key>
+        <perSoldier>0.125</perSoldier>
+        <minCount>1</minCount>
+        <maxCount>3</maxCount>
+        <items>
+          <li><thingDef>ROCA_FNMAG</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Rifle</key>
+        <perSoldier>0.25</perSoldier>
+        <minCount>1</minCount>
+        <maxCount>6</maxCount>
+        <items>
+          <li><thingDef>ROCA_T91AR</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Helmet</key>
+        <perSoldier>0.5</perSoldier>
+        <minCount>2</minCount>
+        <maxCount>12</maxCount>
+        <items>
+          <li><thingDef>ROCA_Apparel_M1Helmet</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_Apparel_Helmet</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Uniform</key>
+        <perSoldier>0.5</perSoldier>
+        <minCount>2</minCount>
+        <maxCount>12</maxCount>
+        <items>
+          <li><thingDef>ROCA_Apparel_FieldUniform</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Mask</key>
+        <perSoldier>0.5</perSoldier>
+        <minCount>2</minCount>
+        <maxCount>12</maxCount>
+        <items>
+          <li><thingDef>ROCA_Apparel_MaskPouch</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
+        <key>Vest</key>
+        <perSoldier>0.5</perSoldier>
+        <minCount>2</minCount>
+        <maxCount>12</maxCount>
+        <items>
+          <li><thingDef>ROCA_Apparel_TacVest</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+        </items>
+      </li>
+    </supplySlots>
+  </ROCALogistic.ROCA_UnitTypeDef>
+
+</Defs>

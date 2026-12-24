@@ -6,7 +6,7 @@ namespace ROCALogistic
 {
     /// <summary>
     /// "Already enlisted" start (DESIGN §3.4): the colony begins attached to the Defense Mobilization
-    /// Command at cooperation level 1, and every starting colonist holds a rank. Skips the recruiter.
+    /// Command at cooperation level 1, and every starting colonist fit for service holds a rank. Skips the recruiter.
     /// Used by the Lost Squad scenario.
     /// </summary>
     public class ScenPart_DMCContacted : ScenPart
@@ -30,6 +30,9 @@ namespace ROCALogistic
             }
         }
 
+        /// <summary>The whole squad serves, and nobody who is incapable of violence can.</summary>
+        public override bool AllowPlayerStartingPawn(Pawn pawn, bool tryingToRedress, PawnGenerationRequest req) => !DMCComms.CannotFight(pawn);
+
         public override void PostGameStart()
         {
             base.PostGameStart();
@@ -46,7 +49,7 @@ namespace ROCALogistic
             }
             foreach (Pawn p in PawnsFinder.AllMaps_FreeColonists)
             {
-                if (p.RaceProps.Humanlike && !ROCARankUtil.IsSoldier(p))
+                if (p.RaceProps.Humanlike && !ROCARankUtil.IsSoldier(p) && !DMCComms.CannotFight(p) && (rank.track == ROCARankTrack.Officer || !DMCServiceAge.TooOld(p)))
                 {
                     ROCARankUtil.SetRank(p, rank, null);
                 }

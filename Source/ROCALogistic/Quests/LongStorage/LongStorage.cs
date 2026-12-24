@@ -21,7 +21,6 @@ namespace ROCALogistic
         public bool indoors;
         public bool temperature;
         public FloatRange temperatureRange = new FloatRange(-10f, 40f);
-        public bool pallet;
         public bool clean;
         /// <summary>Garrison version: reward multiplier for meeting this standard.</summary>
         public float rewardFactor = 1f;
@@ -35,7 +34,6 @@ namespace ROCALogistic
             Scribe_Values.Look(ref indoors, "indoors");
             Scribe_Values.Look(ref temperature, "temperature");
             Scribe_Values.Look(ref temperatureRange, "temperatureRange", new FloatRange(-10f, 40f));
-            Scribe_Values.Look(ref pallet, "pallet");
             Scribe_Values.Look(ref clean, "clean");
             Scribe_Values.Look(ref rewardFactor, "rewardFactor", 1f);
         }
@@ -48,7 +46,7 @@ namespace ROCALogistic
             if (roofed) Line("ROCA_Storage_Cond_Roofed".Translate());
             if (indoors) Line("ROCA_Storage_Cond_Indoors".Translate());
             if (temperature) Line("ROCA_Storage_Cond_Temperature".Translate(temperatureRange.min.ToStringTemperature("F0"), temperatureRange.max.ToStringTemperature("F0")));
-            if (pallet) Line("ROCA_Storage_Cond_Pallet".Translate());
+            Line("ROCA_Storage_Cond_Pallet".Translate());
             if (clean) Line("ROCA_Storage_Cond_Clean".Translate());
             return sb.ToString().TrimEndNewlines();
         }
@@ -56,6 +54,9 @@ namespace ROCALogistic
 
     public class CompProperties_ROCAStoredCargo : CompProperties
     {
+        /// <summary>What is inside (general, ammo, gun, missile, instrument): quest text can test it as the constant "cargoKind".</summary>
+        public string cargoKind = "general";
+
         public CompProperties_ROCAStoredCargo()
         {
             compClass = typeof(CompROCAStoredCargo);
@@ -64,114 +65,16 @@ namespace ROCALogistic
 
     /// <summary>
     /// Long-term storage container. Holds the cargo integrity and the storage standard of its quest.
-    /// Driven hourly by <see cref="QuestPart_ROCALongStorage"/> (comps do not tick while minified).
+    /// Driven hourly by <see cref="QuestPart_ROCALongStorage"/>. Where it may stand and how it is moved: Pallets.cs.
     /// </summary>
     public class CompROCAStoredCargo : ThingComp
     {
         public float integrity = 1f;
         public bool active;
         public ROCAStorageStandard standard;
-        public TerrainDef palletTerrain;
         private bool wasViolated;
 
-        // Move order for the carry job (CrateCarry.cs): a spot on the map, or the cargo lifter.
-        public IntVec3 moveCell = IntVec3.Invalid;
-        public Rot4 moveRot = Rot4.North;
-        public Thing moveOnto;
-
-        public bool HasMoveOrder => moveCell.IsValid || (moveOnto != null && !moveOnto.Destroyed);
-
-        public void OrderMove(IntVec3 cell, Rot4 rot)
-        {
-            moveCell = cell;
-            moveRot = rot;
-            moveOnto = null;
-        }
-
-        public void OrderLoadOnto(Thing lifter)
-        {
-            moveOnto = lifter;
-            moveCell = IntVec3.Invalid;
-        }
-
-        public void CancelMove()
-        {
-            moveCell = IntVec3.Invalid;
-            moveOnto = null;
-        }
-
-        public override IEnumerable<Gizmo> CompGetGizmosExtra()
-        {
-            foreach (Gizmo g in base.CompGetGizmosExtra())
-            {
-                yield return g;
-            }
-            if (!parent.Spawned || parent.Faction != Faction.OfPlayer)
-            {
-                yield break;
-            }
-            yield return new Command_Action
-            {
-                defaultLabel = "ROCA_Carry_Move".Translate(),
-                defaultDesc = "ROCA_Carry_MoveDesc".Translate(),
-                icon = ContentFinder<Texture2D>.Get("UI/Designators/Reinstall", false) ?? BaseContent.BadTex,
-                action = BeginMoveTargeting,
-            };
-            if (HasMoveOrder)
-            {
-                yield return new Command_Action
-                {
-                    defaultLabel = "ROCA_Carry_Cancel".Translate(),
-                    defaultDesc = "ROCA_Carry_CancelDesc".Translate(),
-                    icon = ContentFinder<Texture2D>.Get("UI/Designators/Cancel", false) ?? BaseContent.BadTex,
-                    action = CancelMove,
-                };
-            }
-        }
-
-        private void BeginMoveTargeting()
-        {
-            Map map = parent.Map;
-            Rot4 rot = parent.Rotation;
-            TargetingParameters parms = new TargetingParameters { canTargetLocations = true, canTargetPawns = false, canTargetBuildings = false };
-            bool Valid(LocalTargetInfo t) => t.IsValid && ROCACrateCarry.FootprintFree(map, t.Cell, rot, parent.def.size, parent);
-            Find.Targeter.BeginTargeting(parms,
-                action: t =>
-                {
-                    if (Valid(t))
-                    {
-                        OrderMove(t.Cell, rot);
-                    }
-                    else
-                    {
-                        Messages.Message("ROCA_Carry_Blocked".Translate(), MessageTypeDefOf.RejectInput, false);
-                    }
-                },
-                highlightAction: t =>
-                {
-                    if (t.IsValid)
-                    {
-                        GenDraw.DrawFieldEdges(GenAdj.OccupiedRect(t.Cell, rot, parent.def.size).Cells.ToList(), Valid(t) ? Color.green : Color.red);
-                    }
-                },
-                targetValidator: Valid);
-        }
-
-        public override void PostDrawExtraSelectionOverlays()
-        {
-            base.PostDrawExtraSelectionOverlays();
-            if (moveCell.IsValid)
-            {
-                GenDraw.DrawFieldEdges(GenAdj.OccupiedRect(moveCell, moveRot, parent.def.size).Cells.ToList(), Color.cyan);
-                GenDraw.DrawLineBetween(parent.TrueCenter(), GenAdj.OccupiedRect(moveCell, moveRot, parent.def.size).CenterVector3, SimpleColor.Cyan);
-            }
-            else if (moveOnto != null && moveOnto.Spawned)
-            {
-                GenDraw.DrawLineBetween(parent.TrueCenter(), moveOnto.TrueCenter(), SimpleColor.Cyan);
-            }
-        }
-
-        /// <summary>Unmet requirements right now. Not installed (minified, carried) counts as unmet.</summary>
+        /// <summary>Unmet requirements right now. Being moved counts as unmet; a pallet is required by every standard.</summary>
         public List<string> Violations()
         {
             List<string> list = new List<string>();
@@ -181,7 +84,7 @@ namespace ROCALogistic
             }
             if (!parent.Spawned)
             {
-                list.Add("ROCA_Storage_Viol_NotInstalled".Translate());
+                list.Add("ROCA_Storage_Viol_Moving".Translate());
                 return list;
             }
             Map map = parent.Map;
@@ -199,7 +102,7 @@ namespace ROCALogistic
             {
                 list.Add("ROCA_Storage_Cond_Temperature".Translate(standard.temperatureRange.min.ToStringTemperature("F0"), standard.temperatureRange.max.ToStringTemperature("F0")));
             }
-            if (standard.pallet && palletTerrain != null && rect.Cells.Any(c => map.terrainGrid.TerrainAt(c) != palletTerrain))
+            if (ROCACrates.PalletUnder(rect, map) == null)
             {
                 list.Add("ROCA_Storage_Cond_Pallet".Translate());
             }
@@ -231,11 +134,6 @@ namespace ROCALogistic
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("ROCA_Storage_Integrity".Translate(integrity.ToStringPercent()));
-            if (HasMoveOrder)
-            {
-                sb.AppendLine();
-                sb.Append(moveOnto != null ? "ROCA_Carry_PendingLifter".Translate() : "ROCA_Carry_Pending".Translate());
-            }
             if (!active)
             {
                 if (standard != null)
@@ -258,10 +156,6 @@ namespace ROCALogistic
             Scribe_Values.Look(ref integrity, "integrity", 1f);
             Scribe_Values.Look(ref active, "active");
             Scribe_Values.Look(ref wasViolated, "wasViolated");
-            Scribe_Defs.Look(ref palletTerrain, "palletTerrain");
-            Scribe_Values.Look(ref moveCell, "moveCell", IntVec3.Invalid);
-            Scribe_Values.Look(ref moveRot, "moveRot", Rot4.North);
-            Scribe_References.Look(ref moveOnto, "moveOnto");
             if (Scribe.mode == LoadSaveMode.Saving && standard == null)
             {
                 return;
@@ -285,9 +179,9 @@ namespace ROCALogistic
 
     /// <summary>
     /// 長期倉儲 (DESIGN_LogisticsQuest.md; DMC mission M7).
-    /// Accept → sealed containers arrive by drop pod (uninstalled) → keep them installed to the storage standard for
+    /// Accept → sealed containers are dropped as buildings → keep them on pallets, to the storage standard, for
     /// the storage period (integrity drops every hour the standard is not met; PLAN may raid) → a cargo lifter lands
-    /// and the containers must be uninstalled, loaded and handed over within the delivery window.
+    /// and the containers must be moved to it and handed over within the delivery window.
     /// </summary>
     public class QuestNode_Root_ROCALongStorage : QuestNode
     {
@@ -311,7 +205,6 @@ namespace ROCALogistic
         public PawnKindDef inspectorKind;
         public PawnKindDef escortKind;
         public List<ROCAStorageStandard> standards = new List<ROCAStorageStandard>();
-        public TerrainDef palletTerrain;
         public ThingDef lifterDef;
         public ThingDef lifterSkyfaller;
         /// <summary>
@@ -379,7 +272,6 @@ namespace ROCALogistic
                 inspectorKind = inspectorKind,
                 escortKind = escortKind,
                 standard = standard,
-                palletTerrain = palletTerrain,
                 lifterDef = lifterDef,
                 lifterSkyfaller = lifterSkyfaller,
                 lifterTag = QuestGenUtility.HardcodedTargetQuestTagWithQuestID("storageLifter"),
@@ -424,6 +316,10 @@ namespace ROCALogistic
             {
                 DMCQuestGen.AddRewards();
             }
+            QuestGen.AddQuestDescriptionConstants(new Dictionary<string, string>
+            {
+                { "cargoKind", containerDef.GetCompProperties<CompProperties_ROCAStoredCargo>()?.cargoKind ?? "general" },
+            });
             QuestGen.AddQuestDescriptionRules(new List<Verse.Grammar.Rule>
             {
                 new Verse.Grammar.Rule_String("containerCount", count.ToString()),
@@ -433,7 +329,19 @@ namespace ROCALogistic
                 new Verse.Grammar.Rule_String("minIntegrity", minIntegrity.ToStringPercent()),
                 new Verse.Grammar.Rule_String("storageStandard", ("ROCA_Storage_Standard_" + standard.key).Translate().Resolve()),
                 new Verse.Grammar.Rule_String("storageConditions", standard.Describe()),
+                new Verse.Grammar.Rule_String("handlingNote", QuestPart_ROCALongStorage.HandlingNote(containerDef).Resolve()),
             });
+        }
+    }
+
+    [DefOf]
+    public static class ROCA_StorageDefOf
+    {
+        public static ThingDef ROCA_StorageCrateIncoming;
+
+        static ROCA_StorageDefOf()
+        {
+            DefOfHelper.EnsureInitializedInCtor(typeof(ROCA_StorageDefOf));
         }
     }
 
@@ -462,7 +370,6 @@ namespace ROCALogistic
         public PawnKindDef inspectorKind;
         public PawnKindDef escortKind;
         public ROCAStorageStandard standard;
-        public TerrainDef palletTerrain;
         public ThingDef lifterDef;
         public ThingDef lifterSkyfaller;
         public string lifterTag;
@@ -491,6 +398,9 @@ namespace ROCALogistic
         private Faction Issuer => issuer ?? WorldComponent_DMC.Get?.Faction;
 
         private string IssuerName => Issuer?.Name ?? "ROCA_Storage_FallbackIssuer".Translate().ToString();
+
+        /// <summary>How the crates of this order are moved: by hand, or only with a pallet jack.</summary>
+        public static TaggedString HandlingNote(ThingDef crate) => (ROCACrates.NeedsJack(crate) ? "ROCA_Storage_HandlingJack" : "ROCA_Storage_HandlingHand").Translate();
 
         private static Thing Outermost(Thing t) => t.ParentHolder is MinifiedThing m ? m : t;
 
@@ -550,7 +460,8 @@ namespace ROCALogistic
                 quest.End(QuestEndOutcome.Unknown);
                 return;
             }
-            List<Thing> drops = new List<Thing>();
+            IntVec3 spot = DropCellFinder.TradeDropSpot(map);
+            List<CellRect> taken = new List<CellRect>();
             for (int i = 0; i < containerCount; i++)
             {
                 Thing c = ThingMaker.MakeThing(containerDef);
@@ -561,13 +472,16 @@ namespace ROCALogistic
                     comp.active = true;
                     comp.integrity = 1f;
                     comp.standard = standard.Copy();
-                    comp.palletTerrain = palletTerrain;
                 }
                 containers.Add(c);
-                drops.Add(c.def.Minifiable ? c.MakeMinified() : c);
+                if (!ROCACrates.TryFindLanding(containerDef, spot, map, taken, out IntVec3 cell, out Rot4 rot))
+                {
+                    cell = spot;
+                    rot = Rot4.North;
+                }
+                c.Rotation = rot;
+                SkyfallerMaker.SpawnSkyfaller(ROCA_StorageDefOf.ROCA_StorageCrateIncoming, c, cell, map);
             }
-            IntVec3 spot = DropCellFinder.TradeDropSpot(map);
-            DropPodUtility.DropThingsNear(spot, map, drops, 110, false, false, true, false, true);
 
             int now = Find.TickManager.TicksGame;
             phase = Phase.Storing;
@@ -584,8 +498,8 @@ namespace ROCALogistic
             }
             Find.LetterStack.ReceiveLetter("ROCA_Storage_ArrivedLabel".Translate(),
                 "ROCA_Storage_ArrivedText".Translate(containerCount, containerDef.label, (storageTicks / (float)GenDate.TicksPerDay).ToString("0"),
-                    ("ROCA_Storage_Standard_" + standard.key).Translate(), standard.Describe(), minIntegrity.ToStringPercent(), IssuerName),
-                LetterDefOf.PositiveEvent, new LookTargets(new TargetInfo(spot, map)), null, quest);
+                    ("ROCA_Storage_Standard_" + standard.key).Translate(), standard.Describe(), minIntegrity.ToStringPercent(), IssuerName, HandlingNote(containerDef)),
+                LetterDefOf.PositiveEvent, new LookTargets(containers.Select(c => c.ParentHolder as Thing)), null, quest);
         }
 
         public override void QuestPartTick()
@@ -609,6 +523,10 @@ namespace ROCALogistic
             // A container destroyed, sold, or taken off the map fails the order.
             foreach (Thing c in containers)
             {
+                if (c != null)
+                {
+                    ROCACrates.UnpackLegacy(c);
+                }
                 if (c == null || c.Destroyed || Outermost(c).Destroyed || c.MapHeld != map)
                 {
                     Finish(QuestEndOutcome.Fail, "ROCA_Storage_FailLost".Translate());
@@ -626,7 +544,7 @@ namespace ROCALogistic
                     {
                         continue;
                     }
-                    // During pickup the cargo is expected to be uninstalled; only count real damage to the standard while storing.
+                    // During pickup the cargo is expected to leave its pallets; only count real damage to the standard while storing.
                     warn |= phase == Phase.Storing && comp.HourlyCheck(lossPerHour);
                     if (comp.integrity <= 0f)
                     {
@@ -901,7 +819,6 @@ namespace ROCALogistic
                 if (comp != null)
                 {
                     comp.active = false;
-                    comp.CancelMove();
                 }
             }
         }
@@ -931,7 +848,6 @@ namespace ROCALogistic
             Scribe_References.Look(ref inspector, "inspector");
             Scribe_Values.Look(ref inspectionHours, "inspectionHours");
             Scribe_Values.Look(ref inspectionCompliantHours, "inspectionCompliantHours");
-            Scribe_Defs.Look(ref palletTerrain, "palletTerrain");
             Scribe_Defs.Look(ref lifterDef, "lifterDef");
             Scribe_Defs.Look(ref lifterSkyfaller, "lifterSkyfaller");
             Scribe_Values.Look(ref lifterTag, "lifterTag");
@@ -942,7 +858,7 @@ namespace ROCALogistic
             Scribe_Values.Look(ref phase, "phase", Phase.Waiting);
             Scribe_Values.Look(ref storeStartTick, "storeStartTick", -1);
             Scribe_Values.Look(ref pickupStartTick, "pickupStartTick", -1);
-            // Containers live inside MinifiedThings, drop pods or the lifter; they are always deep-saved somewhere else.
+            // Containers stand on the map or are held by a skyfaller, FFF's relocation transit or the lifter; they are always deep-saved there.
             Scribe_Collections.Look(ref containers, "containers", LookMode.Reference);
             Scribe_Collections.Look(ref raidTicks, "raidTicks", LookMode.Value);
             Scribe_References.Look(ref lifter, "lifter");

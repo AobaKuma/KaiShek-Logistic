@@ -46,10 +46,10 @@
     <Copy SourceFiles="$(MSBuildThisFileDirectory)About.xml" DestinationFolder="$(TestModDir)About\" SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- Same Fortified.dll the mod itself is built against. -->
+  <!-- The local framework first: it is the one the test game loads. -->
   <PropertyGroup>
-    <FortifiedDll>$(MSBuildThisFileDirectory)..\..\..\..\..\..\workshop\content\294100\3498575851\1.7\Assemblies\Fortified.dll</FortifiedDll>
-    <FortifiedDll Condition="!Exists('$(FortifiedDll)')">$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\1.7\Assemblies\Fortified.dll</FortifiedDll>
+    <FortifiedDll>$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\1.7\Assemblies\Fortified.dll</FortifiedDll>
+    <FortifiedDll Condition="!Exists('$(FortifiedDll)')">$(MSBuildThisFileDirectory)..\..\..\..\..\..\workshop\content\294100\3498575851\1.7\Assemblies\Fortified.dll</FortifiedDll>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Fortified">

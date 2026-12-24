@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Combat Extended only: these handles exist only in the CE weapon defs (loaded via 1.7/CombatExtended). -->
+<LanguageData>
+  <ROCA_T77SMG.tools.muzzle.label>槍口</ROCA_T77SMG.tools.muzzle.label>
+  <ROCA_T77SMG.verbs.Verb_ShootCE.label>T77衝鋒槍</ROCA_T77SMG.verbs.Verb_ShootCE.label>
+</LanguageData>

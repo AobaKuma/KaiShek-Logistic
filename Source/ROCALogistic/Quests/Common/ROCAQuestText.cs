@@ -27,12 +27,14 @@ namespace ROCALogistic
     {
         public static QuestScriptDef ROCA_OfficerTraining;
         public static QuestScriptDef ROCA_OfficerConferral;
+        public static QuestScriptDef ROCA_ReorganizationPaperwork;
 
         public static RulePackDef ROCA_OfficerTrainingLetters;
         public static RulePackDef ROCA_SupplyChainLetters;
         public static RulePackDef ROCA_QuestDocumentRules;
 
         public static JobDef ROCA_ProcessQuestDocument;
+        public static ThingDef ROCA_QuestDocument;
 
         public static FactionDef ROCA_GarrisonCommand;
         public static FactionDef ROCA_PLAN;

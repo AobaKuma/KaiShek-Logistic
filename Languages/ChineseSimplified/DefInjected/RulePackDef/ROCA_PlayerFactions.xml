@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
   <ROCA_PlayerBase.rulePack.rulesStrings>
@@ -6,13 +6,9 @@
   </ROCA_PlayerBase.rulePack.rulesStrings>
 
   <ROCA_PlayerFaction.rulePack.rulesStrings>
-    <li>r_name->[BrigadeType]第[BrigadeNum0][BrigadeNum1][BrigadeNum2]旅 [Name0][Name1]部队</li>
+    <li>r_name->[Name0][Name1]部队</li>
+    <li>r_brigade->[BrigadeType]第[BrigadeNum0][BrigadeNum1][BrigadeNum2]旅 [Name0][Name1]部队</li>
 	
-	<li>BrigadeType->步兵</li>
-	<li>BrigadeType->机械化</li>
-	<li>BrigadeType->工兵</li>
-	<li>BrigadeType->炮兵</li>
-	<li>BrigadeType->装甲</li>
 	
     <li>BrigadeNum0->一</li>
     <li>BrigadeNum0->二</li>

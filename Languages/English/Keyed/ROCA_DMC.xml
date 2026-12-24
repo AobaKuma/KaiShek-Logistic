@@ -26,17 +26,18 @@ The front stands at {0} out of {1}. Every operational month we lose about {2} of
 So we are recruiting locals. Sign up and your people are enrolled as privates: pay grade, training, a path to promotion, orders and support from higher. Missions you run for us push the line back. Weapons and equipment you send us help too."</ROCA_DMC_Contact2>
   <ROCA_DMC_AcceptMobilization>"We'll join." (Enlist colonists as privates)</ROCA_DMC_AcceptMobilization>
 
-  <ROCA_DMC_StatusHeader>Situation report. Front status: {0}.</ROCA_DMC_StatusHeader>
-  <ROCA_DMC_StatusFront>Front line: {0} / {1} ({2})</ROCA_DMC_StatusFront>
-  <ROCA_DMC_StatusDecay>Attrition: {0} per operational month of {1} days ({2} per day)</ROCA_DMC_StatusDecay>
-  <ROCA_DMC_StatusForecast>Without new operations the line breaks in about {0} days.</ROCA_DMC_StatusForecast>
-  <ROCA_DMC_StatusLog>Recent reports:</ROCA_DMC_StatusLog>
-  <ROCA_DMC_EnlistPersonnel>Enlist personnel ({0} available)</ROCA_DMC_EnlistPersonnel>
+  <ROCA_DMC_StatusHeader>Front status: {0}</ROCA_DMC_StatusHeader>
+  <ROCA_DMC_StatusDecay>Attrition: {0} per month</ROCA_DMC_StatusDecay>
+  <ROCA_DMC_StatusDecayTip>One operational month is {0} days: {1} per day.</ROCA_DMC_StatusDecayTip>
+  <ROCA_DMC_StatusForecast>Line holds for about {0} days</ROCA_DMC_StatusForecast>
+  <ROCA_DMC_StatusForecastTip>If no operation pushes the front forward.</ROCA_DMC_StatusForecastTip>
+  <ROCA_DMC_StatusLog>Recent reports</ROCA_DMC_StatusLog>
+  <ROCA_DMC_EnlistPersonnel>Enlist ({0})</ROCA_DMC_EnlistPersonnel>
   <ROCA_DMC_NoCandidates>every colonist is already enlisted</ROCA_DMC_NoCandidates>
 
   <!-- Enlist window -->
   <ROCA_DMC_EnlistTitle>Report for duty</ROCA_DMC_EnlistTitle>
-  <ROCA_DMC_EnlistDesc>Selected colonists are enrolled with the Defense Mobilization Command at the rank of {0}.</ROCA_DMC_EnlistDesc>
+  <ROCA_DMC_EnlistDesc>Starting rank: {0}</ROCA_DMC_EnlistDesc>
   <ROCA_DMC_EnlistConfirm>Enlist ({0})</ROCA_DMC_EnlistConfirm>
   <ROCA_DMC_Enlisted>{0} colonists enlisted as {1}.</ROCA_DMC_Enlisted>
 
@@ -72,21 +73,21 @@ Answer the broadcast from a powered comms console (or a worn radio set) to have 
 
   <!-- Cooperation level -->
   <ROCA_Block_Cooperation>needs cooperation {0} (now {1})</ROCA_Block_Cooperation>
-  <ROCA_Record_CoopCap>Cooperation {0} allows up to: {1}</ROCA_Record_CoopCap>
+  <ROCA_Record_CoopCap>By cooperation {0}: {1}</ROCA_Record_CoopCap>
   <ROCA_DMC_LevelLabel>Lv.{0} {1}</ROCA_DMC_LevelLabel>
   <ROCA_DMC_LevelMax>already at the highest cooperation level</ROCA_DMC_LevelMax>
   <ROCA_DMC_LevelNeedMerit>merit {0} / {1}</ROCA_DMC_LevelNeedMerit>
   <ROCA_DMC_NoCommission>no commissions</ROCA_DMC_NoCommission>
   <ROCA_DMC_CapsText>enlisted {0} / officer {1}</ROCA_DMC_CapsText>
 
-  <ROCA_DMC_StatusGrace>Transition period: attrition halved for {0} more days.</ROCA_DMC_StatusGrace>
+  <ROCA_DMC_StatusGrace>Attrition halved for {0} more days</ROCA_DMC_StatusGrace>
   <ROCA_DMC_StatusLevel>Cooperation: {0} ({1})</ROCA_DMC_StatusLevel>
-  <ROCA_DMC_StatusMeritNext>merit {0} / {1} for next level</ROCA_DMC_StatusMeritNext>
+  <ROCA_DMC_StatusMeritNext>Merit {0} / {1}</ROCA_DMC_StatusMeritNext>
   <ROCA_DMC_StatusMeritMax>merit {0}, highest level</ROCA_DMC_StatusMeritMax>
   <ROCA_DMC_StatusCaps>Promotion limit: {0}</ROCA_DMC_StatusCaps>
 
   <ROCA_DMC_RequestLevelUp>Request cooperation {0}</ROCA_DMC_RequestLevelUp>
-  <ROCA_DMC_LevelUpConfirm>"You are asking for {0}."\n\n{1}\n\nPromotion limit: {2} → {3}\nMonthly attrition: {4} → {5}\nLine holds for about: {6} → {7} days\n\nThe command will hand you a bigger share of the front. This cannot be undone.</ROCA_DMC_LevelUpConfirm>
+  <ROCA_DMC_LevelUpConfirm>Request {0}?\n\nPromotion limit: {1} → {2}\nMonthly attrition: {3} → {4}\nLine holds for about: {5} → {6} days\n\nThis cannot be undone.</ROCA_DMC_LevelUpConfirm>
   <ROCA_DMC_LevelUpAccept>"We accept the responsibility." (Raise cooperation level)</ROCA_DMC_LevelUpAccept>
   <ROCA_DMC_LevelUpBack>"Not yet." (Back)</ROCA_DMC_LevelUpBack>
 
@@ -101,14 +102,11 @@ It raises the promotion limit, but monthly front attrition rises from {1} to {2}
   <ROCA_DMC_LevelUpText>The Defense Mobilization Command now rates your unit at {0}.\n\nPromotion limit: {1}.\nMonthly front attrition: {2}. At this rate the line holds for about {3} days without new operations.</ROCA_DMC_LevelUpText>
 
   <!-- Command screen (phase C) -->
-  <ROCA_DMC_OnTheLine>On the line: {0}</ROCA_DMC_OnTheLine>
   <ROCA_DMC_Tab_Front>Situation</ROCA_DMC_Tab_Front>
   <ROCA_DMC_Tab_Coop>Cooperation</ROCA_DMC_Tab_Coop>
   <ROCA_DMC_Tab_Orders>Orders</ROCA_DMC_Tab_Orders>
   <ROCA_DMC_Tab_Donate>Donations</ROCA_DMC_Tab_Donate>
   <ROCA_DMC_Tab_Personnel>Personnel</ROCA_DMC_Tab_Personnel>
-  <ROCA_DMC_OrdersPending>No operational orders yet.\nThe command will start issuing missions in a later update.</ROCA_DMC_OrdersPending>
-  <ROCA_DMC_DonatePending>The logistics desk is not accepting donations yet.\nIt will open in a later update.</ROCA_DMC_DonatePending>
   <ROCA_DMC_BandEffect_Advantage>Advantage: support-call cooldowns are 20% shorter.</ROCA_DMC_BandEffect_Advantage>
   <ROCA_DMC_BandEffect_Stalemate>Stalemate: no modifiers.</ROCA_DMC_BandEffect_Stalemate>
   <ROCA_DMC_BandEffect_Disadvantage>Disadvantage: no modifiers yet, but the line is weakening.</ROCA_DMC_BandEffect_Disadvantage>
@@ -118,15 +116,13 @@ It raises the promotion limit, but monthly front attrition rises from {1} to {2}
   <ROCA_DMC_Donation_Tech>tech level {0} or higher</ROCA_DMC_Donation_Tech>
   <ROCA_DMC_Donation_HP>at least {0} hit points</ROCA_DMC_Donation_HP>
   <ROCA_DMC_Donation_NoTainted>no tainted apparel</ROCA_DMC_Donation_NoTainted>
-  <ROCA_DMC_NextPreview>Next: {0}. Monthly attrition {1} → {2}; the line holds about {3} → {4} days.</ROCA_DMC_NextPreview>
+  <ROCA_DMC_NextPreview>Monthly attrition: {0} → {1}\nLine holds for about: {2} → {3} days</ROCA_DMC_NextPreview>
   <ROCA_DMC_Col_Level>Level</ROCA_DMC_Col_Level>
   <ROCA_DMC_Col_Merit>Merit</ROCA_DMC_Col_Merit>
   <ROCA_DMC_Col_Decay>Attrition</ROCA_DMC_Col_Decay>
   <ROCA_DMC_Col_Enlisted>Enlisted cap</ROCA_DMC_Col_Enlisted>
   <ROCA_DMC_Col_Officer>Officer cap</ROCA_DMC_Col_Officer>
-  <ROCA_DMC_CapNote>A promotion needs both: enough soldiers in the colony and a high enough cooperation level.</ROCA_DMC_CapNote>
-  <ROCA_DMC_NotEnlisted>Not enlisted:</ROCA_DMC_NotEnlisted>
-  <ROCA_DMC_Civilian>civilian</ROCA_DMC_Civilian>
+  <ROCA_DMC_NotEnlisted>Not enlisted</ROCA_DMC_NotEnlisted>
   <ROCA_DMC_JumpTo>Click to close and select this colonist.</ROCA_DMC_JumpTo>
 
   <ROCA_DMC_AlertLabel>Front critical</ROCA_DMC_AlertLabel>
@@ -136,7 +132,7 @@ It raises the promotion limit, but monthly front attrition rises from {1} to {2}
 
   <ROCA_DMC_LevelNeedFront>front {0} / {1} (stalemate or better)</ROCA_DMC_LevelNeedFront>
   <ROCA_DMC_LevelNeedRank>someone must hold {0} or higher</ROCA_DMC_LevelNeedRank>
-  <ROCA_DMC_NextRequirements>To request: merit {0}, front at least {1}, and someone holding {2} or higher.</ROCA_DMC_NextRequirements>
+  <ROCA_DMC_NextRequirements>Requirements:\n- merit {0}\n- front at least {1}\n- a soldier of rank {2} or higher</ROCA_DMC_NextRequirements>
   <ROCA_DMC_ScenPartSummary>The colonists are already enlisted with the Defense Mobilization Command as {0}s (cooperation level 1, no recruiter needed).</ROCA_DMC_ScenPartSummary>
 
   <!-- Recruiter visit (DESIGN §3.1) -->
@@ -166,15 +162,16 @@ The recruiter waits, pen ready.</ROCA_DMC_RecruiterIntro>
   <ROCA_DMC_Log_ScreeningPenalty>Security screening of new recruits</ROCA_DMC_Log_ScreeningPenalty>
 
   <!-- Donations (DESIGN §7) -->
-  <ROCA_DMC_DonateHowTo>Items must be inside the range of a powered orbital trade beacon. A logistics shuttle collects them. Donations push the front but give no merit.</ROCA_DMC_DonateHowTo>
-  <ROCA_DMC_DonateNoBeacon>No powered orbital trade beacon on this map. The logistics shuttle can only collect items inside beacon range.</ROCA_DMC_DonateNoBeacon>
-  <ROCA_DMC_DonateMonth>Donated this operational month: {0} / {1} (beyond that, {2} efficiency)</ROCA_DMC_DonateMonth>
-  <ROCA_DMC_DonateSelected>Selected: {0} items, {1} points → {2} front after diminishing returns</ROCA_DMC_DonateSelected>
+  <ROCA_DMC_DonateHowTo>A logistics shuttle collects items inside the range of a powered orbital trade beacon.\n\nDonations push the front but give no merit.</ROCA_DMC_DonateHowTo>
+  <ROCA_DMC_DonateNoBeacon>Requires a powered orbital trade beacon</ROCA_DMC_DonateNoBeacon>
+  <ROCA_DMC_DonateMonth>Donated this month: {0} / {1}</ROCA_DMC_DonateMonth>
+  <ROCA_DMC_DonateMonthTip>Beyond this amount, donations count at {0}.</ROCA_DMC_DonateMonthTip>
+  <ROCA_DMC_DonateSelected>{0} items, {1} points\nFront +{2} after diminishing returns</ROCA_DMC_DonateSelected>
   <ROCA_DMC_DonateNothing>No weapons or military equipment in beacon range.</ROCA_DMC_DonateNothing>
   <ROCA_DMC_DonateRefresh>Refresh list</ROCA_DMC_DonateRefresh>
   <ROCA_DMC_DonateSelectAll>Select all</ROCA_DMC_DonateSelectAll>
   <ROCA_DMC_DonateConfirm>Donate (front +{0})</ROCA_DMC_DonateConfirm>
-  <ROCA_DMC_DonateConfirmText>Hand over {0} selected items to the Defense Mobilization Command? They are gone for good. The front advances by {1}.</ROCA_DMC_DonateConfirmText>
+  <ROCA_DMC_DonateConfirmText>Donate {0} items? They will not be returned.\n\nFront +{1}</ROCA_DMC_DonateConfirmText>
   <ROCA_DMC_DonatePoints>+{0} points</ROCA_DMC_DonatePoints>
   <ROCA_DMC_Reject_NotMilitary>not military equipment</ROCA_DMC_Reject_NotMilitary>
   <ROCA_DMC_Reject_Biocoded>biocoded</ROCA_DMC_Reject_Biocoded>
@@ -183,6 +180,7 @@ The recruiter waits, pen ready.</ROCA_DMC_RecruiterIntro>
   <ROCA_DMC_Reject_Quest>quest item</ROCA_DMC_Reject_Quest>
   <ROCA_DMC_Reject_Tech>tech level too low: needs {0} or higher (this is {1})</ROCA_DMC_Reject_Tech>
   <ROCA_DMC_Reject_Quality>quality too low: needs {0} or better (this is {1})</ROCA_DMC_Reject_Quality>
+  <ROCA_DMC_Reject_OwnIssue>command issue, not taken back</ROCA_DMC_Reject_OwnIssue>
   <ROCA_DMC_Reject_HP>too worn: needs {0} durability (this is {1})</ROCA_DMC_Reject_HP>
   <ROCA_DMC_Reject_Tainted>tainted (worn by a corpse)</ROCA_DMC_Reject_Tainted>
   <ROCA_DMC_DonationReceiptLabel>Donation received</ROCA_DMC_DonationReceiptLabel>
@@ -199,17 +197,16 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_Mission_ROCA_DMC_M3_Casualties>casualty reception</ROCA_DMC_Mission_ROCA_DMC_M3_Casualties>
   <ROCA_DMC_Mission_ROCA_SupplyChain>supply run</ROCA_DMC_Mission_ROCA_SupplyChain>
   <ROCA_DMC_Mission_ROCA_PLANOutpostAssault>outpost raid</ROCA_DMC_Mission_ROCA_PLANOutpostAssault>
-  <ROCA_DMC_OrdersTiming>Next operational order in about {0} days. The standby board is refreshed in {1} days.</ROCA_DMC_OrdersTiming>
-  <ROCA_DMC_OrdersRewardNote>Rewards ×{0} at the current front status ({1}); orders taken from the board pay 10% less. Highest mission tier at your cooperation level: T{2}.</ROCA_DMC_OrdersRewardNote>
+  <ROCA_DMC_OrdersTiming>Next order: about {0} days. Board refresh: {1} days.</ROCA_DMC_OrdersTiming>
+  <ROCA_DMC_OrdersRewardNote>Rewards ×{0} at the current front status ({1}).\nOrders taken from the board pay 10% less.\nHighest mission tier at your cooperation level: T{2}.</ROCA_DMC_OrdersRewardNote>
   <ROCA_DMC_OrdersBoard>Standby orders</ROCA_DMC_OrdersBoard>
-  <ROCA_DMC_OrdersBoardEmpty>No orders on standby. The board is refreshed periodically.</ROCA_DMC_OrdersBoardEmpty>
-  <ROCA_DMC_OrdersReward>Front advance: {0}, merit +{1} (on failure, front setback: {2})</ROCA_DMC_OrdersReward>
-  <ROCA_DMC_OrdersRewardOwn>Front and merit depend on the target (on failure, front setback: {0})</ROCA_DMC_OrdersRewardOwn>
+  <ROCA_DMC_OrdersReward>Front: {0}, merit +{1}</ROCA_DMC_OrdersReward>
+  <ROCA_DMC_OrdersRewardOwn>Depends on the target</ROCA_DMC_OrdersRewardOwn>
+  <ROCA_DMC_OrdersFailTip>On failure, front setback: {0}</ROCA_DMC_OrdersFailTip>
   <ROCA_DMC_OrdersTake>Take order</ROCA_DMC_OrdersTake>
   <ROCA_DMC_OrdersTaken>Order received. Accept it in the Quests tab to begin.</ROCA_DMC_OrdersTaken>
   <ROCA_DMC_OrderCannotRun>This order cannot be carried out right now.</ROCA_DMC_OrderCannotRun>
   <ROCA_DMC_OrdersActive>Issued orders</ROCA_DMC_OrdersActive>
-  <ROCA_DMC_OrdersActiveEmpty>No orders issued.</ROCA_DMC_OrdersActiveEmpty>
   <ROCA_DMC_OrdersStateOffered>awaiting acceptance</ROCA_DMC_OrdersStateOffered>
   <ROCA_DMC_OrdersStateOngoing>in progress</ROCA_DMC_OrdersStateOngoing>
   <ROCA_DMC_OrdersView>View quest</ROCA_DMC_OrdersView>
@@ -224,6 +221,15 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <!-- M5 -->
   <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>intelligence recovery</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
   <ROCA_DMC_M5_Delivered>A Defense Mobilization Command courier has collected the NORIMCO data core.</ROCA_DMC_M5_Delivered>
+
+  <!-- M11 -->
+  <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>pilot rescue</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
+  <ROCA_DMC_M11_PursuitLabel>Pursuers inbound</ROCA_DMC_M11_PursuitLabel>
+  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now: carry {PAWN_objective} to the map edge, or hold the ground until the pursuers are dealt with and form a caravan.</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_GroupArrived>NORIMCO pursuers have arrived. Direction: {EDGE}.</ROCA_DMC_M11_GroupArrived>
+  <ROCA_DMC_M11_Delivered>A medevac has taken over {PAWN_nameDef}.</ROCA_DMC_M11_Delivered>
+  <ROCA_DMC_M11_PilotDied>{PAWN_nameDef} is dead. The rescue has failed.</ROCA_DMC_M11_PilotDied>
+  <ROCA_DMC_M11_PilotLost>{PAWN_nameDef} is no longer with us. The rescue has failed.</ROCA_DMC_M11_PilotLost>
 
   <!-- Phase F: front events and missions -->
   <ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>emergency relief</ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>
@@ -283,4 +289,137 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_Reward_DMCNoOfficerTip>Only {0} is credited if no officer is on the site when it falls.</ROCA_Reward_DMCNoOfficerTip>
   <ROCA_Reward_DMCDescription>Defense Mobilization Command. Front advance: {0}, merit +{1}</ROCA_Reward_DMCDescription>
 
+
+  <!-- Echelon and unit type -->
+  <ROCA_DMC_Tab_Unit>Unit</ROCA_DMC_Tab_Unit>
+  <ROCA_DMC_EchelonNext>Next: {0}</ROCA_DMC_EchelonNext>
+  <ROCA_DMC_EchelonPromote>Promote to {0}</ROCA_DMC_EchelonPromote>
+  <ROCA_DMC_EchelonMax>already at the highest echelon</ROCA_DMC_EchelonMax>
+  <ROCA_DMC_EchelonUpLabel>Force expanded: {0}</ROCA_DMC_EchelonUpLabel>
+  <ROCA_DMC_EchelonUpText>The Defense Mobilization Command now recognises your force as a {0}.\n\nNew unit types available: {1}.\n\nThe echelon is kept even if soldiers are lost later.</ROCA_DMC_EchelonUpText>
+  <ROCA_DMC_Log_Echelon>Force expanded to {0}</ROCA_DMC_Log_Echelon>
+  <ROCA_DMC_Req_Cooperation>Cooperation level {0}</ROCA_DMC_Req_Cooperation>
+  <ROCA_DMC_Req_Soldiers>{0} soldiers (currently {1})</ROCA_DMC_Req_Soldiers>
+  <ROCA_DMC_Req_Officer>A soldier ranked {0} or higher</ROCA_DMC_Req_Officer>
+  <ROCA_DMC_Req_OfficerBranch>An officer ranked {0} or higher, of the branch {1}</ROCA_DMC_Req_OfficerBranch>
+  <ROCA_DMC_Req_Echelon>Echelon: {0}</ROCA_DMC_Req_Echelon>
+  <ROCA_DMC_UnitCurrent>current unit type</ROCA_DMC_UnitCurrent>
+  <ROCA_DMC_Reorganize>Reorganize as {0}</ROCA_DMC_Reorganize>
+  <ROCA_DMC_Log_Reorganized>Unit reorganized: {0}</ROCA_DMC_Log_Reorganized>
+  <ROCA_DMC_Slot_Rifle>Rifle</ROCA_DMC_Slot_Rifle>
+  <ROCA_DMC_Slot_Sidearm>Sidearm</ROCA_DMC_Slot_Sidearm>
+  <ROCA_DMC_Slot_Helmet>Helmet</ROCA_DMC_Slot_Helmet>
+  <ROCA_DMC_Slot_Uniform>Uniform</ROCA_DMC_Slot_Uniform>
+  <ROCA_DMC_Slot_Mask>Mask</ROCA_DMC_Slot_Mask>
+  <ROCA_DMC_Slot_Vest>Vest</ROCA_DMC_Slot_Vest>
+  <ROCA_DMC_Slot_Goggles>Goggles</ROCA_DMC_Slot_Goggles>
+  <ROCA_DMC_Slot_NightVision>Night vision</ROCA_DMC_Slot_NightVision>
+  <ROCA_DMC_Slot_Special>Special weapon</ROCA_DMC_Slot_Special>
+  <ROCA_DMC_Slot_Mortar>Mortar</ROCA_DMC_Slot_Mortar>
+  <ROCA_DMC_Slot_Shell>Mortar shells</ROCA_DMC_Slot_Shell>
+  <ROCA_DMC_Slot_Launcher>Launchers</ROCA_DMC_Slot_Launcher>
+  <ROCA_WarheadShapedCharge>A jet dealing {0} {1} damage to the largest target at the point of impact.</ROCA_WarheadShapedCharge>
+  <ROCA_DMC_Slot_Missile>Missiles</ROCA_DMC_Slot_Missile>
+  <ROCA_DMC_Slot_Radar>Radar</ROCA_DMC_Slot_Radar>
+  <ROCA_DMC_Slot_Frame>Walker frames</ROCA_DMC_Slot_Frame>
+  <ROCA_DMC_Slot_Rack>Weapon racks</ROCA_DMC_Slot_Rack>
+  <ROCA_DMC_Slot_Module>Shoulder modules</ROCA_DMC_Slot_Module>
+  <ROCA_DMC_Slot_Medicine>Medicine</ROCA_DMC_Slot_Medicine>
+  <ROCA_DMC_Slot_Bed>Beds</ROCA_DMC_Slot_Bed>
+  <ROCA_DMC_Slot_Protective>Smoke and firefoam gear</ROCA_DMC_Slot_Protective>
+  <ROCA_DMC_Slot_Parts>Components</ROCA_DMC_Slot_Parts>
+  <ROCA_DMC_Slot_AdvancedParts>Advanced components</ROCA_DMC_Slot_AdvancedParts>
+  <ROCA_DMC_Slot_Material>Materials</ROCA_DMC_Slot_Material>
+  <ROCA_DMC_Slot_Fuel>Fuel cells</ROCA_DMC_Slot_Fuel>
+  <ROCA_DMC_NodeLabel>{1} no. {0}</ROCA_DMC_NodeLabel>
+  <ROCA_DMC_NodeLocked>opens at {0}</ROCA_DMC_NodeLocked>
+  <ROCA_DMC_NodeEmpty>empty slot</ROCA_DMC_NodeEmpty>
+  <ROCA_DMC_NodeReorganizing>reorganizing</ROCA_DMC_NodeReorganizing>
+  <ROCA_DMC_NodeSupport>support {0} / {1}</ROCA_DMC_NodeSupport>
+  <ROCA_DMC_SupportUnitLabel>{0} ({1})</ROCA_DMC_SupportUnitLabel>
+  <ROCA_DMC_SupportUnitDesc>A sister unit stationed elsewhere. It gives off-map support only: no soldiers and no equipment.</ROCA_DMC_SupportUnitDesc>
+  <ROCA_DMC_SupportReady>ready</ROCA_DMC_SupportReady>
+  <ROCA_DMC_SupportCaller>{0} or a higher commander can call it by radio.</ROCA_DMC_SupportCaller>
+  <ROCA_DMC_SupportOption>{0} — {1}</ROCA_DMC_SupportOption>
+  <ROCA_DMC_SupportNotCommander>not in command of this unit</ROCA_DMC_SupportNotCommander>
+  <ROCA_DMC_SupportReorganizing>unit is reorganizing</ROCA_DMC_SupportReorganizing>
+  <ROCA_DMC_EchelonUpSlots>A {0} can now be appointed, and {1} more units of {2} size can be formed for off-map support.</ROCA_DMC_EchelonUpSlots>
+  <ROCA_DMC_Req_Commander>Your {0} is {1}</ROCA_DMC_Req_Commander>
+  <ROCA_DMC_PostVacant>No {0}</ROCA_DMC_PostVacant>
+  <ROCA_DMC_PostRequires>{0} or higher; {1}</ROCA_DMC_PostRequires>
+  <ROCA_DMC_PostNeedRank>needs rank {0}</ROCA_DMC_PostNeedRank>
+  <ROCA_DMC_PostNeedSkill>needs {0} {1}, has {2}</ROCA_DMC_PostNeedSkill>
+  <ROCA_DMC_Appoint>Appoint...</ROCA_DMC_Appoint>
+  <ROCA_DMC_AppointLeaves>(leaves post: {0})</ROCA_DMC_AppointLeaves>
+  <ROCA_DMC_Relieve>Relieve</ROCA_DMC_Relieve>
+  <ROCA_DMC_PostVacantLabel>Post vacant: {0}</ROCA_DMC_PostVacantLabel>
+  <ROCA_DMC_PostVacantText>{0} can no longer serve as {1}. Appoint a successor on the Unit tab of the Defense Mobilization Command screen.</ROCA_DMC_PostVacantText>
+  <ROCA_DMC_AlertVacantLabel>Command post vacant</ROCA_DMC_AlertVacantLabel>
+  <ROCA_DMC_AlertVacantDesc>These command posts are vacant although someone qualifies:\n\n{0}\n\nCall the Defense Mobilization Command and appoint them on the Unit tab.</ROCA_DMC_AlertVacantDesc>
+  <ROCA_DMC_Log_Appointed>{0} appointed {1}</ROCA_DMC_Log_Appointed>
+  <ROCA_DMC_FormNeedCommander>appoint a {0} first</ROCA_DMC_FormNeedCommander>
+  <ROCA_DMC_TypeHeading>Unit type: {0}</ROCA_DMC_TypeHeading>
+  <ROCA_DMC_TypeChoose>Unit type</ROCA_DMC_TypeChoose>
+  <ROCA_DMC_TypeFollows>Its character follows your {0}: {1}.</ROCA_DMC_TypeFollows>
+  <ROCA_DMC_Form>Form as {0}</ROCA_DMC_Form>
+  <ROCA_DMC_FormConfirm>Form the {0} as: {1}?\n\nChanging it later takes staff paperwork.</ROCA_DMC_FormConfirm>
+  <ROCA_DMC_ReorganizeConfirm>Reorganize the {0} into: {1}?\n\n{2} documents must be processed at a research bench first.</ROCA_DMC_ReorganizeConfirm>
+  <ROCA_DMC_ReorganizeEquipment>Equipment gained: {0}\n\nNo longer issued: {1}</ROCA_DMC_ReorganizeEquipment>
+  <ROCA_DMC_ReorganizePending>another reorganization is under way</ROCA_DMC_ReorganizePending>
+  <ROCA_DMC_ReorganizeProgress>Reorganizing into {0}: {1} / {2}</ROCA_DMC_ReorganizeProgress>
+  <ROCA_DMC_ReorganizeCancel>Call it off</ROCA_DMC_ReorganizeCancel>
+  <ROCA_DMC_ReorganizeCancelConfirm>Call off the reorganization? The remaining documents will be withdrawn and the unit stays as it is.</ROCA_DMC_ReorganizeCancelConfirm>
+  <ROCA_DMC_Log_ReorganizeStarted>Reorganization requested: {0} to {1}</ROCA_DMC_Log_ReorganizeStarted>
+  <ROCA_DMC_ReorganizeStartedLabel>Reorganization papers</ROCA_DMC_ReorganizeStartedLabel>
+  <ROCA_DMC_ReorganizeStartedText>The papers for turning the {0} into: {1} are arriving by drop pod. {2} documents must be processed at a research bench. If one is destroyed, the reorganization is void.</ROCA_DMC_ReorganizeStartedText>
+  <ROCA_DMC_ReorganizeDoneLabel>Reorganized: {0}</ROCA_DMC_ReorganizeDoneLabel>
+  <ROCA_DMC_ReorganizeDoneText>The paperwork is complete. Former unit: {0}. It now serves as: {1}.</ROCA_DMC_ReorganizeDoneText>
+  <ROCA_DMC_ReorganizeFailedLabel>Reorganization void</ROCA_DMC_ReorganizeFailedLabel>
+  <ROCA_DMC_ReorganizeFailedText>Part of the paperwork was lost, so the {0} keeps its present organization. You can request the reorganization again.</ROCA_DMC_ReorganizeFailedText>
+  <ROCA_DMC_NameBrigade>Name brigade...</ROCA_DMC_NameBrigade>
+  <ROCA_DMC_NameBrigadeTip>The unit type in a suggested name follows your organization.</ROCA_DMC_NameBrigadeTip>
+  <ROCA_DMC_BrigadeUnnamed>Unnamed brigade</ROCA_DMC_BrigadeUnnamed>
+  <ROCA_DMC_NameBrigadeMessage>{0} suggests a formal name for the brigade.</ROCA_DMC_NameBrigadeMessage>
+  <ROCA_DMC_NameBrigadeDone>The brigade is now known as {0}.</ROCA_DMC_NameBrigadeDone>
+  <ROCA_DMC_Slot_Rounds>Small arms ammunition</ROCA_DMC_Slot_Rounds>
+  <ROCA_DMC_SupplyKindEquipment>Equipment</ROCA_DMC_SupplyKindEquipment>
+  <ROCA_DMC_SupplyKindAmmo>Ammunition</ROCA_DMC_SupplyKindAmmo>
+  <ROCA_DMC_AmmoNone>No ammunition for this unit type.</ROCA_DMC_AmmoNone>
+  <ROCA_DMC_AmmoArrivedLabel>Ammunition delivered</ROCA_DMC_AmmoArrivedLabel>
+  <ROCA_DMC_Log_AmmoRequested>Ammunition requested: {0}</ROCA_DMC_Log_AmmoRequested>
+
+  <!-- Supply requisition and enlistment issue -->
+  <ROCA_DMC_Tab_Supply>Supply</ROCA_DMC_Tab_Supply>
+  <ROCA_DMC_SupplyTerms>Every {0} days, delivered in {1}-{2} days</ROCA_DMC_SupplyTerms>
+  <ROCA_DMC_SupplyTermsTip>What can be requested depends on unit type ({0}) and cooperation level ({1}); how much depends on the number of soldiers ({2}).\n\nEquipment and ammunition are requested separately.</ROCA_DMC_SupplyTermsTip>
+  <ROCA_DMC_SupplyTermsQuality>, quality: {0}</ROCA_DMC_SupplyTermsQuality>
+  <ROCA_DMC_SupplyOnTheWay>On the way: {0}</ROCA_DMC_SupplyOnTheWay>
+  <ROCA_DMC_SupplyInStock>in stock: {0}</ROCA_DMC_SupplyInStock>
+  <ROCA_DMC_SupplyClear>Clear</ROCA_DMC_SupplyClear>
+  <ROCA_DMC_SupplySubmit>Send request ({0})</ROCA_DMC_SupplySubmit>
+  <ROCA_DMC_SupplyConfirm>Request the following?\n\n{0}\n\nNext request in {1} days.</ROCA_DMC_SupplyConfirm>
+  <ROCA_DMC_SupplySent>Supply request approved. Delivery in {0} to {1} days.</ROCA_DMC_SupplySent>
+  <ROCA_DMC_SupplyNeedLevel>requires cooperation level {0}</ROCA_DMC_SupplyNeedLevel>
+  <ROCA_DMC_SupplyNoSoldiers>no enlisted soldiers</ROCA_DMC_SupplyNoSoldiers>
+  <ROCA_DMC_SupplyCooldown>next request in {0} days</ROCA_DMC_SupplyCooldown>
+  <ROCA_DMC_SupplyInTransit>a delivery is still on the way</ROCA_DMC_SupplyInTransit>
+  <ROCA_DMC_SupplyNoHome>no home to deliver to</ROCA_DMC_SupplyNoHome>
+  <ROCA_DMC_SupplyNothingChosen>nothing selected</ROCA_DMC_SupplyNothingChosen>
+  <ROCA_DMC_Log_SupplyRequested>Supplies requested: {0} items</ROCA_DMC_Log_SupplyRequested>
+  <ROCA_DMC_SupplyArrivedLabel>Supplies delivered</ROCA_DMC_SupplyArrivedLabel>
+  <ROCA_DMC_SupplyArrivedText>The equipment requested from the Defense Mobilization Command has been dropped in a {0}. Install it, then open it.\n\nContents:\n{1}</ROCA_DMC_SupplyArrivedText>
+  <ROCA_DMC_SupplyLostLabel>Supplies lost</ROCA_DMC_SupplyLostLabel>
+  <ROCA_DMC_SupplyLostText>The Defense Mobilization Command has collapsed. The supplies on their way to us will not arrive:\n\n{0}</ROCA_DMC_SupplyLostText>
+  <ROCA_DMC_EnlistIssueDesc>First-time recruits are issued: {0}.</ROCA_DMC_EnlistIssueDesc>
+  <ROCA_DMC_EnlistIssued>Uniforms for {0} recruits are being dropped.</ROCA_DMC_EnlistIssued>
+
+  <ROCA_DMC_EnlistAge>; under {0} years old</ROCA_DMC_EnlistAge>
+  <ROCA_DMC_EnlistTooOld>{0} or older: cannot enlist</ROCA_DMC_EnlistTooOld>
+  <ROCA_DMC_EnlistNoneFit>No colonist is eligible to enlist.</ROCA_DMC_EnlistNoneFit>
+  <ROCA_DMC_EnlistNonviolent>Incapable of violence: cannot enlist</ROCA_DMC_EnlistNonviolent>
+  <ROCA_DMC_AgeDischargeLabel>Discharged by age</ROCA_DMC_AgeDischargeLabel>
+  <ROCA_DMC_AgeDischargeText>These soldiers reached the age of {0} without being commissioned as second lieutenants, and the Defense Mobilization Command has discharged them:\n{1}\n\nThey stay in the colony as civilians and cannot enlist again.</ROCA_DMC_AgeDischargeText>
+  <ROCA_DMC_AgeWarnLabel>Service age limit</ROCA_DMC_AgeWarnLabel>
+  <ROCA_DMC_AgeWarnText>These soldiers must become second lieutenants before they turn {0}, or they will be discharged:\n{1}</ROCA_DMC_AgeWarnText>
+  <ROCA_DMC_AgeWarnRow>{0}: {1} days left</ROCA_DMC_AgeWarnRow>
 </LanguageData>

@@ -151,4 +151,116 @@
     <intervalTicks>45</intervalTicks>
   </ROCALogistic.ROCA_SupportDef>
 
+  <!-- ===== 守備連 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_GuardTeam</defName>
+    <label>garrison fire team</label>
+    <description>A small garrison team from the Defense Mobilization Command drops in to help hold the position. Fewer soldiers than a regular team, but ready again sooner.</description>
+    <workerClass>ROCALogistic.SupportWorker_Reinforcement</workerClass>
+    <cooldownDays>8</cooldownDays>
+    <targetingRadius>3</targetingRadius>
+    <factionDef>ROCA_DefenseMobilization</factionDef>
+    <points>250</points>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_GuardSquad</defName>
+    <label>garrison squad</label>
+    <description>A garrison squad from the Defense Mobilization Command drops in to help hold the position. Fewer soldiers than a regular squad, but ready again sooner.</description>
+    <workerClass>ROCALogistic.SupportWorker_Reinforcement</workerClass>
+    <cooldownDays>12</cooldownDays>
+    <targetingRadius>4</targetingRadius>
+    <factionDef>ROCA_DefenseMobilization</factionDef>
+    <points>600</points>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 衛生連 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_MedicalDrop</defName>
+    <label>medical supplies</label>
+    <description>An air drop of ten units of medicine and five of penoxycyline.</description>
+    <workerClass>ROCALogistic.SupportWorker_SupplyDrop</workerClass>
+    <cooldownDays>10</cooldownDays>
+    <targetingRadius>2</targetingRadius>
+    <things>
+      <MedicineIndustrial>10</MedicineIndustrial>
+      <Penoxycyline>5</Penoxycyline>
+    </things>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_MedicalDropLarge</defName>
+    <label>field hospital supplies</label>
+    <description>An air drop of twenty units of medicine, ten of penoxycyline and two of glitterworld medicine.</description>
+    <workerClass>ROCALogistic.SupportWorker_SupplyDrop</workerClass>
+    <cooldownDays>15</cooldownDays>
+    <targetingRadius>2</targetingRadius>
+    <things>
+      <MedicineIndustrial>20</MedicineIndustrial>
+      <Penoxycyline>10</Penoxycyline>
+      <MedicineUltratech>2</MedicineUltratech>
+    </things>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 化學兵連（滅火彈在 CE 啟用時改用 CE 的 81mm 泡沫彈） ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_Firefoam</defName>
+    <label>firefoam shells</label>
+    <description>Four firefoam shells that put out fires across the target area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>3</cooldownDays>
+    <targetingRadius>6</targetingRadius>
+    <projectileDef>Bullet_Shell_Firefoam</projectileDef>
+    <shells>4</shells>
+    <scatterRadius>4</scatterRadius>
+    <initialDelayTicks>300</initialDelayTicks>
+    <intervalTicks>40</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_SmokeWall</defName>
+    <label>smoke curtain</label>
+    <description>Fourteen smoke rounds that cover a wide area.</description>
+    <workerClass>ROCALogistic.SupportWorker_Barrage</workerClass>
+    <cooldownDays>5</cooldownDays>
+    <targetingRadius>9</targetingRadius>
+    <projectileDef>ROCA_SupportShell_81mm_Smoke</projectileDef>
+    <shells>14</shells>
+    <scatterRadius>9</scatterRadius>
+    <initialDelayTicks>300</initialDelayTicks>
+    <intervalTicks>20</intervalTicks>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 保修連 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_PartsDrop</defName>
+    <label>spare parts</label>
+    <description>An air drop of five components and a hundred steel.</description>
+    <workerClass>ROCALogistic.SupportWorker_SupplyDrop</workerClass>
+    <cooldownDays>10</cooldownDays>
+    <targetingRadius>2</targetingRadius>
+    <things>
+      <ComponentIndustrial>5</ComponentIndustrial>
+      <Steel>100</Steel>
+    </things>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_PartsDropLarge</defName>
+    <label>repair stores</label>
+    <description>An air drop of ten components, two hundred steel and thirty plasteel.</description>
+    <workerClass>ROCALogistic.SupportWorker_SupplyDrop</workerClass>
+    <cooldownDays>15</cooldownDays>
+    <targetingRadius>2</targetingRadius>
+    <things>
+      <ComponentIndustrial>10</ComponentIndustrial>
+      <Steel>200</Steel>
+      <Plasteel>30</Plasteel>
+    </things>
+  </ROCALogistic.ROCA_SupportDef>
+
 </Defs>

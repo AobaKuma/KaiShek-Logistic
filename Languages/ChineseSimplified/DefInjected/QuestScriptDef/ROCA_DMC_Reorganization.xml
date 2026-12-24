@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_ReorganizationPaperwork.questNameRules.rulesStrings>
+    <li>questName->部队改编：[newTypeName]</li>
+  </ROCA_ReorganizationPaperwork.questNameRules.rulesStrings>
+  <ROCA_ReorganizationPaperwork.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部已批准将我们的[unitName]改编为[newTypeName]。\n\n改编生效前，必须先完成 [documentCount] 份调职令与兵力报表。文件会以空投送达，由从事研究工作的殖民者带到研究台处理。\n\n最后一份文件完成之前，单位维持原编制。任何一份文件损毁，这次改编就会作废，必须重新申请。</li>
+  </ROCA_ReorganizationPaperwork.questDescriptionRules.rulesStrings>
+</LanguageData>

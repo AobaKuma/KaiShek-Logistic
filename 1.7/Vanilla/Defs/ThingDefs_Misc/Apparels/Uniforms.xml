@@ -1,30 +1,30 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <!-- 野戰軍裝 (field uniform) — 制式戰鬥服，耐磨但悶熱。非染色(迷彩)。 -->
+  <!-- 野戰服 (field uniform)：迷彩與黑色共用一件，顏色由 FFF 塗裝決定；沒塗裝時是素色橄欖綠 -->
   <ThingDef ParentName="ROCABDUBase">
     <defName>ROCA_Apparel_FieldUniform</defName>
     <label>field uniform</label>
-    <description>Issue camouflage fatigues and trousers - the regulation combat dress. Hard-wearing and covered in pockets, but stifling to wear under a hot sun.</description>
+    <description>Standard-issue field uniform. It can be painted: line units wear the army's digital camouflage, while special forces and military police wear black.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUASID/BDUASID_Male_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU_Male_south</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104, 112, 84)</color>
     </graphicData>
-    <statBases>
-      <MaxHitPoints>140</MaxHitPoints>
-      <WorkToMake>3600</WorkToMake>
-    </statBases>
-    <equippedStatOffsets>
-      <AimingDelayFactor>-0.1</AimingDelayFactor>
-      <PainShockThreshold>0.05</PainShockThreshold>
-      <SocialImpact>-0.10</SocialImpact>
-      <ComfyTemperatureMax>-3</ComfyTemperatureMax>
-    </equippedStatOffsets>
     <apparel>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUASID/BDUASID</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <tags>
         <li>ROCA_Infantry</li>
+        <li>ROCA_MilitaryPolice</li>
+        <li>ROCA_SpecialForce</li>
       </tags>
     </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 軍便服 (甲式, dyeable) — 勤務制服，顏色分軍種。 -->
@@ -53,7 +53,9 @@
     <label>mechanic coverall</label>
     <description>A one-piece coverall worn by mechanics and flight-line ground crew, with pockets for every tool and oddment.</description>
     <graphicData>
-      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack_Male_south</texPath>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Coverall/Coverall</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(104, 112, 84)</color>
     </graphicData>
     <statBases>
       <WorkToMake>3600</WorkToMake>
@@ -70,11 +72,17 @@
         <li>Arms</li>
         <li>Legs</li>
       </bodyPartGroups>
-      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack</wornGraphicPath>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/Coverall/Coverall</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
       <tags>
         <li>ROCA_Infantry</li>
       </tags>
     </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(104, 112, 84)</defaultColor>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 軍官服 (甲式, dyeable) — 正式場合，較華麗。 -->
@@ -98,6 +106,49 @@
         <li>ROCA_MilitaryPolice</li>
       </tags>
     </apparel>
+  </ThingDef>
+
+  <!-- 飛行服 (flight suit) — 橘色供訓練、橄欖綠供作戰，由 FFF 塗裝決定；抗 G 褲、救生背心與吊帶不上色 -->
+  <ThingDef ParentName="ROCABDUBase">
+    <defName>ROCA_Apparel_FlightSuit</defName>
+    <label>flight suit</label>
+    <description>A flame-resistant one-piece suit for aircrew, worn with an anti-G garment, a life preserver and a parachute harness. Training suits are bright orange so that search parties can find a pilot who has bailed out. Suits for combat sorties are painted olive green, for the opposite reason.</description>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightSuit/FlightSuit</texPath>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(222, 102, 40)</color>
+    </graphicData>
+    <costList Inherit="False">
+      <Cloth>50</Cloth>
+      <ComponentIndustrial>1</ComponentIndustrial>
+    </costList>
+    <statBases>
+      <WorkToMake>5400</WorkToMake>
+      <Mass>2</Mass>
+      <Flammability>0.3</Flammability>
+      <ArmorRating_Heat>0.25</ArmorRating_Heat>
+      <Insulation_Cold>10</Insulation_Cold>
+      <EquipDelay>4</EquipDelay>
+    </statBases>
+    <apparel>
+      <bodyPartGroups Inherit="False">
+        <li>Torso</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Arms</li>
+        <li>Legs</li>
+      </bodyPartGroups>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightSuit/FlightSuit</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <tags Inherit="False">
+        <li>ROCA_Pilot</li>
+      </tags>
+    </apparel>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(222, 102, 40)</defaultColor>
+      </li>
+    </comps>
   </ThingDef>
 
 </Defs>

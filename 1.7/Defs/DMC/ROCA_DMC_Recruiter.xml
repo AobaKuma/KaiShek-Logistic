@@ -17,15 +17,18 @@
     <!-- ROCA_BDUPants 只存在於 Vanilla 變體（CE 版 BDU 是連身、已蓋住腿腳），
          由 Vanilla/Patches/ROCA_DMC_Recruiter_Vanilla.xml 補上。 -->
     <apparelRequired>
-      <li>ROCA_Apparel_BDU</li>
+      <li>ROCA_Apparel_FieldUniform</li>
     </apparelRequired>
     <modExtensions>
       <li Class="ROCALogistic.ModExtension_UniformPaint">
         <paint>ROCA_Paint_Camo</paint>
         <apparel>
-          <li>ROCA_Apparel_BDU</li>
+          <li>ROCA_Apparel_FieldUniform</li>
           <li>ROCA_Apparel_TacVest</li>
           <li>ROCA_Apparel_FieldCap</li>
+          <li>ROCA_Apparel_M1Helmet</li>
+          <li>ROCA_Apparel_HelmetPASGT</li>
+          <li>ROCA_Apparel_NVGPouch</li>
           <li>ROCA_Apparel_Helmet</li>
           <li>ROCA_Apparel_HelmetCover</li>
           <li>ROCA_Apparel_HelmetEyeCover</li>

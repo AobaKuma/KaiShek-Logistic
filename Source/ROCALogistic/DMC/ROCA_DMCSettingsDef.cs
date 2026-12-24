@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Fortified;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -27,6 +28,34 @@ namespace ROCALogistic
 
         /// <summary>Length of one "operational month" in days.</summary>
         public float decayPeriodDays = 15f;
+
+        /// <summary>Cooldown of a support call made through a support unit, relative to the same call as an officer's own.</summary>
+        public float unitSupportCooldownFactor = 2f;
+
+        /// <summary>Supply requisition (DESIGN_SupplyRequisition.md): level that opens it, days between requests, days until delivery.</summary>
+        public int supplyMinCooperationLevel = 2;
+        public float supplyCooldownDays = 30f;
+
+        /// <summary>Ammunition is requested separately: days between requests, and the rounds every unit type may ask for
+        /// besides its own ammo slots (filled in by the Combat Extended patch; the base game's guns use none).</summary>
+        public float ammoCooldownDays = 30f;
+        public List<ROCA_SupplySlot> ammoSlots = new List<ROCA_SupplySlot>();
+        public FloatRange supplyDeliveryDays = new FloatRange(7f, 15f);
+
+        /// <summary>Crates from small to large; the first one big enough is used.</summary>
+        public List<ROCA_SupplyCrateOption> supplyCrates = new List<ROCA_SupplyCrateOption>();
+
+        /// <summary>Anything at least this heavy (kg) only fits the largest crate.</summary>
+        public float supplyHeavyMass = 50f;
+
+        /// <summary>What a colonist is given on enlisting for the first time, and its paint.</summary>
+        public List<ThingDefCountClass> enlistmentIssue = new List<ThingDefCountClass>();
+        public FFF_FactionPaintDef enlistmentPaint;
+
+        /// <summary>Biological age at which nobody may enlist any more and soldiers who are not officers are discharged (0 = no limit),
+        /// and how many years ahead the player is told.</summary>
+        public int serviceAgeLimit = 30;
+        public float serviceAgeWarnYears = 1f;
 
         /// <summary>Base front loss per operational month. Replaced by cooperation levels in phase B.</summary>
         public float monthlyDecay = 40f;
@@ -152,6 +181,7 @@ namespace ROCALogistic
     {
         public static FactionDef ROCA_DefenseMobilization;
         public static ROCA_DMCSettingsDef ROCA_DMC_Settings;
+        public static RulePackDef ROCA_PlayerFaction;
 
         static ROCA_DMC_DefOf()
         {

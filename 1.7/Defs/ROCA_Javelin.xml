@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    標槍反戰車飛彈（DESIGN_SupplyRequisition.md §3.8），以 FFF 的 BVR 系統實作，原版與 CE 共用。
+    - Fortified.Verb_LaunchManPortableLoiter：彈出、拉起、升空離開畫面（路徑見 Projectile_JavelinLaunch），reentryDelayTicks 後在指定點附近俯衝落下（攻頂）。
+      影像尋標頭在 seekRadius 格內鎖定最危險的敵人並追蹤；沒有目標就打指定點（所以也能打建築）。
+    - 發射具沿用刺針的 CompManPortableSAM 裝填；CompJavelinLauncher 只是拿掉用不到的防空按鈕。
+    - 傷害分兩段：小爆炸，再由 WarheadEffect_ShapedCharge 對落點最大的目標打一發 ROCA_TandemHEAT（反應裝甲擋不住）。
+    - 貼圖由 Source/Art/krita_javelin.py 產生。CE 數值見 1.7/CombatExtended/Patches/ROCA_Javelin_CE.xml。
+  -->
+
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>ROCA_Apparel_JavelinLauncher</defName>
+    <label>Javelin launcher</label>
+    <description>A reusable launch unit with a thermal sight that fires Javelin anti-tank missiles from the shoulder. Holds one missile.\n\nThe missile is thrown clear, climbs off the map and dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and follows it; with none in sight it strikes the point itself. Fire and forget: the soldier can move at once. It needs a clear line of sight, and cannot be fired from under a mountain or strike beneath one.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Missile_Javelin</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Weapon/ROCA_AntiArmor/Javelin_Launcher</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <statBases>
+      <WorkToMake>20000</WorkToMake>
+      <Mass>7</Mass>
+      <EquipDelay>1</EquipDelay>
+      <MaxHitPoints>100</MaxHitPoints>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.25</MoveSpeed>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>60</Steel>
+      <Plasteel>10</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    </recipeMaker>
+    <tickerType>Never</tickerType>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <ignoredByNonViolent>true</ignoredByNonViolent>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Weapon/ROCA_AntiArmor/Javelin_Worn</wornGraphicPath>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <scale>0.9</scale>
+          <offset>(-0.01,0)</offset>
+          <hulk><offset>(-0.02,-0.08)</offset></hulk>
+          <fat><offset>(-0.02,-0.08)</offset></fat>
+        </north>
+        <south>
+          <scale>0.9</scale>
+          <offset>(0.16,0.15)</offset>
+          <hulk><offset>(0.12,0)</offset></hulk>
+          <fat><offset>(0.12,0)</offset></fat>
+        </south>
+        <east>
+          <offset>(-0.27,0)</offset>
+          <scale>0.9</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(-0.08,0)</offset></hulk>
+          <fat><offset>(-0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </east>
+        <west>
+          <offset>(0.27,0)</offset>
+          <scale>0.9</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(0.08,0)</offset></hulk>
+          <fat><offset>(0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </west>
+      </wornGraphicData>
+    </apparel>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <verbs>
+      <li Class="Fortified.VerbProperties_ManPortableMissile">
+        <ammoDef>ROCA_Missile_Javelin</ammoDef>
+        <seekRadius>8.9</seekRadius>
+        <reentryDelayTicks>40</reentryDelayTicks>
+        <label>fire missile</label>
+        <commandIcon>Things/Weapon/ROCA_AntiArmor/Javelin_Launcher</commandIcon>
+        <verbClass>Fortified.Verb_LaunchManPortableLoiter</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Projectile_Javelin</defaultProjectile>
+        <warmupTime>3.5</warmupTime>
+        <forcedMissRadius>1</forcedMissRadius>
+        <minRange>9.9</minRange>
+        <range>44.9</range>
+        <burstShotCount>1</burstShotCount>
+        <soundCast>Shot_IncendiaryLauncher</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>8</muzzleFlashScale>
+        <ai_IsWeapon>false</ai_IsWeapon>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+          <canTargetBuildings>true</canTargetBuildings>
+          <canTargetPawns>true</canTargetPawns>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="Fortified.CompProperties_ManPortableSAM">
+        <compClass>ROCALogistic.CompJavelinLauncher</compClass>
+        <maxCharges>1</maxCharges>
+        <ammoDef>ROCA_Missile_Javelin</ammoDef>
+        <ammoCountPerCharge>1</ammoCountPerCharge>
+        <baseReloadTicks>180</baseReloadTicks>
+        <soundReload>Standard_Reload</soundReload>
+        <hotKey>Misc4</hotKey>
+        <chargeNoun>missile</chargeNoun>
+        <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
+      </li>
+      <li Class="Fortified.CompProperties_AimingEquipmentGraphic">
+        <graphicData>
+          <texPath>Things/Weapon/ROCA_AntiArmor/Javelin_Launcher</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1.4</drawSize>
+        </graphicData>
+      </li>
+      <li Class="CompProperties_Styleable" />
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Projectile_Javelin</defName>
+    <label>Javelin missile</label>
+    <thingClass>Projectile_Explosive</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/ROCA_AntiArmor/Javelin_Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.2</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>45</damageAmountBase>
+      <explosionRadius>1.9</explosionRadius>
+      <speed>45</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>ROCA_Missile_Javelin</defName>
+    <label>Javelin missile</label>
+    <description>An anti-tank missile in its launch tube, for the Javelin launcher. It strikes from above with a tandem warhead that goes straight through reactive armour. The empty tube is thrown away.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Apparel_JavelinLauncher</ThingDef>
+    </descriptionHyperlinks>
+    <graphicData>
+      <texPath>Things/Weapon/ROCA_AntiArmor/Javelin_Round</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+    </graphicData>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Standard_Drop</soundDrop>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <stackLimit>1</stackLimit>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToMake>10000</WorkToMake>
+      <Mass>15</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>4</DeteriorationRate>
+    </statBases>
+    <costList>
+      <Chemfuel>30</Chemfuel>
+      <Steel>40</Steel>
+      <Plasteel>5</Plasteel>
+      <ComponentIndustrial>5</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+    </recipeMaker>
+    <modExtensions>
+      <li Class="Fortified.MissileItemExtension">
+        <body>ROCA_MissileBody_Javelin</body>
+      </li>
+      <li Class="Fortified.MissileRoleExtension">
+        <role>Strike</role>
+      </li>
+      <li Class="Fortified.MissileTowExtension">
+        <disabled>true</disabled>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <Fortified.MissileBodyDef>
+    <defName>ROCA_MissileBody_Javelin</defName>
+    <label>Javelin missile body</label>
+    <designWord>ATGM</designWord>
+    <description>A fire-and-forget anti-tank missile that dives on its target from above.</description>
+    <sizeClass>Light</sizeClass>
+    <launchMode>Both</launchMode>
+    <customizeLocation>None</customizeLocation>
+    <payloadCapacity>3</payloadCapacity>
+    <baseExplosionRadius>1.9</baseExplosionRadius>
+    <baseDamageDef>Bomb</baseDamageDef>
+    <baseDamageAmount>35</baseDamageAmount>
+    <baseScatter>0</baseScatter>
+    <baseWorldSpeedFactor>0.5</baseWorldSpeedFactor>
+    <baseRange>0</baseRange>
+    <terminalUpdates>1</terminalUpdates>
+    <baseFuel>10</baseFuel>
+    <baseSpecificImpulse>2</baseSpecificImpulse>
+    <rangePerFuelImpulse>0.05</rangePerFuelImpulse>
+    <assembleWorkAmount>600</assembleWorkAmount>
+    <incomingSkyfaller>ROCA_Incoming_Javelin</incomingSkyfaller>
+    <launchProjectile>ROCA_Launch_Javelin</launchProjectile>
+    <slots>
+      <li>Warhead</li>
+      <li>Guidance</li>
+    </slots>
+    <defaultParts>
+      <li>ROCA_Javelin_Warhead</li>
+      <li>ROCA_Javelin_Guidance</li>
+    </defaultParts>
+  </Fortified.MissileBodyDef>
+
+  <Fortified.MissilePartDef>
+    <defName>ROCA_Javelin_Warhead</defName>
+    <label>Javelin tandem warhead</label>
+    <omitFromDesignName>true</omitFromDesignName>
+    <description>Two shaped charges in line: the first sets off reactive armour, the second goes through the armour behind it.</description>
+    <category>Warhead</category>
+    <compatibleBodies><li>ROCA_MissileBody_Javelin</li></compatibleBodies>
+    <warheadEffect Class="ROCALogistic.WarheadEffect_ShapedCharge">
+      <damageDef>ROCA_TandemHEAT</damageDef>
+      <damageAmount>130</damageAmount>
+      <armorPenetration>2.5</armorPenetration>
+    </warheadEffect>
+  </Fortified.MissilePartDef>
+
+  <Fortified.MissilePartDef>
+    <defName>ROCA_Javelin_Guidance</defName>
+    <label>Javelin imaging seeker</label>
+    <omitFromDesignName>true</omitFromDesignName>
+    <description>An imaging infrared seeker. It locks onto the most dangerous enemy creature in the open, then the largest, and follows it as it moves. It cannot see anyone under a roof.</description>
+    <category>Guidance</category>
+    <compatibleBodies><li>ROCA_MissileBody_Javelin</li></compatibleBodies>
+    <guidanceType Class="Fortified.GuidanceType_Imaging" />
+  </Fortified.MissilePartDef>
+
+  <ThingDef ParentName="FFF_MissileIncomingProjectileBase">
+    <defName>ROCA_Incoming_Javelin</defName>
+    <label>Javelin missile (incoming)</label>
+    <thingClass>Fortified.Projectile_MissileIncoming</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/ROCA_AntiArmor/Javelin_Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.33</drawSize>
+    </graphicData>
+    <size>(1,1)</size>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <shadowSize>(1.5, 1.5)</shadowSize>
+        <rotateGraphicTowardsDirection>true</rotateGraphicTowardsDirection>
+        <speed>1</speed>
+      </li>
+      <li Class="Fortified.AirTargetExtension">
+        <distanceLevel>1</distanceLevel>
+        <stealthLevel>0</stealthLevel>
+        <speed>17</speed>
+        <altitude>150</altitude>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="FFF_MissileLaunchProjectileBase">
+    <defName>ROCA_Launch_Javelin</defName>
+    <label>Javelin missile (launching)</label>
+    <thingClass>ROCALogistic.Projectile_JavelinLaunch</thingClass>
+    <graphicData>
+      <texPath>Things/Weapon/ROCA_AntiArmor/Javelin_Missile</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.33</drawSize>
+    </graphicData>
+    <modExtensions>
+      <li Class="Fortified.MissileFlightExtension">
+        <movementType>Accelerate</movementType>
+        <reversed>true</reversed>
+        <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow>
+        <shadowSize>(2, 2)</shadowSize>
+        <ticksToDiscardInReverse>160</ticksToDiscardInReverse>
+        <ticksToImpactRange>0</ticksToImpactRange>
+        <anticipationSound>DropPod_Leaving</anticipationSound>
+        <anticipationSoundTicks>-1</anticipationSoundTicks>
+      </li>
+    </modExtensions>
+    <comps>
+      <li Class="Fortified.CompProperties_EffecterColdLaunch">
+        <delayTicks>14</delayTicks>
+        <!-- 噴口＝彈尾：貼圖中心到彈尾 0.55 格 -->
+        <offsetY>-0.5</offsetY>
+        <ignitionSound>Shot_IncendiaryLauncher</ignitionSound>
+        <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(0.1,6)</li>
+            <li>(0.5,4)</li>
+            <li>(0.9,2)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>Smoke</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,3)</li>
+            <li>(0.5,2)</li>
+            <li>(1,1)</li>
+          </points>
+        </SmokeCurve>
+        <launchEffectTrigger>FFF_LaunchDust_Recoilless</launchEffectTrigger>
+        <fxProfile>ROCA_LaunchFx_Javelin</fxProfile>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <Fortified.LaunchFxProfileDef>
+    <defName>ROCA_LaunchFx_Javelin</defName>
+    <coreLength>1.3</coreLength>
+    <plumeWidth>0.38</plumeWidth>
+    <smokeSize>0.55</smokeSize>
+    <smokeGrowth>2.2</smokeGrowth>
+    <smokeShade>0.4</smokeShade>
+    <smokeColor>(1, 0.97, 0.92, 0.38)</smokeColor>
+    <trailLifeTicks>360</trailLifeTicks>
+    <ejectionPuffs>4</ejectionPuffs>
+    <airIgnitionRing>5</airIgnitionRing>
+    <ignitionFlash>2.5</ignitionFlash>
+    <groundGlow>3</groundGlow>
+  </Fortified.LaunchFxProfileDef>
+
+</Defs>

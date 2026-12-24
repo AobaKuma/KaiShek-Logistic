@@ -34,12 +34,12 @@
   <ROCA_Ceremony_RoleCandidate>受階者</ROCA_Ceremony_RoleCandidate>
   <ROCA_Ceremony_RoleAttendees>列隊觀禮</ROCA_Ceremony_RoleAttendees>
   <ROCA_Ceremony_WindowTitle>晉升典禮</ROCA_Ceremony_WindowTitle>
-  <ROCA_Ceremony_WindowDesc>由上級軍官在部隊面前宣讀派令，為受階者佩掛新的階級章。典禮完成後，主持軍官即成為受階者的上級。</ROCA_Ceremony_WindowDesc>
+  <ROCA_Ceremony_WindowDesc>典禮完成後，主持軍官即成為受階者的上級。</ROCA_Ceremony_WindowDesc>
   <ROCA_Ceremony_Begin>開始典禮</ROCA_Ceremony_Begin>
   <ROCA_Ceremony_PickCandidate>將一名軍人拖曳至「受階者」欄位。</ROCA_Ceremony_PickCandidate>
-  <ROCA_Ceremony_PromotionOf>{0} 的晉升：</ROCA_Ceremony_PromotionOf>
-  <ROCA_Ceremony_Duration>預計時間：{0}（全員就位後起算）</ROCA_Ceremony_Duration>
-  <ROCA_Ceremony_AttendeeCount>列隊觀禮：{0} 人（上限 {1} 人）</ROCA_Ceremony_AttendeeCount>
+  <ROCA_Ceremony_Duration>預計時間：{0}</ROCA_Ceremony_Duration>
+  <ROCA_Ceremony_DurationTip>全員就位後起算。</ROCA_Ceremony_DurationTip>
+  <ROCA_Ceremony_AttendeeCount>列隊觀禮：{0} / {1}</ROCA_Ceremony_AttendeeCount>
   <ROCA_Ceremony_NoCeremonyRank>{0} 的下一個軍階不經由典禮授階</ROCA_Ceremony_NoCeremonyRank>
   <ROCA_Ceremony_NotSuperior>{0} 的官階未高於要授予的軍階</ROCA_Ceremony_NotSuperior>
   <ROCA_Ceremony_FormationFull>隊伍已滿（{0} 人）</ROCA_Ceremony_FormationFull>

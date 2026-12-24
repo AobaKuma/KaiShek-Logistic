@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_ReorganizationPaperwork.questNameRules.rulesStrings>
+    <li>questName->部隊改編：[newTypeName]</li>
+  </ROCA_ReorganizationPaperwork.questNameRules.rulesStrings>
+  <ROCA_ReorganizationPaperwork.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部已核准將我們的[unitName]改編為[newTypeName]。\n\n改編生效前，必須先完成 [documentCount] 份調職令與兵力報表。文件會以空投送達，由從事研究工作的殖民者帶到研究台處理。\n\n最後一份文件完成之前，單位維持原編制。任何一份文件損毀，這次改編就會作廢，必須重新申請。</li>
+  </ROCA_ReorganizationPaperwork.questDescriptionRules.rulesStrings>
+</LanguageData>
