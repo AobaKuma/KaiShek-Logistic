@@ -63,8 +63,9 @@ def flank(b, fit):
     slope = lambda u: 9 * u
     ys = [low + 4 + (wy - 16 * k - low - 4) * i / 6 for i in range(7)]
     neck = [p for p in b.neck if p[0] < b.neck[0][0] + (b.neck[-1][0] - b.neck[0][0]) * .8]
+    chest = lambda y: max(.9, 1 - (9 * k ** .5 - 3) / (b.span(y)[1] - b.span(y)[0]))   # its dark rim reaches the outline: no sliver of cloth between
     # over the shoulder behind the neck, then down the chest
-    preserver = [(x, y - 3) for x, y in neck] + curve([b.at(.9, y) for y in ys] + [b.at(.85, ys[-1] + 9 * k), b.at(.76, ys[-1] + 12 * k), b.at(.67, ys[-1] + 8 * k)] + [b.at(.62, y) for y in ys[::-1]], 4)
+    preserver = [(x, y - 3) for x, y in neck] + curve([b.at(chest(y), y) for y in ys] + [b.at(.85, ys[-1] + 9 * k), b.at(.76, ys[-1] + 12 * k), b.at(.67, ys[-1] + 8 * k)] + [b.at(.62, y) for y in ys[::-1]], 4)
     rear = neck[0]
     preserver += [(rear[0] - 14 * k, rear[1] + 20 * k), (rear[0] - 20 * k, rear[1] - 4)]
     gear = tape([b.at(.5, ys[0] - 4), b.at(.5, ys[3]), b.at(.52, wy)], WEB, 9 * k)
@@ -141,11 +142,31 @@ def helmet_back(mask):
     return [shell], shell, knobs, marks
 
 
-layers = {n: '' for n in ('black', 'cloth', 'gear', 'shade', 'ink', 'paint')}
-cuts = []
-def tile(col, row, black, cloth, gear, shade_, ink_, paint, clip, scale=1, cy=256):
-    for n, v in zip(layers, (black, cloth, gear, shade_, ink_, paint)): layers[n] += put(col, row, v, scale=scale, cy=cy)
-    cuts.extend((moved(p, col, row, scale, cy), 255) for p in clip)
+def grow(p, d=4):
+    """The polygon made d wider all round: fills reach in under the outline and one mask trims them all."""
+    p = [a for a, b in zip(p, p[1:] + p[:1]) if math.hypot(a[0] - b[0], a[1] - b[1]) > .01]
+    way = 1 if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1])) > 0 else -1
+    out = []
+    for a, b, c in zip(p[-1:] + p[:-1], p, p[1:] + p[:1]):
+        x, y = c[0] - a[0], c[1] - a[1]; n = math.hypot(x, y) or 1
+        out.append((b[0] + way * d * y / n, b[1] - way * d * x / n))
+    return out
+
+
+# Two groups. Worn: the suit on a body, with the outline of the vanilla bodies (uneven, none at the neck), a ring laid over the fills.
+# Loose: the item and the helmets, outlined by Krita's stroke style. Each group has one mask that cuts all its layers on the same edge.
+NAMES = ('cloth', 'gear', 'shade', 'ink')
+worn, loose = ({n: '' for n in NAMES} for _ in range(2))
+ring, paint, unpainted = '', '', ''
+ring_cuts, trim, gear_cuts = [], {'worn': [], 'loose': []}, []
+def tile(group, col, row, pieces, red, edge_, clip, scale=1, cy=256):
+    """clip: what the gear may cover, a little beyond edge_, the shapes the group is trimmed to."""
+    global paint, unpainted
+    for n, v in zip(NAMES, pieces): (worn if group == 'worn' else loose)[n] += put(col, row, v, scale=scale, cy=cy)
+    paint += put(col, row, red, scale=scale, cy=cy)
+    unpainted += put(col, row, re.sub(r'#[0-9a-f]{6}', '#000000', pieces[1]), scale=scale, cy=cy)
+    trim[group].extend((moved(p, col, row, scale, cy), 255) for p in edge_)
+    gear_cuts.extend((moved(p, col, row, scale, cy), 255) for p in clip)
 
 
 for c, name in enumerate(ORDER):
@@ -153,26 +174,30 @@ for c, name in enumerate(ORDER):
         b = Body(name, side)
         gear, ink_ = {'south': front, 'east': flank, 'north': back}[side](b, FIT[name])
         red = '<polygon points="%s" fill="#ff0000" stroke="#ff0000" stroke-width="6" stroke-linejoin="round"/>' % pts(b.outer)
-        tile(c, r, poly(b.outer, '#000000'), poly(b.cloth, '#ffffff'), gear, dim(b.cloth, side, 's%d%d' % (c, r)), ink_, red, [b.cloth])
+        tile('worn', c, r, (poly(grow(b.cloth), '#ffffff'), gear, dim(grow(b.cloth), side, 's%d%d' % (c, r)), ink_), red, [b.outer, b.cloth], [grow(b.cloth), grow(b.outer)])
+        ring += put(c, r, poly(grow(b.outer), '#000000'))
+        ring_cuts += [(moved(corners(0, 0, 512, 512), c, r), 255), (moved(b.cloth, c, r), 0)]
 
 # The item: the Male front opened at the neck, so the inside of the back shows.
 S, CY = 1.8, 308
 f, n = Body('Male', 'south'), Body('Male', 'north')
 gear, ink_ = front(f, FIT['Male'], .6)
-inside = poly(n.cloth, '#8c8c8c') + ink([(214, 193), (298, 193), (298, 210), (256, 216), (214, 210)], .2) + ink(corners(245, 200, 267, 208), .25)
-tile(0, 3, outline([f.cloth, n.cloth], 20 / S), inside + poly(f.cloth, '#ffffff'), gear, dim(f.cloth, 'south', 'sItem'), ink_, outline([f.cloth, n.cloth], 26 / S).replace('#000000', '#ff0000'), [f.cloth], S, CY)
+inside = poly(grow(n.cloth), '#8c8c8c') + ink([(214, 193), (298, 193), (298, 210), (256, 216), (214, 210)], .2) + ink(corners(245, 200, 267, 208), .25)
+below = [p for p in grow(f.cloth) if p[1] > max(q[1] for q in f.neck)]   # the gear reaches under the outline, but not into the open neck
+tile('loose', 0, 3, (inside + poly(f.cloth, '#ffffff'), gear, dim(f.cloth, 'south', 'sItem'), ink_), outline([f.cloth, n.cloth], 26 / S).replace('#000000', '#ff0000'), [f.cloth, n.cloth], [f.cloth, below], S, CY)
 
 for row, mask in ((3, False), (4, True)):
     for i, make in enumerate((helmet_front, helmet_side, helmet_back)):
         shapes, shell, gear, marks = make(mask)
-        glow = shade(shell, '#ffffff', '#f4f4f4', '#c4c4c4')
-        tile(1 + i, row, outline(shapes, 22), glow + marks, gear, '', '', outline([shell], 26).replace('#000000', '#ff0000'), shapes, .95, 246)
+        glow = shade(grow(shell), '#ffffff', '#f4f4f4', '#c4c4c4')
+        tile('loose', 1 + i, row, (glow + marks, gear, '', ''), outline([shell], 26).replace('#000000', '#ff0000'), shapes, [grow(s) for s in shapes], .95, 246)
 
 whole = 'translate(0 0)'
-unpainted = re.sub(r'#[0-9a-f]{6}', '#000000', layers['gear'])
+def stack(name, l): return [(name + ' cloth', l['cloth'], whole), (name + ' gear', l['gear'], whole, gear_cuts), (name + ' shade', l['shade'], whole), (name + ' details', l['ink'], whole, gear_cuts)]
 doc, nodes = document('Flight', SHEET, [
-    ('Outline', layers['black'], whole), ('Cloth and shell', layers['cloth'], whole), ('Gear', layers['gear'], whole, cuts), ('Shade', layers['shade'], whole), ('Details', layers['ink'], whole, cuts),
-    ('Mask ground', box(0, 0, SHEET, SHEET, '#000000'), whole), ('Mask paint', layers['paint'], whole), ('Mask gear', unpainted, whole, cuts)])
+    ('Worn', stack('Worn', worn) + [('Worn outline', ring, whole, ring_cuts)], 0, trim['worn']),
+    ('Loose', stack('Loose', loose), 11, trim['loose']),
+    ('Mask ground', box(0, 0, SHEET, SHEET, '#000000'), whole), ('Mask paint', paint, whole), ('Mask gear', unpainted, whole, gear_cuts)])
 export(doc, nodes, ART + '/Krita/Flight_sheet.png')
 export(doc, nodes, ART + '/Krita/Flight_sheet_m.png', 'Mask')
 save(doc, nodes, 'Flight')

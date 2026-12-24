@@ -2,8 +2,8 @@
 <Patch>
   <!-- 拖式：CE 以自己的傷害計算處理體型，彈藥改發 CE 的 BGM-71。槍身與投射物見 Defs 的 Weapons/AntiArmor.xml。 -->
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="ROCA_Turret_TOW"]/statBases</xpath>
-    <value><Bulk>25</Bulk></value>
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_TOW"]/statBases</xpath>
+    <value><Bulk>25</Bulk><WornBulk>10</WornBulk></value>
   </Operation>
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/ThingDef[defName="ROCA_Turret_TOW"]/building/turretBurstCooldownTime</xpath>

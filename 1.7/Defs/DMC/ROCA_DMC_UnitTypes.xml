@@ -445,7 +445,7 @@
         <minCount>1</minCount>
         <maxCount>2</maxCount>
         <items>
-          <li><thingDef>ROCA_Turret_TOW</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+          <li><thingDef>ROCA_Apparel_TOW</thingDef><minCooperationLevel>4</minCooperationLevel></li>
           <li><thingDef>ROCA_Apparel_JavelinLauncher</thingDef><minCooperationLevel>5</minCooperationLevel></li>
         </items>
       </li>

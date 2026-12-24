@@ -5,4 +5,8 @@
   <ROCA_MaskPouch_Desc>Draw and don the protective mask from the pouch. Takes a few seconds.</ROCA_MaskPouch_Desc>
   <ROCA_MaskPouch_Donning>Donning mask... {0}s remaining.</ROCA_MaskPouch_Donning>
   <ROCA_MaskPouch_Conflict>{0} is already wearing a face mask and cannot deploy another.</ROCA_MaskPouch_Conflict>
+
+  <!-- 穿在身上的可架設武器 -->
+  <ROCA_SetUpTurret>Set up {0}</ROCA_SetUpTurret>
+  <ROCA_SetUpTurretDesc>Set it up on an adjacent cell and man it.</ROCA_SetUpTurretDesc>
 </LanguageData>

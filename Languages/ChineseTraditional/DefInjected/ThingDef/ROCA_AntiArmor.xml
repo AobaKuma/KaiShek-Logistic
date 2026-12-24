@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Turret_TOW.label>拖式飛彈發射架</ROCA_Turret_TOW.label>
-  <ROCA_Turret_TOW.description>一種能夠發射線導反戰車飛彈的發射平台。收起後由步兵背負筒身及腳架，徵召後可部署到相鄰格並在用後可快速收起。\n\n串聯彈頭能直接擊穿反應裝甲。飛彈需要與目標的視線可見並且無法攻擊距離太近的目標，一次只能裝填一枚飛彈。</ROCA_Turret_TOW.description>
+  <ROCA_Turret_TOW.description>一種能夠發射線導反戰車飛彈的發射平台。步兵可以拾起並連同腳架收在背上攜帶。\n\n串聯彈頭能直接擊穿反應裝甲。飛彈需要與目標的視線可見並且無法攻擊距離太近的目標，一次只能裝填一枚飛彈。</ROCA_Turret_TOW.description>
   <ROCA_Turret_TOW.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_TOW.comps.CompUsable.useLabel>
+  <ROCA_Apparel_TOW.label>拖式飛彈發射架（收起）</ROCA_Apparel_TOW.label>
+  <ROCA_Apparel_TOW.description>一種能夠發射線導反戰車飛彈的發射平台，連同腳架收起後由步兵背負。它相當沉重，會拖慢背負者的速度。徵召後可部署到相鄰格，用後可再拾起背上。\n\n串聯彈頭能直接擊穿反應裝甲。飛彈需要與目標的視線可見並且無法攻擊距離太近的目標，一次只能裝填一枚飛彈。</ROCA_Apparel_TOW.description>
   <ROCA_Gun_TOW.label>拖式飛彈發射架</ROCA_Gun_TOW.label>
   <ROCA_Gun_TOW.description>拖式飛彈發射架的發射管與瞄準具。</ROCA_Gun_TOW.description>
   <ROCA_Bullet_TOW.label>拖式飛彈</ROCA_Bullet_TOW.label>

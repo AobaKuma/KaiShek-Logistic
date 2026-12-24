@@ -34,6 +34,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `01_StartDialog` | 劇本開場對話 |
 | `02_Gizmos_Officer` | 少尉（步兵科）的指令列：呼叫支援、面具攜行袋（晉升與解除軍籍已移至集合場） |
 | `03_ITab_Service_Officer` / `04_ITab_Service_NCO` | 「軍籍」檢視分頁（軍官／士官） |
+| `04d_Card_Rank_*` / `04e_Card_NoRank` | 原版「角色」分頁上的官階標籤（軍官／士官）；解除軍籍後不顯示（`-Only card`） |
 | `05a_AssemblyGround` / `05b_AssemblyGround_Ceremony` | 集合場的三個指令；在集合場上舉行的晉升典禮 |
 | `05c_CeremonyWindow` / `05d_CeremonyWindow_NoPresider` | 晉升典禮視窗（原版儀式版面）；缺主持軍官時的阻擋提示 |
 | `05e_Conferral_Quest` / `05f_Conferral_Waiting` / `05g_Conferral_Window` | 司令部授階任務頁；授階軍官在集合場等候；主持軍官與受階者鎖定的典禮視窗 |
@@ -60,7 +61,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `94_Containers` | 兩種配色的 2×3 補給貨櫃，各四個方向 |
 | `95_SupplyDepot` / `96_CommandNode` | 無人軍團前哨裡的補給貨櫃 |
 | `87_Pilot_Quest` / `87_Pilot_Found` / `87_Pilot_Pursuers` | M11 飛行員搜救：任務說明、倒地的飛行員、四個方向的追兵（`-Only pilot`） |
-| `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、標槍瞄準、升空與俯衝（`-Only antiarmor`） |
+| `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、`67a`、`99_TOW_Worn`、`99b` 背負的拖式（後兩張在 `-Only stinger`）、標槍瞄準、升空與俯衝（`-Only antiarmor`） |
 | `72`～`80_*` | 守備、衛生、化學兵、保修連：編制與補給分頁、大面積煙幕（`-Only services`） |
 | `54` / `55_*Attached` | 配屬排：編制分頁與合併後的補給清單（`-Only formation`） |
 | `10_DMC_Enlist` | 入伍名單視窗 |

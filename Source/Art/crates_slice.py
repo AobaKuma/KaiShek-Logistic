@@ -1,5 +1,5 @@
 """Cuts the sheets of krita_crates.py into Textures/Things/Building/Misc/ROCA/Crates/<Kind>_<Size>_<side>.png.
-A picture covers the crate's footprint plus half a cell on every side, so drawSize is the size + 1. West mirrors east."""
+A picture covers the crate's footprint plus half a cell on every side, so drawSize is the size + 1. West has its own picture: mirroring east would mirror the paint."""
 import os
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -11,8 +11,8 @@ os.makedirs(OUT, exist_ok=True)
 for kind, rows in KINDS.items():
     sheet = Image.open(os.path.join(HERE, 'Krita', 'Crates_%s_sheet.png' % kind)).convert('RGBA')
     for row, (size, (a, b)) in enumerate(list(SIZES.items())[:rows]):
-        for col, side in enumerate(('south', 'east', 'north')):
-            w, h = ((b, a) if side == 'east' else (a, b))
+        for col, side in enumerate(('south', 'east', 'north', 'west')):
+            w, h = ((b, a) if side in ('east', 'west') else (a, b))
             w, h = (w + 1) * CELL, (h + 1) * CELL
             slot = sheet.crop((col * SLOT, row * SLOT, (col + 1) * SLOT, (row + 1) * SLOT))
             x, y = (SLOT - w) // 2, (SLOT - h) // 2

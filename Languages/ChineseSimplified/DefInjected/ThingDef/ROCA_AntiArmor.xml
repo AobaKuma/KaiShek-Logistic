@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Turret_TOW.label>陶式导弹发射架</ROCA_Turret_TOW.label>
-  <ROCA_Turret_TOW.description>以三脚架架设、发射线导陶式反坦克导弹的发射架。收起后放在士兵的背包，征召后可部署到相邻格，用完再拾起。\n\n串联弹头能直接击穿反应装甲。它需要清楚的视线，无法攻击太近的目标，一次只能装一枚导弹。射手会攻击射程内的任何敌人，要把导弹留给装甲目标时请先停火。</ROCA_Turret_TOW.description>
+  <ROCA_Turret_TOW.description>以三脚架架设、发射线导陶式反坦克导弹的发射架。士兵可以拾起并收在背上携带。\n\n串联弹头能直接击穿反应装甲。它需要清楚的视线，无法攻击太近的目标，一次只能装一枚导弹。射手会攻击射程内的任何敌人，要把导弹留给装甲目标时请先停火。</ROCA_Turret_TOW.description>
   <ROCA_Turret_TOW.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_TOW.comps.CompUsable.useLabel>
+  <ROCA_Apparel_TOW.label>陶式导弹发射架（收起）</ROCA_Apparel_TOW.label>
+  <ROCA_Apparel_TOW.description>发射线导陶式反坦克导弹的发射架，连同三脚架收起后由士兵背负。它相当沉重，会拖慢背负者的速度。征召后可部署到相邻格，用完再拾起背上。\n\n串联弹头能直接击穿反应装甲。它需要清楚的视线，无法攻击太近的目标，一次只能装一枚导弹。</ROCA_Apparel_TOW.description>
   <ROCA_Gun_TOW.label>陶式导弹发射架</ROCA_Gun_TOW.label>
   <ROCA_Gun_TOW.description>陶式导弹发射架的发射管与瞄准具。</ROCA_Gun_TOW.description>
   <ROCA_Bullet_TOW.label>陶式导弹</ROCA_Bullet_TOW.label>

@@ -63,6 +63,8 @@ namespace ROCALogistic
 
         public static IEnumerable<Thing> Make(ThingDef def, int count, QualityCategory quality, FFF_FactionPaintDef paint)
         {
+            // Requests saved before folded turrets became apparel name the turret itself.
+            def = def.GetCompProperties<CompProperties_FoldIntoApparel>()?.apparel ?? def;
             while (count > 0)
             {
                 Thing t = ThingMaker.MakeThing(def, GenStuff.DefaultStuffFor(def));
@@ -253,7 +255,7 @@ namespace ROCALogistic
                 return true; // everything in it came from a mod that is gone
             }
 
-            ThingDef crateDef = WorldComponent_DMCSupply.CrateFor(things.Count, things.Any(WorldComponent_DMCSupply.IsHeavy) ? S.supplyCrates.Count - 1 : things.Any(t => t is MinifiedThing) ? 1 : 0);
+            ThingDef crateDef = WorldComponent_DMCSupply.CrateFor(things.Count, things.Any(WorldComponent_DMCSupply.IsHeavy) ? S.supplyCrates.Count - 1 : things.Any(t => t is MinifiedThing or Apparel_FoldedTurret) ? 1 : 0);
             Building_ROCASupplyCrate crate = (Building_ROCASupplyCrate)ThingMaker.MakeThing(crateDef);
             crate.SetFactionDirect(Faction.OfPlayer);
             foreach (Thing t in things)

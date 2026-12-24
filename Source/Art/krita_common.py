@@ -76,15 +76,45 @@ def carve(d, node, size, cuts, transform):
     m.setSelection(s)
 
 
+def stroke_style(node, px, color=(0, 0, 0)):
+    """Krita's own layer style "Stroke", outside: a line of px pixels around whatever the layer or group shows."""
+    unit = lambda key, kind, v: '<node key="%s" type="UnitFloat" unit="%s" value="%g"/>' % (key, kind, v)
+    enum = lambda key, kind, v: '<node key="%s" type="Enum" typeId="%s" value="%s"/>' % (key, kind, v)
+    rgb = ''.join('<node key="%s" type="Double" value="%g"/>' % c for c in zip(('Rd  ', 'Grn ', 'Bl  '), color))
+    ok = node.setLayerStyleFromAsl('<!DOCTYPE asl><asl><node type="Descriptor" name="" classId="null">' + unit('Scl ', '#Prc', 100)
+        + '<node key="masterFXSwitch" type="Boolean" value="1"/><node key="FrFX" type="Descriptor" name="" classId="FrFX"><node key="enab" type="Boolean" value="1"/>'
+        + enum('Styl', 'FStl', 'OutF') + enum('PntT', 'FrFl', 'SClr') + enum('Md  ', 'BlnM', 'Nrml') + unit('Opct', '#Prc', 100) + unit('Sz  ', '#Pxl', px)
+        + '<node key="Clr " type="Descriptor" name="" classId="RGBC">' + rgb + '</node></node></node></asl>')
+    if not ok: raise RuntimeError('Krita refused the layer style')
+def stroke_px(draw, size=512): return round(VANILLA_OUTLINE * size / draw) + 1  # Krita's stroke comes out one pixel narrower than its size
+
+
 def document(name, size, layers):
     """layers: (name, svg body, svg transform) for vectors or (name, image path, QTransform) for pictures, bottom first.
-    A fourth item, a list of (polygon, 0-255), gives the layer a transparency mask placed like the layer itself, see carve()."""
+    A fourth item, a list of (polygon, 0-255), gives the layer a transparency mask placed like the layer itself, see carve().
+    (name, [layers], stroke_px(...)) makes a group whose black outline is Krita's stroke style: the way to draw outlines.
+    A width of 0 gives a plain group; a fourth item trims the whole group, in canvas coordinates: one edge for all its layers, so none
+    shines through under another."""
     d = app.createDocument(size, size, name, 'RGBA', 'U8', '', 72.0)
     d.setBatchmode(True)
     root = d.rootNode()
     for c in root.childNodes(): c.remove()
     nodes = {}
+    flat, trims = [], []
     for ln, body, transform, *mask in layers:
+        if isinstance(body, list):
+            g = d.createGroupLayer(ln)
+            if transform: stroke_style(g, transform)
+            if mask: trims.append((g, mask[0]))
+            flat.append((root, g))
+            nodes[ln] = g
+            flat += [(g, *layer) for layer in body]
+        else: flat.append((root, ln, body, transform, *mask))
+    for home, ln, *rest in flat:   # in order, so that groups and single layers stack as listed
+        if not rest:
+            home.addChildNode(ln, None)
+            continue
+        body, transform, *mask = rest
         if isinstance(transform, QTransform):
             canvas = QImage(size, size, QImage.Format_ARGB32)
             canvas.fill(Qt.transparent)
@@ -94,15 +124,16 @@ def document(name, size, layers):
             p.drawImage(0, 0, QImage(body))
             p.end()
             n = d.createNode(ln, 'paintlayer')
-            root.addChildNode(n, None)
+            home.addChildNode(n, None)
             bits = canvas.constBits(); bits.setsize(canvas.byteCount())
             n.setPixelData(bytes(bits), 0, 0, size, size)
         else:
             n = d.createVectorLayer(ln)
-            root.addChildNode(n, None)
+            home.addChildNode(n, None)
             n.addShapesFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><g transform="%s">%s</g></svg>' % (size, size, size, size, transform, body))
         if mask: carve(d, n, size, mask[0], transform if isinstance(transform, QTransform) else placed(transform))
         nodes[ln] = n
+    for g, cuts in trims: carve(d, g, size, cuts, QTransform())   # last: a mask added to a group before its layers has no effect
     d.refreshProjection(); d.waitForDone()
     return d, nodes
 
@@ -124,7 +155,12 @@ def _export(d, nodes, path, visible=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     d.waitForDone()
     ok = d.exportImage(os.path.normpath(path), info); d.waitForDone()
-    return ok
+    # A stroke leaves white in the fully transparent pixels around it, which shows as a white rim when the picture is scaled down.
+    q = QImage(path).convertToFormat(QImage.Format_ARGB32)
+    bits = q.bits(); bits.setsize(q.byteCount())
+    data = bytes(bits)
+    bits[:] = b''.join(data[i:i + 4] if data[i + 3] else b'\0\0\0\0' for i in range(0, len(data), 4))
+    return ok and q.save(path)
 
 
 def _save(d, nodes, name):

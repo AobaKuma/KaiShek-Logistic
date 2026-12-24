@@ -1,7 +1,10 @@
 # Storage crates for the long-term storage quest. Run after krita_common.py, then flush(), then crates_slice.py.
 # Coordinates follow the reference crate (Crate_south.kra / Crate_west.kra): 64 units per cell, a 3 unit outline that stays inside the
 # footprint, a lit lid drawn at 3/4 of its depth and a front face at 62% of the lid's brightness. Everything is flat colour.
-# One sheet per kind: a row per size, columns south / east / north, 256 units (512 px) per slot.
+# Every side shows the same box turned: what is painted on a lid is given once, in the view of the long side, and lid() turns it into the
+# others; straps run around the box in one direction, so they cross the lid along or across it depending on the view, above the paint.
+# Lids carry text, labels, shells, warning triangles and arrows, but no pictures of what is inside (rifle, missile).
+# One sheet per kind: a row per size, columns south / east / north / west, 256 units (512 px) per slot.
 import math
 SLOT, SCALE, EDGE = 256, 2, 3
 SIZES = {'Tiny': (1, 1), 'Small': (1, 2), 'Medium': (2, 2), 'Large': (3, 2)}
@@ -23,7 +26,7 @@ def rounded(x0, y0, x1, y1, r, low=True):
 
 
 class Sheet:
-    def __init__(self): self.layers = {'Outline': [], 'Body': [], 'Detail': [], 'Marks': []}; self.at = ''
+    def __init__(self): self.layers = {'Outline': [], 'Body': [], 'Detail': [], 'Marks': [], 'Straps': []}; self.at = ''
     def add(self, layer, svg): self.layers[layer].append('<g transform="%s">%s</g>' % (self.at, svg))
     def edge(self, *shapes): self.add('Outline', outline(shapes, 2 * EDGE))
     def body(self, p, c, f=1): self.add('Body', poly(p, tint(c, f)))
@@ -40,15 +43,7 @@ def text(c, widths, h=4, gap=1.2, second=True):
         x += abs(w) + gap
     if second: out += box(-total * .42, h / 2 + 1.6, -total * .1, h / 2 + 2.8, tint(c, 1)) + box(-total * .04, h / 2 + 1.6, total * .42, h / 2 + 2.8, tint(c, 1))
     return out
-def triangle(s=7): return poly([(0, -s), (s * 1.05, s * .8), (-s * 1.05, s * .8)], tint(YELLOW, 1)) + box(-.8, -s * .35, .8, s * .3, tint(INK, 1)) + box(-.8, s * .42, .8, s * .62, tint(INK, 1))
 def diamond(c, s=6): return poly([(0, -s), (s, 0), (0, s), (-s, 0)], tint(c, 1)) + box(-s * .35, -.8, s * .35, .8, tint(INK, 1))
-def upright(c, s=5): return ''.join(poly([(x, -s), (x + 2.6, -s + 3.4), (x + .9, -s + 3.4), (x + .9, s - 1.8), (x - .9, s - 1.8), (x - .9, -s + 3.4), (x - 2.6, -s + 3.4)], tint(c, 1)) for x in (-3.4, 3.4)) + box(-6, s - .9, 6, s + .5, tint(c, 1))
-def shells(c): return ''.join(poly([(x - 1.5, 5), (x - 1.5, -2), (x, -6), (x + 1.5, -2), (x + 1.5, 5)], tint(c, 1)) for x in (-4.4, 0, 4.4))
-def rifle(c, s=1):
-    """Stencilled rifle, 34 units long, muzzle to the left."""
-    p = [(-17, -1.2), (-8, -1.2), (-8, -2.4), (-1, -2.4), (-1, -4.2), (6, -4.2), (6, -2.2), (17, -2), (17, 3), (13.5, 3), (8.5, .8), (7, .8), (8.2, 5), (5, 5), (3.8, 1), (2.6, 1), (1.6, 6), (-1.8, 5.4), (-1, 1), (-8, 1), (-8, 0), (-17, 0)]
-    return poly([(x * s, y * s) for x, y in p], tint(c, 1))
-def missile(c, s=1): return poly([(x * s, y * s) for x, y in [(-15, 0), (-11, -1.8), (-6, -1.8), (-4.5, -4), (-2.5, -4), (-2.5, -1.8), (9, -1.8), (11, -4.6), (14, -4.6), (14, 4.6), (11, 4.6), (9, 1.8), (-2.5, 1.8), (-2.5, 4), (-4.5, 4), (-6, 1.8), (-11, 1.8)]], tint(c, 1))
 
 
 # ------------------------------------------------------------------ single boxes; (x, y) is the top left of the lid, L its depth on the picture, F the height of the front
@@ -124,9 +119,14 @@ def plastic(s, x, y, w, L, F, c, along, face, r=6, ribs=None, edge=True, lid=Tru
 
 
 def straps(s, xs, y, m, y1):
+    """Steel bands over the lid and down the front."""
     for sx in xs:
-        s.edge(corners(sx - 2, y - 1, sx + 2, y + 1)); s.body(corners(sx - 2, y - 1, sx + 2, y + 1), (70, 70, 68))
-        s.rect(sx - 2, y - 1, sx + 2, m, (70, 70, 68)); s.rect(sx - 2, m, sx + 2, y1, (42, 42, 41))
+        s.edge(corners(sx - 2, y - 1, sx + 2, y + 1))
+        s.rect(sx - 2, y - 1, sx + 2, m, (70, 70, 68), 1, 'Straps'); s.rect(sx - 2, m, sx + 2, y1, (42, 42, 41), 1, 'Straps')
+def side_straps(s, ys, x, x1):
+    """The same bands seen from the end of the box: across the lid and down its left and right faces, which do not show."""
+    for sy in ys:
+        s.edge(corners(x - 1, sy - 2, x1 + 1, sy + 2)); s.rect(x - 1, sy - 2, x1 + 1, sy + 2, (70, 70, 68), 1, 'Straps')
 
 
 def stack(s, x, y, w, L, F, draw, cols, rows, tiers, gap=1.5):
@@ -146,37 +146,42 @@ HEIGHT = {('Cargo', 'Tiny'): 30, ('Cargo', 'Small'): 29, ('Cargo', 'Medium'): 48
           ('Instrument', 'Tiny'): 32, ('Instrument', 'Small'): 31, ('Instrument', 'Medium'): 56}
 
 
+def shells(c): return ''.join(poly([(x - 1.5, 5), (x - 1.5, -2), (x, -6), (x + 1.5, -2), (x + 1.5, 5)], tint(c, 1)) for x in (-4.4, 0, 4.4))
+def triangle(s=7): return poly([(0, -s), (s * 1.05, s * .8), (-s * 1.05, s * .8)], tint(YELLOW, 1)) + box(-.8, -s * .35, .8, s * .3, tint(INK, 1)) + box(-.8, s * .42, .8, s * .62, tint(INK, 1))
+def upright(c, s=5): return ''.join(poly([(x, -s), (x + 2.6, -s + 3.4), (x + .9, -s + 3.4), (x + .9, s - 1.8), (x - .9, s - 1.8), (x - .9, -s + 3.4), (x - 2.6, -s + 3.4)], tint(c, 1)) for x in (-3.4, 3.4)) + box(-6, s - .9, 6, s + .5, tint(c, 1))
+
+
+SIDE = ('east', 'west')
 def crate(s, kind, size, view):
     a, b = SIZES[size]
-    cw, cd = (b, a) if view == 'east' else (a, b)
+    cw, cd = (b, a) if view in SIDE else (a, b)
     F = HEIGHT[kind, size]
     W, D = 64 * cw, 64 * cd
     x, w, L = (SLOT - W) / 2 + EDGE, W - 2 * EDGE, D * .75 - 2 * EDGE + 3
     y1 = (SLOT + D) / 2 - EDGE
     y = y1 - F - L
     m, cx, cy = y + L, SLOT / 2, y + L / 2
-    long_side = size != 'Small' and view != 'east' or size == 'Small' and view == 'east'
+    long_side = size != 'Small' and view not in SIDE or size == 'Small' and view in SIDE
     along = 'h' if long_side else 'v'
-    face = ('hinge' if view == 'north' else 'latch') if long_side else 'end'
-    turn = 0 if long_side else 90 if view == 'east' or view == 'south' else -90
+    face = ('hinge' if view == ('west' if size == 'Small' else 'north') else 'latch') if long_side else 'end'
+    # How far the box is turned (clockwise) from the view of its long side: that is east for the 1x2, south for the others.
+    turn = {'south': 90, 'east': 0, 'north': -90, 'west': 180}[view] if size == 'Small' else {'south': 0, 'east': -90, 'north': 180, 'west': 90}[view]
+    def lid(u, v, svg):
+        """Paint on the lid at (u, v), as shares of its width and depth from the centre, in the view of the long side."""
+        a, b = {0: (u, v), 90: (-v, u), -90: (v, -u), 180: (-u, -v)}[turn]
+        s.mark(cx + a * w, cy + b * L, turn, svg)
     fc = lambda c, f=.55: times(c, FRONT * f)
 
     if kind == 'Cargo':
         wood(s, x, y, w, L, F, CARGO, along, face)
-        ink, side = times(CARGO, .74), 1 if view != 'north' else -1
-        if size == 'Tiny':
-            s.mark(cx, cy, turn, text(WHITE, [4, 8, 3], 3.4))
-        else:
-            s.mark(cx, cy, turn, upright(WHITE, 6))
-            reach = (w if long_side else L) * .25
-            for d, t in ((-reach, text(ink, [5, 9, 4], 4.4)), (reach, text(WHITE, [3, 7], 3, second=False))):
-                s.mark(cx + (d * side if long_side else 0), cy + (0 if long_side else d * side), turn, t)
+        if size == 'Tiny': lid(0, 0, text(WHITE, [4, 8, 3], 3.4))
+        else: lid(0, 0, upright(WHITE, 6)); lid(-.25, 0, text(times(CARGO, .74), [5, 9, 4], 4.4)); lid(.25, 0, text(WHITE, [3, 7], 3, second=False))
         if face != 'end': s.mark(cx, m + F * (.76 if size == 'Tiny' else .4), 0, text(fc(CARGO, .6), [3, 6, 3, -1, 2, 3], 3.6, second=size != 'Tiny'))
 
     elif kind == 'Ammo':
         if size == 'Tiny':  # three steel ammunition cans, strapped together
             s.edge(corners(x, y, x + w, y1)); s.body(corners(x, y, x + w, y1), (30, 32, 26))
-            if view != 'east':
+            if view not in SIDE:
                 cwid = (w - 3) / 3
                 for i in range(3):
                     bx = x + i * (cwid + 1.5)
@@ -190,47 +195,44 @@ def crate(s, kind, size, view):
                     by = y + i * (rl + 1.5)
                     s.rect(x, by, x + w, by + rl, CAN); s.rect(x + 3, by + 2, x + w - 3, by + rl - 2, CAN, 1.1); s.rect(x + 14, by + rl / 2 - 2, x + w - 14, by + rl / 2 + 2, CAN, .66)
                 s.rect(x, m, x + w, y1, CAN, FRONT); s.rect(x, m + 4, x + w, m + 5.5, CAN, FRONT * .72); s.rect(x + 5, m + 9, x + w - 5, y1 - 4, CAN, FRONT * 1.1)
-                s.mark(cx, m + 16, 0, text(YELLOW, [5, 9, 3, 7], 3.6))
-            straps(s, [cx] if view == 'east' else [], y, m, y1)
+                for q in (.24, .76): s.mark(x + w * q, y1 - 9, 0, text(YELLOW, [3, 6, 3], 2.8, second=False))
+            straps(s, [cx], y, m, y1) if view in SIDE else side_straps(s, [cy], x, x + w)
         elif size == 'Small':
             wood(s, x, y, w, L, F, TIMBER, along, face, iron=(74, 74, 70))
-            d = (w if long_side else L) * .27 * (-1 if view == 'north' else 1)
-            s.mark(cx, cy, 0, triangle(8))
-            s.mark(cx + (d if long_side else 0), cy + (0 if long_side else d), turn, text(INK, [3, 6, 4], 4.4))
-            s.mark(cx - (d if long_side else 0), cy - (0 if long_side else d), turn, shells(INK))
+            lid(0, 0, triangle(8)); lid(.27, 0, text(INK, [3, 6, 4], 4.4)); lid(-.27, 0, shells(INK))
             if long_side: s.mark(cx, m + F * .42, 0, text(fc(TIMBER, .42), [4, 7, 3, -1, 4, 6], 4))
         else:
-            cols, rows, tiers = (2, 4, 3) if view != 'east' else (4, 2, 3)
+            cols, rows, tiers = (2, 4, 3) if view not in SIDE else (4, 2, 3)
             def one(bx, by, bw, bl, bf, top, i, j):
-                if top: s.rect(bx, by, bx + bw, by + bl, TIMBER, (1, .95, 1.03)[(i + j) % 3])
-                if top and view != 'east': s.rect(bx, by + bl / 2 - .6, bx + bw, by + bl / 2 + .6, TIMBER, .87)
-                if top and view == 'east': s.rect(bx + bw / 2 - .6, by, bx + bw / 2 + .6, by + bl, TIMBER, .87)
-                if top and (i + j) % 2: s.mark(bx + bw / 2, by + bl / 2, 0 if view != 'east' else 90, text(INK, [3, 6, 4], 3.4, second=False))
+                own = {'south': (i, j), 'north': (1 - i, 3 - j), 'east': (1 - j, i), 'west': (j, 3 - i)}[view]   # which box of the stack this is
+                if top: s.rect(bx, by, bx + bw, by + bl, TIMBER, (1, .95, 1.03)[sum(own) % 3])
+                if top and view not in SIDE: s.rect(bx, by + bl / 2 - .6, bx + bw, by + bl / 2 + .6, TIMBER, .87)
+                if top and view in SIDE: s.rect(bx + bw / 2 - .6, by, bx + bw / 2 + .6, by + bl, TIMBER, .87)
                 if not bf: return
                 fy = by + bl
                 s.rect(bx, fy, bx + bw, fy + bf, TIMBER, FRONT * (1, .94, 1.05)[(i + j) % 3]); s.rect(bx, fy + 3, bx + bw, fy + 4.2, TIMBER, FRONT * .76)
-                if view == 'east': s.rect(bx + bw / 2 - 5, fy + 6.5, bx + bw / 2 + 5, fy + 9.5, TIMBER, FRONT * 1.3)
+                if view in SIDE: s.rect(bx + bw / 2 - 5, fy + 6.5, bx + bw / 2 + 5, fy + 9.5, TIMBER, FRONT * 1.3)
                 else:
-                    s.mark(bx + bw / 2 + 5, fy + 9, 0, text(fc(TIMBER, .42), [4, 7, 3], 3.2, second=False))
+                    s.mark(bx + bw / 2 + 14, fy + 9, 0, text(fc(TIMBER, .42), [4, 7, 3], 3.2, second=False))
                     for q in (.18, .84): s.rect(bx + bw * q - 2, fy + 1, bx + bw * q + 2, fy + 7, (60, 60, 57), .85)
             stack(s, x, y, w, L, F, one, cols, rows, tiers)
-            straps(s, [x + w * .25, x + w * .75] if view != 'east' else [x + w * .25 + .4, x + w * .75 - .4], y, m, y1)
-            s.mark(cx, cy, 0, triangle(11))
+            for i, j in ((1, 0), (0, 1), (1, 2), (0, 3)):   # beside the strap that runs over the middle of each box
+                lid((i + .5) / 2 - .5 + .125, (j + .5) / 4 - .5, text(INK, [3, 6, 4], 3.4, second=False))
+                if j in (1, 2): lid((i + .5) / 2 - .5 - .125, (j + .5) / 4 - .5, triangle(7.5))
+            straps(s, [x + w * .25, x + w * .75], y, m, y1) if view not in SIDE else side_straps(s, [y + L * .25, y + L * .75], x, x + w)
 
     elif kind == 'Gun':
         if size == 'Medium':
-            cols, rows, tiers = (1, 3, 2) if view != 'east' else (3, 1, 2)
+            cols, rows, tiers = (1, 3, 2) if view not in SIDE else (3, 1, 2)
             def one(bx, by, bw, bl, bf, top, i, j):
-                h = view != 'east'
+                h = view not in SIDE
                 if top: s.rect(bx, by, bx + bw, by + bl, OLIVE)
                 if top and h:
                     s.rect(bx, by + bl / 2 - .7, bx + bw, by + bl / 2 + .7, OLIVE, .88)
                     for q in (.09, .86): s.rect(bx + bw * q, by, bx + bw * q + 6, by + bl, OLIVE, 1.1)
-                    s.mark(cx + (-16 if view == 'south' else 16), by + bl / 2, 0, rifle(times(OLIVE, .5), 1.05)); s.mark(cx + (24 if view == 'south' else -24), by + bl / 2 - 1, 0, text(times(OLIVE, .55), [3, 6, 3], 3.6))
                 elif top:
                     s.rect(bx + bw / 2 - .7, by, bx + bw / 2 + .7, by + bl, OLIVE, .88)
                     for q in (.09, .86): s.rect(bx, by + bl * q, bx + bw, by + bl * q + 5, OLIVE, 1.1)
-                    s.mark(bx + bw / 2, by + bl * .42, 90, rifle(times(OLIVE, .5), 1.05)); s.mark(bx + bw / 2, by + bl * .74, 90, text(times(OLIVE, .55), [3, 6, 3], 3.6))
                 if not bf: return
                 fy, o = by + bl, times(OLIVE, FRONT)
                 s.rect(bx, fy, bx + bw, fy + bf, o); s.rect(bx, fy + 3.5, bx + bw, fy + 5, o, .74)
@@ -240,16 +242,14 @@ def crate(s, kind, size, view):
                     s.mark(cx, fy + 11, 0, text(times(o, .5), [4, 7, 3, -1, 4], 4, second=False))
                 else: s.rect(bx + bw / 2 - 8, fy + 8, bx + bw / 2 + 8, fy + 11.5, (134, 116, 84), .78); s.rect(bx + bw / 2 - 8, fy + 11.5, bx + bw / 2 + 8, fy + 13, o, .7)
             stack(s, x, y, w, L, F, one, cols, rows, tiers)
-            straps(s, [x + w * .17, x + w * .83] if view != 'east' else [], y, m, y1)
+            for v in (-1 / 3, 0, 1 / 3): lid(0, v, text(times(OLIVE, .55), [3, 6, 3], 3.6))
+            straps(s, [x + w * .17, x + w * .83], y, m, y1) if view not in SIDE else side_straps(s, [y + L * .1, y + L * .9], x, x + w)
         else:
             inset = 0 if long_side else 3
             wood(s, x + inset, y, w - 2 * inset, L, F, OLIVE, along, face, iron=(70, 70, 66))
             ink = times(OLIVE, .5)
-            if size == 'Tiny': s.mark(cx, cy - 4, turn, rifle(ink, .8)); (s.mark(cx, cy + 9, 0, text(ink, [3, 6, 3], 3, second=False)) if turn == 0 else None)
-            else:
-                d = 21 * (-1 if view == 'north' else 1)
-                s.mark(cx - (d * .8 if long_side else 0), cy - (0 if long_side else d * .8), turn, rifle(ink, 1.25))
-                s.mark(cx + (d * 1.3 if long_side else 0), cy + (0 if long_side else d * 1.3), turn, text(ink, [3, 6, 3], 4))
+            if size == 'Tiny': lid(0, 0, text(ink, [3, 6, 3], 3, second=False))
+            else: lid(0, 0, text(ink, [3, 6, 3], 4))
             if face == 'end': s.rect(cx - 8, m + F * .5, cx + 8, m + F * .66, (134, 116, 84), .8)
             if size == 'Small' and long_side: s.mark(cx, m + F * .42, 0, text(times(OLIVE, FRONT * .5), [4, 7, 3, -1, 5], 4))
 
@@ -262,7 +262,7 @@ def crate(s, kind, size, view):
             s.edge(rounded(x, y, x + w, y1, 6)); s.body(rounded(x, y, x + w, y1, 6), (30, 32, 29))
             half = (F - 1) / 2
             for t in (0, 1):
-                if view != 'east':
+                if view not in SIDE:
                     rl = (L - 2) / 2
                     if t == 0: plastic(s, x, y, w, rl, 1, PLASTIC, 'h', None, ribs=4, edge=False); s.rect(x, y + rl, x + w, y + rl + 2, (30, 32, 29))
                     plastic(s, x, y + rl + 2 + t * (half + 1), w, rl, half, PLASTIC, 'h', face, ribs=4, edge=False, lid=t == 0)
@@ -271,39 +271,32 @@ def crate(s, kind, size, view):
                     for i in (0, 1): plastic(s, x + i * (bw + 2), y + t * (half + 1), bw, L, half, PLASTIC, 'v', 'end', ribs=4, edge=False, lid=t == 0)
             if view == 'south':
                 for t in (0, 1): tags(cx, m + t * (half + 1) + half * .75, 11)
-            if view != 'east':
-                for q in (.25, .75): s.mark(cx, y + L * q, 0, missile(times(PLASTIC, .5), 1.2))
-            else:
-                for q in (.25, .75): s.mark(x + w * q, cy, 90, missile(times(PLASTIC, .5), 1.0))
-            straps(s, [x + w * .06 + 3, x + w * .94 - 3] if view != 'east' else [], y + 1, m, y1)
+            straps(s, [x + w * .06 + 3, x + w * .94 - 3], y + 1, m, y1) if view not in SIDE else side_straps(s, [y + L * .06 + 2, y + L * .94 - 2], x, x + w)
         else:
             inset = 0 if long_side else 3
             plastic(s, x + inset, y, w - 2 * inset, L, F, PLASTIC, along, face, ribs={'Tiny': 2, 'Small': 4}[size])
-            s.mark(cx, cy, turn, missile(times(PLASTIC, .5), .62 if size == 'Tiny' else .85))
             if face == 'latch': tags(cx, m + F * .72, 11 if size == 'Small' else 9)
-            if size == 'Small' and not long_side: s.mark(cx, cy + (31 if view == 'south' else -31), 0, box(-9, -3.2, 9, 3.2, tint(WHITE, .95)) + box(-7, -1.3, 3, -.2, tint(INK, 1)) + box(-7, .8, 6, 1.7, tint(INK, 1)))
+            if size == 'Small': lid(.33, 0, box(-9, -3.2, 9, 3.2, tint(WHITE, .95)) + box(-7, -1.3, 3, -.2, tint(INK, 1)) + box(-7, .8, 6, 1.7, tint(INK, 1)))
 
     else:  # Instrument: thick ribs, bumper corners, a white shipping label and a red "fragile" tag
         plastic(s, x, y, w, L, F, DARK, along, face, r=7, ribs={'Tiny': 2, 'Small': 4, 'Medium': 4}[size])
         for bx in (x, x + w - 9):  # corner bumpers
             for by in (y, m - 8): s.add('Detail', poly(rounded(bx, by, bx + 9, by + 8, 3 if by == y else .5), tint(DARK, .8)))
             s.rect(bx, m, bx + 9, m + F * .3 - 2, DARK, FRONT * .82); s.rect(bx + (0 if bx == x else 1), y1 - 9, bx + (8 if bx == x else 9), y1 - 3, DARK, FRONT * .82)
-        if size == 'Medium' and view != 'east':  # rack case: recessed handles in the front
+        if size == 'Medium' and view not in SIDE:  # rack case: recessed handles in the front
             for q in (.34, .66):
                 hx, hy = x + w * q, m + F * .52
                 s.rect(hx - 11, hy, hx + 11, hy + 15, DARK, FRONT * .5); s.rect(hx - 8, hy + 3, hx + 8, hy + 7.5, DARK, FRONT * 1.6)
-        lx, ly = (cx + (w * .125 if size != 'Tiny' else 0), cy) if along == 'h' else (cx, cy + (L * .125 if size != 'Tiny' else 0))
-        if view == 'north': lx, ly = 2 * cx - lx, 2 * cy - ly
         label = box(-8, -5, 8, 5, tint(WHITE, 1)) + box(-6, -3.2, 2, -1.8, tint(INK, 1)) + box(-6, -.6, 5, .5, tint(INK, 1)) + box(-6, 1.7, 0, 2.9, tint(INK, 1)) + box(2.5, 1.5, 6, 3.4, tint((70, 104, 130), 1))
-        s.mark(lx, ly, turn, label)
-        if size != 'Tiny': s.mark(2 * cx - lx, 2 * cy - ly, turn, upright(RED, 7.5))
+        lid(.125 if size != 'Tiny' else 0, 0, label)
+        if size != 'Tiny': lid(-.125, 0, upright(RED, 7.5))
         if face == 'latch' and size != 'Medium': s.mark(cx, m + F * .72, 0, text(times(WHITE, .8), [3, 7, 3], 2.8, second=False))
 
 
 for kind, sizes in KINDS.items():
     s = Sheet()
     for row, size in enumerate(sizes):
-        for col, view in enumerate(('south', 'east', 'north')):
+        for col, view in enumerate(('south', 'east', 'north', 'west')):
             s.at = 'translate(%d,%d)' % (col * SLOT, row * SLOT)
             crate(s, kind, size, view)
     d, nodes = document('Crates_' + kind, SLOT * SCALE * 4, [(n, ''.join(v), 'scale(%d)' % SCALE) for n, v in s.layers.items()])

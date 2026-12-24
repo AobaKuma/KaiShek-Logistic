@@ -8,7 +8,7 @@
   Report:      Source\AutoTest\bin\run\ROCA_AutoTest_Report.txt
   Screenshots: Source\AutoTest\bin\run\Screenshots\*.png
   Usage:  powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1 [-Seed abc] [-TimeoutMinutes 20] [-Width 1600 -Height 900] [-CombatExtended] [-NoIdeology] [-Dmse] [-Exosuit] [-Only storage,outpost]
-  -Only picks test groups: core (all UI sections and quests), unit, supply, mortar, airdefense, antiarmor, age (service age limit), services (garrison, medical, chemical and maintenance companies), armor (needs -Exosuit for the full test), modules (Avenger modules, needs -Exosuit), attach, storage, outpost, rewards, training (also part of core), synthroid, mechs, pawnkinds, uniform, pouch, guns, radio, coverall, flight, helmets (M1, PASGT, NVG pouch), crates (storage crates), pilot (M11 pilot rescue), stinger, mask, nvg, ce (needs -CombatExtended), locker, casualties, translations. Default: all.
+  -Only picks test groups: core (all UI sections and quests), card (rank on the character card), unit, supply, mortar, airdefense, antiarmor, age (service age limit), services (garrison, medical, chemical and maintenance companies), armor (needs -Exosuit for the full test), modules (Avenger modules, needs -Exosuit), attach, storage, outpost, rewards, training (also part of core), synthroid, mechs, pawnkinds, uniform, pouch, guns, radio, coverall, flight, helmets (M1, PASGT, NVG pouch), crates (storage crates), pilot (M11 pilot rescue), stinger, mask, nvg, ce (needs -CombatExtended), locker, casualties, translations. Default: all.
 #>
 param(
     [string]$Seed = "rocaautotest",

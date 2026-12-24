@@ -1,48 +1,39 @@
 ROCA auto test - UI screenshots
-Written 2026-12-24 17:41:44, 52 s after mod load, world seed "rocaautotest"
-FINISHED - 21 passed, 2 failed, 0 errors and 1 warnings logged
+Written 2026-12-24 21:48:20, 56 s after mod load, world seed "rocaautotest"
+FINISHED - 16 passed, 0 failed, 0 errors and 1 warnings logged
 
 == Arrival
 PASS  The scenario's start dialog is shown
       Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Daz (ROCA_Rank_Trooper), Bates (ROCA_Rank_Trooper), Meyer (ROCA_Rank_Trooper), Jimenez (ROCA_Rank_Trooper), Kilroy (ROCA_Rank_Trooper)
+      Colonists: Elliott (ROCA_Rank_Trooper), Dwarf (ROCA_Rank_Trooper), Manuel (ROCA_Rank_Trooper), Andrei (ROCA_Rank_Trooper), TieChui (ROCA_Rank_Trooper)
 PASS  At least two colonists on the map   [5]
 PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
-PASS  The squad starts between 16 and 25 years old   [23, 25, 20, 24, 18]
+PASS  The squad starts between 16 and 25 years old   [20, 22, 25, 23, 16]
 PASS  Nobody in the starting squad is incapable of violence
 PASS  In contact with the Defense Mobilization Command from the start
 PASS  The DMC faction exists   [防禦動員司令部]
 
 == Officer and NCO setup
-PASS  Daz is an infantry lieutenant
-PASS  Bates is a sergeant
-PASS  Daz wears ROCA_Apparel_MaskPouch
-PASS  Bates wears ROCA_Apparel_RadioBackpack
+PASS  Elliott is an infantry lieutenant
+PASS  Manuel is a sergeant
+PASS  Elliott wears ROCA_Apparel_MaskPouch
+PASS  Manuel wears ROCA_Apparel_RadioBackpack
 
-== Long-term storage (M7)
-PASS  The storage quest has its quest part
-PASS  The storage order describes its conditions   [ROCA_StorageCrate_Missile_Medium x1]
-PASS  The order says that a pallet jack is needed
-PASS  A pallet stands ready in the open
-PASS  The crates come down as themselves
-      Screenshot 17_Storage_Arrival.png (PrintWindow)
-PASS  The containers were dropped   [1 / 1]
-PASS  The crates arrive as buildings   [(99, 0, 72)]
-FAIL  One crate lands on the free pallet
-PASS  Integrity drops while a container is not stored to standard   [98%]
-FAIL  Phase "Long-term storage (M7)" ran without an exception   [System.InvalidOperationException: Sequence contains no matching element
-[Ref A20F2B9E]
-   at System.Linq.ThrowHelper.ThrowNoMatchException() in System.Linq.dll:token 0x600055a+0xa
-   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source, Func`2 predicate) in System.Linq.dll:token 0x600006a+0x0
-   at ROCA_AutoTest.AutoTest.LongStorageFlow(Map map, Pawn officer)+MoveNext() in ROCA_AutoTest.dll:token 0x6000044+0x543
-   at ROCA_AutoTest.AutoTest.Script()+MoveNext() in ROCA_AutoTest.dll:token 0x600000d+0xcd3
-   at ROCA_AutoTest.AutoTest.Update() in ROCA_AutoTest.dll:token 0x600000c+0x84]
-PASS  Every screenshot was written   [2 taken]
+== Character card
+      Screenshot 04d_Card_Rank_Officer.png (PrintWindow)
+PASS  The character card shows the rank   [少尉]
+      Screenshot 04d_Card_Rank_NCO.png (PrintWindow)
+PASS  The character card shows the rank   [中士]
+PASS  No rank on the card after discharge
+      Screenshot 04e_Card_NoRank.png (PrintWindow)
+PASS  Every screenshot was written   [4 taken]
 PASS  No errors from this mod   [0]
 
-== Screenshots (2) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+== Screenshots (4) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
       01_StartDialog.png
-      17_Storage_Arrival.png
+      04d_Card_Rank_Officer.png
+      04d_Card_Rank_NCO.png
+      04e_Card_NoRank.png
 
 == Errors logged (0)
 

@@ -5,10 +5,10 @@
   <volumeMusic>0.4426699</volumeMusic>
   <volumeAmbient>0.7235872</volumeAmbient>
   <volumeUI>1</volumeUI>
-  <screenWidth>1536</screenWidth>
-  <screenHeight>816</screenHeight>
-  <windowPositionX>1814</windowPositionX>
-  <windowPositionY>309</windowPositionY>
+  <screenWidth>1534</screenWidth>
+  <screenHeight>815</screenHeight>
+  <windowPositionX>2090</windowPositionX>
+  <windowPositionY>93</windowPositionY>
   <fullscreen>False</fullscreen>
   <scaleRelativeToSystem>True</scaleRelativeToSystem>
   <windowedSizeLogical>True</windowedSizeLogical>

@@ -316,6 +316,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in CoreSections(map, officer, nco, radioman, colonists, dmc)) { yield return w; }
             }
+            if (Wanted("card"))
+            {
+                foreach (int w in CharacterCardSection(officer, nco)) { yield return w; }
+            }
             if (Wanted("core") || Wanted("training"))
             {
                 foreach (int w in TrainingSection(map, colonists.Last(), dmc)) { yield return w; }
@@ -442,6 +446,8 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in WornOnBackSection(map, "ROCA_Apparel_StingerLauncher", "Stinger", "60_Stinger_Worn")) { yield return w; }
                 foreach (int w in WornOnBackSection(map, "ROCA_Apparel_JavelinLauncher", "Javelin", "71_Javelin_Worn")) { yield return w; }
+                foreach (int w in WornOnBackSection(map, "ROCA_Apparel_TOW", "TOW", "99_TOW_Worn")) { yield return w; }
+                foreach (int w in WornOnBackSection(map, "ROCA_Apparel_TOW", "TOW, sand paint", "99b_TOW_Painted", paint: new Color(0.68f, 0.6f, 0.42f))) { yield return w; }
             }
             if (Wanted("mask"))
             {
@@ -1551,7 +1557,7 @@ namespace ROCA_AutoTest
             bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
             WorldComponent_DMCSupply supply = WorldComponent_DMCSupply.Get;
             ROCA_UnitTypeDef unit = DefDatabase<ROCA_UnitTypeDef>.GetNamed("ROCA_Unit_AntiArmor"), infantry = ROCA_UnitTypeDef.Default;
-            ThingDef tow = ThingDef.Named("ROCA_Turret_TOW"), towRound = ThingDef.Named(ce ? "Ammo_BGM71_HEAT" : "ROCA_Missile_TOW"), kestrel = ThingDef.Named("ROCA_Kestrel"), kestrel2 = ThingDef.Named("ROCA_Kestrel2"),
+            ThingDef tow = ThingDef.Named("ROCA_Apparel_TOW"), towRound = ThingDef.Named(ce ? "Ammo_BGM71_HEAT" : "ROCA_Missile_TOW"), kestrel = ThingDef.Named("ROCA_Kestrel"), kestrel2 = ThingDef.Named("ROCA_Kestrel2"),
                 javelin = ThingDef.Named("ROCA_Apparel_JavelinLauncher"), javelinRound = ThingDef.Named("ROCA_Missile_Javelin");
             ROCA_RankDef oldRank = ROCARankUtil.GetRank(officer);
             ROCA_BranchDef oldBranch = ROCARankUtil.GetBranch(officer);
@@ -1568,7 +1574,7 @@ namespace ROCA_AutoTest
             Check(new[] { javelin, javelinRound, kestrel2 }.All(d => unit.ItemsAt(5).Contains(d) && !unit.ItemsAt(4).Contains(d)), "Javelin, its missile and the Kestrel II from level 5");
             foreach (int w in UnitShot(officer, dmc, "64_DMC_Unit_AntiArmor", dmc.MainEchelon, 1, unit)) { yield return w; }
             foreach (int w in SupplyShot(officer, dmc, "65_DMC_Supply_AntiArmor", new Dictionary<ThingDef, int> { [tow] = 1, [towRound] = 2, [kestrel2] = 1 })) { yield return w; }
-            foreach (ThingDef d in new[] { towRound, javelin, javelinRound })
+            foreach (ThingDef d in new[] { tow, towRound, javelin, javelinRound })
             {
                 if (d.defName.StartsWith("ROCA_")) { Check(!DMCDonation.Evaluate(DMCIssue.Make(d, 1, QualityCategory.Poor, null).First(), dmc.level).Accepted, d.LabelCap + " cannot be donated"); }
             }
@@ -1602,9 +1608,10 @@ namespace ROCA_AutoTest
             }
             Thing Issued(ThingDef d) => issued.FirstOrDefault(t => !t.Destroyed && t.GetInnerIfMinified()?.def == d);
             Check(new[] { tow, towRound, kestrel, kestrel2, javelin, javelinRound }.All(d => Issued(d) != null), "Everything asked for is in the crates", string.Join(", ", issued.Select(t => t.LabelCap)));
-            if (!(Issued(tow) is Fortified.MinifiedThingDeployable folded)) { Check(false, "The TOW comes folded"); yield break; }
-            CompPaintableTurret paint = folded.InnerThing.TryGetComp<CompPaintableTurret>();
-            Check(paint.camoDef != null && folded.Graphic == paint.Folded && folded.Graphic.MatSingle != paint.FoldedBase.MatSingle, "The issued launcher is painted, folded as well", paint.camoDef?.defName);
+            if (!(Issued(tow) is Apparel_FoldedTurret folded)) { Check(false, "The TOW comes folded, ready to wear"); yield break; }
+            Fortified.CompPaintable foldedPaint = folded.GetComp<Fortified.CompPaintable>();
+            Fortified.FFF_CamoDef issuedCamo = foldedPaint.camoDef;
+            Check(issuedCamo != null && folded.Graphic != folded.def.graphicData.Graphic, "The issued launcher is painted", issuedCamo?.defName);
             Select(folded);
             Find.CameraDriver.SetRootPosAndSize(folded.Position.ToVector3Shifted(), 6f);
             foreach (int w in Shot("66_AntiArmor_Issued")) { yield return w; }
@@ -1690,11 +1697,29 @@ namespace ROCA_AutoTest
             Pawn tank = NewTank();
             Ready();
             Check(folded.GetStatValue(StatDefOf.Mass) < 35f, "One soldier can carry the TOW", folded.GetStatValue(StatDefOf.Mass).ToString("0.#") + " kg");
-            folded.TryGetComp<Fortified.CompMinifyToInventory>().DoEffect(officer);
-            Check(officer.inventory.innerContainer.Contains(folded) && folded.Deploy(post + IntVec3.East, officer), "It is picked up and set up on the next cell");
+            officer.apparel.WornApparel.Where(a => a.def.apparel.layers.Contains(ApparelLayerDefOf.Belt)).ToList().ForEach(a => a.Destroy());
+            folded.DeSpawn();
+            officer.apparel.Wear(folded);
+            Find.Selector.ClearSelection();
+            Find.Selector.Select(officer);
+            // the button counts once, and it is there from the inventory too
+            Command_Target Button() => officer.GetGizmos().OfType<Command_Target>().SingleOrDefault(c => c.defaultLabel == "ROCA_SetUpTurret".Translate(folded.TurretDef.label));
+            Check(folded.Wearer == officer && Button() is { Disabled: false }, "Worn on the belt layer, it has a button to set it up");
+            officer.apparel.Remove(folded);
+            officer.inventory.innerContainer.TryAdd(folded);
+            Check(Button() is { Disabled: false }, "So it has in the inventory");
+            officer.inventory.innerContainer.Remove(folded);
+            officer.apparel.Wear(folded);
+            foreach (int w in Shot("67a_TOW_Carried")) { yield return w; }
+            folded.HitPoints = folded.MaxHitPoints / 2;
+            Check(!folded.Deploy(IntVec3.Invalid, officer) && folded.Wearer == officer, "Refused, it stays on the back");
+            Button().action(post + IntVec3.East);
+            Check(folded.Destroyed && !officer.apparel.WornApparel.Contains(folded), "Set up, it is no longer worn");
             Building_Turret launcher = (post + IntVec3.East).GetEdifice(map) as Building_Turret;
-            Check(launcher?.def == tow && officer.CurJobDef == JobDefOf.ManTurret, "The soldier mans it", launcher + " / " + officer.CurJobDef);
+            Check(launcher?.def == folded.TurretDef && officer.CurJobDef == JobDefOf.ManTurret, "The soldier mans it", launcher + " / " + officer.CurJobDef);
             if (launcher == null) { yield break; }
+            CompPaintableTurret paint = launcher.GetComp<CompPaintableTurret>();
+            Check(paint.camoDef == issuedCamo && launcher.HitPoints == launcher.MaxHitPoints / 2, "It keeps its paint and its damage", paint.camoDef?.defName + ", " + launcher.HitPoints + "/" + launcher.MaxHitPoints);
             Check(launcher.TurretTopMaterial != launcher.def.building.turretTopMat && launcher.TurretTopMaterial != BaseContent.BadMat, "The launcher on the tripod is painted");
             if (!ce)
             {
@@ -1841,9 +1866,20 @@ namespace ROCA_AutoTest
             Material before = launcher.TurretTopMaterial;
             Fortified.FFF_CamoDef camo = paint.camoDef;
             officer.jobs.EndCurrentJob(JobCondition.InterruptForced);
-            launcher.TryGetComp<Fortified.CompMinifyToInventory>().DoEffect(officer);
-            Thing stowed = officer.inventory.innerContainer.FirstOrDefault(t => t.GetInnerIfMinified() == launcher);
-            Check(stowed != null && paint.camoDef == camo && stowed.Graphic == paint.Folded, "Picked up again, it keeps its paint");
+            launcher.GetComp<CompFoldIntoApparel>().DoEffect(officer);
+            Apparel_FoldedTurret worn = officer.apparel.WornApparel.OfType<Apparel_FoldedTurret>().SingleOrDefault();
+            Check(worn != null && !launcher.Spawned && worn.GetComp<Fortified.CompPaintable>().camoDef == camo, "Picked up again, it is worn and keeps its paint");
+            if (worn == null) { return; }
+            Check(officer.outfits.forcedHandler.IsForced(worn) && Scribe.saver.DebugOutputFor(worn).Contains(launcher.ThingID), "It stays on and is saved with the launcher inside");
+            IntVec3 next = officer.Position + IntVec3.East;
+            Check(worn.Deploy(next, officer) && next.GetEdifice(officer.Map) == launcher, "Set up again, it is the same launcher");
+            officer.jobs.EndCurrentJob(JobCondition.InterruptForced);
+            Apparel belt = (Apparel)ThingMaker.MakeThing(ThingDef.Named("ROCA_Apparel_NVGPouch"));
+            officer.apparel.Wear(belt);
+            launcher.GetComp<CompFoldIntoApparel>().DoEffect(officer);
+            Thing stowed = officer.inventory.innerContainer.FirstOrDefault(x => x is Apparel_FoldedTurret);
+            Check(officer.apparel.WornApparel.Contains(belt) && stowed != null, "With the belt taken it goes into the inventory");
+            belt.Destroy();
             paint.camoDef = null;
             paint.color1 = Color.red;
             paint.Notify_ColorChanged();
@@ -4053,6 +4089,34 @@ namespace ROCA_AutoTest
                 return true;
             }
             return only.Split(',').Any(g => g.Trim().Equals(group, StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>The rank chip on vanilla's character card; none once discharged.</summary>
+        private static IEnumerable<int> CharacterCardSection(Pawn officer, Pawn nco)
+        {
+            Section("Character card");
+            foreach (Pawn pawn in new[] { officer, nco }.Where(p => p != null))
+            {
+                Select(pawn);
+                yield return 10;
+                InspectPaneUtility.OpenTab(typeof(ITab_Pawn_Character));
+                foreach (int w in Shot("04d_Card_Rank_" + (pawn == officer ? "Officer" : "NCO"))) { yield return w; }
+                Check(CardChips(pawn) == 1, "The character card shows the rank", ROCARankUtil.GetRank(pawn).label);
+            }
+            Pawn last = nco ?? officer;
+            ROCA_RankDef rank = ROCARankUtil.GetRank(last);
+            ROCARankUtil.Discharge(last);
+            Check(CardChips(last) == 0, "No rank on the card after discharge");
+            foreach (int w in Shot("04e_Card_NoRank")) { yield return w; }
+            ROCARankUtil.SetRank(last, rank, null);
+            CloseInspectTab();
+        }
+
+        private static int CardChips(Pawn pawn)
+        {
+            List<GenUI.AnonymousStackElement> chips = new List<GenUI.AnonymousStackElement>();
+            Patch_CharacterCardRank.AddRank(pawn, chips);
+            return chips.Count;
         }
 
         /// <summary>The UI sections: gizmos, tabs, float menus, DMC screen, alerts, mask pouch, muster spot, insignia, every ROCA quest.</summary>

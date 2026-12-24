@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ROCA.Exosuit.CE")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9256da7561fb54ac553ae10ca8b88937f4509353")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c76e62133c2d13d7e724160873c7395911cbde8")]
 [assembly: System.Reflection.AssemblyProductAttribute("ROCA.Exosuit.CE")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ROCA.Exosuit.CE")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

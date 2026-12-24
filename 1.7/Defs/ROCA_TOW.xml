@@ -3,8 +3,11 @@
 
   <!--
     拖式飛彈（DESIGN_SupplyRequisition.md §3.8）。
-    - 攜行與部署同 81mm 迫砲：收起時是 FFF_MinifiedTurret，配方必須掛在建築上。
-    - 塗裝：TOW_Gun、TOW_Icon 的遮罩紅色部分可塗裝，由 CompPaintableTurret 套用；三腳架不塗裝（空遮罩）。
+    - 兩個 Def 互相對應，寫法同前線的「建築＋收起型態」，差別在收起型態是腰帶層的衣服：
+      建築 ROCA_Turret_TOW（CompProperties_FoldIntoApparel）⇄ 衣服 ROCA_Apparel_TOW（ModExtension_FoldedTurret）。
+      FFF 的 minifiedDef 只收 MinifiedThing，不能穿，所以建築沒有 minifiedDef，也不能用「拆除」收走；配方、軍援、交易都以衣服為準。
+      C# 在 Source/ROCALogistic/Weapons/FoldedTurretApparel.cs，架設沿用 FFF 的 MinifiedThingDeployable。
+    - 塗裝：TOW_Gun、TOW_Icon、TOW_Worn 的遮罩紅色部分可塗裝，架設與收起時互相帶過去；三腳架不塗裝（空遮罩）。
       貼圖由 Source/Art/krita_tow.py 產生。
     - 砲塔槍身、飛彈與投射物分別在 1.7/Vanilla 與 1.7/CombatExtended 的 Weapons/AntiArmor.xml。CE 直接使用它自己的 BGM-71 彈藥。
     - ROCA_TandemHEAT：串聯彈頭。59 式的反應裝甲以 excludedDamageDefs 排除它，所以擋不住。
@@ -19,7 +22,7 @@
   <ThingDef ParentName="BaseArtilleryBuilding">
     <defName>ROCA_Turret_TOW</defName>
     <label>TOW missile launcher</label>
-    <description>A tripod-mounted launcher for wire-guided TOW anti-tank missiles. Folded, it travels in a soldier's inventory; a drafted soldier can set it up on an adjacent cell and pick it up again afterwards.\n\nThe tandem warhead goes straight through reactive armour. It needs a clear line of sight, cannot hit close targets, and takes one missile at a time. The gunner fires at any enemy in range, so hold fire to save missiles for armour.</description>
+    <description>A tripod-mounted launcher for wire-guided TOW anti-tank missiles. A soldier can pick it up and carry it folded on the back.\n\nThe tandem warhead goes straight through reactive armour. It needs a clear line of sight, cannot hit close targets, and takes one missile at a time. The gunner fires at any enemy in range, so hold fire to save missiles for armour.</description>
     <techLevel>Industrial</techLevel>
     <uiIconPath>Things/Building/Security/ROCA/TOW_IconMenu</uiIconPath>
     <graphicData>
@@ -37,7 +40,7 @@
     <pathCost>30</pathCost>
     <fillPercent>0.3</fillPercent>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
-    <minifiedDef>FFF_MinifiedTurret</minifiedDef>
+    <minifiedDef IsNull="True" /> <!-- folds into ROCA_Apparel_TOW, see CompProperties_FoldIntoApparel below -->
     <designationCategory Inherit="False" />
     <inspectorTabs Inherit="False" />
     <stuffCategories Inherit="False" />
@@ -51,34 +54,17 @@
       <MaxHitPoints>120</MaxHitPoints>
       <Flammability>0.4</Flammability>
       <WorkToBuild>2000</WorkToBuild>
-      <WorkToMake>24000</WorkToMake>
       <Mass>25</Mass>
       <Beauty>-5</Beauty>
       <ShootingAccuracyTurret>0.99</ShootingAccuracyTurret>
     </statBases>
-    <recipeMaker>
-      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
-      <workSkill>Crafting</workSkill>
-      <effectWorking>Smith</effectWorking>
-      <soundWorking>Recipe_Smith</soundWorking>
-      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
-      <recipeUsers>
-        <li>TableMachining</li>
-      </recipeUsers>
-      <skillRequirements>
-        <Crafting>8</Crafting>
-      </skillRequirements>
-      <researchPrerequisites>
-        <li>ROCA_Research_C</li>
-      </researchPrerequisites>
-    </recipeMaker>
     <comps>
       <li Class="CompProperties_Usable">
         <useJob>TriggerObject</useJob>
         <useLabel>Pick up {0_label}</useLabel>
       </li>
-      <li Class="CompProperties_UseEffect">
-        <compClass>Fortified.CompMinifyToInventory</compClass>
+      <li Class="ROCALogistic.CompProperties_FoldIntoApparel">
+        <apparel>ROCA_Apparel_TOW</apparel>
       </li>
       <li Class="Fortified.CompProperties_Paintable">
         <compClass>ROCALogistic.CompPaintableTurret</compClass>
@@ -107,6 +93,121 @@
           <shaderType>CutoutComplex</shaderType>
           <drawSize>(1.6,1.6)</drawSize>
         </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <!-- 收起型態：穿在腰帶層。預設顏色在 graphicData 與 CompProperties_Paintable 各寫一次，兩者必須相同。 -->
+  <ThingDef ParentName="ApparelNoQualityBase">
+    <defName>ROCA_Apparel_TOW</defName>
+    <label>TOW missile launcher (folded)</label>
+    <description>A tube launcher for wire-guided TOW anti-tank missiles, folded with its tripod to be carried on the back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nThe tandem warhead goes straight through reactive armour. It needs a clear line of sight, cannot hit close targets, and takes one missile at a time.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Turret_TOW</ThingDef>
+    </descriptionHyperlinks>
+    <thingClass>ROCALogistic.Apparel_FoldedTurret</thingClass>
+    <techLevel>Industrial</techLevel>
+    <tradeability>None</tradeability>
+    <generateCommonality>0</generateCommonality>
+    <tickerType>Never</tickerType>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/TOW_Icon</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(95, 111, 86)</color>
+      <drawSize>1.6</drawSize>
+    </graphicData>
+    <statBases>
+      <WorkToMake>24000</WorkToMake>
+      <MaxHitPoints>120</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <Mass>25</Mass>
+      <EquipDelay>2</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <MoveSpeed>-0.5</MoveSpeed>
+    </equippedStatOffsets>
+    <costList>
+      <Steel>140</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>8</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>8</Crafting>
+      </skillRequirements>
+      <researchPrerequisites>
+        <li>ROCA_Research_C</li>
+      </researchPrerequisites>
+    </recipeMaker>
+    <thingCategories>
+      <li>ApparelUtility</li>
+    </thingCategories>
+    <apparel>
+      <countsAsClothingForNudity>false</countsAsClothingForNudity>
+      <careIfWornByCorpse>false</careIfWornByCorpse>
+      <careIfDamaged>false</careIfDamaged>
+      <ignoredByNonViolent>true</ignoredByNonViolent>
+      <wearPerDay>0</wearPerDay>
+      <bodyPartGroups>
+        <li>Waist</li>
+      </bodyPartGroups>
+      <layers>
+        <li>Belt</li>
+      </layers>
+      <wornGraphicPath>Things/Building/Security/ROCA/TOW_Worn</wornGraphicPath>
+      <useWornGraphicMask>true</useWornGraphicMask>
+      <wornGraphicData>
+        <renderUtilityAsPack>true</renderUtilityAsPack>
+        <north>
+          <scale>1</scale>
+          <offset>(-0.01,0)</offset>
+          <hulk><offset>(-0.02,-0.08)</offset></hulk>
+          <fat><offset>(-0.02,-0.08)</offset></fat>
+        </north>
+        <south>
+          <scale>1</scale>
+          <offset>(0.16,0.15)</offset>
+          <hulk><offset>(0.12,0)</offset></hulk>
+          <fat><offset>(0.12,0)</offset></fat>
+        </south>
+        <east>
+          <offset>(-0.27,0)</offset>
+          <scale>1</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(-0.08,0)</offset></hulk>
+          <fat><offset>(-0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </east>
+        <west>
+          <offset>(0.27,0)</offset>
+          <scale>1</scale>
+          <thin><offset>(0,0.1)</offset></thin>
+          <hulk><offset>(0.08,0)</offset></hulk>
+          <fat><offset>(0.13,0)</offset></fat>
+          <male><offset>(0,0.1)</offset></male>
+        </west>
+      </wornGraphicData>
+    </apparel>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <comps>
+      <li Class="Fortified.CompProperties_Paintable">
+        <defaultColor>(95, 111, 86)</defaultColor>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_FoldedTurret">
+        <turret>ROCA_Turret_TOW</turret>
       </li>
     </modExtensions>
   </ThingDef>

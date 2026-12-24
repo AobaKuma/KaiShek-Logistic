@@ -56,6 +56,7 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 | `Progression/MapComponent_ROCASupport.cs` | 舊存檔相容殼：把舊存檔中尚未落下的砲彈轉交 `GameComponent_CAS`，之後閒置。 |
 | `Progression/Hediff_ROCARank.cs` | 兵籍資料：軍階、兵科、經歷、停年、支援冷卻；屬性由軍階+兵科動態組成。 |
 | `Progression/ITab_ROCAService.cs` | 「軍籍」檢視分頁（有軍階的 Pawn 才顯示）：軍銜章、兵科、停年、晉升路線與阻礙原因、部隊兵力、經歷、技能、支援狀態、被動效果。啟動時自動掛到所有 Humanlike 種族。 |
+| `Progression/Patch_CharacterCardRank.cs` | 在原版「角色」分頁的標籤列（爵位之前）顯示軍銜章與官階，點擊開啟「軍籍」分頁。 |
 | `Progression/ROCAInsignia.cs` | 軍銜章：RankDef 的 `insignia` 可指定 `texPath` 貼圖，否則以程序產生的星/梅花/V 形與槓組合繪製。 |
 | `Progression/PromotionCeremony.cs` | 晉升典禮：軍官晉升（受訓任官的階級除外）若部隊中有更高階軍官，須由在場上級主持典禮授階（在集合場上舉行，候選人出列、非值勤軍人列隊觀禮，完成後授階與心情加成）；沒有這樣的軍官時改走 `Quests/Conferral`。 |
 | `DMC/DMCRewardChoice.cs`、`DMC/Reward_ROCADMC.cs` | 動員司令部任務的原版獎勵多選一：依 `missionRewardOptions` 建立選項，結算時用 `DMCRewardChoice.Chosen` 讀取玩家接受的那一項；物資由原版 `QuestPart_DropPods` 在 `dmcMissionSuccess` 訊號時空投。 |

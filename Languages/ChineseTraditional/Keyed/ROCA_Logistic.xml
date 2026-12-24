@@ -5,4 +5,8 @@
   <ROCA_MaskPouch_Desc>從攜行袋取出並戴上防護面具，需要數秒。</ROCA_MaskPouch_Desc>
   <ROCA_MaskPouch_Donning>戴上面具中…剩餘 {0} 秒。</ROCA_MaskPouch_Donning>
   <ROCA_MaskPouch_Conflict>{0} 已經戴著面罩，無法再戴一個。</ROCA_MaskPouch_Conflict>
+
+  <!-- 穿在身上的可架設武器 -->
+  <ROCA_SetUpTurret>架設{0}</ROCA_SetUpTurret>
+  <ROCA_SetUpTurretDesc>架設在相鄰的格子並開始操作。</ROCA_SetUpTurretDesc>
 </LanguageData>

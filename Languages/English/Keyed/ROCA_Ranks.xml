@@ -34,6 +34,7 @@
   <ROCA_Support_NoFriendlyFaction>{0} is unavailable or hostile</ROCA_Support_NoFriendlyFaction>
 
   <ROCA_TabService>Service</ROCA_TabService>
+  <ROCA_CardRank_ClickToView>Click to view the service record.</ROCA_CardRank_ClickToView>
   <ROCA_Tab_TrackEnlisted>Enlisted / NCO</ROCA_Tab_TrackEnlisted>
   <ROCA_Tab_TrackOfficer>Officer</ROCA_Tab_TrackOfficer>
   <ROCA_Tab_Promotion>Promotion</ROCA_Tab_Promotion>

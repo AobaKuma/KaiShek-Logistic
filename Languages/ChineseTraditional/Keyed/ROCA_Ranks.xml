@@ -34,6 +34,7 @@
   <ROCA_Support_NoFriendlyFaction>{0} 不存在或處於敵對</ROCA_Support_NoFriendlyFaction>
 
   <ROCA_TabService>軍籍</ROCA_TabService>
+  <ROCA_CardRank_ClickToView>點擊以檢視軍籍。</ROCA_CardRank_ClickToView>
   <ROCA_Tab_TrackEnlisted>士官兵</ROCA_Tab_TrackEnlisted>
   <ROCA_Tab_TrackOfficer>軍官</ROCA_Tab_TrackOfficer>
   <ROCA_Tab_Promotion>晉升</ROCA_Tab_Promotion>

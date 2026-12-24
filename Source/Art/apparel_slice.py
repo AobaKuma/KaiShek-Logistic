@@ -3,7 +3,7 @@
     python apparel_slice.py coverall|flight|helmets [sheet folder] [Things folder]
 """
 import os, sys
-from PIL import Image
+from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIDES = ('south', 'east', 'north')
@@ -18,6 +18,9 @@ name, cells = SHEETS[sys.argv[1]]
 src = sys.argv[2] if len(sys.argv) > 2 else HERE + '/Krita'
 out = (sys.argv[3] if len(sys.argv) > 3 else HERE + '/../../Textures/Things') + '/Pawn/Humanlike/Apparel/ROCA/'
 sheet, mask = (Image.open('%s/%s_sheet%s.png' % (src, name, s)).convert('RGBA') for s in ('', '_m'))
+if name == 'Flight':   # paint one pixel into the gear: a rim painted by half shows as a grey line
+    red, *rest = mask.split()
+    mask = Image.merge('RGBA', (red.filter(ImageFilter.MaxFilter(3)), *rest))
 for c, r, path, m in cells:
     area = (c * 512, r * 512, c * 512 + 512, r * 512 + 512)
     os.makedirs(os.path.dirname(out + path), exist_ok=True)
