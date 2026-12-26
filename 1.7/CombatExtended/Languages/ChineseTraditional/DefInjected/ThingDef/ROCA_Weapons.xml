@@ -11,5 +11,7 @@
   <ROCA_T74GPMG.tools.muzzle.label>槍口</ROCA_T74GPMG.tools.muzzle.label>
   <ROCA_MechGun_CarrierHMG.verbs.Verb_ShootCE.label>車載重機槍</ROCA_MechGun_CarrierHMG.verbs.Verb_ShootCE.label>
   <ROCA_MechGun_LowPressureCannon.verbs.Verb_ShootCE.label>低壓加農砲</ROCA_MechGun_LowPressureCannon.verbs.Verb_ShootCE.label>
+  <ROCA_MechGun_RecoillessGun.verbs.Verb_ShootCE.label>野戰無後座力砲</ROCA_MechGun_RecoillessGun.verbs.Verb_ShootCE.label>
+  <ROCA_MechGun_LightRapidGun.verbs.Verb_ShootCE.label>輕型速射砲</ROCA_MechGun_LightRapidGun.verbs.Verb_ShootCE.label>
   <ROCA_MechTurret_RemoteLMG.verbs.Verb_ShootCE.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.verbs.Verb_ShootCE.label>
 </LanguageData>

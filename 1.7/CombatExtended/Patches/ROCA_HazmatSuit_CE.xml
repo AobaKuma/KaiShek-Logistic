@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!-- A 級防護服的 CE 數值：衣服幾乎不擋彈，但完全不受煙霧影響。CE 另有面具、頭盔、背心與背包層，全部互斥（插在前面，最後一層要留給 Shell）。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_HazmatSuit"]/statBases</xpath>
+    <value>
+      <Bulk>20</Bulk>
+      <WornBulk>10</WornBulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_HazmatSuit"]/equippedStatOffsets</xpath>
+    <value>
+      <SmokeSensitivity>-1</SmokeSensitivity>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Apparel_HazmatSuit"]/apparel/layers</xpath>
+    <order>Prepend</order>
+    <value>
+      <li>OnHead</li>
+      <li>StrappedHead</li>
+      <li>Webbing</li>
+      <li>Backpack</li>
+    </value>
+  </Operation>
+</Patch>

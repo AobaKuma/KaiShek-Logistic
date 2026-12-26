@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_TimeInRank_Served>已服 {0} 天</ROCA_TimeInRank_Served>
+  <ROCA_TimeInRank_Credit>＋抵免 {0} 天</ROCA_TimeInRank_Credit>
+  <ROCA_TimeInRank_Standard>／標準 {0} 天</ROCA_TimeInRank_Standard>
+  <ROCA_Block_TimeInRankCourse>停年：{0}（再 {1} 天可入訓）</ROCA_Block_TimeInRankCourse>
+  <ROCA_Tab_TimeInRankTip>在這一階服滿的天數，加上任務、擊敗敵軍首領、擊毀重型機械、外出受訓與支援派遣所抵免的天數。\n\n抵免最多佔標準的 {0}，每次晉升後重新計算。</ROCA_Tab_TimeInRankTip>
+  <ROCA_Credit_Message>{0}：{1}的停年抵免 {2} 天。</ROCA_Credit_Message>
+  <ROCA_Credit_Loan>支援派遣</ROCA_Credit_Loan>
+  <ROCA_Refresher_MenuLabel>在職進修</ROCA_Refresher_MenuLabel>
+  <ROCA_Refresher_MenuDesc>向守備司令部申請為期 {0}～{1} 天的進修名額。進修不會晉升，但離營的每一天都以兩天計入停年。\n\n{2}以上可申請，每一階限一次。</ROCA_Refresher_MenuDesc>
+  <ROCA_Refresher_Course>在職進修班</ROCA_Refresher_Course>
+  <ROCA_Refresher_RankTooLow>須為{0}以上</ROCA_Refresher_RankTooLow>
+  <ROCA_Refresher_Taken>這一階已經進修過</ROCA_Refresher_Taken>
+  <ROCA_Refresher_NotNeeded>停年已足夠</ROCA_Refresher_NotNeeded>
+  <ROCA_Reward_Credit>停年抵免 {0} 天</ROCA_Reward_Credit>
+  <ROCA_Reward_CreditTip>結訓時，{0}的停年另外抵免 {1} 天，受訓期間經過的天數照常計算。</ROCA_Reward_CreditTip>
+  <ROCA_DMC_LevelNeedIntel>需先解析{0}（以誘敵電台引出敵軍後取得）</ROCA_DMC_LevelNeedIntel>
+  <ROCA_DMC_NextRequirementIntel>- 已解析{0}</ROCA_DMC_NextRequirementIntel>
+  <ROCA_Stage_Line>階段：{0}　下一步：{1}</ROCA_Stage_Line>
+  <ROCA_Stage_Tip>以誘敵電台逐一引出敵軍的精銳部隊。每支部隊留下的情報會開放下一階段的研究，也是申請合作等級 3 與 5 的條件。</ROCA_Stage_Tip>
+  <ROCA_Stage_0>前期</ROCA_Stage_0>
+  <ROCA_Stage_1>中期</ROCA_Stage_1>
+  <ROCA_Stage_2>後期</ROCA_Stage_2>
+  <ROCA_Stage_3>終局</ROCA_Stage_3>
+  <ROCA_Stage_Research>研究「{0}」，才能誘出{1}</ROCA_Stage_Research>
+  <ROCA_Stage_DrawOut>以誘敵電台誘出{0}，取得{1}</ROCA_Stage_DrawOut>
+  <ROCA_Stage_Analyze>在研究台解析{0}</ROCA_Stage_Analyze>
+  <ROCA_Stage_FinalResearch>研究「{0}」，以開放任務：{1}</ROCA_Stage_FinalResearch>
+  <ROCA_Stage_FinalLevel>合作等級達到 {0}，即可接到任務：{1}</ROCA_Stage_FinalLevel>
+  <ROCA_Stage_FinalWait>完成司令部下達的任務：{0}</ROCA_Stage_FinalWait>
+  <ROCA_Stage_Done>無，戰役已經獲勝</ROCA_Stage_Done>
+</LanguageData>

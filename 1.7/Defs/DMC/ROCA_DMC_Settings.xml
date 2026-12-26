@@ -22,6 +22,10 @@
     - frontDegreeThresholds：戰線獎懲只以程度詞告知玩家。小於第一個值為「略微」，之後依序為「部分」「許多」「極大」。
     - planRaidFactor*：劣勢／危急／覆滅時，共軍對玩家據點襲擊的點數倍率（§4.2、§4.4；模組設定可關閉）。
     - meritCasualtyFactor：任務地圖上有殖民地士兵陣亡時的戰功倍率。
+    - casualtyJoinMtbDaysByMood：傷兵收容（M3）的傷兵申請留下的平均天數，依心情（0～1）取值；心情低於第一點不會申請，每人只申請一次。
+      預設同原版難民。
+    - credit*：停年抵免（DESIGN_ProgressionFlow.md §6.2）。creditCapFraction 是抵免最多可占停年標準的比例；creditMissionDays 依任務等級 T1～T6；
+      creditKills 給最後一擊的軍人。首次擊敗首領群的天數寫在各 BossgroupDef（ROCA_Bossgroups.xml）；受訓、進修與人員派遣一律離營一天多算一天。
     - donationApparelMinArmor*：服裝算作防具的護甲門檻（Combat Extended 單位不同，由 1.7/CombatExtended/Patches/ROCA_DMC_CE.xml 改寫）。
     - donation*：捐贈（§7.4）。點數 = 市價 × 類別倍率 × 品質倍率 ÷ donationDivisor；
       每作戰月捐贈超過「本月損耗 × donationThresholdFactor」後，超出部分只算 donationOverflowEfficiency。
@@ -118,6 +122,27 @@
     <planRaidFactorCritical>1.15</planRaidFactorCritical>
     <planRaidFactorCollapsed>1.2</planRaidFactorCollapsed>
     <meritCasualtyFactor>0.8</meritCasualtyFactor>
+    <casualtyJoinMtbDaysByMood>
+      <points>
+        <li>(0.5, 60)</li>
+        <li>(1.0, 15)</li>
+      </points>
+    </casualtyJoinMtbDaysByMood>
+    <creditCapFraction>0.66667</creditCapFraction>
+    <creditMissionDays>
+      <li>3</li>
+      <li>5</li>
+      <li>7</li>
+      <li>9</li>
+      <li>12</li>
+      <li>12</li>
+    </creditMissionDays>
+    <creditKills>
+      <li><kind>ROCA_Mech_ArmouredWalker</kind><days>2</days></li>
+      <li><kind>ROCA_Mech_FieldCommandVehicle</kind><days>3</days></li>
+      <li><kind>ROCA_Mech_Type59Tank</kind><days>4</days></li>
+      <li><kind>ROCA_Mech_Type59Command</kind><days>10</days></li>
+    </creditKills>
   </ROCALogistic.ROCA_DMCSettingsDef>
 
 </Defs>

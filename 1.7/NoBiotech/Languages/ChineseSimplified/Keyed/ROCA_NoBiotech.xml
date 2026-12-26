@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- The research window asks for these, but the base game ships them only with Biotech. -->
+  <NotStudied>尚未研究{0}</NotStudied>
+  <StudyRequirements>需要先解析</StudyRequirements>
+  <StudyRequirementTip>需要先解析</StudyRequirementTip>
+</LanguageData>

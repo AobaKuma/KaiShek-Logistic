@@ -1,34 +1,84 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
-  
-  <!-- EN: Battle Dress Uniform -->
-  <ROCA_BDU.label>作戰制服</ROCA_BDU.label>
-  <!-- EN: ... -->
-  <ROCA_BDU.description>TODO</ROCA_BDU.description>
-  
+
   <!-- EN: Combined Logistics Command -->
   <ROCA_Research_A.label>聯合後勤司令部</ROCA_Research_A.label>
-  <!-- EN: .... -->
-  <ROCA_Research_A.description>TODO</ROCA_Research_A.description>
-  
+  <!-- EN: Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools once used by its front-line units. -->
+  <ROCA_Research_A.description>聯合後勤司令部留下的庫房檔案。圖紙涵蓋當年一線部隊使用的步槍、手槍、衝鋒槍與隨身工具。</ROCA_Research_A.description>
+
+  <!-- EN: Squad support weapons -->
+  <ROCA_SquadSupport.label>班用支援武器</ROCA_SquadSupport.label>
+  <!-- EN: Give the rifle squad something heavier to lean on: a platoon machine gun, a light anti-armor rocket and an 81mm mortar. The first answer to armored mechanoids. -->
+  <ROCA_SquadSupport.description>步槍班可以依靠的重火力：排用機槍、輕型反裝甲火箭與 81mm 迫擊砲。這是對付裝甲機兵的第一套手段。</ROCA_SquadSupport.description>
+
+  <!-- EN: Field communications -->
+  <ROCA_FieldComms.label>野戰通信</ROCA_FieldComms.label>
+  <!-- EN: Build and maintain man-portable military radios, so that a unit in the field can still reach its headquarters. -->
+  <ROCA_FieldComms.description>製作與維護單兵攜行的軍用無線電台，讓離開陣地的部隊仍能與上級保持聯絡。</ROCA_FieldComms.description>
+
+  <!-- EN: Battle Dress Uniform -->
+  <ROCA_BDU.label>作戰制服</ROCA_BDU.label>
+  <!-- EN: Cut and sew service uniforms, field caps and steel helmets to the standard patterns. -->
+  <ROCA_BDU.description>依照版型裁製軍服、野戰小帽與鋼盔。</ROCA_BDU.description>
+
+  <!-- EN: Tactical gear -->
+  <ROCA_VestGear.label>戰術裝備</ROCA_VestGear.label>
+  <!-- EN: Tactical vests, aramid helmets, mask pouches and face coverings. -->
+  <ROCA_VestGear.description>戰術背心、芳綸頭盔、面具攜行袋與面罩。</ROCA_VestGear.description>
+
   <!-- EN: Armament Upgrade Program -->
   <ROCA_Research_B.label>武備升級方案</ROCA_Research_B.label>
-  <!-- EN: .... -->
-  <ROCA_Research_B.description>TODO</ROCA_Research_B.description>
-  
+  <!-- EN: Move the main armament on from the old service rifles to the T86 family and the 40mm grenade launcher. -->
+  <ROCA_Research_B.description>將主力裝備由舊式步槍換裝為 T86 系列與 40mm 榴彈發射器。</ROCA_Research_B.description>
+
+  <!-- EN: Advanced tactical gear -->
+  <ROCA_VestGearAdv.label>先進戰術裝備</ROCA_VestGearAdv.label>
+  <!-- EN: Night vision, ballistic masks, heavier vests and full chemical protection, for units sent into dangerous places. -->
+  <ROCA_VestGearAdv.description>夜視裝備、防彈面罩、重型防護背心與全套化學防護，供派往險地的單位使用。</ROCA_VestGearAdv.description>
+
+  <!-- EN: New service rifle -->
+  <ROCA_NewRifle.label>新式步槍</ROCA_NewRifle.label>
+  <!-- EN: Put the T91 family into production, together with its squad automatic weapon and the T93K1 sniper rifle. -->
+  <ROCA_NewRifle.description>投產 T91 系列步槍，以及同系列的班用機槍與 T93K1 狙擊槍。</ROCA_NewRifle.description>
+
+  <!-- EN: Heavy support weapons -->
+  <ROCA_HeavySupport.label>重型支援武器</ROCA_HeavySupport.label>
+  <!-- EN: Belt-fed machine guns and the automatic grenade launcher, for holding a line against numbers. -->
+  <ROCA_HeavySupport.description>彈鏈供彈的機槍與自動榴彈發射器，用來在數量劣勢下守住防線。</ROCA_HeavySupport.description>
+
+  <!-- EN: Anti-armor operations -->
+  <ROCA_AntiArmorOps.label>反裝甲作戰</ROCA_AntiArmorOps.label>
+  <!-- EN: Wire-guided TOW missiles and the Kestrel rocket. The tandem warhead of the TOW is not stopped by reactive armor. -->
+  <ROCA_AntiArmorOps.description>線導的拖式飛彈與紅隼火箭。拖式的串聯彈頭不會被反應裝甲擋下。</ROCA_AntiArmorOps.description>
+
+  <!-- EN: Field air defense -->
+  <ROCA_FieldAirDefense.label>野戰防空</ROCA_FieldAirDefense.label>
+  <!-- EN: Shoulder-fired Stinger missiles and the infantry search radar that tells the gunner where to look. -->
+  <ROCA_FieldAirDefense.description>肩射的刺針飛彈，以及替射手指出目標方位的步兵搜索雷達。</ROCA_FieldAirDefense.description>
+
   <!-- EN: Experimental production -->
   <ROCA_Research_C.label>實驗性裝備生產</ROCA_Research_C.label>
-  <!-- EN: .... -->
-  <ROCA_Research_C.description>TODO</ROCA_Research_C.description>
-  
-  <!-- EN: Tatical gears -->
-  <ROCA_VestGear.label>戰術裝備</ROCA_VestGear.label>
-  <!-- EN: ... -->
-  <ROCA_VestGear.description>TODO</ROCA_VestGear.description>
-  
-  <!-- EN: Advanced Tatical gears -->
-  <ROCA_VestGearAdv.label>先進戰術裝備</ROCA_VestGearAdv.label>
-  <!-- EN: ... -->
-  <ROCA_VestGearAdv.description>TODO</ROCA_VestGearAdv.description>
-  
+  <!-- EN: Build the XT-series prototypes that never left the test range: an assault rifle, a submachine gun and a sniper rifle. -->
+  <ROCA_Research_C.description>製造從未走出靶場的 XT 系列原型：突擊步槍、衝鋒槍與狙擊槍。</ROCA_Research_C.description>
+
+  <!-- EN: Precision-guided weapons -->
+  <ROCA_PrecisionGuided.label>精準導引武器</ROCA_PrecisionGuided.label>
+  <!-- EN: Javelin missiles, the improved Kestrel and guided munitions. Fire, take cover, and let the seeker do the rest. -->
+  <ROCA_PrecisionGuided.description>標槍飛彈、紅隼二型與導引彈藥。射擊後就能隱蔽，剩下的交給尋標器。</ROCA_PrecisionGuided.description>
+
+  <!-- EN: Electronic deception -->
+  <ROCA_SignalDeception.label>電子欺敵</ROCA_SignalDeception.label>
+  <!-- EN: Imitate the radio traffic of a larger unit, convincingly enough that NORIMCO comes looking for it. -->
+  <ROCA_SignalDeception.description>模仿大部隊的無線電通聯，逼真到足以讓無人軍團主動找上門。</ROCA_SignalDeception.description>
+
+  <!-- EN: Strategic deception -->
+  <ROCA_StrategicDeception.label>戰略欺敵</ROCA_StrategicDeception.label>
+  <!-- EN: Fake the signature of an entire headquarters. Only a target of that size draws out the enemy's assault mechs. -->
+  <ROCA_StrategicDeception.description>偽造一整座指揮部的電磁特徵。只有這種規模的目標才能引出敵軍的突擊機兵。</ROCA_StrategicDeception.description>
+
+  <!-- EN: Command network analysis -->
+  <ROCA_CommandNetwork.label>指揮網路解析</ROCA_CommandNetwork.label>
+  <!-- EN: Read the enemy's command network from the inside and find the node that directs the whole region. -->
+  <ROCA_CommandNetwork.description>由內部讀取敵軍的指揮網路，找出統轄整個區域的指揮節點。</ROCA_CommandNetwork.description>
+
 </LanguageData>

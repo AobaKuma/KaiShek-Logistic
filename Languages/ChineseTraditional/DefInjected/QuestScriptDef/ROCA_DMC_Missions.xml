@@ -18,7 +18,7 @@
   </ROCA_DMC_M3_Casualties.questNameRules.rulesStrings>
 
   <ROCA_DMC_M3_Casualties.questDescriptionRules.rulesStrings>
-    <li>questDescription->防禦動員司令部作戰命令：前線救護站已經滿載，司令部請我們收容 [woundedCount] 名傷兵。\n\n接受後，他們會用空投艙送到[map_definite]附近，並臨時加入殖民地。抵達時都已倒地、未帶武器，有些還在失血：請把他們救到床上並治療。傷好之後，他們和殖民者一樣聽候差遣。後送穿梭機會在 [stayDays] 天後來接人。\n\n屆時至少要有 [requiredCount] 人存活；人數不足則命令失敗，戰線後退：[frontLoss]。</li>
+    <li>questDescription->防禦動員司令部作戰命令：前線救護站已經滿載，司令部請我們收容 [woundedCount] 名傷兵。\n\n接受後，他們會用空投艙送到[map_definite]附近，並臨時加入殖民地。抵達時都已倒地、未帶武器，有些還在失血：請把他們救到床上並治療。傷好之後，他們和殖民者一樣聽候差遣。[stayDays] 天後，他們會歸建並自行離開。\n\n屆時至少要有 [requiredCount] 人存活；人數不足則命令失敗，戰線後退：[frontLoss]。</li>
   </ROCA_DMC_M3_Casualties.questDescriptionRules.rulesStrings>
 
   <ROCA_DMC_M5_IntelRecovery.questNameRules.rulesStrings>

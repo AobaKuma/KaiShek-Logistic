@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Hediff_CommandLink.label>指揮鏈路</ROCA_Hediff_CommandLink.label>
+  <ROCA_Hediff_CommandLink.description>由附近的野戰指揮車分配目標，因此瞄準較快。指揮車被毀或距離過遠時，鏈路立即中斷。</ROCA_Hediff_CommandLink.description>
+</LanguageData>

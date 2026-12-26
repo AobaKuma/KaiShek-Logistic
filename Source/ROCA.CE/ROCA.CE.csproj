@@ -8,7 +8,7 @@
     Builds to ..\..\1.7\CombatExtended\Assemblies\ROCA.CE.dll (loaded only when CE is active).
 
     Build:  dotnet build Source/ROCA.CE/ROCA.CE.csproj -c Release
-    Needs Combat Extended for 1.7 in <RimWorld>/Mods/CombatExtended (or set CombatExtendedDll).
+    Needs the Steam Workshop copy of Combat Extended (or set CombatExtendedDll). Rebuild after CE updates.
   -->
 
   <PropertyGroup>
@@ -25,7 +25,7 @@
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
-    <CombatExtendedDll Condition="'$(CombatExtendedDll)' == ''">$(RimWorldDir)Mods\CombatExtended\Assemblies\CombatExtended.dll</CombatExtendedDll>
+    <CombatExtendedDll Condition="'$(CombatExtendedDll)' == ''">$(RimWorldDir)..\..\workshop\content\294100\2890901044\Assemblies\CombatExtended.dll</CombatExtendedDll>
   </PropertyGroup>
 
   <ItemGroup>

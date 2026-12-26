@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_BronzeAwakens_Label>大型铜像活化</ROCA_BronzeAwakens_Label>
+  <ROCA_BronzeAwakens_Text>大型铜像活化了。它对这片土地上的动荡并不满意。\n\n活化铜像正在周围浮现，准备攻击殖民地。全部派出后它会平静下来，活跃度重新累积。\n\n它们动作缓慢，只能近身攻击，但青铜外壳足以抵挡大多数轻武器。</ROCA_BronzeAwakens_Text>
+  <ROCA_BronzeCalled_Label>铜像增援</ROCA_BronzeCalled_Label>
+  <ROCA_BronzeCalled_Text>{PAWN_nameDef}已向大型铜像报告，请求获准，并被要求将战线向前推进五米。\n\n{COUNT}尊活化铜像出现在它周围，会前出攻击地图上的所有敌人，待敌寇伏诛后归建，最多停留{TIME}。</ROCA_BronzeCalled_Text>
+  <ROCA_BronzeStays>增援：待敌寇伏诛后归建，最多再停留{TIME}</ROCA_BronzeStays>
+  <ROCA_BronzeLeft>活化铜像完成任务，已经归建。</ROCA_BronzeLeft>
+  <ROCA_BronzeRemains>有活化铜像决定留下，成为一尊普通的立像。</ROCA_BronzeRemains>
+  <ROCA_BronzeNoEnemies>地图上没有敌人</ROCA_BronzeNoEnemies>
+</LanguageData>

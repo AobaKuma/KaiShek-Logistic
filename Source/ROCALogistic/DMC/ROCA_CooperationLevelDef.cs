@@ -32,6 +32,9 @@ namespace ROCALogistic
         /// <summary>Someone in the colony must hold this rank or a higher one on the same track to request this level.</summary>
         public ROCA_RankDef requiredRankHeld;
 
+        /// <summary>This intelligence must have been analyzed to request this level (DESIGN_ProgressionFlow.md §6.1).</summary>
+        public ThingDef requiredIntel;
+
         /// <summary>Front loss per operational month while at this level (before difficulty scaling).</summary>
         public float monthlyDecay = 40f;
 

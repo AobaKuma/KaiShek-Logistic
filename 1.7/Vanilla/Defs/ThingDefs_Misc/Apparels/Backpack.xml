@@ -8,7 +8,7 @@
     <description>A back-mounted field radio set. Worn, it acts as a mobile orbital trade beacon - goods stacked nearby can be sold to orbital traders - and lets the operator open the comms menu from anywhere to hail factions and trade ships.\n\nOccupies the utility slot.</description>
     <techLevel>Industrial</techLevel>
     <recipeMaker>
-      <researchPrerequisite>ROCA_Research_A</researchPrerequisite>
+      <researchPrerequisite>ROCA_FieldComms</researchPrerequisite>
       <skillRequirements>
         <Crafting>5</Crafting>
       </skillRequirements>

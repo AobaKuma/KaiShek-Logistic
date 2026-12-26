@@ -9,19 +9,19 @@
   </ROCA_OfficerTraining.questNameRules.rulesStrings>
 
   <ROCA_OfficerTraining.questDescriptionRules.rulesStrings>
-    <li>questAskerReason->[issuerFactionName]的教官[asker_nameFull]透过无线电转来一纸受训令。</li>
+    <li>questAskerReason->[issuerFactionName]的教官[asker_nameFull]通过无线电转来一纸受训令。</li>
     <li>questAskerReason->[issuerFactionName]教育训练组经指挥网发来受训令，由[asker_nameFull]署名。</li>
     <li>questAskerReason->[issuerFactionName]的受训令送到了，由教育训练组的[asker_nameFull]副署。</li>
 
-    <li>questTrainee->[trainee_nameFull]已获推荐晋升[newRank]，但依规定须先完成指定班队的训练，才能正式授阶。</li>
-    <li>questTrainee->[trainee_nameFull]晋升[newRank]一案原则上已核定，待[trainee_pronoun]完成规定的班队后，守备司令部就会发布人令。</li>
-    <li>questTrainee->守备司令部已将[trainee_nameFull]列入[newRank]的晋升名册。授阶之前，[trainee_pronoun]得先把班队读完。</li>
+    <li>questTrainee->[trainee_nameFull]已获推荐晋升[newRank]，但依规定须先完成指定培训班次，才能正式授衔。</li>
+    <li>questTrainee->[trainee_nameFull]晋升[newRank]一案原则上已核定，待[trainee_pronoun]完成规定的培训班次后，守备司令部就会发布任命。</li>
+    <li>questTrainee->守备司令部已将[trainee_nameFull]列入[newRank]的晋升名册。授衔之前，[trainee_pronoun]得先把培训班读完。</li>
 
     <li>questExplain->司令部会派联络运输机接[trainee_nameDef]去参加为期 [trainingDays] 天的[courseName]，期间伙食、住宿与医疗由司令部负担。</li>
     <li>questExplain->[asker_nameDef]会派一架联络运输机，把[trainee_nameDef]送到训练营参加 [trainingDays] 天的[courseName]。</li>
-    <li>questExplain->[trainee_nameDef]将在训练营接受为期 [trainingDays] 天的[courseName]，食宿由司令部支应。</li>
+    <li>questExplain->[trainee_nameDef]将在训练营接受为期 [trainingDays] 天的[courseName]，食宿由司令部承担。</li>
 
-    <li>questEndExplain->结训当天[trainee_pronoun]会空投送回，说不定连坏习惯也被操掉了。</li>
+    <li>questEndExplain->结训当天[trainee_pronoun]会空投送回，说不定连坏习惯也被练掉了。</li>
     <li>questEndExplain->通过训练后，[trainee_nameDef]会以空投舱送回[playerFactionName]。</li>
 
     <li>questBoarding->接受任务后，[trainee_nameDef]须在两天内登机，否则受训名额会让给别人。</li>
@@ -30,6 +30,28 @@
 
     <li>questDescription->[questAskerReason][questTrainee]\n\n[questExplain][questEndExplain]\n\n[questBoarding]\n\n[questWarning]</li>
   </ROCA_OfficerTraining.questDescriptionRules.rulesStrings>
+
+  <!-- ===================== 在职进修 ===================== -->
+  <ROCA_RefresherTraining.questNameRules.rulesStrings>
+    <li>questName->在职进修：[trainee_nameFull]</li>
+    <li>questName->进修令：[trainee_nameFull]</li>
+  </ROCA_RefresherTraining.questNameRules.rulesStrings>
+
+  <ROCA_RefresherTraining.questDescriptionRules.rulesStrings>
+    <li>questAskerReason->[issuerFactionName]的教官[asker_nameFull]核准了我们的申请。</li>
+    <li>questAskerReason->[issuerFactionName]教育训练组批给了一个进修名额，由[asker_nameFull]署名。</li>
+
+    <li>questExplain->司令部会派联络运输机接[trainee_nameDef]去参加为期 [trainingDays] 天的[courseName]，期间伙食、住宿与医疗由司令部负担。</li>
+    <li>questExplain->[asker_nameDef]会派一架联络运输机，把[trainee_nameDef]送到训练营参加 [trainingDays] 天的[courseName]。</li>
+
+    <li>questCredit->进修不会晋升，但受训的每一天都以两天计入任职年限。每个军衔只能参加一次。</li>
+
+    <li>questBoarding->接受任务后，[trainee_nameDef]须在两天内登机，否则名额会让给别人。</li>
+
+    <li>questWarning->受训期间，[trainee_nameDef]受[issuerFactionName]军纪管辖。若[playerFactionName]与司令部敌对，学员将遭到扣押。</li>
+
+    <li>questDescription->[questAskerReason][questExplain]\n\n[questCredit]\n\n[questBoarding]\n\n[questWarning]</li>
+  </ROCA_RefresherTraining.questDescriptionRules.rulesStrings>
 
   <!-- ===================== 后勤供应链 ===================== -->
   <ROCA_SupplyChain.questNameRules.rulesStrings>
@@ -72,32 +94,32 @@
     <li>questName->司令部文书：[docType]</li>
     <li>questName->积压公文：[docType]</li>
     <li>questName->文书外包：[docType]</li>
-    <li>docType->补给帐册</li>
+    <li>docType->补给账册</li>
     <li>docType->战斗报告</li>
-    <li>docType->保修纪录</li>
+    <li>docType->维修保养记录</li>
     <li>docType->审核卷宗</li>
     <li>docType->人员异动表</li>
     <li>docType->请购单</li>
   </ROCA_StaffPaperworkQuest.questNameRules.rulesStrings>
 
   <ROCA_StaffPaperworkQuest.questDescriptionRules.rulesStrings>
-    <li>questDescription->[issuerFactionName]的参谋军官[asker_nameFull]请我们代为处理一批积压公文。司令部参谋组[docReason]，只好把多出来的量外包给友军单位。这批文档大多是[docContents]。\n\n接受后，文档会以空投舱送到贸易信标或殖民地中心附近。研究职的殖民者会把它们带到研究台逐份处理。\n\n[asker_nameDef]把话说得很清楚：每一份都必须完好缴回。只要有一份损毁，合约就作废。</li>
+    <li>questDescription->[issuerFactionName]的参谋军官[asker_nameFull]请我们代为处理一批积压公文。司令部参谋组[docReason]，只好把多出来的量外包给友军单位。这批文件大多是[docContents]。\n\n接受后，文件会以空投舱送到交易信标或殖民地中心附近。研究职的殖民者会把它们带到研究台逐份处理。\n\n[asker_nameDef]把话说得很清楚：每一份都必须完好缴回。只要有一份损毁，合约就作废。</li>
 
     <li>docReason->在上一轮调职后人手短缺</li>
-    <li>docReason->自登陆时文件库遗失以来就一直落后</li>
+    <li>docReason->自登陆时档案库遗失以来就一直落后</li>
     <li>docReason->被一整季的前线报告淹没</li>
-    <li>docReason->正赶在督导检查前结帐</li>
+    <li>docReason->正赶在督导检查前结账</li>
 
-    <li>docContents->补给帐册、弹药消耗报表和车辆保修纪录</li>
+    <li>docContents->补给账册、弹药消耗报表和车辆维修保养记录</li>
     <li>docContents->阵亡通知和战斗报告，有些还带着火药味</li>
     <li>docContents->限阅卷宗，处理时最好别看得太仔细</li>
     <li>docContents->请购单、修缮单，还有几封从没寄出的家书</li>
   </ROCA_StaffPaperworkQuest.questDescriptionRules.rulesStrings>
 
 
-  <!-- ===================== 司令部授阶 ===================== -->
+  <!-- ===================== 司令部授衔 ===================== -->
   <ROCA_OfficerConferral.questNameRules.rulesStrings>
-    <li>questName->授阶：[candidate_nameFull]</li>
+    <li>questName->授衔：[candidate_nameFull]</li>
     <li>questName->[newRank]：[candidate_nameFull]</li>
     <li>questName->晋升令：[candidate_nameFull]</li>
   </ROCA_OfficerConferral.questNameRules.rulesStrings>
@@ -106,8 +128,8 @@
     <li>questApproved->[issuerFactionName]已核定[candidate_nameFull]由[oldRank]晋升[newRank]。</li>
     <li>questApproved->[issuerFactionName]的晋升评审会已通过[oldRank][candidate_nameFull]晋升[newRank]一案。</li>
 
-    <li>questReason->殖民地内没有人的官阶足以授阶，因此由司令部派员前来。</li>
-    <li>questReason->依规定，军衔章须由上级军官亲手佩戴，而殖民地内没有官阶更高的人。</li>
+    <li>questReason->殖民地内没有人的军衔足以授衔，因此由司令部派员前来。</li>
+    <li>questReason->依规定，军衔章须由上级军官亲手佩戴，而殖民地内没有军衔更高的人。</li>
 
     <li>questVisit->[asker_nameFull]（[askerRank]）会带 [escortCount] 名护卫搭联络运输机前来，在我们的集合场主持典礼。</li>
 

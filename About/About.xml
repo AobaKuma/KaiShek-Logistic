@@ -12,6 +12,7 @@
 		<li>IssacZhuang.PLA.Vehicle</li>
 		<li>AOBA.Framework</li>
 		<li>Aoba.Exosuit.Framework</li>
+		<li>Aoba.DeadManSwitch.Expedition</li>
 	</loadAfter>
 	<modDependencies>
 		<!-- Fortified Features Framework：本模組的重武器限制/防彈板/傷害阻擋/碾壓元件均引用 Fortified.dll -->

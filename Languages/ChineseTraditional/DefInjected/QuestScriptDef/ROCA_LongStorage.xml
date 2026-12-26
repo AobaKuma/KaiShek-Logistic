@@ -1,46 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
+  <!-- 動員司令部的長期倉儲，每個合作等級一份。共用的說明在 RulePackDef/ROCA_LongStorage.xml，這裡只有任務名稱與緣由。 -->
+  <ROCA_DMC_M7_LongStorage_T1.questNameRules.rulesStrings>
+    <li>questName->小批寄存</li>
+    <li>questName->臨時寄放</li>
+  </ROCA_DMC_M7_LongStorage_T1.questNameRules.rulesStrings>
+  <ROCA_DMC_M7_LongStorage_T1.questDescriptionRules.rulesStrings>
+    <li>orderReason->一支車隊在前線受阻折返，車上的貨物無處可卸。司令部寧可找個有屋頂的地方存放，也不想把東西丟在路邊，</li>
+  </ROCA_DMC_M7_LongStorage_T1.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M7_LongStorage_T2.questNameRules.rulesStrings>
+    <li>questName->物資代管</li>
+    <li>questName->補給點搬遷</li>
+  </ROCA_DMC_M7_LongStorage_T2.questNameRules.rulesStrings>
+  <ROCA_DMC_M7_LongStorage_T2.questDescriptionRules.rulesStrings>
+    <li>orderReason->一處補給點正在搬遷。新址啟用前，司令部得替庫存找個地方安置，</li>
+  </ROCA_DMC_M7_LongStorage_T2.questDescriptionRules.rulesStrings>
+
   <ROCA_DMC_M7_LongStorage.questNameRules.rulesStrings>
     <li>questName->長期倉儲</li>
     <li>questName->前進補給庫</li>
     <li>questName->封存貨物</li>
   </ROCA_DMC_M7_LongStorage.questNameRules.rulesStrings>
-
   <ROCA_DMC_M7_LongStorage.questDescriptionRules.rulesStrings>
-    <li>questDescription->防禦動員司令部作戰命令：後方倉庫已經滿載，司令部需要在前線附近找個安全的地方存放戰備物資，請我們保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。
-
-接受後，貨物會空投到[map_definite]附近。請把貨箱搬到符合「[storageStandard]」標準的倉庫裡，放在貨盤上：
-[storageConditions]
-
-[handlingNote]
-
-貨物每有一小時未依標準存放，完整度就會下降。無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。司令部也可能派督察來查庫：督察在場期間，請確保其人身安全並讓貨物合乎標準。
-
-儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內把貨物搬到貨運艙旁，由貨運艙吊裝上艙，再確認交付。平均完整度須達 [minIntegrity]。
-
-若有任何貨物被摧毀或遺失、完全損壞、趕不上貨運艙，或因完整度不足被拒收，命令即失敗，戰線後退：[frontLoss]。</li>
+    <li>orderReason->後方倉庫已經滿載，司令部需要在前線附近找個安全的地方存放戰備物資，</li>
   </ROCA_DMC_M7_LongStorage.questDescriptionRules.rulesStrings>
 
+  <ROCA_DMC_M7_LongStorage_T4.questNameRules.rulesStrings>
+    <li>questName->防區倉庫</li>
+    <li>questName->防區存糧備彈</li>
+  </ROCA_DMC_M7_LongStorage_T4.questNameRules.rulesStrings>
+  <ROCA_DMC_M7_LongStorage_T4.questDescriptionRules.rulesStrings>
+    <li>orderReason->本防區各部隊消耗物資的速度，已經超過後方運補的速度。司令部要在前線伸手可及之處囤積一批物資，</li>
+  </ROCA_DMC_M7_LongStorage_T4.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M7_LongStorage_T5.questNameRules.rulesStrings>
+    <li>questName->疏散物資</li>
+    <li>questName->疏散庫存</li>
+  </ROCA_DMC_M7_LongStorage_T5.questNameRules.rulesStrings>
+  <ROCA_DMC_M7_LongStorage_T5.questDescriptionRules.rulesStrings>
+    <li>orderReason(dangerous==True)->無人軍團接連攻擊我方彈藥庫。司令部正在疏散危險物資，能託付的單位不多，</li>
+    <li>orderReason(dangerous!=True)->無人軍團接連攻擊我方彈藥庫。司令部正在疏散庫存物資，能託付的單位不多，</li>
+  </ROCA_DMC_M7_LongStorage_T5.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M7_LongStorage_T6.questNameRules.rulesStrings>
+    <li>questName->戰略儲備</li>
+    <li>questName->攻勢儲備</li>
+  </ROCA_DMC_M7_LongStorage_T6.questNameRules.rulesStrings>
+  <ROCA_DMC_M7_LongStorage_T6.questDescriptionRules.rulesStrings>
+    <li>orderReason->聯合司令部正在為下一次攻勢囤積儲備，其中一部分要存放在我們這裡，直到命令下達，</li>
+  </ROCA_DMC_M7_LongStorage_T6.questDescriptionRules.rulesStrings>
+
   <ROCA_Garrison_LongStorage.questNameRules.rulesStrings>
-    <li>questName->倉庫爆滿</li>
-    <li>questName->駐軍物資</li>
-    <li>questName->替駐軍保管封存貨物</li>
+    <li>questName(stage==Trial)->一個多出來的貨箱</li>
+    <li>questName(stage==Trial)->暫時寄放</li>
+    <li>questName(stage==Trial)->替[issuerFactionName]看貨</li>
+    <li>questName(stage!=Trial)->倉庫爆滿</li>
+    <li>questName(stage!=Trial)->駐軍物資</li>
+    <li>questName(stage!=Trial)->替駐軍保管封存貨物</li>
   </ROCA_Garrison_LongStorage.questNameRules.rulesStrings>
 
   <ROCA_Garrison_LongStorage.questDescriptionRules.rulesStrings>
-    <li>questDescription->[asker_nameFull]是[issuerFactionName]的軍需官，補給庫空間不足，需要找個安全的地方存放[storageReason]，請我們保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。
+    <li>questDescription(stage==Trial)->[contractIntro][issuerFactionName]的軍需官[asker_nameFull]想把 [containerCount] 個[containerLabel]寄放在[map_definite]，為期 [storageDays] 天。[trialReason]
 
-接受後，貨物會空投到[map_definite]附近。請把貨箱搬到符合「[storageStandard]」標準的倉庫裡，放在貨盤上：
+貨箱必須放在貨盤上，而且上方要有屋頂。如果露天的地方有空貨盤，貨箱會直接落在上面。
+
+貨箱抵達後，你有 [graceHours] 小時可以安置它。之後如果仍然放在外面，裡面的貨物就會逐漸損壞。
+
+[storageDays] 天後會有貨運艙前來取貨，並停留 [deliveryDays] 天。完整度低於 [minIntegrity] 的貨物會被拒收。
+
+如果你弄丟或弄壞了貨箱，與[issuerFactionName]的友好度會下降 [goodwillOnFail]。</li>
+    <li>questDescription(stage!=Trial)->[issuerFactionName]的軍需官[asker_nameFull]需要地方存放[storageReason]。[asker_pronoun]請求你保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。[dangerIntro]
+
+存放的地方需要：
 [storageConditions]
 
-[handlingNote]
+[handlingNote]貨箱抵達後，你有 [graceHours] 小時可以安置。之後只要條件不符，裡面的貨物就會逐漸損壞。[hazardNote][raidNote][inspectionNote]
 
-貨物每有一小時未依標準存放，完整度就會下降。無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。駐軍也可能派督察來查庫：督察在場期間，請確保其人身安全並讓貨物合乎標準。
+[storageDays] 天後會有貨運艙前來取貨，並停留 [deliveryDays] 天。平均完整度低於 [minIntegrity] 的貨物會被拒收。
 
-儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內把貨物搬到貨運艙旁，由貨運艙吊裝上艙，再確認交付。平均完整度須達 [minIntegrity]。
+如果你弄丟或弄壞了任何一個貨箱，與[issuerFactionName]的友好度會下降 [goodwillOnFail]。</li>
+    <li>contractIntro(fromContract==True)->你上次準時交了貨。[asker_nameDef]說這種事並不常見。
 
-若有任何貨物被摧毀或遺失、完全損壞、趕不上貨運艙，或因完整度不足被拒收，命令即失敗，[issuerFactionName]對我們的好感 −[goodwillOnFail]。</li>
+[blank]</li>
+    <li>contractIntro(fromContract!=True)-></li>
+    <li>trialReason->補給庫的屋頂上個月塌了。所有人都說自己沒有動過那根柱子。</li>
+    <li>trialReason->清點時多出了這個貨箱。帳面上它並不存在，所以也不能放在補給庫裡。</li>
+    <li>trialReason->原本負責看管的士兵已經調走，接手的人堅稱自己從來沒有簽收。</li>
+    <li>dangerIntro(stage==Dangerous)->[asker_nameDef]保證這批貨物很安全，但拒絕和它搭乘同一艘貨運艙。</li>
+    <li>dangerIntro(stage==Dangerous)->上一座存放這種貨物的倉庫，現在是一個池塘。</li>
+    <li>dangerIntro(stage==Dangerous)->[asker_nameDef]想知道你的倉庫離臥室有多遠。</li>
+    <li>dangerIntro(stage!=Dangerous)-></li>
+    <li>handlingNote(needsJack==True)->這種貨箱太重，必須用手動油壓拖板車搬運。</li>
+    <li>handlingNote(needsJack!=True)-></li>
+    <li>raidNote(raids==True)->
+
+無人軍團也在尋找這批物資，可能會襲擊你的殖民地。</li>
+    <li>raidNote(raids!=True)-></li>
+    <li>inspectionNote(inspection==certain)->
+
+[asker_nameDef]會派一名督察前來查看貨物。如果督察死在你的殖民地，任務就會失敗。</li>
+    <li>inspectionNote(inspection==possible)->
+
+[asker_nameDef]可能會派一名督察前來查看貨物。如果督察死在你的殖民地，任務就會失敗。</li>
+    <li>inspectionNote(inspection==none)-></li>
     <li>storageReason(cargoKind==ammo)->駐軍的備用彈藥</li>
     <li>storageReason(cargoKind==general)->車隊的替換零件</li>
     <li>storageReason(cargoKind==general)->留著過冬的野戰口糧</li>
@@ -48,6 +112,10 @@
     <li>storageReason(cargoKind==gun)->換裝部隊繳回的步槍</li>
     <li>storageReason(cargoKind==missile)->防空連與反裝甲連的備用飛彈</li>
     <li>storageReason(cargoKind==instrument)->等候校正的無線電與射控儀器</li>
+    <li>storageReason(cargoKind==fuel)->車隊過冬用的燃料</li>
+    <li>storageReason(cargoKind==fuel)->不能再跟彈藥擺在一起的燃料</li>
+    <li>storageReason(cargoKind==chemical)->化學兵連的消毒藥劑</li>
+    <li>storageReason(cargoKind==chemical)->沒有人願意簽收的化學廢料</li>
   </ROCA_Garrison_LongStorage.questDescriptionRules.rulesStrings>
 
 </LanguageData>

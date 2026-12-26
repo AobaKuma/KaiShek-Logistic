@@ -3,45 +3,47 @@
   <ROCA_Apparel_Balaclava.label>巴拉克拉瓦头套</ROCA_Apparel_Balaclava.label>
   <ROCA_Apparel_Balaclava.description>编织的全罩式头套，完全遮住穿戴者的面容与表情，但毫无防护作用，只是让你的特种部队看起来很像回事。</ROCA_Apparel_Balaclava.description>
   <ROCA_Apparel_FieldCap.label>野战小帽</ROCA_Apparel_FieldCap.label>
-  <ROCA_Apparel_FieldCap.description>营区和非战斗场合戴的软帽，有迷彩款，也有代表穿戴者军种的单色款。没有实际防护力，但帽檐能遮阳，减轻烈日的炎热。</ROCA_Apparel_FieldCap.description>
+  <ROCA_Apparel_FieldCap.description>在营区与非战斗场合戴的遮阳软帽，有多种色彩款式。没有实际防护力，但起码帽檐能遮阳，减轻烈日暴晒带来的中暑风险。</ROCA_Apparel_FieldCap.description>
   <ROCA_Apparel_FieldUniform.label>野战服</ROCA_Apparel_FieldUniform.label>
-  <ROCA_Apparel_FieldUniform.description>制式野战服，可以涂装。一般部队使用数码迷彩，特战与宪兵部队则使用黑色。</ROCA_Apparel_FieldUniform.description>
+  <ROCA_Apparel_FieldUniform.description>一款公发的制式野战服，根据使用的单位有不同款式的迷彩及颜色搭配。一般部队使用数码迷彩，特战与宪兵部队则使用黑色。</ROCA_Apparel_FieldUniform.description>
   <ROCA_Apparel_FlightSuit.label>飞行服</ROCA_Apparel_FlightSuit.label>
   <ROCA_Apparel_FlightSuit.description>空勤人员穿的阻燃连体服，外罩抗荷裤、救生背心与伞具背带。训练用的是鲜艳的橙色，好让搜救队找得到跳伞的飞行员；作战任务则涂成橄榄绿，理由正好相反。</ROCA_Apparel_FlightSuit.description>
   <ROCA_Apparel_FlightHelmet.label>飞行头盔</ROCA_Apparel_FlightHelmet.label>
   <ROCA_Apparel_FlightHelmet.description>附深色遮阳镜与内置耳机的轻量空勤头盔。设计用来在座舱内与弹射时保护头部免受碰撞，不是用来挡子弹的。</ROCA_Apparel_FlightHelmet.description>
   <ROCA_Apparel_FlightHelmetOxygen.label>飞行头盔（氧气面罩）</ROCA_Apparel_FlightHelmetOxygen.label>
-  <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮阳镜的轻量空勤头盔，并扣上了氧气面罩。在地面上多少也能隔绝一些脏空气，只是那条软管已经没接在任何东西上了。</ROCA_Apparel_FlightHelmetOxygen.description>
+  <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮阳镜的轻量空勤头盔，并扣上了氧气面罩。在地面上多少也能隔绝一些脏空气。</ROCA_Apparel_FlightHelmetOxygen.description>
   <ROCA_Apparel_HelmetPASGT.label>PASGT头盔</ROCA_Apparel_HelmetPASGT.label>
   <ROCA_Apparel_HelmetPASGT.description>过渡时期的复合材料头盔。采用较新的材料，重量与钢盔相近，但稳定性与正面防护更好。</ROCA_Apparel_HelmetPASGT.description>
+  <ROCA_Apparel_HazmatSuit.label>A级防护服</ROCA_Apparel_HazmatSuit.label>
+  <ROCA_Apparel_HazmatSuit.description>化学兵使用的气密式连体防护服，以橡胶涂层织物制成，穿在压缩空气呼吸器、全景式面罩与冷却背心外面。手套、胶靴与大面窗都封在衣服上，毒气、酸碱、病菌与沾染的尘埃都碰不到穿着者。</ROCA_Apparel_HazmatSuit.description>
   <ROCA_Apparel_M1Helmet.label>M1钢盔</ROCA_Apparel_M1Helmet.label>
-  <ROCA_Apparel_M1Helmet.description>大量生产的旧式钢盔。早已停产，但庞大的库存让它仍作为新兵的基本防护继续服役。</ROCA_Apparel_M1Helmet.description>
+  <ROCA_Apparel_M1Helmet.description>大量生产的旧式钢盔。早已停产，但庞大的库存让它仍能作为新兵的基本装备继续使用。</ROCA_Apparel_M1Helmet.description>
   <ROCA_Apparel_MaskPouch.label>T3-75面具袋</ROCA_Apparel_MaskPouch.label>
-  <ROCA_Apparel_MaskPouch.description>随身携带的防护面具袋。步兵能在九秒内取出并戴上面具，滤罐耗尽后即可卸下。只是基本防护，但足以应付边缘世界常见的毒气威胁。</ROCA_Apparel_MaskPouch.description>
+  <ROCA_Apparel_MaskPouch.description>随身携带的防护面具袋。步兵能在需要时取出并戴上面具，滤罐耗尽后即可卸下。虽然只是基本防护，但足以应付边缘世界常见的毒气威胁。</ROCA_Apparel_MaskPouch.description>
   <ROCA_Apparel_MechanicCoverall.label>机工连身服</ROCA_Apparel_MechanicCoverall.label>
   <ROCA_Apparel_MechanicCoverall.description>机械士与机坪地勤穿的连身工作服，各种工具与零碎小物都有口袋可放。</ROCA_Apparel_MechanicCoverall.description>
   <ROCA_Apparel_NVGPouch.label>TS-83A2夜视镜袋</ROCA_Apparel_NVGPouch.label>
-  <ROCA_Apparel_NVGPouch.description>随身携带的袋子，装有一具可快速安装的双眼夜视镜。征召时会戴上，电池耗尽前能加快瞄准，并提升黑暗中的射击能力。</ROCA_Apparel_NVGPouch.description>
+  <ROCA_Apparel_NVGPouch.description>随身携带的袋子，装有一具可快速安装的双眼夜视镜。征召时会自行戴上，电池耗尽前能加快瞄准，并提升黑暗中的射击能力。</ROCA_Apparel_NVGPouch.description>
   <ROCA_Apparel_OfficerCap.label>军官大盘帽</ROCA_Apparel_OfficerCap.label>
   <ROCA_Apparel_OfficerCap.description>军官在正式场合戴的华丽军帽，颜色代表穿戴者的军种。</ROCA_Apparel_OfficerCap.description>
-  <ROCA_Apparel_OfficerDress.label>军官礼服（甲式）</ROCA_Apparel_OfficerDress.label>
+  <ROCA_Apparel_OfficerDress.label>甲式军礼服</ROCA_Apparel_OfficerDress.label>
   <ROCA_Apparel_OfficerDress.description>军官在正式场合穿的较华丽制服，颜色代表穿戴者的军种。</ROCA_Apparel_OfficerDress.description>
   <ROCA_Apparel_RadioBackpack.label>背负式无线电</ROCA_Apparel_RadioBackpack.label>
-  <ROCA_Apparel_RadioBackpack.description>背负式野战无线电。穿戴时可作为移动式轨道贸易信标：堆放在附近的货物可卖给轨道商人。操作员也能随时打开通讯菜单，呼叫各派系与贸易船。&lt;NL&gt;&lt;NL&gt;占用功能栏位。</ROCA_Apparel_RadioBackpack.description>
+  <ROCA_Apparel_RadioBackpack.description>背负式野战无线电。穿戴时可作为移动式轨道交易信标：堆放在附近的货物可卖给轨道商人。操作员也能随时打开通讯菜单，呼叫各派系与贸易船。&lt;NL&gt;&lt;NL&gt;占用功能栏。</ROCA_Apparel_RadioBackpack.description>
   <ROCA_Apparel_RiotGoggles.label>防暴护目镜</ROCA_Apparel_RiotGoggles.label>
-  <ROCA_Apparel_RiotGoggles.description>镇暴警察与宪兵使用的聚合物防弹护目镜。能挡下轻武器破片又不妨碍视线，让穿戴者能放心近身作战。</ROCA_Apparel_RiotGoggles.description>
-  <ROCA_Apparel_ServiceDress.label>常服（甲式）</ROCA_Apparel_ServiceDress.label>
+  <ROCA_Apparel_RiotGoggles.description>防暴警察与宪兵使用的聚合物防弹护目镜。能挡下轻武器破片又不妨碍视线，让穿戴者能放心近身作战。</ROCA_Apparel_RiotGoggles.description>
+  <ROCA_Apparel_ServiceDress.label>甲式军便服</ROCA_Apparel_ServiceDress.label>
   <ROCA_Apparel_ServiceDress.description>非战斗时穿的勤务制服，颜色代表穿戴者的军种。</ROCA_Apparel_ServiceDress.description>
-  <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>为覆盖部位额外提供{0}，受到伤害后会损失耐久。&lt;NL&gt;{1}</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>
-  <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>可使用{0}补充耐久，每单位材料恢复{1}点。</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>
+  <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>为覆盖部位额外提供{0}，受到伤害后会损失耐久度。&lt;NL&gt;{1}</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>
+  <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>可使用{0}补充耐久度，每单位材料恢复{1}点。</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>
   <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillVerbKey>已补充防弹板{0}（{1}个{2}）</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillVerbKey>
   <ROCA_BunkBed_Aluminium.label>铝制上下铺</ROCA_BunkBed_Aluminium.label>
   <ROCA_BunkBed_Aluminium.description>四人用铝制营房床铺。虽然拥挤但节省空间，在两张普通床的面积内能睡四名士兵。</ROCA_BunkBed_Aluminium.description>
-  <ROCA_CargoContainer_Medium.label>补给货柜</ROCA_CargoContainer_Medium.label>
-  <ROCA_CargoContainer_Medium.description>密封的军用补给货柜。解锁后可取用内容物，之后可作长期存放之用。</ROCA_CargoContainer_Medium.description>
-  <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>解锁货柜以取用内容物。</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>
-  <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>解锁货柜……</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>
-  <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解锁货柜</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
+  <ROCA_CargoContainer_Medium.label>补给集装箱</ROCA_CargoContainer_Medium.label>
+  <ROCA_CargoContainer_Medium.description>密封的军用补给集装箱。解锁后可取用内容物。</ROCA_CargoContainer_Medium.description>
+  <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>解锁集装箱以取用内容物。</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>
+  <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>解锁集装箱……</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>
+  <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解锁集装箱</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
   <ROCA_Footlocker.label>内务柜</ROCA_Footlocker.label>
   <ROCA_Footlocker.description>收纳士兵个人装备的制式内务柜。关上柜门就能备妥一套制服与帽子，并可用来快速更换服装。能让附近的床稍微舒适一些；同一张床附近放置多个不会有额外效果。</ROCA_Footlocker.description>
   <ROCA_Mech_Type59Tank.label>59式突击机甲</ROCA_Mech_Type59Tank.label>
@@ -60,7 +62,7 @@
   <ROCA_WeaponCrate_T65Rifle.label>T65步枪箱</ROCA_WeaponCrate_T65Rifle.label>
   <ROCA_WeaponCrate_T65Rifle.description>密封的运输箱，装有十把T65突击步枪。打开即可取出步枪。</ROCA_WeaponCrate_T65Rifle.description>
   <ROCA_FNMAG.label>FN MAG机枪</ROCA_FNMAG.label>
-  <ROCA_FNMAG.description>坚固耐用的弹链供弹通用机枪，发射全威力弹药。是士兵能携带的最重步兵武器，持续射击时威力惊人。</ROCA_FNMAG.description>
+  <ROCA_FNMAG.description>坚固耐用的弹链供弹通用机枪，发射全威力弹药。是单兵可携带的最重步兵武器，持续射击时威力惊人，但弹药消耗也同样可观。</ROCA_FNMAG.description>
   <ROCA_FNMAG.tools.barrel.label>枪管</ROCA_FNMAG.tools.barrel.label>
   <ROCA_FNMAG.tools.stock.label>枪托</ROCA_FNMAG.tools.stock.label>
   <ROCA_M249SAW.label>M249班用自动武器</ROCA_M249SAW.label>
@@ -68,7 +70,7 @@
   <ROCA_M249SAW.tools.barrel.label>枪管</ROCA_M249SAW.tools.barrel.label>
   <ROCA_M249SAW.tools.stock.label>枪托</ROCA_M249SAW.tools.stock.label>
   <ROCA_M72Rocket.label>66mm火箭弹发射器</ROCA_M72Rocket.label>
-  <ROCA_M72Rocket.description>抛弃式单发反装甲火箭筒。只能打一发，发射管随即报废，但那一发几乎什么都打得穿。</ROCA_M72Rocket.description>
+  <ROCA_M72Rocket.description>一种轻量化的抛弃式单发反装甲火箭筒，能够发射对装甲车辆具有一定威胁的聚能装药弹。</ROCA_M72Rocket.description>
   <ROCA_M72Rocket.tools.tube.label>发射管</ROCA_M72Rocket.tools.tube.label>
   <ROCA_T65K2AR.label>T65K2突击步枪</ROCA_T65K2AR.label>
   <ROCA_T65K2AR.description>每个步枪新兵都会用的制式突击步枪。比新型枪款重，但射程与稳定性极佳，只是它的机构似乎总是不太愿意切换到三发或全自动。</ROCA_T65K2AR.description>

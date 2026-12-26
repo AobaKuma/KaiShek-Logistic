@@ -2,15 +2,15 @@
 <Defs>
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T91AR</defName>
-		<label>T91 Assault rifle</label>
-		<description>an assault rifle with more modern features and better modification.</description>
+		<label>T91 assault rifle</label>
+		<description>An improved T86 rifle with a wider range of modular options.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<recipeMaker>
-			<researchPrerequisite>ROCA_Research_B</researchPrerequisite>
+			<researchPrerequisite>ROCA_NewRifle</researchPrerequisite>
 			<skillRequirements>
 				<Crafting>6</Crafting>
 			</skillRequirements>
@@ -74,15 +74,15 @@
 
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T91AR_UBGL</defName>
-		<label>T91 Assault rifle (UBGL)</label>
-		<description>an assault rifle with more modern features and better modification. with underbarrel grenade launcher.</description>
+		<label>T91 assault rifle (UBGL)</label>
+		<description>An improved T86 rifle with a wider range of modular options. A grenade launcher is fitted under the barrel.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91UB</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<recipeMaker>
-			<researchPrerequisite>ROCA_Research_B</researchPrerequisite>
+			<researchPrerequisite>ROCA_NewRifle</researchPrerequisite>
 			<skillRequirements>
 				<Crafting>6</Crafting>
 			</skillRequirements>
@@ -171,15 +171,15 @@
 
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T91AR_Bayonet</defName>
-		<label>T91 Assault rifle (Bayonet)</label>
-		<description>an assault rifle with more modern features and better modification. with bayonet attached.</description>
+		<label>T91 assault rifle (bayonet)</label>
+		<description>An improved T86 rifle with a wider range of modular options. A bayonet is fitted under the muzzle.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91LB</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<recipeMaker>
-			<researchPrerequisite>ROCA_Research_B</researchPrerequisite>
+			<researchPrerequisite>ROCA_NewRifle</researchPrerequisite>
 			<skillRequirements>
 				<Crafting>6</Crafting>
 			</skillRequirements>
@@ -260,8 +260,8 @@
 
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T91SAR</defName>
-		<label>T91S Assault rifle</label>
-		<description>an assault rifle with more modern features and better modification. with a foregrip.</description>
+		<label>T91S assault rifle</label>
+		<description>A T91 variant used by the military police special service unit, fitted with a vertical foregrip and a close-combat muzzle device.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91S</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -334,14 +334,14 @@
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T91SAW</defName>
 		<label>T91C SAW</label>
-		<description>an assault rifle with more modern features and better modification. modified into a squad automatic weapon.</description>
+		<description>A T91 rifle fitted with a C-Mag, heavy barrel, bipod and other equipment. It serves as a stand-in for infantry companies that have no proper squad machine gun.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91MG</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
 		</graphicData>
 		<soundInteract>Interact_Rifle</soundInteract>
 		<recipeMaker>
-			<researchPrerequisite>ROCA_Research_B</researchPrerequisite>
+			<researchPrerequisite>ROCA_NewRifle</researchPrerequisite>
 			<skillRequirements>
 				<Crafting>6</Crafting>
 			</skillRequirements>

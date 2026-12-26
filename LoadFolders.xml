@@ -11,7 +11,12 @@
 		<!-- Walker frames require Exosuit Framework -->
 		<li IfModActive="Aoba.Exosuit.Framework">1.7/Exosuit</li>
 		<li IfModActiveAll="Aoba.Exosuit.Framework,CETeam.CombatExtended">1.7/ExosuitCE</li>
+		<!-- Texts of the research window that ship with Biotech only -->
+		<li IfModNotActive="Ludeon.RimWorld.Biotech">1.7/NoBiotech</li>
 		<!-- Ritual content requires Ideology DLC -->
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.7/Ideology</li>
+		<!-- The great bronze that falls from the sky requires Anomaly DLC -->
+		<li IfModActive="Ludeon.RimWorld.Anomaly">1.7/Anomaly</li>
+		<li IfModActiveAll="Ludeon.RimWorld.Anomaly,CETeam.CombatExtended">1.7/AnomalyCE</li>
 	</v1.7>
 </loadFolders>

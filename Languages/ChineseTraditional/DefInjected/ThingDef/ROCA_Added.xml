@@ -3,7 +3,7 @@
   <ROCA_Apparel_Balaclava.label>巴拉克拉瓦頭套</ROCA_Apparel_Balaclava.label>
   <ROCA_Apparel_Balaclava.description>編織的全罩式頭套，完全遮住穿戴者的面容與表情，但毫無防護作用，只是讓你的特種部隊看起來很像回事。</ROCA_Apparel_Balaclava.description>
   <ROCA_Apparel_FieldCap.label>野戰小帽</ROCA_Apparel_FieldCap.label>
-  <ROCA_Apparel_FieldCap.description>營區與非戰鬥場合戴的軟帽，有迷彩款，也有代表穿戴者軍種的單色款。沒有實際防護力，但帽簷能遮陽，減輕烈日曝曬帶來的中暑風險。</ROCA_Apparel_FieldCap.description>
+  <ROCA_Apparel_FieldCap.description>在營區與非戰鬥場合戴的遮陽軟帽，有多種色彩款式。沒有實際防護力但起碼帽簷能遮陽，減輕烈日曝曬帶來的中暑風險。</ROCA_Apparel_FieldCap.description>
   <ROCA_Apparel_FieldUniform.label>野戰服</ROCA_Apparel_FieldUniform.label>
   <ROCA_Apparel_FieldUniform.description>一款公發的制式野戰服，根據使用的單位有不同款式的迷彩及顏色搭配。一般部隊使用數位迷彩，特戰與憲兵部隊則使用黑色。</ROCA_Apparel_FieldUniform.description>
   <ROCA_Apparel_FlightSuit.label>飛行服</ROCA_Apparel_FlightSuit.label>
@@ -11,26 +11,28 @@
   <ROCA_Apparel_FlightHelmet.label>飛行頭盔</ROCA_Apparel_FlightHelmet.label>
   <ROCA_Apparel_FlightHelmet.description>附深色遮陽鏡與內建耳機的輕量空勤頭盔。設計用來在座艙內與彈射時保護頭部免受碰撞，不是用來擋子彈的。</ROCA_Apparel_FlightHelmet.description>
   <ROCA_Apparel_FlightHelmetOxygen.label>飛行頭盔（氧氣面罩）</ROCA_Apparel_FlightHelmetOxygen.label>
-  <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮陽鏡的輕量空勤頭盔，並扣上了氧氣面罩。在地面上多少也能隔絕一些髒空氣，只是那條軟管已經沒接在任何東西上了。</ROCA_Apparel_FlightHelmetOxygen.description>
+  <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮陽鏡的輕量空勤頭盔，並扣上了氧氣面罩。在地面上多少也能隔絕一些髒空氣。</ROCA_Apparel_FlightHelmetOxygen.description>
   <ROCA_Apparel_HelmetPASGT.label>PASGT頭盔</ROCA_Apparel_HelmetPASGT.label>
   <ROCA_Apparel_HelmetPASGT.description>過渡時期的複合材料頭盔。採用較新的材料，重量與鋼盔相近，但穩定性與正面防護更好。</ROCA_Apparel_HelmetPASGT.description>
+  <ROCA_Apparel_HazmatSuit.label>A級防護服</ROCA_Apparel_HazmatSuit.label>
+  <ROCA_Apparel_HazmatSuit.description>化學兵使用的氣密式連身防護服，以橡膠塗布織物製成，穿在壓縮空氣呼吸器、全景式面罩與冷卻背心外面。手套、膠靴與大面窗都封在衣服上，毒氣、酸鹼、病菌與沾染的塵埃都碰不到穿戴者。</ROCA_Apparel_HazmatSuit.description>
   <ROCA_Apparel_M1Helmet.label>M1鋼盔</ROCA_Apparel_M1Helmet.label>
-  <ROCA_Apparel_M1Helmet.description>大量生產的舊式鋼盔。早已停產，但龐大的庫存讓它仍作為新兵的基本防護繼續服役。</ROCA_Apparel_M1Helmet.description>
+  <ROCA_Apparel_M1Helmet.description>大量生產的舊式鋼盔。早已停產，但龐大的庫存讓它能夠仍作為新兵的基本裝備繼續使用。</ROCA_Apparel_M1Helmet.description>
   <ROCA_Apparel_MaskPouch.label>T3-75面具袋</ROCA_Apparel_MaskPouch.label>
-  <ROCA_Apparel_MaskPouch.description>隨身攜帶的防護面具袋。步兵能在九秒內取出並戴上面具，濾罐耗盡後即可卸下。只是基本防護，但足以應付邊緣世界常見的毒氣威脅。</ROCA_Apparel_MaskPouch.description>
+  <ROCA_Apparel_MaskPouch.description>隨身攜帶的防護面具袋。步兵能在需要時取出並戴上面具，濾罐耗盡後即可卸下。雖然只是基本防護但足以應付邊緣世界常見的毒氣威脅。</ROCA_Apparel_MaskPouch.description>
   <ROCA_Apparel_MechanicCoverall.label>機工連身服</ROCA_Apparel_MechanicCoverall.label>
   <ROCA_Apparel_MechanicCoverall.description>機械士與機坪地勤穿的連身工作服，各種工具與零碎小物都有口袋可放。</ROCA_Apparel_MechanicCoverall.description>
   <ROCA_Apparel_NVGPouch.label>TS-83A2夜視鏡袋</ROCA_Apparel_NVGPouch.label>
-  <ROCA_Apparel_NVGPouch.description>隨身攜帶的袋子，裝有一具可快速安裝的雙眼夜視鏡。徵召時會戴上，電池耗盡前能加快瞄準，並提升黑暗中的射擊能力。</ROCA_Apparel_NVGPouch.description>
+  <ROCA_Apparel_NVGPouch.description>隨身攜帶的袋子，裝有一具可快速安裝的雙眼夜視鏡。徵召時會自行戴上，電池耗盡前能加快瞄準並提升黑暗中的射擊能力。</ROCA_Apparel_NVGPouch.description>
   <ROCA_Apparel_OfficerCap.label>軍官大盤帽</ROCA_Apparel_OfficerCap.label>
   <ROCA_Apparel_OfficerCap.description>軍官在正式場合戴的華麗軍帽，顏色代表穿戴者的軍種。</ROCA_Apparel_OfficerCap.description>
-  <ROCA_Apparel_OfficerDress.label>軍官禮服（甲式）</ROCA_Apparel_OfficerDress.label>
+  <ROCA_Apparel_OfficerDress.label>甲式軍禮服</ROCA_Apparel_OfficerDress.label>
   <ROCA_Apparel_OfficerDress.description>軍官在正式場合穿的較華麗制服，顏色代表穿戴者的軍種。</ROCA_Apparel_OfficerDress.description>
   <ROCA_Apparel_RadioBackpack.label>背負式無線電</ROCA_Apparel_RadioBackpack.label>
   <ROCA_Apparel_RadioBackpack.description>背負式野戰無線電。穿戴時可作為移動式軌道貿易信標：堆放在附近的貨物可賣給軌道商人。操作員也能隨時開啟通訊選單，呼叫各派系與貿易船。&lt;NL&gt;&lt;NL&gt;佔用功能欄位。</ROCA_Apparel_RadioBackpack.description>
   <ROCA_Apparel_RiotGoggles.label>防暴護目鏡</ROCA_Apparel_RiotGoggles.label>
   <ROCA_Apparel_RiotGoggles.description>鎮暴警察與憲兵使用的聚合物防彈護目鏡。能擋下輕兵器破片又不妨礙視線，讓穿戴者能放心近身作戰。</ROCA_Apparel_RiotGoggles.description>
-  <ROCA_Apparel_ServiceDress.label>常服（甲式）</ROCA_Apparel_ServiceDress.label>
+  <ROCA_Apparel_ServiceDress.label>甲式軍便服</ROCA_Apparel_ServiceDress.label>
   <ROCA_Apparel_ServiceDress.description>非戰鬥時穿的勤務制服，顏色代表穿戴者的軍種。</ROCA_Apparel_ServiceDress.description>
   <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>為覆蓋部位額外提供{0}，受到傷害後會損失耐久。&lt;NL&gt;{1}</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.durabilityDescKey>
   <ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>可使用{0}補充耐久，每單位材料恢復{1}點。</ROCA_Apparel_ProtectiveVestBlack.comps.CompBulletproofPlate.refillDescKey>
@@ -38,7 +40,7 @@
   <ROCA_BunkBed_Aluminium.label>鋁製上下鋪</ROCA_BunkBed_Aluminium.label>
   <ROCA_BunkBed_Aluminium.description>四人用鋁製營房床鋪。雖然擁擠但節省空間，在兩張普通床的面積內能睡四名士兵。</ROCA_BunkBed_Aluminium.description>
   <ROCA_CargoContainer_Medium.label>補給貨櫃</ROCA_CargoContainer_Medium.label>
-  <ROCA_CargoContainer_Medium.description>密封的軍用補給貨櫃。解鎖後可取用內容物，之後可作長期存放之用。</ROCA_CargoContainer_Medium.description>
+  <ROCA_CargoContainer_Medium.description>密封的軍用補給貨櫃。解鎖後可取用內容物。</ROCA_CargoContainer_Medium.description>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>解鎖貨櫃以取用內容物。</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>解鎖貨櫃……</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解鎖貨櫃</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
@@ -67,7 +69,7 @@
   <ROCA_M249SAW.description>發射中間威力彈的彈鏈供彈輕機槍。比真正的通用機槍輕，為班提供機動的自動火力。</ROCA_M249SAW.description>
   <ROCA_M249SAW.tools.barrel.label>槍管</ROCA_M249SAW.tools.barrel.label>
   <ROCA_M249SAW.tools.stock.label>槍托</ROCA_M249SAW.tools.stock.label>
-  <ROCA_M72Rocket.label>66mm火箭彈</ROCA_M72Rocket.label>
+  <ROCA_M72Rocket.label>66mm火箭彈發射器</ROCA_M72Rocket.label>
   <ROCA_M72Rocket.description>一種輕量化的拋棄式單發反裝甲火箭筒。能夠發射對裝甲車輛具有一定威脅性的成型裝藥彈。</ROCA_M72Rocket.description>
   <ROCA_M72Rocket.tools.tube.label>發射管</ROCA_M72Rocket.tools.tube.label>
   <ROCA_T65K2AR.label>T65K2突擊步槍</ROCA_T65K2AR.label>

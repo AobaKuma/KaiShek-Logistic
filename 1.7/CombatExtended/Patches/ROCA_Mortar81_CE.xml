@@ -17,6 +17,7 @@
     <value>
       <statBases>
         <SightsEfficiency>0.4</SightsEfficiency>
+        <Bulk>20</Bulk>
       </statBases>
     </value>
   </Operation>

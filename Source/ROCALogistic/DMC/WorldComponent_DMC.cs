@@ -219,6 +219,10 @@ namespace ROCALogistic
             {
                 return "ROCA_DMC_LevelNeedRank".Translate(req.LabelCap);
             }
+            if (next.requiredIntel != null && !ROCABossgroups.Analyzed(next.requiredIntel))
+            {
+                return "ROCA_DMC_LevelNeedIntel".Translate(next.requiredIntel.label);
+            }
             return true;
         }
 

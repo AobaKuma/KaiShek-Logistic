@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Combat Extended only: these handles exist only in the CE weapon defs (loaded via 1.7/CombatExtended). -->
+<LanguageData>
+  <ROCA_XT68AR.tools.muzzle.label>槍口</ROCA_XT68AR.tools.muzzle.label>
+  <ROCA_XT68AR.verbs.Verb_ShootCE.label>XT68突擊步槍</ROCA_XT68AR.verbs.Verb_ShootCE.label>
+</LanguageData>

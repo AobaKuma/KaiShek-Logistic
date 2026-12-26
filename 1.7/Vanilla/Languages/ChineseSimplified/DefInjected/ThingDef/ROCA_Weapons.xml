@@ -23,7 +23,7 @@
   <ROCA_T91SAW.verbs.Verb_Shoot.label>T91C班用机枪</ROCA_T91SAW.verbs.Verb_Shoot.label>
   <ROCA_T93K1SR.verbs.Verb_Shoot.label>T93K1狙击步枪</ROCA_T93K1SR.verbs.Verb_Shoot.label>
   <ROCA_XT107SMG.verbs.Verb_Shoot.label>XT107冲锋枪</ROCA_XT107SMG.verbs.Verb_Shoot.label>
-  <ROCA_XT98SR.verbs.Verb_Shoot.label>XT98狙击步枪</ROCA_XT98SR.verbs.Verb_Shoot.label>
+  <ROCA_XT98SR.verbs.Verb_Shoot.label>XT98实验型狙击步枪</ROCA_XT98SR.verbs.Verb_Shoot.label>
   <ROCA_T75K2HG.tools.barrel.label>枪管</ROCA_T75K2HG.tools.barrel.label>
   <ROCA_XT107SMG.tools.grip.label>握把</ROCA_XT107SMG.tools.grip.label>
   <ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>榴弹</ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>
@@ -32,6 +32,8 @@
   <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>冷却中</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>
   <ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>车载重机枪</ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>
   <ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>低压加农炮</ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>
+  <ROCA_MechGun_RecoillessGun.verbs.Verb_Shoot.label>野战无后坐力炮</ROCA_MechGun_RecoillessGun.verbs.Verb_Shoot.label>
+  <ROCA_MechGun_LightRapidGun.verbs.Verb_Shoot.label>轻型速射炮</ROCA_MechGun_LightRapidGun.verbs.Verb_Shoot.label>
   <ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>遥控轻机枪</ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>
   <ROCA_T57R.verbs.Verb_Shoot.label>T57步枪</ROCA_T57R.verbs.Verb_Shoot.label>
   <ROCA_T77SMG.verbs.Verb_Shoot.label>T77冲锋枪</ROCA_T77SMG.verbs.Verb_Shoot.label>
@@ -40,4 +42,5 @@
   <ROCA_Kestrel2.verbs.Verb_ShootOneUse.label>红隼二型反装甲火箭</ROCA_Kestrel2.verbs.Verb_ShootOneUse.label>
   <ROCA_Gun_T74GPMG.verbs.Verb_Shoot.label>T74通用机枪</ROCA_Gun_T74GPMG.verbs.Verb_Shoot.label>
   <ROCA_Gun_Mortar81.verbs.Verb_Shoot.label>81mm步兵迫击炮</ROCA_Gun_Mortar81.verbs.Verb_Shoot.label>
+  <ROCA_XT68AR.verbs.Verb_Shoot.label>XT68突击步枪</ROCA_XT68AR.verbs.Verb_Shoot.label>
 </LanguageData>

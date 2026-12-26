@@ -401,7 +401,8 @@
       </li>
       <li>
         <pawns>
-          <ROCA_Mech_Type59Tank>1</ROCA_Mech_Type59Tank>
+          <!-- Not a Type-59: killing one here would count as beating the third boss (DESIGN_ProgressionFlow.md §5.4). -->
+          <ROCA_Mech_MGCarrier>1</ROCA_Mech_MGCarrier>
           <Mech_Lancer>2</Mech_Lancer>
           <Mech_Pikeman>2</Mech_Pikeman>
         </pawns>

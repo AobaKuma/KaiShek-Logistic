@@ -133,6 +133,21 @@ namespace ROCALogistic
         /// <summary>Merit multiplier when a colonist soldier died on the mission's map.</summary>
         public float meritCasualtyFactor = 0.8f;
 
+        /// <summary>M3: mean days until a wounded lodger asks to stay for good, by mood (0–1). Below the first point nobody asks;
+        /// no points = never. The defaults are those of vanilla's refugees.</summary>
+        public SimpleCurve casualtyJoinMtbDaysByMood = new SimpleCurve
+        {
+            new CurvePoint(0.5f, 60f),
+            new CurvePoint(1f, 15f),
+        };
+
+        /// <summary>Credit toward the time in rank (DESIGN_ProgressionFlow.md §6.2): how much of the standard it may cover,
+        /// days per mission tier (from tier 1), and days for the last hit on a notable enemy.
+        /// The days for the first victory over a boss group are on that BossgroupDef.</summary>
+        public float creditCapFraction = 2f / 3f;
+        public List<float> creditMissionDays = new List<float>();
+        public List<ROCA_KillCredit> creditKills = new List<ROCA_KillCredit>();
+
         /// <summary>Apparel counts as armour from these ratings. Combat Extended uses other units (mm RHA / MPa) and patches them.</summary>
         public float donationApparelMinArmorSharp = 0.2f;
         public float donationApparelMinArmorBlunt = 0.2f;

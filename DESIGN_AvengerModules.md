@@ -9,7 +9,7 @@
 
 | 模塊 | 文件指定 | Krita 有圖 |
 |---|---|---|
-| 防空系統（占兩側） | 8 發刺針、.50 航向機槍的掃射技能；有短征用短征刺針，沒有則用不可改的獨立彈體 | 有 |
+| 防空系統（占兩側） | 8 發刺針、.50 航向機槍的掃射技能；刺針用 FFF 共用的那一種；有短征時可改裝，沒有則是固定構型 | 有 |
 | 裝載臂（占兩側） | 二線後勤裝載 | 有 |
 | 標槍發射器 | 只有名稱 | 有 |
 | 機炮（右肩，T82 20mm） | 對輕裝甲、壓制步兵；武器模塊 | 無，照畫稿風格另畫 |
@@ -26,7 +26,7 @@
 | 標槍 | 2 發：南面圖有兩個發射口 |
 | 裝載臂 | 搬運量 +300、建造速度 +25% |
 | 火箭炮 | 一次下令連射到打空（最多 7 枚），散布 4.9 格、射程 54.9。每枚用一支 66 火箭彈（`ROCA_M72Rocket`）裝填 |
-| 機炮 | 武器模塊：`ROCA_Gun_T82` 可拿到手上或放回機體，不能掉落、買賣。20 格彈藥，每次連射（原版 8 發、CE 10 發）用一格，一格兩個鈾 |
+| 機炮 | 武器模塊：`ROCA_Gun_T82` 可拿到手上或放回機體，不能掉落、買賣。原版 20 格彈藥，每次連射 8 發用一格，一格兩個鈾；CE 用 80 發彈匣，由駕駛員身上的 20x102mm 彈藥裝填 |
 | 研究 | 防空系統、裝載臂、火箭炮：重型外骨骼＋`ROCA_Research_B`；標槍、機炮：重型外骨骼＋`ROCA_Research_C` |
 | 新造的模塊 | 沒有彈藥，要另外裝填（駕駛員自己裝，或在龍門架上由殖民者裝） |
 
@@ -50,8 +50,8 @@
 - `CompManPortableSAM.WornBy` 只回傳第一個發射具；`Patch_PortableLauncherChoice` 讓能防空的那個優先，避免駕駛員另外背著標槍時取錯。
 - 原版的 `Verb_LaunchProjectile` 不看 `burstShotCount`，也不更新穿戴武器的連射。火箭炮用 `ROCALogistic.Verb_LaunchProjectileBurst`＋`CompApparelBurst`（需要 `tickerType` Normal）。
 - CE 的 `Bullet_70mmAPKWS_HEAT` 是曲射彈，火箭炮改用直射的 `ROCA_Bullet_AerialRocket_CE`。
-- 機炮的彈藥是 `ROCAExosuit.CompModuleAmmo`（原版的裝填元件，但不提供動詞）。扣彈在動詞裡，連射第一發扣一格：原版在 `ROCA.Exosuit.dll`，CE 在 `ROCA.Exosuit.CE.dll`。框架型別只能出現在這兩個組件，`ROCA.dll` 不可引用。
-- CE 的裝填物與原版相同，不用 CE 的彈匣與彈藥背包；投射物仍是 CE 的 40x53mm 與 20x102mm。
+- 機炮的彈藥是 Exosuit Framework 的 `Exosuit.CompModuleAmmo`（原版的裝填元件，但不提供動詞）。扣彈在動詞裡，連射第一發扣一格：只用在原版；CE 用普通的 `Verb_ShootCE` 與 `CompAmmoUser`。`ROCA.dll` 不可引用框架型別。
+- CE 的火箭炮裝填物與原版相同。機炮用 CE 彈匣，數值比照 MobileDragoon 的 20 mm 機炮，也能由框架的彈藥背包供彈。把模塊拆成物品時，彈匣內的彈藥不保留。
 - CE 的 `ROCA_M72Rocket` 照 CE 的 M72 LAW（`CE_DisposableRocketLauncher`）：可堆疊 25、射完即棄、一次做五支或一支。
 - 已知限制：從機體拆下防空系統時，彈數會保留，但 DMSE 自訂過的刺針會變回預設構型。要保留得實作 `Exosuit.IModuleDataTransfer`，並另建只在 `1.7/Exosuit` 載入的組件。
 

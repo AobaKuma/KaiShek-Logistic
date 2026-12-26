@@ -1,9 +1,98 @@
 ROCA auto test - UI screenshots
-Written 2026-12-25 04:25:36, 0 s after mod load, world seed "rocaautotest"
-IN PROGRESS (phase: loading mods) - 0 passed, 0 failed, 0 errors and 0 warnings logged
+Written 2026-12-27 04:21:00, 59 s after mod load, world seed "rocaautotest"
+FINISHED - 61 passed, 0 failed, 0 errors and 1 warnings logged
 
-== Screenshots (0) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+== Arrival
+PASS  The scenario's start dialog is shown
+      Screenshot 01_StartDialog.png (PrintWindow)
+      Colonists: Yolanda (ROCA_Rank_Trooper), Tsuki (ROCA_Rank_Trooper), Lyfield (ROCA_Rank_Trooper), Lim (ROCA_Rank_Trooper), Darya (ROCA_Rank_Trooper)
+PASS  At least two colonists on the map   [5]
+PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
+PASS  The squad starts between 16 and 25 years old   [21, 25, 18, 18, 25]
+PASS  Nobody in the starting squad is incapable of violence
+PASS  In contact with the Defense Mobilization Command from the start
+PASS  The DMC faction exists   [防禦動員司令部]
+
+== Officer and NCO setup
+PASS  Yolanda is an infantry lieutenant
+PASS  Tsuki is a sergeant
+PASS  Yolanda wears ROCA_Apparel_MaskPouch
+PASS  Tsuki wears ROCA_Apparel_RadioBackpack
+
+== Campaign stages and the command
+PASS  Three boss groups   [3]
+PASS  Cooperation level 3 needs the intelligence of stage 1   [需先解析敵軍作戰序列（以誘敵電台引出敵軍後取得）]
+PASS  and can be requested once it is analyzed
+PASS  Cooperation level 5 needs the intelligence of stage 2   [需先解析敵軍火控模組（以誘敵電台引出敵軍後取得）]
+PASS  and can be requested once it is analyzed
+PASS  Level 2 needs none
+PASS  Level 4 needs none
+PASS  Level 6 needs none
+PASS  A level already reached is kept
+      前期: 研究「野戰通信」，才能誘出前線指揮部
+      前期: 以誘敵電台誘出前線指揮部，取得敵軍作戰序列
+      前期: 在研究台解析敵軍作戰序列
+      中期: 研究「電子欺敵」，才能誘出裝甲先鋒
+      中期: 以誘敵電台誘出裝甲先鋒，取得敵軍火控模組
+      中期: 在研究台解析敵軍火控模組
+      後期: 研究「戰略欺敵」，才能誘出突擊群
+      後期: 以誘敵電台誘出突擊群，取得敵軍加密金鑰
+      後期: 在研究台解析敵軍加密金鑰
+      終局: 研究「指揮網路解析」，以開放任務：斬首作戰
+      終局: 合作等級達到 Lv.5 戰區指揮，即可接到任務：斬首作戰
+      終局: 完成司令部下達的任務：斬首作戰
+PASS  Every step has its own text   [12]
+      Screenshot 113_Campaign_Situation.png (PrintWindow)
+      Screenshot 114_Campaign_Cooperation.png (PrintWindow)
+PASS  M10 is not drawn before the last research
+PASS  At level 6 it is in the usual draw
+PASS  and is not ordered directly
+PASS  At level 5 it is not drawn
+PASS  nor ordered before the last research
+PASS  nor at level 4
+PASS  With both it is ordered at once   [切斷首腦]
+PASS  only once
+PASS  When the offer lapses it comes back after 15 days   [EndedOfferExpired, 15]
+PASS  The same after a failure   [15]
+PASS  Once it has succeeded it is not ordered again
+PASS  and the campaign is won   [無，戰役已經獲勝]
+PASS  New orders are listed as issued
+PASS  Lapsed offers are off the list at once, the open ones stay   [前線傷患 Ongoing, 傷兵收容 NotYetAccepted]
+PASS  ROCA_DMC_M1_DelayingAction: stars on the board match the quest   [2 / 2]
+PASS  ROCA_DMC_M3_Casualties: stars on the board match the quest   [1 / 1]
+PASS  ROCA_SupplyChain: stars on the board match the quest   [1 / 1]
+PASS  ROCA_DMC_E1_EmergencyRelief: stars on the board match the quest   [3 / 3]
+PASS  Tier 1 badge and tooltip   [任務階級 1 / 合作等級達到「Lv.1 動員編入」後開放此階級的任務。 /  / 任務難度：2 星（最高 3 星）]
+PASS  Tier 2 badge and tooltip   [任務階級 2 / 合作等級達到「Lv.2 編成部隊」後開放此階級的任務。 /  / 任務難度：2 星（最高 3 星）]
+PASS  Tier 3 badge and tooltip   [任務階級 3 / 合作等級達到「Lv.3 協同作戰」後開放此階級的任務。 /  / 任務難度：2 星（最高 3 星）]
+PASS  Tier 4 badge and tooltip   [任務階級 4 / 合作等級達到「Lv.4 配屬單位」後開放此階級的任務。 /  / 任務難度：3 星（最高 3 星）]
+PASS  Tier 5 badge and tooltip   [任務階級 5 / 合作等級達到「Lv.5 戰區指揮」後開放此階級的任務。 /  / 任務難度：3 星（最高 3 星）]
+PASS  Tier 6 badge and tooltip   [任務階級 6 / 合作等級達到「Lv.6 統合作戰」後開放此階級的任務。 /  / 任務難度：3 星（最高 3 星）]
+      Screenshot 115_Campaign_Orders.png (PrintWindow)
+PASS  and their records are cleared   [2]
+PASS  Only the emergency call that has just lapsed costs front   [500 -> 470, penalty 30]
+PASS  Finished orders leave the list
+PASS  Older save, B False, C False, level 2   [False False False]
+PASS  Older save, B True, C False, level 1   [True False False]
+PASS  Older save, B False, C False, level 3   [True False False]
+PASS  Older save, B True, C True, level 1   [True True False]
+PASS  Older save, B False, C False, level 5   [True True False]
+PASS  With intelligence from an older save the first fight is still the first wave
+PASS  Six projects need intelligence, and the spare lists match   [ROCA_Research_B, ROCA_VestGearAdv, ROCA_Research_C, ROCA_PrecisionGuided, ROCA_StrategicDeception, ROCA_CommandNetwork]
+PASS  Lists the game has emptied are put back
+PASS  The texts of the research window exist   [Biotech True: X未研究]
+PASS  The rule that keeps bosses out of raids knows its three kinds
+PASS  After the collapse nothing is ordered, and the steps stay readable   [以誘敵電台誘出前線指揮部，取得敵軍作戰序列]
+PASS  Every screenshot was written   [4 taken]
+PASS  No errors from this mod   [0]
+
+== Screenshots (4) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+      01_StartDialog.png
+      113_Campaign_Situation.png
+      114_Campaign_Cooperation.png
+      115_Campaign_Orders.png
 
 == Errors logged (0)
 
-== Warnings logged (0)
+== Warnings logged (1)
+      [loading mods] Translation data for language Traditional Chinese has 360 errors. Generate translation report for more info.

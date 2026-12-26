@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_DMC_LongStorageText.rulePack.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：[orderReason]請我們保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。\n\n接受後，貨物會空投到[map_definite]附近。請把貨箱搬到符合「[storageStandard]」標準的倉庫裡，放在貨盤上：\n[storageConditions]\n\n[handlingNote][hazardNote]\n\n貨物須在 [graceHours] 小時內安置完畢。之後每有一小時未依標準存放，完整度就會下降。[raidNote][inspectionNote]\n\n儲存期結束時，貨運艙會降落。請在 [deliveryDays] 天內把貨物搬到貨運艙旁，由貨運艙吊裝上艙，再確認交付。平均完整度須達 [minIntegrity]。\n\n若有任何貨物被摧毀或遺失、完全損壞、趕不上貨運艙，或因完整度不足被拒收，命令即失敗，戰線後退：[frontLoss]。</li>
+    <li>raidNote(raids==True)->\n\n無人軍團可能得知補給庫的位置並前來襲擊，部分襲擊者會直衝貨箱而來。</li>
+    <li>raidNote(raids!=True)-></li>
+    <li>inspectionNote(inspection==certain)->\n\n司令部會派督察來查庫。督察在場期間，請確保其人身安全並讓貨物合乎標準。</li>
+    <li>inspectionNote(inspection==possible)->\n\n司令部可能派督察來查庫。督察在場期間，請確保其人身安全並讓貨物合乎標準。</li>
+    <li>inspectionNote(inspection==none)-></li>
+  </ROCA_DMC_LongStorageText.rulePack.rulesStrings>
+
+</LanguageData>

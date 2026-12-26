@@ -12,3 +12,9 @@ C:\Users\user\AppData\Local\Temp\claude\s\987674001326\scratchpad\bt\ROCA.dll
 C:\Users\user\AppData\Local\Temp\claude\s\372031405559\scratchpad\out\ROCA.dll
 C:\Users\user\AppData\Local\Temp\claude\s\372031405559\scratchpad\chk\ROCA.dll
 C:\Users\user\AppData\Local\Temp\claude\s\766890435405\scratchpad\buildcheck\ROCA.dll
+C:\Users\user\AppData\Local\Temp\claude\s\476623616406\scratchpad\build\ROCA.dll
+C:\Users\user\AppData\Local\Temp\claude\s\476623616406\scratchpad\bld\ROCA.dll
+C:\Users\user\AppData\Local\Temp\claude\s\823401599956\scratchpad\out\ROCA.dll
+C:\Users\user\AppData\Local\Temp\claude\s\260824245837\scratchpad\buildcheck\ROCA.dll
+C:\Users\user\AppData\Local\Temp\roca_chk\ROCA.dll
+C:\Users\user\AppData\Local\Temp\claude\s\559571843863\scratchpad\out\ROCA.dll

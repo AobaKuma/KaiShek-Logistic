@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_FirstAidCrush.label>壓迫傷</ROCA_FirstAidCrush.label>
+  <ROCA_FirstAidCrush.deathMessage>{0}死於粗暴的急救。</ROCA_FirstAidCrush.deathMessage>
+</LanguageData>

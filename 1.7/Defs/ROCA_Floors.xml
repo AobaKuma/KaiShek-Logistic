@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- PU 地板：美觀、乾淨、不易留下髒汙，但可燃，燃燒時釋放毒氣（ModExtension_ToxicWhenBurning，沒有 Biotech 時改為直接傷害附近的人）。
+       跟原版地毯一樣用 TerrainTemplateDef：遊戲為每個建築顏色（ColorDef，colorType Structure）各產生一種地板，defName 為 ROCA_PUFloor＋顏色，建造時選色。
+       產生器不會複製 modExtensions，由 ToxicFloors.CopyToColours 在啟動時補上。
+       貼圖是灰階，由 Source/Art/krita_floors.py 產生。 -->
+  <DesignatorDropdownGroupDef>
+    <defName>ROCA_PUFloor</defName>
+    <label>PU floor</label>
+    <iconSource>Placed</iconSource>
+    <useGridMenu>true</useGridMenu>
+    <includeEyeDropperTool>true</includeEyeDropperTool>
+  </DesignatorDropdownGroupDef>
+
+  <TerrainTemplateDef>
+    <defName>ROCA_PUFloor</defName>
+    <label>PU floor ({0})</label>
+    <description>A seamless floor of poured polyurethane, common in factories and depots. It looks tidy, little of the dirt that people track in sticks to it, and anything spilled is quick to clean. However, it burns easily and gives off toxic fumes for as long as it is on fire.</description>
+    <ignoreIllegalLabelCharacterConfigError>true</ignoreIllegalLabelCharacterConfigError>
+    <texturePath>Terrain/Surfaces/ROCA_PUFloor</texturePath>
+    <burnedDef>ROCA_PUFloorBurned</burnedDef>
+    <designatorDropdown>ROCA_PUFloor</designatorDropdown>
+    <tags>
+      <li>Floor</li>
+    </tags>
+    <statBases>
+      <Beauty>2</Beauty>
+      <Cleanliness>0.4</Cleanliness>
+      <!-- 原版規則：只擋腳下帶進來的泥土、垃圾、動物穢物等；血跡、嘔吐物、灰燼無視這個屬性，靠下面的清潔時間 -->
+      <FilthMultiplier>0.25</FilthMultiplier>
+      <CleaningTimeFactor>0.6</CleaningTimeFactor>
+      <Flammability>0.4</Flammability>
+      <WorkToBuild>800</WorkToBuild>
+    </statBases>
+    <costList>
+      <Chemfuel>4</Chemfuel>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>BiofuelRefining</li>
+    </researchPrerequisites>
+    <uiOrder>2101</uiOrder>
+    <renderPrecedenceStart>244</renderPrecedenceStart>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_ToxicWhenBurning">
+        <gasPerFire>80</gasPerFire>
+      </li>
+    </modExtensions>
+  </TerrainTemplateDef>
+
+  <TerrainDef ParentName="BurnedFloorBase">
+    <defName>ROCA_PUFloorBurned</defName>
+    <label>burned PU floor</label>
+    <description>Polyurethane flooring, charred and blistered by fire.</description>
+    <texturePath>Terrain/Surfaces/ROCA_PUFloorBurned</texturePath>
+    <edgeType>FadeRough</edgeType>
+    <renderPrecedence>245</renderPrecedence>
+  </TerrainDef>
+
+</Defs>

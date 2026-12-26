@@ -100,4 +100,9 @@
   <ROCA_Reward_SkillXpTip>{0}在課程中獲得 {2} 點{1}經驗。</ROCA_Reward_SkillXpTip>
   <ROCA_Reward_Payment>貨款 約 {0}</ROCA_Reward_Payment>
   <ROCA_Reward_PaymentTip>補給庫簽收後以空投艙送達。{0} 是合約估算，實際金額依交付物資的市價計算。</ROCA_Reward_PaymentTip>
+
+  <!-- 舊存檔補上的陣營 -->
+  <ROCA_Factions_AddedLabel>新的派系</ROCA_Factions_AddedLabel>
+  <ROCA_Factions_AddedGarrison>{0}在這個星球上有 {1} 座基地。你可以與他們貿易，他們的軍需官也會委託你運送補給和保管貨物。</ROCA_Factions_AddedGarrison>
+  <ROCA_Factions_AddedNorimco>{0}也在這個星球上。它們的機械體敵視所有人類，可能會襲擊你的殖民地。</ROCA_Factions_AddedNorimco>
 </LanguageData>

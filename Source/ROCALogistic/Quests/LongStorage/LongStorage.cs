@@ -12,9 +12,12 @@ namespace ROCALogistic
 {
     // ====================================================================== storage conditions
 
-    /// <summary>One storage standard the quest can ask for; the strictest one whose minPoints is met is chosen.</summary>
+    /// <summary>One storage standard the quest can ask for. Which one: <see cref="ROCAWarehouse.ChooseTerms"/>.</summary>
     public class ROCAStorageStandard
     {
+        /// <summary>Key of the highest standard.</summary>
+        public const string Strict = "Strict";
+
         public string key = "Basic";
         public float minPoints;
         public bool roofed = true;
@@ -43,18 +46,46 @@ namespace ROCALogistic
         {
             StringBuilder sb = new StringBuilder();
             void Line(string s) => sb.AppendLine("  - " + s);
+            Line("ROCA_Storage_Cond_Pallet".Translate());
             if (roofed) Line("ROCA_Storage_Cond_Roofed".Translate());
             if (indoors) Line("ROCA_Storage_Cond_Indoors".Translate());
             if (temperature) Line("ROCA_Storage_Cond_Temperature".Translate(temperatureRange.min.ToStringTemperature("F0"), temperatureRange.max.ToStringTemperature("F0")));
-            Line("ROCA_Storage_Cond_Pallet".Translate());
             if (clean) Line("ROCA_Storage_Cond_Clean".Translate());
             return sb.ToString().TrimEndNewlines();
+        }
+
+        /// <summary>What this standard lacks on this footprint. The one check for stored crates and for the free pallets of a store.</summary>
+        public List<string> Violations(CellRect rect, Map map)
+        {
+            List<string> list = new List<string>();
+            if (ROCACrates.PalletUnder(rect, map) == null)
+            {
+                list.Add("ROCA_Storage_Cond_Pallet".Translate());
+            }
+            if (roofed && rect.Cells.Any(c => !map.roofGrid.Roofed(c)))
+            {
+                list.Add("ROCA_Storage_Cond_Roofed".Translate());
+            }
+            Room room = rect.Min.GetRoom(map);
+            if (indoors && (room == null || room.PsychologicallyOutdoors))
+            {
+                list.Add("ROCA_Storage_Cond_Indoors".Translate());
+            }
+            if (temperature && !temperatureRange.Includes(GenTemperature.GetTemperatureForCell(rect.Min, map)))
+            {
+                list.Add("ROCA_Storage_Cond_Temperature".Translate(temperatureRange.min.ToStringTemperature("F0"), temperatureRange.max.ToStringTemperature("F0")));
+            }
+            if (clean && (room == null || room.PsychologicallyOutdoors || room.GetStat(RoomStatDefOf.Cleanliness) < 0f))
+            {
+                list.Add("ROCA_Storage_Cond_Clean".Translate());
+            }
+            return list;
         }
     }
 
     public class CompProperties_ROCAStoredCargo : CompProperties
     {
-        /// <summary>What is inside (general, ammo, gun, missile, instrument): quest text can test it as the constant "cargoKind".</summary>
+        /// <summary>What is inside (general, ammo, gun, missile, instrument, fuel, chemical): quest text can test it as the constant "cargoKind".</summary>
         public string cargoKind = "general";
 
         public CompProperties_ROCAStoredCargo()
@@ -72,51 +103,31 @@ namespace ROCALogistic
         public float integrity = 1f;
         public bool active;
         public ROCAStorageStandard standard;
+        /// <summary>Until this tick, bad storage costs no integrity.</summary>
+        public int graceUntilTick = -1;
+        /// <summary>The storage period is over and the lifter is waiting: how the cargo stands no longer matters.</summary>
+        public bool awaitingPickup;
         private bool wasViolated;
+
+        private int GraceTicksLeft => graceUntilTick - Find.TickManager.TicksGame;
+
+        /// <summary>Losing integrity where it stands. Not while it is being moved, which is how that gets mended.</summary>
+        public bool Spoiling => active && !awaitingPickup && parent.Spawned && GraceTicksLeft <= 0 && Violations().Count > 0;
 
         /// <summary>Unmet requirements right now. Being moved counts as unmet; a pallet is required by every standard.</summary>
         public List<string> Violations()
         {
-            List<string> list = new List<string>();
             if (standard == null)
             {
-                return list;
+                return new List<string>();
             }
-            if (!parent.Spawned)
-            {
-                list.Add("ROCA_Storage_Viol_Moving".Translate());
-                return list;
-            }
-            Map map = parent.Map;
-            CellRect rect = parent.OccupiedRect();
-            if (standard.roofed && rect.Cells.Any(c => !map.roofGrid.Roofed(c)))
-            {
-                list.Add("ROCA_Storage_Cond_Roofed".Translate());
-            }
-            Room room = parent.GetRoom();
-            if (standard.indoors && (room == null || room.PsychologicallyOutdoors))
-            {
-                list.Add("ROCA_Storage_Cond_Indoors".Translate());
-            }
-            if (standard.temperature && !standard.temperatureRange.Includes(parent.AmbientTemperature))
-            {
-                list.Add("ROCA_Storage_Cond_Temperature".Translate(standard.temperatureRange.min.ToStringTemperature("F0"), standard.temperatureRange.max.ToStringTemperature("F0")));
-            }
-            if (ROCACrates.PalletUnder(rect, map) == null)
-            {
-                list.Add("ROCA_Storage_Cond_Pallet".Translate());
-            }
-            if (standard.clean && (room == null || room.PsychologicallyOutdoors || room.GetStat(RoomStatDefOf.Cleanliness) < 0f))
-            {
-                list.Add("ROCA_Storage_Cond_Clean".Translate());
-            }
-            return list;
+            return parent.Spawned ? standard.Violations(parent.OccupiedRect(), parent.Map) : new List<string> { "ROCA_Storage_Viol_Moving".Translate() };
         }
 
         /// <summary>Hourly check. Returns true when the cargo has just started being stored badly (for a warning).</summary>
         public bool HourlyCheck(float lossPerHour)
         {
-            if (!active)
+            if (!active || GraceTicksLeft > 0)
             {
                 return false;
             }
@@ -142,11 +153,20 @@ namespace ROCALogistic
                 }
                 return sb.ToString();
             }
-            List<string> v = Violations();
+            if (awaitingPickup)
+            {
+                return sb.ToString();
+            }
             sb.AppendLine();
-            sb.Append(v.Count == 0
-                ? "ROCA_Storage_AllMet".Translate().Resolve()
-                : "ROCA_Storage_Unmet".Translate(string.Join(", ", v)).Resolve());
+            if (!parent.Spawned)
+            {
+                return sb.Append("ROCA_Storage_Viol_Moving".Translate().CapitalizeFirst()).ToString();
+            }
+            List<string> v = Violations();
+            string needs = string.Join("ROCA_Hazard_Separator".Translate(), v);
+            sb.Append((v.Count == 0 ? "ROCA_Storage_AllMet".Translate()
+                : GraceTicksLeft > 0 ? "ROCA_Storage_UnmetGrace".Translate(GraceTicksLeft.ToStringTicksToPeriod(), needs)
+                : "ROCA_Storage_Unmet".Translate(needs)).Resolve());
             return sb.ToString();
         }
 
@@ -156,6 +176,8 @@ namespace ROCALogistic
             Scribe_Values.Look(ref integrity, "integrity", 1f);
             Scribe_Values.Look(ref active, "active");
             Scribe_Values.Look(ref wasViolated, "wasViolated");
+            Scribe_Values.Look(ref graceUntilTick, "graceUntilTick", -1);
+            Scribe_Values.Look(ref awaitingPickup, "awaitingPickup");
             if (Scribe.mode == LoadSaveMode.Saving && standard == null)
             {
                 return;
@@ -178,26 +200,27 @@ namespace ROCALogistic
     // ====================================================================== quest root
 
     /// <summary>
-    /// 長期倉儲 (DESIGN_LogisticsQuest.md; DMC mission M7).
+    /// 長期倉儲 (DESIGN_LogisticsQuest.md; DMC mission M7, one version per cooperation level).
     /// Accept → sealed containers are dropped as buildings → keep them on pallets, to the storage standard, for
     /// the storage period (integrity drops every hour the standard is not met; PLAN may raid) → a cargo lifter lands
     /// and the containers must be moved to it and handed over within the delivery window.
     /// </summary>
     public class QuestNode_Root_ROCALongStorage : QuestNode
     {
+        /// <summary>Slate variable: the order follows from the player's first supply contract.</summary>
+        public const string FromContractVar = "storageFromContract";
+
         public List<ThingDef> containerDefs = new List<ThingDef>();
-        public IntRange containerCount = new IntRange(1, 3);
-        public FloatRange storageDays = new FloatRange(15f, 30f);
+        /// <summary>The terms of an ordinary order.</summary>
+        public ROCAStorageOrderTerms terms = new ROCAStorageOrderTerms();
+        /// <summary>Garrison version: other terms while the player is still learning. Which one: <see cref="ROCAWarehouse.ChooseTerms"/>.</summary>
+        public List<ROCAStorageOrderTerms> stages = new List<ROCAStorageOrderTerms>();
         public float deliveryDays = 3f;
         public float integrityLossPerHour = 0.01f;
         public float minIntegrity = 0.5f;
-        public IntRange raidCount = new IntRange(0, 2);
         public float raidPointsFactor = 0.8f;
-        /// <summary>Variant B: chance that a raid goes for the cargo itself, and leaves once it has done this fraction of damage to it.</summary>
-        public float cargoRaidChance = 0.5f;
+        /// <summary>Variant B: a raid on the cargo itself leaves once it has done this fraction of damage to it.</summary>
         public float cargoRaidDamageFraction = 0.4f;
-        /// <summary>Variant A: chance that command sends an inspector during the storage period.</summary>
-        public float inspectionChance = 0.5f;
         public float inspectionDays = 1f;
         public float inspectionPassRatio = 0.75f;
         public float inspectionBonus = 0.1f;
@@ -205,6 +228,10 @@ namespace ROCALogistic
         public PawnKindDef inspectorKind;
         public PawnKindDef escortKind;
         public List<ROCAStorageStandard> standards = new List<ROCAStorageStandard>();
+        /// <summary>Key of the highest standard this quest may ask for. Empty = all of them.</summary>
+        public string maxStandard;
+        /// <summary>Cargo with danger labels comes first, as long as a store has room for it.</summary>
+        public bool dangerousFirst;
         public ThingDef lifterDef;
         public ThingDef lifterSkyfaller;
         /// <summary>
@@ -215,7 +242,25 @@ namespace ROCALogistic
         public PawnKindDef askerKind;
         /// <summary>Reward value per container per storage day, before the standard's rewardFactor.</summary>
         public float rewardValuePerContainerDay = 12f;
-        public int goodwillOnFail = -15;
+        /// <summary>What each danger label on the cargo adds to the reward value.</summary>
+        public float rewardPerHazard = 0.25f;
+
+        /// <summary>The standards this quest may ask for, lowest first.</summary>
+        public List<ROCAStorageStandard> OrderedStandards
+        {
+            get
+            {
+                List<ROCAStorageStandard> ordered = standards.OrderBy(s => s.minPoints).ToList();
+                int top = maxStandard.NullOrEmpty() ? -1 : ordered.FindIndex(s => s.key == maxStandard);
+                return top < 0 ? ordered : ordered.Take(top + 1).ToList();
+            }
+        }
+
+        public ROCAStorageOrderTerms TermsFor(ROCAStorageStage stage) => stages.FirstOrDefault(t => t.stage == stage) ?? terms;
+
+        /// <summary>Garrison version: what the reward choices of an order are worth.</summary>
+        public float RewardValue(ThingDef crate, int count, float days, ROCAStorageStandard standard) =>
+            rewardValuePerContainerDay * count * days * standard.rewardFactor * (1f + rewardPerHazard * (CompROCACargoHazards.For(crate)?.hazards.Count ?? 0));
 
         private bool GarrisonMode => giverFactionDef != null;
 
@@ -229,7 +274,7 @@ namespace ROCALogistic
 
         protected override bool TestRunInt(Slate slate)
         {
-            if (GarrisonMode && Giver() == null)
+            if (GarrisonMode && (Giver() == null || WorldComponent_ROCAStorage.GarrisonOrderOpen))
             {
                 return false;
             }
@@ -244,11 +289,12 @@ namespace ROCALogistic
             slate.Set("map", map);
             float points = slate.Get("points", StorytellerUtility.DefaultThreatPointsNow(map));
 
-            ROCAStorageStandard standard = standards.Where(s => points >= s.minPoints).OrderByDescending(s => s.minPoints).FirstOrDefault()?.Copy()
-                ?? new ROCAStorageStandard();
-            ThingDef containerDef = containerDefs.RandomElement();
-            int count = containerCount.RandomInRange;
-            float days = storageDays.RandomInRange;
+            ROCAStorageOffer offer = ROCAWarehouse.ChooseTerms(map, points, this);
+            ROCAStorageOrderTerms terms = offer.terms;
+            ROCAStorageStandard standard = offer.standard;
+            ThingDef containerDef = offer.crate;
+            int count = offer.count;
+            float days = terms.storageDays.RandomInRange;
 
             QuestPart_ROCALongStorage part = new QuestPart_ROCALongStorage
             {
@@ -260,11 +306,12 @@ namespace ROCALogistic
                 deliveryTicks = Mathf.RoundToInt(deliveryDays * GenDate.TicksPerDay),
                 lossPerHour = integrityLossPerHour,
                 minIntegrity = minIntegrity,
-                raids = raidCount.RandomInRange,
+                graceTicks = Mathf.RoundToInt(terms.graceHours * GenDate.TicksPerHour),
+                raids = terms.raidCount.RandomInRange,
                 raidPoints = points * raidPointsFactor,
-                cargoRaidChance = cargoRaidChance,
+                cargoRaidChance = terms.cargoRaidChance,
                 cargoRaidDamageFraction = cargoRaidDamageFraction,
-                inspection = inspectorKind != null && Rand.Chance(inspectionChance),
+                inspection = inspectorKind != null && Rand.Chance(terms.inspectionChance),
                 inspectionTicks = Mathf.RoundToInt(inspectionDays * GenDate.TicksPerDay),
                 inspectionPassRatio = inspectionPassRatio,
                 inspectionBonus = inspectionBonus,
@@ -278,6 +325,7 @@ namespace ROCALogistic
             };
             part.lifterDeliveredSignal = part.lifterTag + ".Delivered";
             quest.AddPart(part);
+            quest.AddPart(new QuestPart_ROCAStoreReport());
 
             if (GarrisonMode)
             {
@@ -296,30 +344,53 @@ namespace ROCALogistic
                 });
                 slate.Set("asker", asker);
                 slate.Set("faction", giver);
-                // Vanilla GiveRewards reads asker.royalty when giverFaction is set: no asker → items only.
-                Faction rewardFaction = asker != null ? giver : null;
-                QuestGen_Rewards.GiveRewards(quest, new RewardsGeneratorParams
+                if (!terms.fixedReward.NullOrEmpty())
                 {
-                    rewardValue = rewardValuePerContainerDay * count * days * standard.rewardFactor,
-                    thingRewardItemsOnly = true,
-                    allowGoodwill = rewardFaction != null,
-                    giverFaction = rewardFaction,
-                }, part.successSignal, null, null, asker: asker);
-                quest.AddPart(new QuestPart_FactionGoodwillChange { inSignal = part.failSignal, faction = giver, change = goodwillOnFail });
+                    AddFixedReward(quest, slate, terms.fixedReward, part.successSignal);
+                }
+                else
+                {
+                    // Vanilla GiveRewards reads asker.royalty when giverFaction is set: no asker → items only.
+                    Faction rewardFaction = asker != null ? giver : null;
+                    QuestGen_Rewards.GiveRewards(quest, new RewardsGeneratorParams
+                    {
+                        rewardValue = RewardValue(containerDef, count, days, standard),
+                        thingRewardItemsOnly = true,
+                        allowGoodwill = rewardFaction != null,
+                        giverFaction = rewardFaction,
+                    }, part.successSignal, null, null, asker: asker);
+                }
+                quest.AddPart(new QuestPart_FactionGoodwillChange { inSignal = part.failSignal, faction = giver, change = terms.goodwillOnFail });
+                Verse.Grammar.Rule_String issuerName = new Verse.Grammar.Rule_String("issuerFactionName", giver.Name);
+                QuestGen.AddQuestNameRules(new List<Verse.Grammar.Rule> { issuerName });
                 QuestGen.AddQuestDescriptionRules(new List<Verse.Grammar.Rule>
                 {
-                    new Verse.Grammar.Rule_String("goodwillOnFail", (-goodwillOnFail).ToString()),
-                    new Verse.Grammar.Rule_String("issuerFactionName", giver.Name),
+                    new Verse.Grammar.Rule_String("goodwillOnFail", (-terms.goodwillOnFail).ToString()),
+                    issuerName,
                 });
             }
             else
             {
                 DMCQuestGen.AddRewards();
+                QuestGen.AddQuestDescriptionRules(new List<Verse.Grammar.Rule>
+                {
+                    new Verse.Grammar.Rule_String("handlingNote", (ROCACrates.NeedsJack(containerDef) ? "ROCA_Storage_HandlingJack" : "ROCA_Storage_HandlingHand").Translate().Resolve()),
+                });
             }
-            QuestGen.AddQuestDescriptionConstants(new Dictionary<string, string>
+            // For rules with conditions. What may happen is told, not what was rolled.
+            Dictionary<string, string> constants = new Dictionary<string, string>
             {
                 { "cargoKind", containerDef.GetCompProperties<CompProperties_ROCAStoredCargo>()?.cargoKind ?? "general" },
-            });
+                { "stage", terms.stage.ToString() },
+                { "dangerous", (CompROCACargoHazards.For(containerDef) != null).ToString() },
+                { "needsJack", ROCACrates.NeedsJack(containerDef).ToString() },
+                { "raids", (terms.raidCount.max > 0).ToString() },
+                { "inspection", inspectorKind == null || terms.inspectionChance <= 0f ? "none" : terms.inspectionChance >= 1f ? "certain" : "possible" },
+                { "fromContract", slate.Get(FromContractVar, false).ToString() },
+            };
+            QuestGen.AddQuestDescriptionConstants(constants);
+            QuestGen.AddQuestNameConstants(constants);
+            string hazards = CompROCACargoHazards.Note(containerDef);
             QuestGen.AddQuestDescriptionRules(new List<Verse.Grammar.Rule>
             {
                 new Verse.Grammar.Rule_String("containerCount", count.ToString()),
@@ -329,8 +400,45 @@ namespace ROCALogistic
                 new Verse.Grammar.Rule_String("minIntegrity", minIntegrity.ToStringPercent()),
                 new Verse.Grammar.Rule_String("storageStandard", ("ROCA_Storage_Standard_" + standard.key).Translate().Resolve()),
                 new Verse.Grammar.Rule_String("storageConditions", standard.Describe()),
-                new Verse.Grammar.Rule_String("handlingNote", QuestPart_ROCALongStorage.HandlingNote(containerDef).Resolve()),
+                new Verse.Grammar.Rule_String("graceHours", terms.graceHours.ToString("0")),
+                new Verse.Grammar.Rule_String("hazardNote", hazards.Length == 0 ? "" : "\n\n" + hazards),
+                // Ends a rule in the Def that has to keep a trailing space.
+                new Verse.Grammar.Rule_String("blank", ""),
             });
+        }
+
+        /// <summary>A reward row with a single option: these items, dropped when the signal comes.</summary>
+        private static void AddFixedReward(Quest quest, Slate slate, List<ThingDefCountClass> items, string inSignal)
+        {
+            Reward_Items reward = new Reward_Items();
+            foreach (ThingDefCountClass item in items)
+            {
+                for (int left = item.count; left > 0; left -= item.thingDef.stackLimit)
+                {
+                    Thing t = ThingMaker.MakeThing(item.thingDef);
+                    t.stackCount = Mathf.Min(left, item.thingDef.stackLimit);
+                    reward.items.Add(t);
+                }
+            }
+            QuestPart_Choice.Choice choice = new QuestPart_Choice.Choice();
+            choice.rewards.Add(reward);
+            Slate.VarRestoreInfo restore = slate.GetRestoreInfo("inSignal");
+            slate.Set("inSignal", inSignal);
+            try
+            {
+                foreach (QuestPart p in reward.GenerateQuestParts(0, default, null, null, null, null))
+                {
+                    quest.AddPart(p);
+                    choice.questParts.Add(p);
+                }
+            }
+            finally
+            {
+                slate.Restore(restore);
+            }
+            QuestPart_Choice row = new QuestPart_Choice { inSignalChoiceUsed = inSignal };
+            row.choices.Add(choice);
+            quest.AddPart(row);
         }
     }
 
@@ -338,6 +446,7 @@ namespace ROCALogistic
     public static class ROCA_StorageDefOf
     {
         public static ThingDef ROCA_StorageCrateIncoming;
+        public static QuestScriptDef ROCA_Garrison_LongStorage;
 
         static ROCA_StorageDefOf()
         {
@@ -356,6 +465,8 @@ namespace ROCALogistic
         public int containerCount;
         public int storageTicks;
         public int deliveryTicks;
+        /// <summary>Time to put the crates away before they lose integrity.</summary>
+        public int graceTicks;
         public float lossPerHour = 0.01f;
         public float minIntegrity = 0.5f;
         public int raids;
@@ -391,6 +502,10 @@ namespace ROCALogistic
         private Pawn inspector;
         private int inspectionHours;
         private int inspectionCompliantHours;
+        private bool inspectionPassed;
+
+        /// <summary>An inspector has seen the cargo and was content.</summary>
+        public bool InspectionPassed => inspectionPassed;
 
         private IEnumerable<Thing> LiveContainers => containers.Where(c => c != null && !c.Destroyed);
 
@@ -398,9 +513,6 @@ namespace ROCALogistic
         private Faction Issuer => issuer ?? WorldComponent_DMC.Get?.Faction;
 
         private string IssuerName => Issuer?.Name ?? "ROCA_Storage_FallbackIssuer".Translate().ToString();
-
-        /// <summary>How the crates of this order are moved: by hand, or only with a pallet jack.</summary>
-        public static TaggedString HandlingNote(ThingDef crate) => (ROCACrates.NeedsJack(crate) ? "ROCA_Storage_HandlingJack" : "ROCA_Storage_HandlingHand").Translate();
 
         private static Thing Outermost(Thing t) => t.ParentHolder is MinifiedThing m ? m : t;
 
@@ -472,6 +584,7 @@ namespace ROCALogistic
                     comp.active = true;
                     comp.integrity = 1f;
                     comp.standard = standard.Copy();
+                    comp.graceUntilTick = Find.TickManager.TicksGame + graceTicks;
                 }
                 containers.Add(c);
                 if (!ROCACrates.TryFindLanding(containerDef, spot, map, taken, out IntVec3 cell, out Rot4 rot))
@@ -498,7 +611,8 @@ namespace ROCALogistic
             }
             Find.LetterStack.ReceiveLetter("ROCA_Storage_ArrivedLabel".Translate(),
                 "ROCA_Storage_ArrivedText".Translate(containerCount, containerDef.label, (storageTicks / (float)GenDate.TicksPerDay).ToString("0"),
-                    ("ROCA_Storage_Standard_" + standard.key).Translate(), standard.Describe(), minIntegrity.ToStringPercent(), IssuerName, HandlingNote(containerDef)),
+                    ("ROCA_Storage_Standard_" + standard.key).Translate(), standard.Describe(), minIntegrity.ToStringPercent(), IssuerName, "",
+                    (graceTicks / (float)GenDate.TicksPerHour).ToString("0"), CompROCACargoHazards.Note(containerDef)).Resolve().TrimEndNewlines(),
                 LetterDefOf.PositiveEvent, new LookTargets(containers.Select(c => c.ParentHolder as Thing)), null, quest);
         }
 
@@ -544,6 +658,7 @@ namespace ROCALogistic
                     {
                         continue;
                     }
+                    comp.awaitingPickup = phase == Phase.Pickup;
                     // During pickup the cargo is expected to leave its pallets; only count real damage to the standard while storing.
                     warn |= phase == Phase.Storing && comp.HourlyCheck(lossPerHour);
                     if (comp.integrity <= 0f)
@@ -619,6 +734,13 @@ namespace ROCALogistic
             SkyfallerMaker.SpawnSkyfaller(lifterSkyfaller, pod, cell, map);
             lifter = pod;
             phase = Phase.Pickup;
+            foreach (Thing c in containers)
+            {
+                if (c.TryGetComp<CompROCAStoredCargo>() is CompROCAStoredCargo cargo)
+                {
+                    cargo.awaitingPickup = true;
+                }
+            }
             pickupStartTick = Find.TickManager.TicksGame;
             Find.LetterStack.ReceiveLetter("ROCA_Storage_PickupLabel".Translate(),
                 "ROCA_Storage_PickupText".Translate(containers.Count, containerDef.label, (deliveryTicks / (float)GenDate.TicksPerDay).ToString("0.#")),
@@ -750,6 +872,7 @@ namespace ROCALogistic
         {
             float ratio = inspectionHours == 0 ? 1f : inspectionCompliantHours / (float)inspectionHours;
             bool passed = ratio >= inspectionPassRatio;
+            inspectionPassed |= passed && inspectionHours > 0;
             foreach (Thing c in containers)
             {
                 CompROCAStoredCargo comp = c?.TryGetComp<CompROCAStoredCargo>();
@@ -802,6 +925,10 @@ namespace ROCALogistic
                 Find.SignalManager.SendSignal(new Signal(signal));
             }
             quest.End(outcome, sendLetter: false);
+            if (outcome == QuestEndOutcome.Success)
+            {
+                WorldComponent_ROCAStorage.Get?.Notify_OrderSucceeded(this);
+            }
         }
 
         public override void Cleanup()
@@ -831,6 +958,7 @@ namespace ROCALogistic
             Scribe_Values.Look(ref containerCount, "containerCount");
             Scribe_Values.Look(ref storageTicks, "storageTicks");
             Scribe_Values.Look(ref deliveryTicks, "deliveryTicks");
+            Scribe_Values.Look(ref graceTicks, "graceTicks");
             Scribe_Values.Look(ref lossPerHour, "lossPerHour", 0.01f);
             Scribe_Values.Look(ref minIntegrity, "minIntegrity", 0.5f);
             Scribe_Values.Look(ref raids, "raids");
@@ -848,6 +976,7 @@ namespace ROCALogistic
             Scribe_References.Look(ref inspector, "inspector");
             Scribe_Values.Look(ref inspectionHours, "inspectionHours");
             Scribe_Values.Look(ref inspectionCompliantHours, "inspectionCompliantHours");
+            Scribe_Values.Look(ref inspectionPassed, "inspectionPassed");
             Scribe_Defs.Look(ref lifterDef, "lifterDef");
             Scribe_Defs.Look(ref lifterSkyfaller, "lifterSkyfaller");
             Scribe_Values.Look(ref lifterTag, "lifterTag");

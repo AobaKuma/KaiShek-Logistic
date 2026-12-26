@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Boss_Command>誘敵…</ROCA_Boss_Command>
+  <ROCA_Boss_CommandDesc>選擇這座電台要偽裝成哪一種目標，再選擇由誰操作。敵軍的精銳會在一天內前來。\n\n廣播後電台即報銷。兩次誘敵至少要間隔 2 天。</ROCA_Boss_CommandDesc>
+  <ROCA_Boss_Option>誘出{0}（{1}）</ROCA_Boss_Option>
+  <ROCA_Boss_NeedResearch>需要研究：{0}</ROCA_Boss_NeedResearch>
+  <ROCA_Boss_NoEnemy>已經沒有會回應的敵軍</ROCA_Boss_NoEnemy>
+  <ROCA_Boss_NotHome>只能在自己的基地使用</ROCA_Boss_NotHome>
+  <ROCA_Boss_Cooldown>敵軍在 {0} 內不會再上當</ROCA_Boss_Cooldown>
+  <ROCA_Boss_Pending>{0}已在途中</ROCA_Boss_Pending>
+  <ROCA_Boss_Confirm>要以廣播引誘{0}嗎？\n\n{1}的下列部隊會在半天到一天內抵達：\n\n{2}\n\n最後一輛首領被擊毀時，會留下{3}。若有首領離開，就不會留下任何東西，之後可以再試一次。\n\n電台會在廣播後報銷。</ROCA_Boss_Confirm>
+  <ROCA_Boss_ConfirmAnalyzed>{0}已經解析過。之後每次前來的敵軍都會更強。</ROCA_Boss_ConfirmAnalyzed>
+  <ROCA_Boss_CalledLabel>{0}已上鉤</ROCA_Boss_CalledLabel>
+  <ROCA_Boss_CalledText>{0}截獲了假通信，正派出{1}與護衛部隊前來，將在半天到一天內抵達：\n\n{2}\n\n請讓全員就位。</ROCA_Boss_CalledText>
+  <ROCA_Boss_ArrivedLabel>{0}抵達</ROCA_Boss_ArrivedLabel>
+  <ROCA_Boss_ArrivedText>{0}派出的部隊已經抵達。\n\n{1}\n\n敵軍編成：\n\n{2}\n\n他們會先整隊一段時間，再發動攻擊。</ROCA_Boss_ArrivedText>
+  <ROCA_Boss_Alert>{0}來襲</ROCA_Boss_Alert>
+  <ROCA_Boss_AlertText>誘敵廣播引來了{0}與護衛部隊，一天內抵達。\n\n預期編成：\n\n{1}</ROCA_Boss_AlertText>
+  <ROCA_Boss_DefeatedLabel>擊毀{0}</ROCA_Boss_DefeatedLabel>
+  <ROCA_Boss_DefeatedText>這一批的最後一輛{0}已被擊毀，殘骸裡留下了有價值的東西：{1}。</ROCA_Boss_DefeatedText>
+  <ROCA_Boss_DefeatedStudy>選取殖民者後右鍵點擊{0}，即可帶到研究台解析。解析後會開放新的研究。</ROCA_Boss_DefeatedStudy>
+  <ROCA_Boss_DefeatedReward>防禦動員司令部已記下這次戰果。戰線推進：{0}　戰功 +{1}</ROCA_Boss_DefeatedReward>
+  <ROCA_Boss_LogReason>擊毀{0}</ROCA_Boss_LogReason>
+  <ROCA_Boss_EscapedLabel>{0}已脫離</ROCA_Boss_EscapedLabel>
+  <ROCA_Boss_EscapedText>{0}已經脫離戰場，{1}也跟著不見了。\n\n再建一座誘敵電台，就能重新把這支部隊引來。</ROCA_Boss_EscapedText>
+</LanguageData>

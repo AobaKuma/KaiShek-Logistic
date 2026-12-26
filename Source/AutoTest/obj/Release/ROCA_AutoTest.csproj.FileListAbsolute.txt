@@ -9,3 +9,7 @@ D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Re
 D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\obj\Release\ref\ROCA_AutoTest.dll
 C:\Users\user\AppData\Local\Temp\claude\s\033625828539\scratchpad\build\ROCA_AutoTest.dll
 C:\Users\user\AppData\Local\Temp\claude\s\766890435405\scratchpad\buildcheck2\ROCA_AutoTest.dll
+C:\Users\user\AppData\Local\Temp\claude\s\903995030404\scratchpad\rt\out\ROCA_AutoTest.dll
+C:\Users\user\AppData\Local\Temp\claude\s\476623616406\scratchpad\build2\ROCA_AutoTest.dll
+C:\Users\user\AppData\Local\Temp\claude\s\169084770733\scratchpad\out\at\ROCA_AutoTest.dll
+C:\Users\user\AppData\Local\Temp\claude\s\476623616406\scratchpad\bldt\ROCA_AutoTest.dll

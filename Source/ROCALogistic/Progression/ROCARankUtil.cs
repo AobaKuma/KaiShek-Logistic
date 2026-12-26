@@ -49,7 +49,7 @@ namespace ROCALogistic
         public static bool IsSoldier(Pawn p) => GetRank(p) != null;
 
         /// <summary>Enlisted and the colony's own: quest lodgers (e.g. the DMC's wounded) carry a rank but do not count here.</summary>
-        private static bool IsColonySoldier(Pawn p) => IsSoldier(p) && !p.IsQuestLodger();
+        internal static bool IsColonySoldier(Pawn p) => IsSoldier(p) && !p.IsQuestLodger();
 
         /// <summary>Free colonists on all maps and in caravans who are enlisted.</summary>
         public static IEnumerable<Pawn> AllSoldiers()
@@ -206,9 +206,10 @@ namespace ROCALogistic
             {
                 reasons.Add("ROCA_Block_Soldiers".Translate(target.requiredColonySoldiers, soldiers));
             }
-            if (h != null && target.minYearsInPreviousRank > 0f && h.YearsInRank < target.minYearsInPreviousRank)
+            string timeInRank = h != null ? ROCATimeInRank.Blocker(h, target) : null;
+            if (timeInRank != null)
             {
-                reasons.Add("ROCA_Block_TimeInRank".Translate(YearsText(h.YearsInRank), YearsText(target.minYearsInPreviousRank)));
+                reasons.Add(timeInRank);
             }
             IEnumerable<ROCA_SkillReq> skills = target.skillRequirements ?? Enumerable.Empty<ROCA_SkillReq>();
             if (target.track == ROCARankTrack.Officer && branch?.skillRequirements != null)
@@ -403,6 +404,8 @@ namespace ROCALogistic
                 h.branch = null;
             }
             h.tickRankAchieved = Find.TickManager.TicksGame;
+            h.creditTicks = 0;
+            h.refresherTaken = false;
             h.Notify_RankChanged();
             SyncAbilities(pawn);
         }
@@ -811,7 +814,23 @@ namespace ROCALogistic
             {
                 opts.Add(new FloatMenuOption("ROCA_Promote_Max".Translate(), null));
             }
+            else
+            {
+                opts.Add(RefresherOption(pawn));
+            }
             Find.WindowStack.Add(new FloatMenu(opts));
+        }
+
+        /// <summary>The in-service course (在職進修): no promotion, but its days count twice toward the time in rank.</summary>
+        private static FloatMenuOption RefresherOption(Pawn pawn)
+        {
+            QuestNode_Root_ROCAOfficerTraining course = ROCAOfficerTrainingUtil.RefresherConfig;
+            AcceptanceReport can = ROCAOfficerTrainingUtil.CanRequestRefresher(pawn);
+            string label = "ROCA_Refresher_MenuLabel".Translate();
+            return new FloatMenuOption(can.Accepted ? label : label + " (" + can.Reason + ")", can.Accepted ? () => ROCAOfficerTrainingUtil.RequestRefresher(pawn) : (System.Action)null)
+            {
+                tooltip = "ROCA_Refresher_MenuDesc".Translate(course.refresherDays.min, course.refresherDays.max, course.refresherMinRank.label).ToString(),
+            };
         }
 
         private static void OpenSupportMenu(Pawn pawn)
@@ -891,6 +910,11 @@ namespace ROCALogistic
                 {
                     defaultLabel = "DEV: +30 days in rank",
                     action = () => h.tickRankAchieved -= 30 * GenDate.TicksPerDay,
+                };
+                yield return new Command_Action
+                {
+                    defaultLabel = "DEV: +5 days credit",
+                    action = () => h.creditTicks += 5 * GenDate.TicksPerDay,
                 };
                 yield return new Command_Action
                 {

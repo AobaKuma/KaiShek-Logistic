@@ -11,7 +11,23 @@
     <hostile>false</hostile>
   </AbilityDef>
 
-  <!-- 戰傷救護 — 止住最大流血傷口，依醫療技能反比施加壓傷 -->
+  <!-- 戰傷救護的壓迫傷：與原版 Crush 相同，但軟組織一律是瘀傷。原版 Crush 打在皮膚上是割傷，出血率和槍傷一樣。 -->
+  <DamageDef>
+    <defName>ROCA_FirstAidCrush</defName>
+    <label>crush</label>
+    <workerClass>DamageWorker_AddInjury</workerClass>
+    <externalViolence>true</externalViolence>
+    <deathMessage>{0} has been killed by rough first aid.</deathMessage>
+    <hediff>Bruise</hediff>
+    <hediffSkin>Bruise</hediffSkin>
+    <hediffSolid>Crack</hediffSolid>
+    <harmAllLayersUntilOutside>true</harmAllLayersUntilOutside>
+    <impactSoundType>Blunt</impactSoundType>
+    <armorCategory>Blunt</armorCategory>
+    <overkillPctToDestroyPart>0.4~1.0</overkillPctToDestroyPart>
+  </DamageDef>
+
+  <!-- 戰傷救護 — 止住最大流血傷口，依醫療技能反比施加壓傷（不流血） -->
   <AbilityDef ParentName="ROCA_AbilityBase">
     <defName>ROCA_Ability_CombatFirstAid</defName>
     <label>combat first aid</label>
@@ -37,6 +53,7 @@
         <availableWhenTargetIsWounded>true</availableWhenTargetIsWounded>
         <minCrush>1</minCrush>
         <maxCrush>12</maxCrush>
+        <crushDamage>ROCA_FirstAidCrush</crushDamage>
       </li>
     </comps>
   </AbilityDef>

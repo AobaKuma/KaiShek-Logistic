@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_XT68AR.label>XT68实验型突击步枪</ROCA_XT68AR.label>
+  <ROCA_XT68AR.description>少量试制的国产5.56毫米无托步枪，布局参考AUG。弹匣位于握把后方，枪身短、出枪快，又不必缩短枪管。枪口装有刺刀。</ROCA_XT68AR.description>
+  <ROCA_XT68AR.tools.stock.label>枪托</ROCA_XT68AR.tools.stock.label>
+  <ROCA_XT68AR.tools.barrel.label>枪管</ROCA_XT68AR.tools.barrel.label>
+  <ROCA_XT68AR.tools.bayonet_blade.label>刀刃</ROCA_XT68AR.tools.bayonet_blade.label>
+  <ROCA_XT68AR.tools.bayonet_point.label>刀尖</ROCA_XT68AR.tools.bayonet_point.label>
+</LanguageData>

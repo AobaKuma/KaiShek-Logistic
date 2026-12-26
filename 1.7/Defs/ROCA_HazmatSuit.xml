@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    A 級防護服（氣密式）：一件蓋住頭與全身，貼圖每個體型一組、含頭罩，做法同原版布卡（掛在 ApparelBody）。
+    面窗在衣服貼圖上是洞，看得到臉。由下而上：身體與軍服（20 起）→ 頭罩內裡 HazmatHood（48）→ 頭（50）→ 防護服（83）→ 玻璃 HazmatGlass（84）。
+    玻璃要獨立一層：衣服用的 Cutout 著色器會丟掉半透明像素。
+    頭髮和鬍子要藏起來：長髮會露出頭罩外，長鬍子從側面會穿出胸前。
+    呼吸器與鋼瓶在衣服裡面，所以與頭盔、面罩、目鏡、背心、外套互斥，換來毒氣與毒素環境的完全防護。
+    不可塗裝：撥補時會把可塗裝的衣物塗成單位迷彩。CE 的數值在 CombatExtended/Patches/ROCA_HazmatSuit_CE.xml。
+  -->
+  <ThingDef ParentName="ApparelMakeableBase">
+    <defName>ROCA_Apparel_HazmatSuit</defName>
+    <label>Level A protective suit</label>
+    <description>A gas-tight suit of rubberized cloth issued to chemical troops, worn over a compressed-air breathing apparatus, a panoramic mask and a cooling vest. Gloves, boots and a tall window are sealed into it, so neither gas, acid, germs nor contaminated dust reaches the wearer.</description>
+    <techLevel>Industrial</techLevel>
+    <recipeMaker>
+      <researchPrerequisite>ROCA_VestGearAdv</researchPrerequisite>
+      <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <graphicData>
+      <texPath>Things/Pawn/Humanlike/Apparel/ROCA/HazmatSuit/HazmatSuit</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <costList>
+      <Cloth>80</Cloth>
+      <Chemfuel>50</Chemfuel>
+      <Steel>40</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <thingCategories>
+      <li>Apparel</li>
+    </thingCategories>
+    <statBases>
+      <MaxHitPoints>120</MaxHitPoints>
+      <WorkToMake>16000</WorkToMake>
+      <Mass>10</Mass>
+      <Flammability>0.4</Flammability>
+      <ArmorRating_Sharp>0.05</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.05</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+      <Insulation_Cold>14</Insulation_Cold>
+      <Insulation_Heat>-6</Insulation_Heat>
+      <EquipDelay>10</EquipDelay>
+    </statBases>
+    <equippedStatOffsets>
+      <ToxicEnvironmentResistance>1</ToxicEnvironmentResistance>
+      <ToxicResistance>0.8</ToxicResistance>
+      <MoveSpeed>-0.8</MoveSpeed>
+      <WorkSpeedGlobal>-0.1</WorkSpeedGlobal>
+      <ShootingAccuracyPawn>-3</ShootingAccuracyPawn>
+      <SocialImpact>-0.2</SocialImpact>
+    </equippedStatOffsets>
+    <burnableByRecipe>true</burnableByRecipe>
+    <apparel>
+      <immuneToToxGasExposure>true</immuneToToxGasExposure>
+      <bodyPartGroups>
+        <li>FullHead</li>
+        <li>UpperHead</li>
+        <li>Neck</li>
+        <li>Shoulders</li>
+        <li>Torso</li>
+        <li>Arms</li>
+        <li>Hands</li>
+        <li>Legs</li>
+        <li>Feet</li>
+      </bodyPartGroups>
+      <!-- 佔用頭部各層，才會與頭盔、面罩、目鏡和面具袋互斥。清單最後一項要是 Shell：遊戲看它決定貼圖要不要加體型後綴。 -->
+      <layers>
+        <li>ROCA_HeadOnSkin</li>
+        <li>Overhead</li>
+        <li>EyeCover</li>
+        <li>Middle</li>
+        <li>Shell</li>
+      </layers>
+      <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/HazmatSuit/HazmatSuit</wornGraphicPath>
+      <parentTagDef>ApparelBody</parentTagDef>
+      <renderNodeProperties>
+        <li>
+          <debugLabel>Hood inside</debugLabel>
+          <nodeClass>Fortified.PawnRenderNode_ApparelColor</nodeClass>
+          <workerClass>PawnRenderNodeWorker_Apparel_Body</workerClass>
+          <parentTagDef>ApparelBody</parentTagDef>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/HazmatSuit/HazmatHood</texPath>
+          <shaderTypeDef>Cutout</shaderTypeDef>
+          <baseLayer>48</baseLayer>
+          <visibleFacing>
+            <li>South</li>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+        </li>
+        <li>
+          <debugLabel>Window glass</debugLabel>
+          <nodeClass>Fortified.PawnRenderNode_ApparelColor</nodeClass>
+          <workerClass>PawnRenderNodeWorker_Apparel_Body</workerClass>
+          <parentTagDef>ApparelBody</parentTagDef>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/HazmatSuit/HazmatGlass</texPath>
+          <shaderTypeDef>Transparent</shaderTypeDef>
+          <baseLayer>84</baseLayer>
+          <visibleFacing>
+            <li>South</li>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+        </li>
+      </renderNodeProperties>
+      <blocksAddedPartWoundGraphics>true</blocksAddedPartWoundGraphics>
+      <renderSkipFlags>
+        <li>Hair</li>
+        <li>Beard</li>
+      </renderSkipFlags>
+      <drawData>
+        <defaultData>
+          <layer>83</layer>
+        </defaultData>
+      </drawData>
+      <canBeGeneratedToSatisfyWarmth>false</canBeGeneratedToSatisfyWarmth>
+      <canBeGeneratedToSatisfyToxicEnvironmentResistance>false</canBeGeneratedToSatisfyToxicEnvironmentResistance>
+      <tags>
+        <li>ROCA_Chemical</li>
+      </tags>
+    </apparel>
+    <!-- 同 DMS 的防護服：穿著時不會染病，傷口也不會感染（由 FFF 處理）。 -->
+    <modExtensions>
+      <li Class="Fortified.BiochemicalProtectionExtension" />
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

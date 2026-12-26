@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 步兵搜索雷達的 CE 數值，同 DMSE。刺針的在 FFF（1.7/CE/Patches/FFF_Stinger_CE.xml）。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_InfantrySearchRadar"]/statBases</xpath>
+    <value><Bulk>15</Bulk></value>
+  </Operation>
+</Patch>

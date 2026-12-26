@@ -16,6 +16,8 @@ namespace ROCALogistic
         {
             var harmony = new Harmony(HarmonyId);
             harmony.PatchAll();
+            ToxicFloors.CopyToColours();
+            ROCABossgroups.RestoreAnalysisLocks();
             if (ModsConfig.OdysseyActive)
             {
                 // Building_OutfitStand loads its swap-outfit gizmo icon the first time a stand is drawn dynamically;

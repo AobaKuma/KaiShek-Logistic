@@ -25,6 +25,10 @@
 
     <li>missedLetterLabel->運輸機空機離場</li>
     <li>missedLetterText->[askerName]派來的聯絡運輸機沒等到[traineeName]就起飛了。[issuerFactionName]已把[courseName]的名額讓給其他人選，晉升只能等下一期班隊。</li>
+    <li>refresherMissedLetterText->[askerName]派來的聯絡運輸機沒等到[traineeName]就起飛了。[issuerFactionName]已把[courseName]的名額讓給其他人選。之後可以再申請一次。</li>
+
+    <li>refresherLetterLabel->[traineeName]完成進修</li>
+    <li>refresherLetterText->[traineeName]已在[issuerFactionName]訓練營完成 [courseDays] 天的[courseName]，正搭空投艙返回。</li>
   </ROCA_OfficerTrainingLetters.rulePack.rulesStrings>
 
   <!-- ===================== 供應鏈信件 ===================== -->

@@ -4,7 +4,7 @@
 		<defName>ROCA_M7LBayonet</defName>
 		<label>M7L bayonet</label>
 		<techLevel>Neolithic</techLevel>
-		<description>A bayonet without a gun, or a knife.</description>
+		<description>A metal bayonet standard in infantry units, usually worn on the belt. It can be fitted to a rifle and also serves as an improvised survival tool.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_M7LBayonet</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -65,15 +65,15 @@
 			</li>
 		</tools>
 		<recipeMaker>
-			<researchPrerequisite>Smithing</researchPrerequisite>
+			<researchPrerequisite>ROCA_Research_A</researchPrerequisite>
 		</recipeMaker>
 	</ThingDef>
 
 	<ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
 		<defName>ROCA_SapperShowel</defName>
-		<label>sapper showel</label>
+		<label>sapper shovel</label>
 		<techLevel>Neolithic</techLevel>
-		<description>A showel, good at removing dirt, wall, or head.</description>
+		<description>A standard lightweight folding shovel for digging trenches. The holes in it are mainly there to save weight, but they also let the dirt leak all over the place. The design has not changed since production began.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_SapperShovel</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -135,7 +135,7 @@
 			</li>
 		</tools>
 		<recipeMaker>
-			<researchPrerequisite>Smithing</researchPrerequisite>
+			<researchPrerequisite>ROCA_Research_A</researchPrerequisite>
 			<skillRequirements>
 				<Crafting>3</Crafting>
 			</skillRequirements>
@@ -144,8 +144,8 @@
 
 <ThingDef ParentName="BaseMeleeWeapon">
     <defName>ROCA_Weeder</defName>
-    <label>weeder</label>
-    <description>The most commonly used equipment after broom to ROCA soldiers.</description>
+    <label>lawnmower</label>
+    <description>The most frequently used piece of standard equipment in the army after the broom. Now that most of the mowing is contracted out to private companies, the mowers in storage have no steady supplier and few are left.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_Weeder</texPath>
       <graphicClass>Graphic_Single</graphicClass>

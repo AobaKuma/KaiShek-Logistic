@@ -7,11 +7,11 @@
   <ROCA_DischargeDesc>選擇此地圖上的一名軍人解除軍籍，移除其軍階、兵科與軍事技能。</ROCA_DischargeDesc>
   <ROCA_DischargeConfirm>確定解除 {0} 的軍籍？其軍階與經歷將會遺失。</ROCA_DischargeConfirm>
   <ROCA_RankLabelWithBranch>{0}（{1}）</ROCA_RankLabelWithBranch>
-  <ROCA_Tip_TimeInRank>停年：{0} 年</ROCA_Tip_TimeInRank>
+  <ROCA_Tip_TimeInRank>停年：{0}</ROCA_Tip_TimeInRank>
   <ROCA_PromotedMessage>{0} 晉升為 {1}。</ROCA_PromotedMessage>
 
   <ROCA_Block_Soldiers>需殖民地有 {0} 名軍人（目前 {1}）</ROCA_Block_Soldiers>
-  <ROCA_Block_TimeInRank>停年 {0}/{1} 年</ROCA_Block_TimeInRank>
+  <ROCA_Block_TimeInRank>停年：{0}（還差 {1} 天）</ROCA_Block_TimeInRank>
   <ROCA_Block_Skill>需 {0} {1} 級（目前 {2}）</ROCA_Block_Skill>
   <ROCA_Block_Billet>編制員額已滿（{0}/{1}）</ROCA_Block_Billet>
   <ROCA_Block_Incapable>無法行動</ROCA_Block_Incapable>

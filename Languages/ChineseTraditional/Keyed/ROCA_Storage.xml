@@ -1,47 +1,54 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <ROCA_Storage_Cond_Roofed>完全有屋頂</ROCA_Storage_Cond_Roofed>
-  <ROCA_Storage_Cond_Indoors>位於封閉的房間內</ROCA_Storage_Cond_Indoors>
-  <ROCA_Storage_Cond_Temperature>溫度介於 {0} 到 {1}</ROCA_Storage_Cond_Temperature>
-  <ROCA_Storage_Cond_Pallet>放在貨盤上</ROCA_Storage_Cond_Pallet>
-  <ROCA_Storage_Cond_Clean>房間清潔度至少 0</ROCA_Storage_Cond_Clean>
+  <ROCA_Storage_Cond_Roofed>屋頂</ROCA_Storage_Cond_Roofed>
+  <ROCA_Storage_Cond_Indoors>封閉的房間</ROCA_Storage_Cond_Indoors>
+  <ROCA_Storage_Cond_Temperature>{0} 到 {1} 的溫度</ROCA_Storage_Cond_Temperature>
+  <ROCA_Storage_Cond_Pallet>貨盤</ROCA_Storage_Cond_Pallet>
+  <ROCA_Storage_Cond_Clean>清潔的環境（清潔度至少 0）</ROCA_Storage_Cond_Clean>
   <ROCA_Storage_Viol_Moving>搬運中</ROCA_Storage_Viol_Moving>
   <ROCA_Storage_Integrity>貨物完整度：{0}</ROCA_Storage_Integrity>
   <ROCA_Storage_Inactive>命令已結束</ROCA_Storage_Inactive>
-  <ROCA_Storage_AllMet>儲存標準：符合</ROCA_Storage_AllMet>
-  <ROCA_Storage_Unmet>儲存標準不符：{0}</ROCA_Storage_Unmet>
+  <ROCA_Storage_AllMet>存放妥當</ROCA_Storage_AllMet>
+  <ROCA_Storage_Unmet>正在損壞，需要：{0}</ROCA_Storage_Unmet>
+  <ROCA_Storage_UnmetGrace>將在 {0} 後開始損壞，需要：{1}</ROCA_Storage_UnmetGrace>
+  <ROCA_Storage_Standard_None>無</ROCA_Storage_Standard_None>
   <ROCA_Storage_Standard_Basic>基本</ROCA_Storage_Standard_Basic>
   <ROCA_Storage_Standard_Standard>一般</ROCA_Storage_Standard_Standard>
   <ROCA_Storage_Standard_Strict>嚴格</ROCA_Storage_Standard_Strict>
   <ROCA_Storage_DescStoring>儲存期剩餘：{0}。</ROCA_Storage_DescStoring>
   <ROCA_Storage_DescPickup>須在 {0} 內把貨物交給貨運艙。</ROCA_Storage_DescPickup>
   <ROCA_Storage_DescIntegrity>平均貨物完整度：{0}（需要 {1}）。</ROCA_Storage_DescIntegrity>
-  <ROCA_Storage_ArrivedLabel>待儲存貨物</ROCA_Storage_ArrivedLabel>
-  <ROCA_Storage_ArrivedText>{6}已在殖民地附近空投 {0} 個{1}，交由我們長期儲存。請把貨箱搬到符合「{3}」標準的倉庫裡，放在貨盤上，保存 {2} 天。\n\n{4}\n\n{7}\n\n貨箱每有一小時未依標準存放，完整度就會下降。平均完整度低於 {5} 時，{6}會拒收。</ROCA_Storage_ArrivedText>
-  <ROCA_Storage_Warning>儲存中的貨物已不符合儲存標準，完整度正在下降。</ROCA_Storage_Warning>
-  <ROCA_Storage_PickupLabel>儲存貨物的貨運艙</ROCA_Storage_PickupLabel>
-  <ROCA_Storage_PickupText>儲存期已結束，一艘貨運艙已降落，準備收回 {0} 個{1}。\n\n請把貨物裝上貨運艙，並在 {2} 天內確認交付。按貨運艙的「自動裝貨」，搬運人員會把貨箱搬到貨運艙旁；放在貨運艙兩格內的貨箱，貨運艙會自行吊裝上艙。</ROCA_Storage_PickupText>
-  <ROCA_Storage_RaidLabel>倉庫遭襲</ROCA_Storage_RaidLabel>
-  <ROCA_Storage_RaidText>無人軍團得知殖民地替{0}存放戰備物資，一支突擊隊正前來摧毀它們。</ROCA_Storage_RaidText>
+  <ROCA_Storage_ArrivedLabel>貨箱抵達</ROCA_Storage_ArrivedLabel>
+  <ROCA_Storage_ArrivedText>{6}的 {0} 個{1}已經抵達。在 {2} 天內保管好它們，直到貨運艙前來取貨。\n\n你有 {8} 小時可以安置貨箱。存放的地方需要：\n{4}\n\n{9}</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_Warning>你保管的貨物沒有存放妥當，正在逐漸損壞。</ROCA_Storage_Warning>
+  <ROCA_Storage_PickupLabel>貨運艙抵達</ROCA_Storage_PickupLabel>
+  <ROCA_Storage_PickupText>貨運艙已經抵達，準備收回 {0} 個{1}。它將在 {2} 天後起飛，在這之前請將所有貨箱裝載完畢。</ROCA_Storage_PickupText>
+  <ROCA_Storage_RaidLabel>襲擊：倉庫</ROCA_Storage_RaidLabel>
+  <ROCA_Storage_RaidText>無人軍團得知你正在替{0}保管物資。他們派出了一支隊伍前來摧毀它們。</ROCA_Storage_RaidText>
   <ROCA_Storage_Delivered>儲存貨物已交付，完整度 {0}。</ROCA_Storage_Delivered>
-  <ROCA_Storage_FailLabel>儲存命令失敗</ROCA_Storage_FailLabel>
-  <ROCA_Storage_FailLost>部分儲存貨物被摧毀或被帶離地圖，儲存命令失敗。</ROCA_Storage_FailLost>
-  <ROCA_Storage_FailSpoiled>儲存貨物已完全損壞，儲存命令失敗。</ROCA_Storage_FailSpoiled>
-  <ROCA_Storage_FailLifter>貨運艙在交付前被摧毀，儲存命令失敗。</ROCA_Storage_FailLifter>
-  <ROCA_Storage_FailDeadline>貨物未能如期交付，貨運艙已離開，儲存命令失敗。</ROCA_Storage_FailDeadline>
-  <ROCA_Storage_FailRejected>{2}拒收貨物：平均完整度 {0}，低於要求的 {1}。儲存命令失敗。</ROCA_Storage_FailRejected>
+  <ROCA_Storage_FailLabel>任務失敗</ROCA_Storage_FailLabel>
+  <ROCA_Storage_FailLost>你保管的貨箱已被摧毀或遺失。</ROCA_Storage_FailLost>
+  <ROCA_Storage_FailSpoiled>你保管的貨物已經完全損壞。</ROCA_Storage_FailSpoiled>
+  <ROCA_Storage_FailLifter>貨運艙在裝載完成前被摧毀了。</ROCA_Storage_FailLifter>
+  <ROCA_Storage_FailDeadline>貨運艙沒有等到貨箱，已經離開了。</ROCA_Storage_FailDeadline>
+  <ROCA_Storage_FailRejected>{2}拒收了這批貨物。平均完整度只有 {0}，至少需要 {1}。</ROCA_Storage_FailRejected>
 
 
-  <ROCA_Storage_CargoRaidLabel>劫貨襲擊</ROCA_Storage_CargoRaidLabel>
-  <ROCA_Storage_CargoRaidText>一支{0}突擊隊正在逼近。他們的目標不是殖民地，而是直衝存放的貨物，破壞到一定程度就會撤退。\n\n任何一個貨箱被毀，儲存命令即告失敗。</ROCA_Storage_CargoRaidText>
-  <ROCA_Storage_InspectionLabel>查庫督察</ROCA_Storage_InspectionLabel>
-  <ROCA_Storage_InspectionText>{5}派{0}前來檢查存放的貨物，督察會在貨物旁停留{1}天。\n\n督察在場期間，若貨物至少有{2}的時數依標準存放，倉庫即獲認證，每個貨箱恢復{3}完整度；否則每個貨箱扣{4}。\n\n請確保督察的安全：督察若遭殺害，儲存命令即告失敗。</ROCA_Storage_InspectionText>
-  <ROCA_Storage_InspectionPassLabel>查庫合格</ROCA_Storage_InspectionPassLabel>
-  <ROCA_Storage_InspectionPassText>督察認定貨物在檢查期間有{0}的時數合乎標準（要求：{1}）。每個貨箱恢復{2}完整度，目前平均完整度{3}。</ROCA_Storage_InspectionPassText>
-  <ROCA_Storage_InspectionFailLabel>查庫不合格</ROCA_Storage_InspectionFailLabel>
-  <ROCA_Storage_InspectionFailText>督察認定貨物在檢查期間只有{0}的時數合乎標準（要求：{1}）。每個貨箱扣{2}完整度，目前平均完整度{3}。</ROCA_Storage_InspectionFailText>
-  <ROCA_Storage_FailInspector>{0}的督察在我方倉庫遇害，儲存命令失敗。</ROCA_Storage_FailInspector>
+  <ROCA_Storage_CargoRaidLabel>襲擊：貨箱</ROCA_Storage_CargoRaidLabel>
+  <ROCA_Storage_CargoRaidText>{0}的一支隊伍正在接近。他們對你的殖民者不感興趣，只想摧毀你保管的貨箱。\n\n如果任何一個貨箱被摧毀，任務就會失敗。</ROCA_Storage_CargoRaidText>
+  <ROCA_Storage_InspectionLabel>督察抵達</ROCA_Storage_InspectionLabel>
+  <ROCA_Storage_InspectionText>{5}的督察{0}已經抵達，將停留 {1} 天查看貨物。\n\n如果貨物大部分時間都存放妥當，督察會協助整理貨箱，完整度提高 {3}。否則督察會拆箱檢查，完整度降低 {4}。\n\n如果{0}死亡，任務就會失敗。</ROCA_Storage_InspectionText>
+  <ROCA_Storage_InspectionPassLabel>督察很滿意</ROCA_Storage_InspectionPassLabel>
+  <ROCA_Storage_InspectionPassText>督察找不到可以抱怨的地方，看起來有些失望。\n\n每個貨箱的完整度提高 {2}，目前平均為 {3}。</ROCA_Storage_InspectionPassText>
+  <ROCA_Storage_InspectionFailLabel>督察不滿意</ROCA_Storage_InspectionFailLabel>
+  <ROCA_Storage_InspectionFailText>督察拆開了每一個貨箱，然後沒有完全裝回去。\n\n每個貨箱的完整度降低 {2}，目前平均為 {3}。</ROCA_Storage_InspectionFailText>
+  <ROCA_Storage_FailInspector>{0}的督察死在你的殖民地。{0}不打算再派另一個。</ROCA_Storage_FailInspector>
+  <ROCA_Storage_CertifiedLabel>可靠的倉庫</ROCA_Storage_CertifiedLabel>
+  <ROCA_Storage_CertifiedText>督察的報告已經送回{0}。內容只有一行：「有屋頂，有地板，沒有老鼠。」\n\n{0}今後仍會把貨物交給你保管，包括其他倉庫不願意收的那些，但不會每次都派督察前來。</ROCA_Storage_CertifiedText>
+  <ROCA_Storage_SpoilingAlertLabel>貨物正在損壞</ROCA_Storage_SpoilingAlertLabel>
+  <ROCA_Storage_SpoilingAlertText>這些貨箱的存放條件不符，裡面的貨物正在逐漸損壞：\n{0}\n\n將它們搬到符合條件的貨盤上，或改善存放的房間。\n\n（選擇貨箱可以查看缺少的條件。）</ROCA_Storage_SpoilingAlertText>
+  <ROCA_Storage_SpoilingAlertLine>{0}（完整度 {1}）</ROCA_Storage_SpoilingAlertLine>
 
   <!-- 貨盤與搬移 -->
   <ROCA_Storage_HandlingHand>這批貨箱可以徒手推動；1×2 的貨箱用手動油壓拖板車會更快。</ROCA_Storage_HandlingHand>
@@ -50,8 +57,17 @@
   <ROCA_SupplyPod_NeedsJack>已標記貨箱，但這些貨箱只能用手動油壓拖板車搬移，而這張地圖上沒有。</ROCA_SupplyPod_NeedsJack>
   <ROCA_Pallet_MustBeOn>必須整個放在同一塊貨盤上，或放在前來收貨的貨運艙旁。</ROCA_Pallet_MustBeOn>
   <ROCA_Pallet_UnderCrate>{0}正放在那裡。請把貨盤蓋在別處，再把貨箱搬上去。</ROCA_Pallet_UnderCrate>
+  <ROCA_Pallet_Standard>存放條件：{0}</ROCA_Pallet_Standard>
+  <ROCA_Pallet_NextStandard>下一級需要：{0}</ROCA_Pallet_NextStandard>
   <ROCA_SupplyPod_CarryMarked>倉儲貨箱將搬到貨運艙旁。</ROCA_SupplyPod_CarryMarked>
   <ROCA_Storage_FallbackIssuer>司令部</ROCA_Storage_FallbackIssuer>
+
+  <!-- 接受前的倉庫現況 -->
+  <ROCA_Storage_SurveyReady>你的倉庫可以存放全部 {0} 個貨箱。</ROCA_Storage_SurveyReady>
+  <ROCA_Storage_SurveyShort>你的倉庫只能存放 {0} 個貨箱，總共需要存放 {1} 個。</ROCA_Storage_SurveyShort>
+  <ROCA_Storage_SurveyUnmet>空貨盤還需要：{0}。</ROCA_Storage_SurveyUnmet>
+  <ROCA_Storage_SurveyNoPallet>沒有足夠的空貨盤。</ROCA_Storage_SurveyNoPallet>
+  <ROCA_Storage_SurveyNoJack>你沒有手動油壓拖板車，無法搬運這些貨箱。</ROCA_Storage_SurveyNoJack>
 
   <!-- 裝卸場 -->
   <ROCA_Dock_PadImpassable>降落坪有無法通行的地方</ROCA_Dock_PadImpassable>
@@ -64,4 +80,39 @@
   <ROCA_Dock_Loading>貨運艙在坪上：已裝 {0} / {1} {2}。裝卸班會從待運區裝上要求的貨物。</ROCA_Dock_Loading>
   <ROCA_Dock_Loaded>已裝艙：{0}</ROCA_Dock_Loaded>
   <ROCA_Dock_PadOffMap>降落坪太靠近地圖邊緣。</ROCA_Dock_PadOffMap>
+
+  <!-- 貨物的危險標籤 -->
+  <ROCA_Hazard_Toxic>有毒</ROCA_Hazard_Toxic>
+  <ROCA_Hazard_ToxicDesc>一旦受損就會散發毒氣。</ROCA_Hazard_ToxicDesc>
+  <ROCA_Hazard_Flammable>易燃</ROCA_Hazard_Flammable>
+  <ROCA_Hazard_FlammableDesc>很容易著火，火勢還會向四周蔓延。</ROCA_Hazard_FlammableDesc>
+  <ROCA_Hazard_Corrodible>易蝕</ROCA_Hazard_Corrodible>
+  <ROCA_Hazard_CorrodibleDesc>溫度高於 {0} 時，耐久會慢慢下降。</ROCA_Hazard_CorrodibleDesc>
+  <ROCA_Hazard_Explosive>易爆</ROCA_Hazard_Explosive>
+  <ROCA_Hazard_ExplosiveDesc>耐久低於 {1} 後，隨時可能爆炸。</ROCA_Hazard_ExplosiveDesc>
+  <ROCA_Hazard_Separator>、</ROCA_Hazard_Separator>
+  <ROCA_Hazard_Stat>危險性</ROCA_Hazard_Stat>
+  <ROCA_Hazard_Inspect>危險性：{0}</ROCA_Hazard_Inspect>
+  <ROCA_Hazard_Note>這批貨物很危險：</ROCA_Hazard_Note>
+  <ROCA_Hazard_NoteLine>{0}：{1}</ROCA_Hazard_NoteLine>
+  <ROCA_Hazard_Corroding>正在鏽蝕：溫度高於 {0}</ROCA_Hazard_Corroding>
+  <ROCA_Hazard_Leaking>正在散發毒氣</ROCA_Hazard_Leaking>
+  <ROCA_Hazard_Unstable>隨時可能爆炸</ROCA_Hazard_Unstable>
+  <ROCA_Hazard_CorrodingMessage>{0}正在高溫中鏽蝕。</ROCA_Hazard_CorrodingMessage>
+  <ROCA_Hazard_LeakingMessage>{0}受損，正在散發毒氣。</ROCA_Hazard_LeakingMessage>
+  <ROCA_Hazard_UnstableMessage>{0}嚴重受損，隨時可能爆炸。</ROCA_Hazard_UnstableMessage>
+  <ROCA_Hazard_AlertLabel>危險貨物</ROCA_Hazard_AlertLabel>
+  <ROCA_Hazard_AlertText>這些貨箱正在威脅附近的殖民者：\n{0}\n\n修理受損的貨箱。鏽蝕的貨箱必須先移到較涼的地方，否則修好後仍會繼續受損。\n\n（殖民者只會修理生活區內的貨箱。）</ROCA_Hazard_AlertText>
+  <ROCA_Hazard_AlertLine>{0}（{1}）</ROCA_Hazard_AlertLine>
+  <ROCA_Storage_SurveyTooWarm>放得下這些貨箱的貨盤都高於 {0}，貨物會在那裡鏽蝕。</ROCA_Storage_SurveyTooWarm>
+
+  <!-- 火災危險等級牌 -->
+  <ROCA_FireDivision_Inspect>火災危險等級 {0}：{1}</ROCA_FireDivision_Inspect>
+  <ROCA_FireDivision_1>整批同時爆炸</ROCA_FireDivision_1>
+  <ROCA_FireDivision_2>陸續爆炸，破片四散</ROCA_FireDivision_2>
+  <ROCA_FireDivision_3>猛烈燃燒</ROCA_FireDivision_3>
+  <ROCA_FireDivision_4>會起火，但沒有明顯的爆炸</ROCA_FireDivision_4>
+  <ROCA_FireDivision_Cargo>依據貨物：{0}</ROCA_FireDivision_Cargo>
+  <ROCA_FireDivision_None>空白：這裡沒有需要分級的貨物</ROCA_FireDivision_None>
+  <ROCA_FireDivision_SouthFaceOnly>只能掛在牆的南面。</ROCA_FireDivision_SouthFaceOnly>
 </LanguageData>

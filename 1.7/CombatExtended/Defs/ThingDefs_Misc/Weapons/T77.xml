@@ -58,7 +58,7 @@
 			</li>
 		</comps>
 		<recipeMaker>
-			<researchPrerequisite>BlowbackOperation</researchPrerequisite>
+			<researchPrerequisite>ROCA_Research_A</researchPrerequisite>
 		</recipeMaker>
 		<tools>
 			<li Class="CombatExtended.ToolCE">

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_BronzeAwakens_Label>大型銅像活化</ROCA_BronzeAwakens_Label>
+  <ROCA_BronzeAwakens_Text>大型銅像活化了。它並不滿意於這片土地上的動盪。\n\n活化銅像正在周圍浮現並準備攻擊殖民地。全部派出後它會平靜下來，活躍等級重新累積。\n\n它們動作緩慢並只能近身攻擊，但青銅外殼足以抵擋大多數輕武器。</ROCA_BronzeAwakens_Text>
+  <ROCA_BronzeCalled_Label>銅像增援</ROCA_BronzeCalled_Label>
+  <ROCA_BronzeCalled_Text>{PAWN_nameDef}已向大型銅像報告，請求獲准並被要求戰線向前推進五米。\n\n{COUNT}尊活化銅像出現在它周圍，會前出攻擊地圖上的所有敵人並待敵寇伏誅後歸建，最多停留{TIME}。</ROCA_BronzeCalled_Text>
+  <ROCA_BronzeStays>增援：待敵寇伏誅後歸建，最多再停留{TIME}</ROCA_BronzeStays>
+  <ROCA_BronzeLeft>活化銅像完成任務，已經歸建。</ROCA_BronzeLeft>
+  <ROCA_BronzeRemains>有活化銅像決定留下成為一尊普通的立像。</ROCA_BronzeRemains>
+  <ROCA_BronzeNoEnemies>地圖上沒有敵人</ROCA_BronzeNoEnemies>
+</LanguageData>

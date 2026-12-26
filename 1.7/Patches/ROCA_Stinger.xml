@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 刺針飛彈與發射具在 FFF（與 DMSE 共用），這裡只加本模組的製作條件與發射外觀。步兵搜索雷達見 ../Defs/ROCA_InfantrySearchRadar.xml。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[(defName="FFF_Apparel_StingerLauncher" or defName="FFF_Missile_Stinger")]/recipeMaker/recipeUsers</xpath>
+    <value><li>TableMachining</li></value>
+  </Operation>
+  <!-- 有 DMSE 時材料與研究由它決定，不再疊加本模組的條件。 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="DMSE_FireControlNetwork"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[(defName="FFF_Apparel_StingerLauncher" or defName="FFF_Missile_Stinger")]/recipeMaker</xpath>
+      <value>
+        <skillRequirements>
+          <Crafting>6</Crafting>
+        </skillRequirements>
+        <researchPrerequisite>ROCA_FieldAirDefense</researchPrerequisite>
+      </value>
+    </nomatch>
+  </Operation>
+  <!-- 補給會配發刺針，所以不能轉賣；DMSE 開放買賣，因此本模組要排在它之後載入。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[(defName="FFF_Apparel_StingerLauncher" or defName="FFF_Missile_Stinger")]/tradeability</xpath>
+    <value><tradeability>None</tradeability></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[(defName="FFF_Apparel_StingerLauncher" or defName="FFF_Missile_Stinger")]/generateCommonality</xpath>
+    <value><generateCommonality>0</generateCommonality></value>
+  </Operation>
+  <!-- 讓彈體與尾焰畫在同一時刻。 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="FFF_Launch_Stinger"]/thingClass</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="FFF_Launch_Stinger"]/thingClass</xpath>
+      <value><thingClass>ROCALogistic.Projectile_MissileLaunchSynced</thingClass></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="FFF_Launch_Stinger"]</xpath>
+      <value><thingClass>ROCALogistic.Projectile_MissileLaunchSynced</thingClass></value>
+    </nomatch>
+  </Operation>
+</Patch>

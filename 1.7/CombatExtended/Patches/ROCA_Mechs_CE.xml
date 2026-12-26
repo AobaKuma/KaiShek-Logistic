@@ -110,6 +110,28 @@
         </value>
       </li>
 
+      <!-- ===================== 野戰指揮車 ===================== -->
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_FieldCommandVehicle"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>10</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_FieldCommandVehicle"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>22</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_FieldCommandVehicle"]/statBases/ArmorRating_Heat</xpath>
+        <value><ArmorRating_Heat>0.1</ArmorRating_Heat></value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_FieldCommandVehicle"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>Quadruped</bodyShape>
+          </li>
+        </value>
+      </li>
+
       <!-- ===================== 裝甲步行者 ===================== -->
       <li Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/statBases/ArmorRating_Sharp</xpath>
@@ -175,6 +197,7 @@
           <aiAimMode>SuppressFire</aiAimMode>
         </FireModes>
         <weaponTags>
+          <li>NoSwitch</li>
           <li>ROCA_MechMountedHMG</li>
         </weaponTags>
       </li>
@@ -217,6 +240,94 @@
           <aiAimMode>AimedShot</aiAimMode>
         </FireModes>
         <weaponTags>
+          <li>NoSwitch</li>
+          <li>ROCA_MechMountedCannon</li>
+        </weaponTags>
+      </li>
+
+      <!-- ===================== 野戰無後座力砲 (73mm) ===================== -->
+      <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+        <defName>ROCA_MechGun_RecoillessGun</defName>
+        <statBases>
+          <Mass>0</Mass>
+          <Bulk>0</Bulk>
+          <RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
+          <SightsEfficiency>2.0</SightsEfficiency>
+          <ShotSpread>0.02</ShotSpread>
+          <SwayFactor>1.2</SwayFactor>
+        </statBases>
+        <Properties>
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <recoilAmount>0.7</recoilAmount>
+          <defaultProjectile>Bullet_SPG9Rocket_HEAT</defaultProjectile>
+          <warmupTime>2.5</warmupTime>
+          <range>75</range>
+          <minRange>6.9</minRange>
+          <burstShotCount>1</burstShotCount>
+          <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+          <soundCast>Shot_TurretSniper</soundCast>
+          <muzzleFlashScale>16</muzzleFlashScale>
+          <soundCastTail>GunTail_Heavy</soundCastTail>
+          <recoilPattern>Mounted</recoilPattern>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+        </Properties>
+        <AmmoUser>
+          <magazineSize>1</magazineSize>
+          <reloadTime>5</reloadTime>
+          <ammoSet>AmmoSet_SPG9Rocket</ammoSet>
+        </AmmoUser>
+        <FireModes>
+          <aiAimMode>AimedShot</aiAimMode>
+        </FireModes>
+        <weaponTags>
+          <li>NoSwitch</li>
+          <li>ROCA_MechMountedCannon</li>
+        </weaponTags>
+      </li>
+
+      <!-- ===================== 輕型速射砲 (76mm，全長連射兩發、彈艙四發) ===================== -->
+      <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
+        <defName>ROCA_MechGun_LightRapidGun</defName>
+        <statBases>
+          <Mass>0</Mass>
+          <Bulk>0</Bulk>
+          <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
+          <SightsEfficiency>1.5</SightsEfficiency>
+          <ShotSpread>0.04</ShotSpread>
+          <SwayFactor>2.0</SwayFactor>
+        </statBases>
+        <Properties>
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <recoilAmount>2.35</recoilAmount>
+          <defaultProjectile>Bullet_762x385mmRCannonShell_HEAT</defaultProjectile>
+          <warmupTime>2.8</warmupTime>
+          <range>80</range>
+          <minRange>3.9</minRange>
+          <burstShotCount>2</burstShotCount>
+          <ticksBetweenBurstShots>36</ticksBetweenBurstShots>
+          <soundCast>Shot_Autocannon</soundCast>
+          <muzzleFlashScale>18</muzzleFlashScale>
+          <soundCastTail>GunTail_Heavy</soundCastTail>
+          <recoilPattern>Mounted</recoilPattern>
+          <targetParams>
+            <canTargetLocations>true</canTargetLocations>
+          </targetParams>
+        </Properties>
+        <AmmoUser>
+          <magazineSize>4</magazineSize>
+          <reloadTime>12</reloadTime>
+          <ammoSet>AmmoSet_762x385mmRCannonShell</ammoSet>
+        </AmmoUser>
+        <FireModes>
+          <aiUseBurstMode>TRUE</aiUseBurstMode>
+          <aiAimMode>AimedShot</aiAimMode>
+        </FireModes>
+        <weaponTags>
+          <li>NoSwitch</li>
           <li>ROCA_MechMountedCannon</li>
         </weaponTags>
       </li>
@@ -315,6 +426,22 @@
         </value>
       </li>
       <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_FieldCommandVehicle"]/tools</xpath>
+        <value>
+          <tools>
+            <li Class="CombatExtended.ToolCE">
+              <label>hull</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>16</power>
+              <cooldownTime>3.5</cooldownTime>
+              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <armorPenetrationBlunt>10</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+      <li Class="PatchOperationReplace">
         <xpath>Defs/ThingDef[defName="ROCA_Mech_ArmouredWalker"]/tools</xpath>
         <value>
           <tools>
@@ -361,6 +488,24 @@
       </li>
       <li Class="PatchOperationAdd">
         <xpath>Defs/ThingDef[defName="ROCA_Mech_MGCarrier"]/comps</xpath>
+        <value>
+          <li Class="CombatExtended.CompProperties_ArmorDurability">
+            <Durability>1600</Durability>
+            <Regenerates>true</Regenerates>
+            <RegenInterval>1250</RegenInterval>
+            <RegenValue>5</RegenValue>
+            <Repairable>true</Repairable>
+            <RepairIngredients>
+              <Steel>15</Steel>
+            </RepairIngredients>
+            <RepairTime>300</RepairTime>
+            <RepairValue>200</RepairValue>
+            <MinArmorPct>0.5</MinArmorPct>
+          </li>
+        </value>
+      </li>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[defName="ROCA_Mech_FieldCommandVehicle"]/comps</xpath>
         <value>
           <li Class="CombatExtended.CompProperties_ArmorDurability">
             <Durability>1600</Durability>

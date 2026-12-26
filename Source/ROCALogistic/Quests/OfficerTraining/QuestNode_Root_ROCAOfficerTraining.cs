@@ -35,6 +35,14 @@ namespace ROCALogistic
         /// <summary>Beyond the whitelist, also treat traits with a negative market value offset as bad (covers other mods).</summary>
         public bool alsoRemoveNegativeValueTraits = true;
 
+        /// <summary>
+        /// An in-service course (在職進修): no new rank and nothing else to learn, but the days away count twice toward the
+        /// time in rank. Once per rank, from <see cref="refresherMinRank"/> upward.
+        /// </summary>
+        public bool refresher;
+        public IntRange refresherDays = new IntRange(8, 12);
+        public ROCA_RankDef refresherMinRank;
+
         /// <summary>Lets quest parts read settings back from the def instead of saving them.</summary>
         public static QuestNode_Root_ROCAOfficerTraining Config =>
             ROCA_QuestDefOf.ROCA_OfficerTraining?.root as QuestNode_Root_ROCAOfficerTraining;
@@ -68,7 +76,7 @@ namespace ROCALogistic
             {
                 return false;
             }
-            if (rank?.GetModExtension<ROCA_TrainingExtension>() is not ROCA_TrainingExtension ext || !ext.courses.Any(c => c?.skill != null))
+            if (!refresher && (rank?.GetModExtension<ROCA_TrainingExtension>() is not ROCA_TrainingExtension ext || !ext.courses.Any(c => c?.skill != null)))
             {
                 return false;
             }
@@ -125,21 +133,10 @@ namespace ROCALogistic
                 return;
             }
 
-            ROCA_TrainingExtension ext = rank.GetModExtension<ROCA_TrainingExtension>();
-            int trainingDays = ext.trainingDaysRange.RandomInRange;
-            List<ROCATrainingCourse> pool = ext.courses.Where(c => c?.skill != null && (c.branch == null || c.branch == branch)).ToList();
-            if (pool.Count == 0)
-            {
-                pool = ext.courses.Where(c => c?.skill != null).ToList();
-            }
-            // Prefer a course the trainee can actually learn from.
-            List<ROCATrainingCourse> usable = pool.Where(c => trainee.skills?.GetSkill(c.skill)?.TotallyDisabled == false).ToList();
-            if (usable.Count > 0)
-            {
-                pool = usable;
-            }
-            ROCATrainingCourse course = pool.RandomElementByWeight(c => Mathf.Max(0.001f, c.weight));
-            string courseName = course.ResolvedLabel;
+            ROCA_TrainingExtension ext = refresher ? null : rank.GetModExtension<ROCA_TrainingExtension>();
+            int trainingDays = (ext?.trainingDaysRange ?? refresherDays).RandomInRange;
+            ROCATrainingCourse course = ext != null ? PickCourse(ext, trainee, branch) : null;
+            string courseName = course?.ResolvedLabel ?? "ROCA_Refresher_Course".Translate().ToString();
             string newRankLabel = ROCAOfficerTrainingUtil.RankLabel(rank, branch);
 
             Pawn asker = QuestGen_Pawns.GetPawn(quest, AskerParms(command));
@@ -152,7 +149,7 @@ namespace ROCALogistic
             slate.Set("playerFactionName", Faction.OfPlayer.Name);
             slate.Set("newRank", newRankLabel);
             slate.Set("courseName", courseName);
-            slate.Set("courseSkill", course.skill.LabelCap.ToString());
+            slate.Set("courseSkill", course?.skill.LabelCap.ToString() ?? "");
             slate.Set("trainingDays", trainingDays);
 
             // ---- signals -----------------------------------------------------
@@ -235,13 +232,14 @@ namespace ROCALogistic
                 inSignal = sigGraduate,
                 faction = command,
                 trainee = trainee,
-                targetRank = rank,
+                refresherDays = refresher ? trainingDays : 0,
+                targetRank = refresher ? null : rank,
                 targetBranch = branch,
-                courseSkill = course.skill,
+                courseSkill = course?.skill,
                 courseName = courseName,
-                skillXp = ext.skillXp,
-                passionUpgradeChance = ext.passionUpgradeChance,
-                noTraitBonusXpFactor = ext.noTraitBonusXpFactor,
+                skillXp = ext?.skillXp ?? 0f,
+                passionUpgradeChance = ext?.passionUpgradeChance ?? 0f,
+                noTraitBonusXpFactor = ext?.noTraitBonusXpFactor ?? 0f,
                 outSignalFail = sigFail,
             });
 
@@ -269,7 +267,7 @@ namespace ROCALogistic
                 inSignal = sigBoardDeadline,
                 letter = LetterMaker.MakeLetter(
                     ROCAQuestText.Resolve(ROCA_QuestDefOf.ROCA_OfficerTrainingLetters, "missedLetterLabel", letterVars),
-                    ROCAQuestText.Resolve(ROCA_QuestDefOf.ROCA_OfficerTrainingLetters, "missedLetterText", letterVars),
+                    ROCAQuestText.Resolve(ROCA_QuestDefOf.ROCA_OfficerTrainingLetters, refresher ? "refresherMissedLetterText" : "missedLetterText", letterVars),
                     LetterDefOf.NegativeEvent, null, null, quest),
             });
 
@@ -288,13 +286,26 @@ namespace ROCALogistic
             {
                 pawnName = trainee.LabelShort,
                 rankLabel = newRankLabel,
-                skill = course.skill,
-                skillXp = ext.skillXp,
+                skill = course?.skill,
+                skillXp = ext?.skillXp ?? 0f,
+                creditDays = refresher ? trainingDays : 0,
             });
 
             // ---- 9. endings --------------------------------------------------
             quest.AddPart(new QuestPart_QuestEnd { inSignal = sigReturned, outcome = QuestEndOutcome.Success });
             quest.AddPart(new QuestPart_QuestEnd { inSignal = sigFail, outcome = QuestEndOutcome.Fail });
+        }
+
+        private static ROCATrainingCourse PickCourse(ROCA_TrainingExtension ext, Pawn trainee, ROCA_BranchDef branch)
+        {
+            List<ROCATrainingCourse> pool = ext.courses.Where(c => c?.skill != null && (c.branch == null || c.branch == branch)).ToList();
+            if (pool.Count == 0)
+            {
+                pool = ext.courses.Where(c => c?.skill != null).ToList();
+            }
+            // Prefer a course the trainee can actually learn from.
+            List<ROCATrainingCourse> usable = pool.Where(c => trainee.skills?.GetSkill(c.skill)?.TotallyDisabled == false).ToList();
+            return (usable.Count > 0 ? usable : pool).RandomElementByWeight(c => Mathf.Max(0.001f, c.weight));
         }
     }
 
@@ -347,10 +358,46 @@ namespace ROCALogistic
         }
 
         /// <summary>Generates the training quest and sends the "new quest" letter. The player accepts it in the quest tab.</summary>
-        public static void RequestTraining(Pawn pawn, ROCA_RankDef rank, ROCA_BranchDef branch)
+        public static void RequestTraining(Pawn pawn, ROCA_RankDef rank, ROCA_BranchDef branch) =>
+            Request(ROCA_QuestDefOf.ROCA_OfficerTraining, CanRequest(pawn, rank), pawn, rank, branch);
+
+        public static QuestNode_Root_ROCAOfficerTraining RefresherConfig =>
+            (QuestNode_Root_ROCAOfficerTraining)ROCA_QuestDefOf.ROCA_RefresherTraining.root;
+
+        /// <summary>Whether the soldier may attend the in-service course, and gains anything from it.</summary>
+        public static AcceptanceReport CanRequestRefresher(Pawn pawn)
         {
-            QuestScriptDef def = ROCA_QuestDefOf.ROCA_OfficerTraining;
-            AcceptanceReport can = CanRequest(pawn, rank);
+            QuestNode_Root_ROCAOfficerTraining config = RefresherConfig;
+            Hediff_ROCARank h = ROCARankUtil.RankHediff(pawn);
+            if (h?.rank == null)
+            {
+                return false;
+            }
+            AcceptanceReport dmc = WorldComponent_DMC.CanEnlistOrPromote();
+            if (!dmc.Accepted)
+            {
+                return dmc;
+            }
+            if (h.rank.rankOrder < config.refresherMinRank.rankOrder)
+            {
+                return "ROCA_Refresher_RankTooLow".Translate(config.refresherMinRank.label);
+            }
+            if (h.refresherTaken)
+            {
+                return "ROCA_Refresher_Taken".Translate();
+            }
+            if (ROCATimeInRank.NextRanks(h.rank).All(t => ROCATimeInRank.DaysMissing(h, t) <= 0f))
+            {
+                return "ROCA_Refresher_NotNeeded".Translate();
+            }
+            return config.CanSendToTraining(pawn, h.rank);
+        }
+
+        public static void RequestRefresher(Pawn pawn) =>
+            Request(ROCA_QuestDefOf.ROCA_RefresherTraining, CanRequestRefresher(pawn), pawn, ROCARankUtil.GetRank(pawn), ROCARankUtil.GetBranch(pawn));
+
+        private static void Request(QuestScriptDef def, AcceptanceReport can, Pawn pawn, ROCA_RankDef rank, ROCA_BranchDef branch)
+        {
             if (def == null || !can.Accepted)
             {
                 if (!can.Reason.NullOrEmpty())

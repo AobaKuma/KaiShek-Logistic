@@ -26,6 +26,7 @@ namespace ROCALogistic
     public static class ROCA_QuestDefOf
     {
         public static QuestScriptDef ROCA_OfficerTraining;
+        public static QuestScriptDef ROCA_RefresherTraining;
         public static QuestScriptDef ROCA_OfficerConferral;
         public static QuestScriptDef ROCA_ReorganizationPaperwork;
 

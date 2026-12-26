@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_TimeInRank_Served>已服 {0} 天</ROCA_TimeInRank_Served>
+  <ROCA_TimeInRank_Credit>＋抵免 {0} 天</ROCA_TimeInRank_Credit>
+  <ROCA_TimeInRank_Standard>／标准 {0} 天</ROCA_TimeInRank_Standard>
+  <ROCA_Block_TimeInRankCourse>任职年限：{0}（再 {1} 天可入训）</ROCA_Block_TimeInRankCourse>
+  <ROCA_Tab_TimeInRankTip>在当前军衔服满的天数，加上任务、击败敌军首领、击毁重型机械、外出受训与支援派遣所抵免的天数。\n\n抵免最多占标准的 {0}，每次晋升后重新计算。</ROCA_Tab_TimeInRankTip>
+  <ROCA_Credit_Message>{0}：{1}的任职年限抵免 {2} 天。</ROCA_Credit_Message>
+  <ROCA_Credit_Loan>支援派遣</ROCA_Credit_Loan>
+  <ROCA_Refresher_MenuLabel>在职进修</ROCA_Refresher_MenuLabel>
+  <ROCA_Refresher_MenuDesc>向守备司令部申请为期 {0}～{1} 天的进修名额。进修不会晋升，但离营的每一天都以两天计入任职年限。\n\n{2}以上可申请，每个军衔限一次。</ROCA_Refresher_MenuDesc>
+  <ROCA_Refresher_Course>在职进修班</ROCA_Refresher_Course>
+  <ROCA_Refresher_RankTooLow>须为{0}以上</ROCA_Refresher_RankTooLow>
+  <ROCA_Refresher_Taken>当前军衔已经进修过</ROCA_Refresher_Taken>
+  <ROCA_Refresher_NotNeeded>任职年限已足够</ROCA_Refresher_NotNeeded>
+  <ROCA_Reward_Credit>任职年限抵免 {0} 天</ROCA_Reward_Credit>
+  <ROCA_Reward_CreditTip>结训时，{0}的任职年限另外抵免 {1} 天，受训期间经过的天数照常计算。</ROCA_Reward_CreditTip>
+  <ROCA_DMC_LevelNeedIntel>需先解析{0}（以诱敌电台引出敌军后取得）</ROCA_DMC_LevelNeedIntel>
+  <ROCA_DMC_NextRequirementIntel>- 已解析{0}</ROCA_DMC_NextRequirementIntel>
+  <ROCA_Stage_Line>阶段：{0}　下一步：{1}</ROCA_Stage_Line>
+  <ROCA_Stage_Tip>以诱敌电台逐一引出敌军的精锐部队。每支部队留下的情报会开放下一阶段的研究，也是申请合作等级 3 与 5 的条件。</ROCA_Stage_Tip>
+  <ROCA_Stage_0>前期</ROCA_Stage_0>
+  <ROCA_Stage_1>中期</ROCA_Stage_1>
+  <ROCA_Stage_2>后期</ROCA_Stage_2>
+  <ROCA_Stage_3>终局</ROCA_Stage_3>
+  <ROCA_Stage_Research>研究“{0}”，才能诱出{1}</ROCA_Stage_Research>
+  <ROCA_Stage_DrawOut>以诱敌电台诱出{0}，取得{1}</ROCA_Stage_DrawOut>
+  <ROCA_Stage_Analyze>在研究台解析{0}</ROCA_Stage_Analyze>
+  <ROCA_Stage_FinalResearch>研究“{0}”，以开放任务：{1}</ROCA_Stage_FinalResearch>
+  <ROCA_Stage_FinalLevel>合作等级达到 {0}，即可接到任务：{1}</ROCA_Stage_FinalLevel>
+  <ROCA_Stage_FinalWait>完成司令部下达的任务：{0}</ROCA_Stage_FinalWait>
+  <ROCA_Stage_Done>无，战役已经获胜</ROCA_Stage_Done>
+</LanguageData>

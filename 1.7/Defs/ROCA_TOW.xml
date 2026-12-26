@@ -22,7 +22,7 @@
   <ThingDef ParentName="BaseArtilleryBuilding">
     <defName>ROCA_Turret_TOW</defName>
     <label>TOW missile launcher</label>
-    <description>A tripod-mounted launcher for wire-guided TOW anti-tank missiles. A soldier can pick it up and carry it folded on the back.\n\nThe tandem warhead goes straight through reactive armour. It needs a clear line of sight, cannot hit close targets, and takes one missile at a time. The gunner fires at any enemy in range, so hold fire to save missiles for armour.</description>
+    <description>A launch platform for wire-guided anti-tank missiles. An infantryman can pick it up and carry it on the back, folded with its tripod.\n\nThe tandem warhead goes straight through reactive armor. The missile needs a clear line of sight to the target and cannot hit targets that are too close. Only one missile can be loaded at a time.</description>
     <techLevel>Industrial</techLevel>
     <uiIconPath>Things/Building/Security/ROCA/TOW_IconMenu</uiIconPath>
     <graphicData>
@@ -101,7 +101,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>ROCA_Apparel_TOW</defName>
     <label>TOW missile launcher (folded)</label>
-    <description>A tube launcher for wire-guided TOW anti-tank missiles, folded with its tripod to be carried on the back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nThe tandem warhead goes straight through reactive armour. It needs a clear line of sight, cannot hit close targets, and takes one missile at a time.</description>
+    <description>A launch platform for wire-guided anti-tank missiles, folded with its tripod to be carried on an infantryman's back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nThe tandem warhead goes straight through reactive armor. The missile needs a clear line of sight to the target and cannot hit targets that are too close. Only one missile can be loaded at a time.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Turret_TOW</ThingDef>
     </descriptionHyperlinks>
@@ -145,7 +145,7 @@
         <Crafting>8</Crafting>
       </skillRequirements>
       <researchPrerequisites>
-        <li>ROCA_Research_C</li>
+        <li>ROCA_AntiArmorOps</li>
       </researchPrerequisites>
     </recipeMaker>
     <thingCategories>

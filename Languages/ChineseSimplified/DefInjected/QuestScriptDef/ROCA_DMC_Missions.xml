@@ -18,7 +18,7 @@
   </ROCA_DMC_M3_Casualties.questNameRules.rulesStrings>
 
   <ROCA_DMC_M3_Casualties.questDescriptionRules.rulesStrings>
-    <li>questDescription->防御动员司令部作战命令：前线救护站已经满载，司令部请我们收容 [woundedCount] 名伤兵。\n\n接受后，他们会用空投舱送到[map_definite]附近，并临时加入殖民地。抵达时都已倒地、未带武器，有些还在失血：请把他们救到床上并治疗。伤好之后，他们和殖民者一样听候差遣。后送穿梭机会在 [stayDays] 天后来接人。\n\n届时至少要有 [requiredCount] 人存活；人数不足则命令失败，战线后退：[frontLoss]。</li>
+    <li>questDescription->防御动员司令部作战命令：前线救护站已经满载，司令部请我们收容 [woundedCount] 名伤兵。\n\n接受后，他们会用空投舱送到[map_definite]附近，并临时加入殖民地。抵达时都已倒地、未带武器，有些还在失血：请把他们救到床上并治疗。伤好之后，他们和殖民者一样听候差遣。[stayDays] 天后，他们会归建并自行离开。\n\n届时至少要有 [requiredCount] 人存活；人数不足则命令失败，战线后退：[frontLoss]。</li>
   </ROCA_DMC_M3_Casualties.questDescriptionRules.rulesStrings>
 
   <ROCA_DMC_M5_IntelRecovery.questNameRules.rulesStrings>
@@ -36,6 +36,6 @@
   </ROCA_DMC_M5_IntelRecovery.questDescriptionRules.rulesStrings>
 
   <ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.label.slateRef>任务过期：[resolvedQuestName]</ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.label.slateRef>
-  <ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.text.slateRef>无人军团回收小组已抵达坠毁点并取走数据核心。任务「[resolvedQuestName]」已过期。</ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.text.slateRef>
+  <ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.text.slateRef>无人军团回收小组已抵达坠毁点并取走数据核心。任务“[resolvedQuestName]”已过期。</ROCA_DMC_M5_IntelRecovery.root.nodes.7.node.nodes.0.text.slateRef>
 
 </LanguageData>

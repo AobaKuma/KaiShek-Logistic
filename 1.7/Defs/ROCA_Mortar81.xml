@@ -57,7 +57,7 @@
       </skillRequirements>
       <researchPrerequisites>
         <li>Mortars</li>
-        <li>ROCA_Research_A</li>
+        <li>ROCA_SquadSupport</li>
       </researchPrerequisites>
     </recipeMaker>
     <comps>

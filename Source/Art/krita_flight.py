@@ -2,6 +2,7 @@
 
 Run krita_common.py, krita_apparel.py and this file in Krita, then flush() in a second call, then apparel_slice.py flight.
 White parts are painted in game: the suit (orange for training, olive for combat) and the helmet's shell. The gear is not (mask).
+The visor is solid on the item and half clear when worn, see TINT.
 Seen on the photos: G-suit over belt and legs, open at the crotch and the seat; sage-green life preserver down the chest; blue-green
 harness; national roundel on the sleeve. Helmet: round shell, dark visor with a trim, grey mask on side straps with a ribbed hose.
 """
@@ -110,7 +111,7 @@ def helmet_front(mask):
         gear += pic + both(lambda m: poly(m(strap), RUBBER))
         top = poly(body, MASK) + poly(smooth([(256, 284), (270, 300), (268, 326), (256, 334), (244, 326), (242, 300)]), '#a3a9a6') + box(242, 338, 270, 356, MASK_DARK, 5) + both(lambda m: dot(*m([(221, 322)])[0], 8, MASK_DARK))
     gear += poly(visor, VISOR) + tape(visor[-40:] + visor[:41], TRIM, 7)
-    gear += poly([(196, 206), (222, 200), (202, 276), (178, 270)], '#454a4e') + poly([(232, 198), (240, 197), (219, 280), (212, 279)], '#454a4e') + top
+    gear += ''.join(poly(p, '#454a4e') for p in GLINTS['south']) + top
     marks = seam([(238, 118), (234, 178)], .16, 4) + seam([(274, 118), (278, 178)], .16, 4)
     return shapes, shell, gear, marks
 
@@ -129,7 +130,7 @@ def helmet_side(mask):
         gear += pic + poly(strap, RUBBER)
         top = poly(body, MASK) + poly(smooth([(376, 290), (392, 306), (394, 326), (380, 330), (368, 312)]), '#a3a9a6') + box(362, 338, 388, 356, MASK_DARK, 5) + dot(344, 318, 8, MASK_DARK)
     gear += poly(visor, VISOR) + tape(visor[-32:] + visor[:9], TRIM, 7)
-    gear += poly([(346, 188), (362, 194), (352, 280), (334, 274)], '#454a4e') + dot(302, 226, 13, RUBBER) + dot(302, 226, 6, METAL)
+    gear += ''.join(poly(p, '#454a4e') for p in GLINTS['east']) + dot(302, 226, 13, RUBBER) + dot(302, 226, 6, METAL)
     gear += box(250, 292, 276, 314, RUBBER, 5) + top
     marks = seam(curve([(224, 328), (214, 304), (226, 276), (256, 262), (288, 268), (312, 286)]), .2, 5) + seam(curve([(296, 122), (276, 170), (276, 222)]), .14, 4)
     return shapes, shell, gear, marks
@@ -140,6 +141,10 @@ def helmet_back(mask):
     knobs = both(lambda m: poly(m(smooth([(126, 214), (142, 210), (150, 250), (134, 258)])), RUBBER))
     marks = seam(curve([(150, 306), (200, 316), (256, 320), (312, 316), (362, 306)]), .24, 5) + seam([(238, 116), (232, 316)], .13, 4) + seam([(274, 116), (280, 316)], .13, 4)
     return [shell], shell, knobs, marks
+
+
+GLINTS = {'south': [[(196, 206), (222, 200), (202, 276), (178, 270)], [(232, 198), (240, 197), (219, 280), (212, 279)]], 'east': [[(346, 188), (362, 194), (352, 280), (334, 274)]]}
+TINT, GLINT = .42, .3        # how solid the visor and its reflections are when worn
 
 
 def grow(p, d=4):
@@ -186,18 +191,35 @@ inside = poly(grow(n.cloth), '#8c8c8c') + ink([(214, 193), (298, 193), (298, 210
 below = [p for p in grow(f.cloth) if p[1] > max(q[1] for q in f.neck)]   # the gear reaches under the outline, but not into the open neck
 tile('loose', 0, 3, (inside + poly(f.cloth, '#ffffff'), gear, dim(f.cloth, 'south', 'sItem'), ink_), outline([f.cloth, n.cloth], 26 / S).replace('#000000', '#ff0000'), [f.cloth, n.cloth], [f.cloth, below], S, CY)
 
+# The visor is seen through when worn. The game's shader for clothes drops pixels that are half clear, so apparel_slice.py cuts it out of the
+# worn pictures ('window') and the glass and the lining of the shell, seen beside the head, are pictures of their own (renderNodeProperties).
+panes, windows, linings, pane_cuts, window_cuts, lining_cuts = '', '', '', [], [], []
+see = lambda p, color, o: poly(p, color).replace('/>', ' fill-opacity="%g"/>' % o)
 for row, mask in ((3, False), (4, True)):
     for i, make in enumerate((helmet_front, helmet_side, helmet_back)):
         shapes, shell, gear, marks = make(mask)
         glow = shade(grow(shell), '#ffffff', '#f4f4f4', '#c4c4c4')
         tile('loose', 1 + i, row, (glow + marks, gear, '', ''), outline([shell], 26).replace('#000000', '#ff0000'), shapes, [grow(s) for s in shapes], .95, 246)
+        if make is helmet_back: continue
+        side, visor, at_ = SIDES[i], shapes[1], dict(scale=.95, cy=246)
+        over = shapes[2:3] if mask else []         # the oxygen mask lies on the visor
+        if side == 'east': over = over + [ellipse(302, 226, 13, 13)]
+        hole = grow(visor, -3); pane = grow(visor, -1)
+        spot = lambda p: moved(p, 1 + i, row, .95, 246)
+        windows += put(1 + i, row, poly(hole, '#000000'), **at_); window_cuts += [(spot(hole), 255)] + [(spot(p), 0) for p in over]
+        panes += put(1 + i, row, see(pane, VISOR, TINT) + ''.join(see(p, '#dfe6ea', GLINT) for p in GLINTS[side]), **at_)
+        pane_cuts += [(spot(pane), 255)] + [(spot(grow(p, -2)), 0) for p in over]
+        linings += put(1 + i, row, poly(grow(visor, 2), '#3a3d3e'), **at_)
+        lining_cuts += [(spot(grow(visor, 2)), 255)] + ([(spot(corners(338, 150, 420, 320)), 0)] if side == 'east' else [])
 
 whole = 'translate(0 0)'
 def stack(name, l): return [(name + ' cloth', l['cloth'], whole), (name + ' gear', l['gear'], whole, gear_cuts), (name + ' shade', l['shade'], whole), (name + ' details', l['ink'], whole, gear_cuts)]
 doc, nodes = document('Flight', SHEET, [
     ('Worn', stack('Worn', worn) + [('Worn outline', ring, whole, ring_cuts)], 0, trim['worn']),
     ('Loose', stack('Loose', loose), 11, trim['loose']),
+    ('Mask_glass', panes, whole, pane_cuts), ('Mask_window', windows, whole, window_cuts), ('Mask_lining', linings, whole, lining_cuts),
     ('Mask ground', box(0, 0, SHEET, SHEET, '#000000'), whole), ('Mask paint', paint, whole), ('Mask gear', unpainted, whole, gear_cuts)])
 export(doc, nodes, ART + '/Krita/Flight_sheet.png')
-export(doc, nodes, ART + '/Krita/Flight_sheet_m.png', 'Mask')
+export(doc, nodes, ART + '/Krita/Flight_sheet_m.png', 'Mask ')
+for part in ('glass', 'window', 'lining'): export(doc, nodes, ART + '/Krita/Flight_sheet_%s.png' % part, 'Mask_' + part)
 save(doc, nodes, 'Flight')

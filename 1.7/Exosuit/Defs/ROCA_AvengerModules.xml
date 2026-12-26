@@ -4,16 +4,16 @@
   <!--
     復仇者模塊（DESIGN_AvengerModules.md）。貼圖由 Source/Art/avenger_modules.py（畫稿）與 krita_avenger_modules.py（火箭炮、機炮）產生，與機體同一張畫布：drawSize 2.4 就會對齊機體的 1.6，不需要位移。
     - 占兩側的模塊有 _Near、_Far 兩個節點：側面時一個在機體前、一個在機體後。
-    - 防空系統與標槍沿用單兵發射具的飛彈與程式（../../Defs/ROCA_Stinger.xml、ROCA_Javelin.xml），數值也相同，只有載彈數不同。
+    - 防空系統與標槍沿用單兵發射具的飛彈與程式（FFF 的 FFF_Stinger.xml、../../Defs/ROCA_Javelin.xml），數值也相同，只有載彈數不同。
     - .50 機槍是技能，不能寫進 verbs：verbs 每次射擊都會扣一枚飛彈。
-    - 啟用 DMSE 時改用它的刺針：../Patches/ROCA_AvengerModules_DMSE.xml。CE 數值見 1.7/CombatExtended/Patches/ROCA_Avenger_CE.xml。
+    - CE 數值見 1.7/CombatExtended/Patches/ROCA_Avenger_CE.xml。
   -->
 
   <!-- ==================== 防空系統（占兩側） ==================== -->
   <ThingDef ParentName="ModuleItemBase">
     <defName>ROCA_Module_AvengerAirDefense</defName>
     <label>Avenger air defense system (module)</label>
-    <description>An integrated launch system for the Avenger walker frame: an electro-optical sight, two pods of Stinger anti-air missiles and a .50 caliber machine gun for ranging and close self-defense. Takes up both shoulders and holds eight missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. The missiles can also be fired at targets on the ground, and the machine gun can sweep an area in front of the frame.</description>
+    <description>An integrated launch system for the Avenger walker frame: an electro-optical sight, two pods of light anti-air missiles and a .50 caliber machine gun for ranging and close self-defense. Takes up both shoulders and holds eight missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. The missiles can also be fired at targets on the ground, and the machine gun can sweep an area in front of the frame.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Apparel_AvengerAirDefense</ThingDef>
     </descriptionHyperlinks>
@@ -36,8 +36,8 @@
         <li>TableMachining</li>
       </recipeUsers>
       <researchPrerequisites>
-        <li>WG_HeavyExoskeleton</li>
-        <li>ROCA_Research_B</li>
+        <li>ROCA_WalkerFrame</li>
+        <li>ROCA_FieldAirDefense</li>
       </researchPrerequisites>
       <skillRequirements>
         <Crafting>8</Crafting>
@@ -67,10 +67,10 @@
   <ThingDef ParentName="ModuleApparelBase">
     <defName>ROCA_Apparel_AvengerAirDefense</defName>
     <label>Avenger air defense system</label>
-    <description>An integrated launch system for the Avenger walker frame: an electro-optical sight, two pods of Stinger anti-air missiles and a .50 caliber machine gun for ranging and close self-defense. Takes up both shoulders and holds eight missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. The missiles can also be fired at targets on the ground, and the machine gun can sweep an area in front of the frame.</description>
+    <description>An integrated launch system for the Avenger walker frame: an electro-optical sight, two pods of light anti-air missiles and a .50 caliber machine gun for ranging and close self-defense. Takes up both shoulders and holds eight missiles.\n\nWhile a friendly search radar is running on this map, enemy drop pods are detected before they land and can be shot down. Without a radar it can only engage missiles in their final dive. The missiles can also be fired at targets on the ground, and the machine gun can sweep an area in front of the frame.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Module_AvengerAirDefense</ThingDef>
-      <ThingDef>ROCA_Missile_Stinger</ThingDef>
+      <ThingDef>FFF_Missile_Stinger</ThingDef>
     </descriptionHyperlinks>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Icon</texPath>
@@ -136,7 +136,7 @@
         <commandIcon>Things/Pawn/Humanlike/Apparel/ROCA/Avenger/AirDefense_Icon</commandIcon>
         <verbClass>Fortified.Verb_LaunchManPortableMissile</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Projectile_Stinger</defaultProjectile>
+        <defaultProjectile>FFF_Projectile_Stinger</defaultProjectile>
         <warmupTime>2.5</warmupTime>
         <accuracyTouch>0.5</accuracyTouch>
         <accuracyShort>0.7</accuracyShort>
@@ -167,21 +167,21 @@
       </li>
       <li Class="Fortified.CompProperties_ManPortableSAM">
         <maxCharges>8</maxCharges>
-        <ammoDef>ROCA_Missile_Stinger</ammoDef>
+        <ammoDef>FFF_Missile_Stinger</ammoDef>
         <ammoCountPerCharge>1</ammoCountPerCharge>
         <baseReloadTicks>180</baseReloadTicks>
         <soundReload>Standard_Reload</soundReload>
         <hotKey>Misc4</hotKey>
         <chargeNoun>missile</chargeNoun>
         <displayGizmoWhileUndrafted>false</displayGizmoWhileUndrafted>
-        <interceptorSkyfaller>ROCA_Launch_Stinger</interceptorSkyfaller>
+        <interceptorSkyfaller>FFF_Launch_Stinger</interceptorSkyfaller>
         <aimTicks>90</aimTicks>
         <cooldownTicks>300</cooldownTicks>
         <interceptorTravelTicks>180</interceptorTravelTicks>
         <maxRangeCells>40</maxRangeCells>
         <maxEtaTicks>2400</maxEtaTicks>
         <terminalWindowTicks>600</terminalWindowTicks>
-        <uiIconPath>Things/Weapon/ROCA_Stinger/Missile</uiIconPath>
+        <uiIconPath>Things/Weapon/FFF_Stinger/Missile</uiIconPath>
         <seeker>
           <maxTargets>1</maxTargets>
           <powerLevel>0</powerLevel>
@@ -267,8 +267,7 @@
         <li>TableMachining</li>
       </recipeUsers>
       <researchPrerequisites>
-        <li>WG_HeavyExoskeleton</li>
-        <li>ROCA_Research_B</li>
+        <li>ROCA_WalkerFrame</li>
       </researchPrerequisites>
       <skillRequirements>
         <Crafting>6</Crafting>
@@ -380,7 +379,7 @@
   <ThingDef ParentName="ModuleItemMountLeft">
     <defName>ROCA_Module_AvengerJavelin</defName>
     <label>Avenger Javelin launcher (module)</label>
-    <description>A box launcher for the Avenger walker frame that fires Javelin anti-tank missiles. Fits on the left shoulder and holds two missiles.\n\nThe missile is thrown clear, climbs off the map and dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and follows it; with none in sight it strikes the point itself. Fire and forget: the pilot can move at once. It needs a clear line of sight, and cannot be fired from under a mountain or strike beneath one.</description>
+    <description>A box launcher for the Avenger walker frame that mounts and fires two Javelin anti-tank missiles. Fits on the left shoulder.\n\nThe missile is ejected from its tube, ignites, climbs, and then dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and keeps tracking it; with no enemy nearby it strikes the aiming point itself.\n\nFiring needs a clear line of sight. The pilot can move immediately after firing. It cannot be fired from under a mountain or hit a target beneath one.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Apparel_AvengerJavelin</ThingDef>
     </descriptionHyperlinks>
@@ -403,8 +402,7 @@
         <li>TableMachining</li>
       </recipeUsers>
       <researchPrerequisites>
-        <li>WG_HeavyExoskeleton</li>
-        <li>ROCA_Research_C</li>
+        <li>ROCA_WalkerArmament</li>
       </researchPrerequisites>
       <skillRequirements>
         <Crafting>8</Crafting>
@@ -433,7 +431,7 @@
   <ThingDef ParentName="ModuleApparelMountLeft">
     <defName>ROCA_Apparel_AvengerJavelin</defName>
     <label>Avenger Javelin launcher</label>
-    <description>A box launcher for the Avenger walker frame that fires Javelin anti-tank missiles. Fits on the left shoulder and holds two missiles.\n\nThe missile is thrown clear, climbs off the map and dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and follows it; with none in sight it strikes the point itself. Fire and forget: the pilot can move at once. It needs a clear line of sight, and cannot be fired from under a mountain or strike beneath one.</description>
+    <description>A box launcher for the Avenger walker frame that mounts and fires two Javelin anti-tank missiles. Fits on the left shoulder.\n\nThe missile is ejected from its tube, ignites, climbs, and then dives on the target from above. Its seeker locks onto the most dangerous enemy in the open near the aiming point and keeps tracking it; with no enemy nearby it strikes the aiming point itself.\n\nFiring needs a clear line of sight. The pilot can move immediately after firing. It cannot be fired from under a mountain or hit a target beneath one.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Module_AvengerJavelin</ThingDef>
       <ThingDef>ROCA_Missile_Javelin</ThingDef>
@@ -529,7 +527,7 @@
   <ThingDef ParentName="ModuleItemMountLeft">
     <defName>ROCA_Module_AvengerRocketPod</defName>
     <label>Avenger rocket pod (module)</label>
-    <description>An improved launch system made for the Avenger walker frame, carrying up to seven unguided aerial rockets for long-range fire suppression. Fits on the left shoulder.\n\nOne order ripples off every rocket in the pod. They scatter around the target, so it is best used on groups, cover and positions rather than on a single enemy. Reloaded with 66mm rockets, one launcher tube for each.</description>
+    <description>An improved launch system made for the Avenger walker frame, carrying up to seven rockets for long-range fire suppression. Fits on the left shoulder.\n\nFires every rocket in the pod at once. They scatter around the target, so it is best used on groups, cover and positions. Reloaded with 66mm rockets.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Apparel_AvengerRocketPod</ThingDef>
     </descriptionHyperlinks>
@@ -551,8 +549,7 @@
         <li>TableMachining</li>
       </recipeUsers>
       <researchPrerequisites>
-        <li>WG_HeavyExoskeleton</li>
-        <li>ROCA_Research_B</li>
+        <li>ROCA_WalkerFrame</li>
       </researchPrerequisites>
       <skillRequirements>
         <Crafting>7</Crafting>
@@ -581,7 +578,7 @@
   <ThingDef ParentName="ModuleApparelMountLeft">
     <defName>ROCA_Apparel_AvengerRocketPod</defName>
     <label>Avenger rocket pod</label>
-    <description>An improved launch system made for the Avenger walker frame, carrying up to seven unguided aerial rockets for long-range fire suppression. Fits on the left shoulder.\n\nOne order ripples off every rocket in the pod. They scatter around the target, so it is best used on groups, cover and positions rather than on a single enemy. Reloaded with 66mm rockets, one launcher tube for each.</description>
+    <description>An improved launch system made for the Avenger walker frame, carrying up to seven rockets for long-range fire suppression. Fits on the left shoulder.\n\nFires every rocket in the pod at once. They scatter around the target, so it is best used on groups, cover and positions. Reloaded with 66mm rockets.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Module_AvengerRocketPod</ThingDef>
       <ThingDef>ROCA_M72Rocket</ThingDef>
@@ -699,7 +696,7 @@
   <ThingDef ParentName="ModuleItemMountRight">
     <defName>ROCA_Module_AvengerAutocannon</defName>
     <label>Avenger autocannon (module)</label>
-    <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry. Fits on the right shoulder.\n\nThe pilot can take the gun in hand or put it back on the frame at any time. It cannot be used without the frame. Its shells are made up from uranium, two for each burst.</description>
+    <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Apparel_AvengerAutocannon</ThingDef>
     </descriptionHyperlinks>
@@ -722,8 +719,7 @@
         <li>TableMachining</li>
       </recipeUsers>
       <researchPrerequisites>
-        <li>WG_HeavyExoskeleton</li>
-        <li>ROCA_Research_C</li>
+        <li>ROCA_WalkerArmament</li>
       </researchPrerequisites>
       <skillRequirements>
         <Crafting>8</Crafting>
@@ -752,7 +748,7 @@
   <ThingDef ParentName="ModuleApparelMountRight">
     <defName>ROCA_Apparel_AvengerAutocannon</defName>
     <label>Avenger autocannon</label>
-    <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry. Fits on the right shoulder.\n\nThe pilot can take the gun in hand or put it back on the frame at any time. It cannot be used without the frame. Its shells are made up from uranium, two for each burst.</description>
+    <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Module_AvengerAutocannon</ThingDef>
       <ThingDef>ROCA_Gun_T82</ThingDef>
@@ -830,7 +826,7 @@
         <weapon>ROCA_Gun_T82</weapon>
       </li>
       <!-- 每次連射用一格彈藥 -->
-      <li Class="ROCAExosuit.CompProperties_ModuleAmmo">
+      <li Class="Exosuit.CompProperties_ModuleAmmo">
         <maxCharges>20</maxCharges>
         <ammoDef>Uranium</ammoDef>
         <ammoCountPerCharge>2</ammoCountPerCharge>
@@ -884,7 +880,7 @@
     </statBases>
     <verbs>
       <li>
-        <verbClass>ROCAExosuit.Verb_ShootModuleAmmo</verbClass>
+        <verbClass>Exosuit.Verb_ShootModuleAmmo</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
         <defaultProjectile>ROCA_Bullet_T82</defaultProjectile>
         <warmupTime>2</warmupTime>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- 文件名必须与 1.7/Exosuit 的相同，游戏才会改用这一份 -->
+  <ROCA_Module_AvengerAutocannon.description>一套安装了 T82 20 毫米机炮武器系统的模块，能够有效对付轻装甲单位并压制步兵。安装在右肩。\n\n驾驶员可以随时把机炮拿到手上，或放回机体。离开机体后无法使用。使用驾驶员携带的 20x102mm NATO 弹药。</ROCA_Module_AvengerAutocannon.description>
+  <ROCA_Apparel_AvengerAutocannon.description>一套安装了 T82 20 毫米机炮武器系统的模块，能够有效对付轻装甲单位并压制步兵。安装在右肩。\n\n驾驶员可以随时把机炮拿到手上，或放回机体。离开机体后无法使用。使用驾驶员携带的 20x102mm NATO 弹药。</ROCA_Apparel_AvengerAutocannon.description>
+</LanguageData>

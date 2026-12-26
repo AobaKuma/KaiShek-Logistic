@@ -19,6 +19,8 @@ namespace ROCALogistic
         [MustTranslate] public string label;
 
         public int tier = 1;
+        /// <summary>Above this mission tier a harder version takes its place (long-term storage has one per tier). 0 = never replaced.</summary>
+        public int maxTier;
         public float frontReward;
         public int meritReward;
         public float frontPenaltyOnFail;
@@ -32,6 +34,16 @@ namespace ROCALogistic
 
         /// <summary>Only issued by front events (E2), never by the board or passive orders.</summary>
         public bool eventOnly;
+
+        /// <summary>Not issued before this project is finished.</summary>
+        public ResearchProjectDef requiredResearch;
+
+        /// <summary>
+        /// Below this cooperation level it never appears in the draw: it is ordered directly as soon as its conditions are met,
+        /// and again <see cref="directRetryDays"/> after it failed or lapsed, until it succeeds. 0 = always drawn.
+        /// </summary>
+        public int directBelowLevel;
+        public float directRetryDays = 15f;
 
         /// <summary>Multiplier on the threat points handed to the quest (bigger set pieces like M8/M10).</summary>
         public float pointsFactor = 1f;
@@ -55,8 +67,23 @@ namespace ROCALogistic
         /// <summary>Colonist soldiers killed on this mission's map while it was accepted.</summary>
         public int soldierDeaths;
 
+        /// <summary>The mission takes place away from home; only those who were there are credited with it.</summary>
+        public bool away;
+        public List<Pawn> participants = new List<Pawn>();
+
         public void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving)
+            {
+                participants.RemoveAll(p => p == null || p.Dead || p.Discarded);
+            }
+            Scribe_Values.Look(ref away, "away");
+            Scribe_Collections.Look(ref participants, "participants", LookMode.Reference);
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+            {
+                participants ??= new List<Pawn>();
+                participants.RemoveAll(p => p == null);
+            }
             Scribe_Values.Look(ref questId, "questId");
             Scribe_Defs.Look(ref def, "def");
             Scribe_Values.Look(ref fromBoard, "fromBoard");
@@ -93,6 +120,9 @@ namespace ROCALogistic
         private int nextBoardTick = -1;
         private int nextOrderTick = -1;
 
+        /// <summary>Direct orders: when each may be issued again (int.MaxValue = succeeded).</summary>
+        private Dictionary<QuestScriptDef, int> directNextTick = new Dictionary<QuestScriptDef, int>();
+
         public WorldComponent_DMCMissions(World world) : base(world)
         {
         }
@@ -104,6 +134,9 @@ namespace ROCALogistic
         public IReadOnlyList<DMCBoardOffer> Board => board;
 
         public IReadOnlyList<DMCMissionRecord> Records => records;
+
+        /// <summary>Issued orders still waiting for an answer or under way.</summary>
+        public IEnumerable<Quest> OpenQuests => records.Select(r => QuestById(r.questId)).Where(q => q != null && !q.Historical);
 
         public float DaysUntilOrder => DaysUntil(nextOrderTick);
 
@@ -174,6 +207,14 @@ namespace ROCALogistic
                 {
                     continue;
                 }
+                if (ext.maxTier > 0 && c.level.missionTier > ext.maxTier)
+                {
+                    continue;
+                }
+                if (ext.requiredResearch != null && !ext.requiredResearch.IsFinished || c.level.level < ext.directBelowLevel)
+                {
+                    continue;
+                }
                 if (ext.commonality * ext.BandWeight(band) <= 0f || !def.CanRun(MakeSlate(map, def), map))
                 {
                     continue;
@@ -205,6 +246,12 @@ namespace ROCALogistic
             {
                 return;
             }
+            foreach (DMCMissionRecord rec in records)
+            {
+                TrackParticipants(rec);
+            }
+            SettleLapsedOrders();
+            IssueDirectOrders(c, now);
             board.RemoveAll(o => o.def == null || o.expiresTick <= now);
             if (nextBoardTick < 0 || now >= nextBoardTick)
             {
@@ -219,6 +266,103 @@ namespace ROCALogistic
                 IssuePassiveOrder(c);
                 ScheduleOrder(c);
             }
+        }
+
+        public bool DirectOrderDone(QuestScriptDef def) => directNextTick.TryGetValue(def, 0) == int.MaxValue;
+
+        /// <summary>An offer nobody accepted in time never goes through Quest.End, so it is noticed here.</summary>
+        private void SettleLapsedOrders()
+        {
+            foreach (DMCMissionRecord rec in records.ToList())
+            {
+                Quest quest = QuestById(rec.questId);
+                if (quest == null)
+                {
+                    records.Remove(rec);
+                }
+                else if (quest.Historical)
+                {
+                    Notify_QuestEnded(quest, QuestEndOutcome.Unknown);
+                }
+            }
+        }
+
+        private void IssueDirectOrders(WorldComponent_DMC c, int now)
+        {
+            foreach (QuestScriptDef def in DefDatabase<QuestScriptDef>.AllDefsListForReading)
+            {
+                DefModExtension_DMCMission ext = def.GetModExtension<DefModExtension_DMCMission>();
+                if (ext == null || ext.directBelowLevel <= 0)
+                {
+                    continue;
+                }
+                if (c.level == null || c.level.level >= ext.directBelowLevel || c.level.missionTier < ext.tier || now < directNextTick.TryGetValue(def, 0)
+                    || ext.requiredResearch != null && !ext.requiredResearch.IsFinished || records.Any(r => r.def == def))
+                {
+                    continue;
+                }
+                Map map = TargetMap();
+                if (map != null && def.CanRun(MakeSlate(map, def), map))
+                {
+                    Issue(def, map, fromBoard: false);
+                }
+            }
+        }
+
+        private void RetryDirectOrder(QuestScriptDef def, DefModExtension_DMCMission ext) =>
+            directNextTick[def] = Find.TickManager.TicksGame + DaysToTicks(ext.directRetryDays);
+
+        // ================================================================== who took part
+
+        private static IEnumerable<Map> MapsOf(Quest quest) => quest.QuestLookTargets
+            .Select(t => t.Map ?? (t.WorldObject as MapParent)?.Map).Where(m => m != null).Distinct();
+
+        /// <summary>
+        /// Remembers the soldiers on a mission's own map while it runs: by the time the quest ends that map may be gone.
+        /// </summary>
+        private static void TrackParticipants(DMCMissionRecord rec)
+        {
+            Quest quest = QuestById(rec.questId);
+            if (quest == null || quest.State != QuestState.Ongoing)
+            {
+                return;
+            }
+            foreach (Map map in MapsOf(quest).Where(m => !m.IsPlayerHome))
+            {
+                AddParticipants(rec, ROCARankUtil.SoldiersOn(map));
+            }
+        }
+
+        private static void AddParticipants(DMCMissionRecord rec, IEnumerable<Pawn> pawns)
+        {
+            rec.away = true;
+            foreach (Pawn p in pawns)
+            {
+                if (!rec.participants.Contains(p))
+                {
+                    rec.participants.Add(p);
+                }
+            }
+        }
+
+        /// <summary>For missions that take soldiers away without a map of their own.</summary>
+        public void Notify_Participants(Quest quest, IEnumerable<Pawn> pawns)
+        {
+            if (records.FirstOrDefault(r => r.questId == quest.id) is DMCMissionRecord rec)
+            {
+                AddParticipants(rec, pawns);
+            }
+        }
+
+        /// <summary>Whoever was on the mission's map; everyone at home for a mission that was fought there.</summary>
+        private static IEnumerable<Pawn> CreditedSoldiers(DMCMissionRecord rec, Quest quest)
+        {
+            if (rec.away)
+            {
+                return rec.participants;
+            }
+            List<Map> home = MapsOf(quest).Where(m => m.IsPlayerHome).ToList();
+            return (home.Count > 0 ? home : Find.Maps.Where(m => m.IsPlayerHome)).SelectMany(ROCARankUtil.SoldiersOn);
         }
 
         private void ScheduleOrder(WorldComponent_DMC c)
@@ -311,6 +455,19 @@ namespace ROCALogistic
             return (def.GetModExtension<DefModExtension_DMCMission>()?.label ?? def.defName).CapitalizeFirst();
         }
 
+        /// <summary>
+        /// Difficulty stars the quest will carry once issued, as in the Quests tab. Supply runs scale with the threat points;
+        /// M11 only knows its final rating once the site exists, so it shows its default here.
+        /// </summary>
+        public static int MissionStars(QuestScriptDef def)
+        {
+            if (def.root is QuestNode_Root_ROCASupplyChain supply && TargetMap() is Map map)
+            {
+                return supply.ChallengeRatingFor(MakeSlate(map, def).Get("points", 0f));
+            }
+            return Mathf.Max(def.defaultChallengeRating, 1);
+        }
+
         public static Quest QuestById(int id) => Find.QuestManager.QuestsListForReading.FirstOrDefault(q => q.id == id);
 
         // ================================================================== outcome
@@ -318,8 +475,9 @@ namespace ROCALogistic
         /// <summary>Called right before a quest ends in success: lets a DMC mission's chosen supplies drop while its parts still listen.</summary>
         public void Notify_QuestSucceeding(Quest quest)
         {
-            if (records.Any(r => r.questId == quest.id))
+            if (records.FirstOrDefault(r => r.questId == quest.id) is DMCMissionRecord rec)
             {
+                TrackParticipants(rec);
                 Find.SignalManager.SendSignal(new Signal(DMCRewardChoice.SuccessSignal(quest)));
             }
         }
@@ -339,8 +497,20 @@ namespace ROCALogistic
                 return;
             }
             string name = quest.name;
+            if (ext.directBelowLevel > 0)
+            {
+                if (outcome == QuestEndOutcome.Success)
+                {
+                    directNextTick[rec.def] = int.MaxValue;
+                }
+                else
+                {
+                    RetryDirectOrder(rec.def, ext);
+                }
+            }
             if (outcome == QuestEndOutcome.Success)
             {
+                ROCATimeInRank.Give(CreditedSoldiers(rec, quest), ROCATimeInRank.MissionDays(ext.tier), name);
                 float casualty = rec.soldierDeaths > 0 ? ROCA_DMCSettingsDef.Settings.meritCasualtyFactor : 1f;
                 Reward_ROCADMC chosen = DMCRewardChoice.Chosen(quest);
                 if (ext.paysOwnReward)
@@ -368,8 +538,10 @@ namespace ROCALogistic
                 }
                 return;
             }
-            // Declining or letting an offer lapse costs nothing, except unanswered emergency calls.
-            bool failed = quest.EverAccepted ? outcome == QuestEndOutcome.Fail : ext.emergency;
+            // Declining or letting an offer lapse costs nothing, except unanswered emergency calls. Those that lapsed long ago
+            // come from saves made before lapsed offers were settled: no penalty out of the blue on loading.
+            bool failed = quest.EverAccepted ? outcome == QuestEndOutcome.Fail
+                : ext.emergency && Find.TickManager.TicksGame - quest.acceptanceExpireTick <= 2 * GenDate.TicksPerHour;
             if (failed && ext.frontPenaltyOnFail > 0f)
             {
                 c.AddFront(-ext.frontPenaltyOnFail, "ROCA_DMC_Log_MissionFailed".Translate(name));
@@ -427,10 +599,12 @@ namespace ROCALogistic
             Scribe_Collections.Look(ref records, "records", LookMode.Deep);
             Scribe_Values.Look(ref nextBoardTick, "nextBoardTick", -1);
             Scribe_Values.Look(ref nextOrderTick, "nextOrderTick", -1);
+            Scribe_Collections.Look(ref directNextTick, "directNextTick", LookMode.Def, LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 board ??= new List<DMCBoardOffer>();
                 records ??= new List<DMCMissionRecord>();
+                directNextTick ??= new Dictionary<QuestScriptDef, int>();
                 board.RemoveAll(o => o?.def == null);
                 records.RemoveAll(r => r?.def == null);
             }
@@ -649,7 +823,7 @@ namespace ROCALogistic
 
     /// <summary>
     /// M3 傷兵收容: once accepted, 2–4 wounded, unarmed DMC soldiers are dropped at the colony and join it temporarily.
-    /// Keep enough of them alive for the stay and a medevac takes the survivors back.
+    /// Keep enough of them alive for the stay; the survivors then return to the DMC and walk off the map.
     /// </summary>
     public class QuestNode_Root_DMCCasualties : QuestNode
     {
@@ -738,16 +912,36 @@ namespace ROCALogistic
         /// <summary>A medevac takes them off the map, back to the DMC.</summary>
         protected void Evacuate(Pawn p)
         {
-            // Being carried, or inside a casket or pod on the map.
-            if (!p.Spawned && p.MapHeld != null)
-            {
-                p.holdingOwner?.TryDrop(p, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near, out Thing _);
-            }
+            SetDown(p);
             ReturnColonyWeapons(p);
             LeaveQuestPartUtility.MakePawnLeave(p, quest);
             if (p.Spawned)
             {
                 p.ExitMap(false, Rot4.Invalid);
+            }
+        }
+
+        /// <summary>
+        /// Back to the DMC on foot. Whoever is down stays behind as its guest: the colony can go on treating them, and vanilla
+        /// has them leave by themselves once they have recovered.
+        /// </summary>
+        protected void WalkOff(List<Pawn> leaving)
+        {
+            leaving.ForEach(SetDown);
+            leaving.ForEach(ReturnColonyWeapons);
+            // One group per map: vanilla puts everyone it is given into a single lord.
+            foreach (IGrouping<Map, Pawn> group in leaving.GroupBy(p => p.MapHeld).ToList())
+            {
+                LeaveQuestPartUtility.MakePawnsLeave(group.ToList(), false, quest, wakeUp: true);
+            }
+        }
+
+        /// <summary>Out of whoever carries them, or the casket or pod they are in on the map.</summary>
+        private static void SetDown(Pawn p)
+        {
+            if (!p.Spawned && p.MapHeld != null)
+            {
+                p.holdingOwner?.TryDrop(p, p.PositionHeld, p.MapHeld, ThingPlaceMode.Near, out Thing _);
             }
         }
 
@@ -761,7 +955,10 @@ namespace ROCALogistic
         }
     }
 
-    /// <summary>M3: the wounded are dropped at the colony and stay until the medevac comes.</summary>
+    /// <summary>
+    /// M3: the wounded are dropped at the colony and stay for some days, then return to the DMC. Like vanilla's refugees, each of them may ask
+    /// once to stay for good while in a good mood; whoever is taken on counts as a survivor.
+    /// </summary>
     public class QuestPart_DMCCasualties : QuestPart_DMCLodgers
     {
         private const int CheckInterval = 250;
@@ -773,6 +970,12 @@ namespace ROCALogistic
         private int arrivalTick = -1;
         private bool joined;
         private List<Pawn> pawns = new List<Pawn>();
+        /// <summary>Those who have asked to stay, whatever the answer was.</summary>
+        private List<Pawn> asked = new List<Pawn>();
+        /// <summary>How many were taken on. They are ordinary colonists from then on and no longer in <see cref="pawns"/>.</summary>
+        private int recruited;
+
+        private string JoinAcceptedSignal => "Quest" + quest.id + ".ROCA_LodgerJoinAccepted";
 
         public override IEnumerable<GlobalTargetInfo> QuestLookTargets
         {
@@ -851,41 +1054,127 @@ namespace ROCALogistic
             }
             // Arrested, enslaved or banished: no longer ours to hand back, even if recruited later.
             affectedPawns.RemoveAll(p => p == null || !p.Dead && (p.IsPrisoner || p.IsSlave || p.Faction != Faction.OfPlayer));
-            if (pawns.Count(InOurCare) < required)
+            foreach (ChoiceLetter_AcceptVisitors letter in JoinRequests().Where(l => !l.pawns.Any(InOurCare)).ToList())
+            {
+                Find.LetterStack.RemoveLetter(letter);
+            }
+            if (pawns.Count(InOurCare) + recruited < required)
             {
                 quest.End(QuestEndOutcome.Fail);
                 return;
             }
             if (now - arrivalTick < stayTicks)
             {
+                JoinRequestTick();
                 return;
             }
-            int evacuated = 0;
-            foreach (Pawn p in pawns.Where(InOurCare).ToList())
-            {
-                Evacuate(p);
-                evacuated++;
-            }
-            Messages.Message("ROCA_DMC_M3_Evacuated".Translate(evacuated), MessageTypeDefOf.PositiveEvent);
+            List<Pawn> leaving = pawns.Where(InOurCare).ToList();
+            WalkOff(leaving);
+            Messages.Message("ROCA_DMC_M3_Leaving".Translate(leaving.Count), new LookTargets(leaving), MessageTypeDefOf.PositiveEvent);
             quest.End(QuestEndOutcome.Success);
+        }
+
+        // ------------------------------------------------------------ asking to stay
+
+        private IEnumerable<ChoiceLetter_AcceptVisitors> JoinRequests() =>
+            Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_AcceptVisitors>().Where(l => l.quest == quest && l.acceptedSignal == JoinAcceptedSignal);
+
+        private bool CanAskToJoin(Pawn p) => InOurCare(p) && !asked.Contains(p) && p.SpawnedOrAnyParentSpawned;
+
+        /// <summary>Same rule as vanilla's QuestPart_PawnJoinOffer: at least the curve's first mood, then more likely the happier they are.</summary>
+        private void JoinRequestTick()
+        {
+            SimpleCurve mtbDays = ROCA_DMCSettingsDef.Settings.casualtyJoinMtbDaysByMood;
+            if (mtbDays == null || mtbDays.PointsCount == 0)
+            {
+                return;
+            }
+            foreach (Pawn p in pawns)
+            {
+                if (CanAskToJoin(p) && p.needs?.mood != null && p.needs.mood.CurLevelPercentage is float mood && mood >= mtbDays[0].x
+                    && Rand.MTBEventOccurs(mtbDays.Evaluate(mood), GenDate.TicksPerDay, CheckInterval))
+                {
+                    AskToJoin(p);
+                }
+            }
+        }
+
+        /// <summary>The request stays open until it is answered or the stay is over.</summary>
+        public void AskToJoin(Pawn p)
+        {
+            if (!CanAskToJoin(p))
+            {
+                return;
+            }
+            asked.Add(p);
+            ChoiceLetter_AcceptVisitors letter = (ChoiceLetter_AcceptVisitors)LetterMaker.MakeLetter("ROCA_DMC_M3_JoinLabel".Translate(p.Named("PAWN")),
+                "ROCA_DMC_M3_JoinText".Translate(p.Named("PAWN")), LetterDefOf.AcceptVisitors, new LookTargets(p), null, quest);
+            letter.title = "ROCA_DMC_M3_JoinTitle".Translate(p.Named("PAWN"));
+            letter.pawns.Add(p);
+            letter.acceptedSignal = JoinAcceptedSignal;
+            Find.LetterStack.ReceiveLetter(letter);
+        }
+
+        protected override void ProcessQuestSignal(Signal signal)
+        {
+            base.ProcessQuestSignal(signal);
+            if (signal.tag != JoinAcceptedSignal || !signal.args.TryGetArg("SUBJECT", out Pawn p) || !InOurCare(p))
+            {
+                return;
+            }
+            // No longer a lodger first, so they are the colony's own soldier (with their rank) when recruited.
+            affectedPawns.Remove(p);
+            pawns.Remove(p);
+            recruited++;
+            RecruitUtility.Recruit(p, Faction.OfPlayer);
+            // Already serving past the enlistment age: do not discharge them the moment they transfer.
+            if (ROCARankUtil.RankHediff(p) is Hediff_ROCARank record)
+            {
+                record.serviceAgeExempt = DMCServiceAge.TooOld(p);
+            }
+            Find.LetterStack.ReceiveLetter("ROCA_DMC_M3_JoinedLabel".Translate(p.Named("PAWN")), "ROCA_DMC_M3_JoinedText".Translate(p.Named("PAWN")),
+                LetterDefOf.PositiveEvent, p);
+            // Nobody left to send back.
+            if (recruited >= required && !pawns.Any(InOurCare))
+            {
+                quest.End(QuestEndOutcome.Success);
+            }
+        }
+
+        public override void DoDebugWindowContents(Rect innerRect, ref float curY)
+        {
+            if (State != QuestPartState.Enabled)
+            {
+                return;
+            }
+            foreach (Pawn p in pawns.Where(CanAskToJoin).ToList())
+            {
+                Rect rect = new Rect(innerRect.x, curY, 500f, 25f);
+                if (Widgets.ButtonText(rect, "Ask to join: " + p.LabelShort))
+                {
+                    AskToJoin(p);
+                }
+                curY += rect.height + 4f;
+            }
         }
 
         public override void Cleanup()
         {
             base.Cleanup();
+            foreach (ChoiceLetter_AcceptVisitors letter in JoinRequests().ToList())
+            {
+                Find.LetterStack.RemoveLetter(letter);
+            }
             // Failed or cancelled: they go back to the DMC, and whoever can still walk leaves on their own.
             List<Pawn> left = pawns.Where(InOurCare).ToList();
-            if (left.Count > 0)
-            {
-                left.ForEach(ReturnColonyWeapons);
-                LeaveQuestPartUtility.MakePawnsLeave(left, false, quest);
-            }
+            WalkOff(left);
         }
 
         public override void ReplacePawnReferences(Pawn replace, Pawn with)
         {
             base.ReplacePawnReferences(replace, with);
             pawns.Replace(replace, with);
+            asked.Replace(replace, with);
         }
 
         public override void ExposeData()
@@ -898,6 +1187,8 @@ namespace ROCALogistic
             Scribe_Values.Look(ref arrivalTick, "arrivalTick", -1);
             Scribe_Values.Look(ref joined, "joined");
             Scribe_Collections.Look(ref pawns, "pawns", LookMode.Reference);
+            Scribe_Collections.Look(ref asked, "asked", LookMode.Reference);
+            Scribe_Values.Look(ref recruited, "recruited");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 // Saves from before this was an extra-faction part have neither of these.
@@ -905,6 +1196,8 @@ namespace ROCALogistic
                 affectedPawns ??= new List<Pawn>();
                 pawns ??= new List<Pawn>();
                 pawns.RemoveAll(p => p == null);
+                asked ??= new List<Pawn>();
+                asked.RemoveAll(p => p == null);
             }
         }
     }
@@ -913,6 +1206,7 @@ namespace ROCALogistic
     public static class ROCA_DMCMission_DefOf
     {
         public static FactionDef ROCA_PLAN;
+        public static TransportShipDef ROCA_Ship_LiaisonTransport;
 
         static ROCA_DMCMission_DefOf() => DefOfHelper.EnsureInitializedInCtor(typeof(ROCA_DMCMission_DefOf));
     }

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+
+  <!-- EN: Walker frame -->
+  <ROCA_WalkerFrame.label>步行框架</ROCA_WalkerFrame.label>
+  <!-- EN: Unlocks the Avenger walker frame and its matching weapon rack, loading arms and rocket pod modules. -->
+  <ROCA_WalkerFrame.description>解锁复仇者步行框架，以及配套的武器架、装载臂与火箭炮模块的制造。</ROCA_WalkerFrame.description>
+
+  <!-- EN: Avenger armament -->
+  <ROCA_WalkerArmament.label>复仇者武装</ROCA_WalkerArmament.label>
+  <!-- EN: Unlocks heavy weapon modules for the Avenger, such as the Javelin launcher and the heavy autocannon. -->
+  <ROCA_WalkerArmament.description>解锁复仇者重武器模块的制造，如标枪发射器与重型机炮。</ROCA_WalkerArmament.description>
+
+</LanguageData>

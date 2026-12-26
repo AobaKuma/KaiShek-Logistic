@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 活化銅像的 CE 數值（同時啟用異象與 Combat Extended 時載入）。裝甲為 mm RHA／MPa：擋得住步槍普通彈 -->
+<Patch>
+  <Operation Class="PatchOperationSequence">
+    <operations>
+      <li Class="PatchOperationAdd">
+        <xpath>Defs/ThingDef[@Name="ROCA_LivingBronzeBase"]/statBases</xpath>
+        <value>
+          <MeleeDodgeChance>0</MeleeDodgeChance>
+          <MeleeCritChance>0.2</MeleeCritChance>
+          <MeleeParryChance>0.1</MeleeParryChance>
+          <SmokeSensitivity>0</SmokeSensitivity>
+          <NightVisionEfficiency>0.6</NightVisionEfficiency>
+        </value>
+      </li>
+      <li Class="PatchOperationAddModExtension">
+        <xpath>Defs/ThingDef[defName="ROCA_LivingBronze"]</xpath>
+        <value>
+          <li Class="CombatExtended.RacePropertiesExtensionCE">
+            <bodyShape>Humanoid</bodyShape>
+          </li>
+        </value>
+      </li>
+
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_LivingBronze"]/statBases/ArmorRating_Sharp</xpath>
+        <value><ArmorRating_Sharp>9</ArmorRating_Sharp></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_LivingBronze"]/statBases/ArmorRating_Blunt</xpath>
+        <value><ArmorRating_Blunt>20</ArmorRating_Blunt></value>
+      </li>
+      <li Class="PatchOperationReplace">
+        <xpath>Defs/ThingDef[defName="ROCA_LivingBronze"]/tools</xpath>
+        <value>
+          <tools>
+            <li Class="CombatExtended.ToolCE">
+              <label>walking cane</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>19</power>
+              <cooldownTime>2.2</cooldownTime>
+              <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
+              <armorPenetrationBlunt>8</armorPenetrationBlunt>
+            </li>
+            <li Class="CombatExtended.ToolCE">
+              <label>head</label>
+              <capacities><li>Blunt</li></capacities>
+              <power>12</power>
+              <cooldownTime>2.4</cooldownTime>
+              <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+              <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+              <chanceFactor>0.2</chanceFactor>
+              <armorPenetrationBlunt>5</armorPenetrationBlunt>
+            </li>
+          </tools>
+        </value>
+      </li>
+    </operations>
+  </Operation>
+</Patch>

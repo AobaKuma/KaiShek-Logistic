@@ -1,7 +1,9 @@
 # The slung Stinger launcher (worn graphics). Run inside Krita after krita_common.py.
+# The pictures are shared through FFF, so they are read from and written to that mod.
 # From behind and in front it is the held launcher itself (Launcher.png), muzzle up, so both states match in every detail.
 # From the side it is edge-on, drawn to the same measurements: the antenna is two slotted plates joined by a lattice.
-HELD = TEX + '/Weapon/ROCA_Stinger/Launcher.png'
+OUT = os.path.normpath(ART + '/../../../_Fortified-Framework/1.7/Missiles/Textures/Things/Weapon/FFF_Stinger')
+HELD = OUT + '/Launcher.png'
 WEB, WEBD, STITCH = '#6a6040', '#514a31', '#746a49'
 
 
@@ -47,9 +49,9 @@ STRAP_BACK = 'M 344 86 C 432 150 430 330 282 422'
 for view, mirror in (('north', False), ('south', True)):
     s = back % (-1 if mirror else 1)
     d, n = document('Stinger_Worn_' + view, 512, sling(STRAP_BACK, (398, 290, 105), s) + [('Launcher', HELD, slung(-12, 0.93, mirror))])
-    export(d, n, TEX + '/Weapon/ROCA_Stinger/Worn_%s.png' % view); save(d, n, 'Stinger_Worn_' + view)
+    export(d, n, OUT + '/Worn_%s.png' % view); save(d, n, 'Stinger_Worn_' + view)
 
 side = 'translate(256 256) rotate(8) scale(0.95) rotate(-90) translate(-256 -261)'
 d, n = document('Stinger_Worn_east', 512, sling('M 268 236 C 318 280 318 372 284 424', (309, 330, 96), 'translate(256 256) rotate(8) scale(0.95) translate(-256 -256)') + [
     stroked('Tube', TUBE + PLATES, vanilla(1.35), side, ('Tube fill', TUBE_FILL, side)), stroked('Antenna', PLATES, 3.3, side, ('Antenna fill', PLATE_FILL, side)), ('Rods', RODS, side)])
-export(d, n, TEX + '/Weapon/ROCA_Stinger/Worn_east.png'); save(d, n, 'Stinger_Worn_east')
+export(d, n, OUT + '/Worn_east.png'); save(d, n, 'Stinger_Worn_east')

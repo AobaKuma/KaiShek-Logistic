@@ -5,30 +5,30 @@
   <ROCA_Unit_Infantry.formations.0.label>步兵排</ROCA_Unit_Infantry.formations.0.label>
   <ROCA_Unit_Infantry.formations.1.label>步兵连</ROCA_Unit_Infantry.formations.1.label>
   <ROCA_Unit_Infantry.formations.2.label>步兵营</ROCA_Unit_Infantry.formations.2.label>
-  <ROCA_Unit_Infantry.description>标准步兵部队。装备均衡，专用武器较少。</ROCA_Unit_Infantry.description>
+  <ROCA_Unit_Infantry.description>标准的步兵作战部队。</ROCA_Unit_Infantry.description>
   <ROCA_Unit_Recon.label>侦察连</ROCA_Unit_Recon.label>
   <ROCA_Unit_Recon.brigadeTag>侦察</ROCA_Unit_Recon.brigadeTag>
-  <ROCA_Unit_Recon.description>走在主力前方的轻装部队。较早配发远射程步枪，夜视装备也早于步兵，但头盔与制服较少。</ROCA_Unit_Recon.description>
+  <ROCA_Unit_Recon.description>走在主力前方的轻装部队。配发远射程步枪，并优先取得夜视装备。</ROCA_Unit_Recon.description>
   <ROCA_Unit_Weapons.label>火力连</ROCA_Unit_Weapons.label>
   <ROCA_Unit_Weapons.brigadeTag>火力</ROCA_Unit_Weapons.brigadeTag>
   <ROCA_Unit_Weapons.formations.0.label>火力排</ROCA_Unit_Weapons.formations.0.label>
   <ROCA_Unit_Weapons.formations.1.label>火力连</ROCA_Unit_Weapons.formations.1.label>
   <ROCA_Unit_Weapons.formations.2.label>战斗支援营</ROCA_Unit_Weapons.formations.2.label>
-  <ROCA_Unit_Weapons.description>以机枪与火箭为主的火力部队，步枪配发较少。</ROCA_Unit_Weapons.description>
+  <ROCA_Unit_Weapons.description>以轻重机枪为主的火力部队，能够提供火力压制，支援步兵推进。</ROCA_Unit_Weapons.description>
   <ROCA_Unit_Mortar.label>迫击炮连</ROCA_Unit_Mortar.label>
   <ROCA_Unit_Mortar.brigadeTag>炮兵</ROCA_Unit_Mortar.brigadeTag>
   <ROCA_Unit_Mortar.formations.0.label>迫击炮排</ROCA_Unit_Mortar.formations.0.label>
   <ROCA_Unit_Mortar.formations.1.label>迫击炮连</ROCA_Unit_Mortar.formations.1.label>
   <ROCA_Unit_Mortar.formations.2.label>炮兵营</ROCA_Unit_Mortar.formations.2.label>
-  <ROCA_Unit_Mortar.description>徒步机动的曲射火力部队。配发便携式 81mm 迫击炮与炮弹，步枪较少。</ROCA_Unit_Mortar.description>
+  <ROCA_Unit_Mortar.description>徒步机动的曲射火力部队。配发便携式 81mm 迫击炮与炮弹。</ROCA_Unit_Mortar.description>
   <ROCA_Unit_AntiArmor.label>反装甲连</ROCA_Unit_AntiArmor.label>
   <ROCA_Unit_AntiArmor.brigadeTag>反装甲</ROCA_Unit_AntiArmor.brigadeTag>
   <ROCA_Unit_AntiArmor.formations.0.label>反装甲排</ROCA_Unit_AntiArmor.formations.0.label>
   <ROCA_Unit_AntiArmor.formations.1.label>反装甲连</ROCA_Unit_AntiArmor.formations.1.label>
-  <ROCA_Unit_AntiArmor.description>专门猎杀坦克与重型机械单位的部队。配发便携式陶式导弹发射架，之后还有标枪，两者的导弹都能击穿反应装甲，并以肩射火箭支援。</ROCA_Unit_AntiArmor.description>
+  <ROCA_Unit_AntiArmor.description>对抗坦克与重型机械单位的部队，虽然不如装甲单位来得安全，但至少能够做到一定的迟滞。配发便携式陶式导弹发射架与标枪导弹发射器，两者的导弹都能击穿反应装甲，并以肩射火箭支援。</ROCA_Unit_AntiArmor.description>
   <ROCA_Unit_AirDefense.label>防空连</ROCA_Unit_AirDefense.label>
   <ROCA_Unit_AirDefense.brigadeTag>防空</ROCA_Unit_AirDefense.brigadeTag>
-  <ROCA_Unit_AirDefense.description>守护据点上空。配发毒刺发射器、导弹与便携式搜索雷达，可在敌方空投落地前将其击落。</ROCA_Unit_AirDefense.description>
+  <ROCA_Unit_AirDefense.description>对近空区域进行警戒，并在必要时操作防空导弹拦截目标。配发轻型导弹发射器、导弹与便携式搜索雷达，可在敌方空投落地前将其击落。</ROCA_Unit_AirDefense.description>
   <ROCA_Unit_MilitaryPolice.label>宪兵连</ROCA_Unit_MilitaryPolice.label>
   <ROCA_Unit_MilitaryPolice.brigadeTag>宪兵</ROCA_Unit_MilitaryPolice.brigadeTag>
   <ROCA_Unit_MilitaryPolice.description>负责警备与治安的部队，配有手枪、护目镜与精确射手步枪。</ROCA_Unit_MilitaryPolice.description>
@@ -40,20 +40,20 @@
   <ROCA_Unit_Guard.formations.0.label>守备排</ROCA_Unit_Guard.formations.0.label>
   <ROCA_Unit_Guard.formations.1.label>守备连</ROCA_Unit_Guard.formations.1.label>
   <ROCA_Unit_Guard.formations.2.label>守备营</ROCA_Unit_Guard.formations.2.label>
-  <ROCA_Unit_Guard.description>以人数守住阵地的后备部队。人人都能领到步枪、钢盔与制服，但只有旧式装备。</ROCA_Unit_Guard.description>
+  <ROCA_Unit_Guard.description>以人数守住阵地的后备部队。能领到最基本的步枪、钢盔与制服，但只有旧式装备。</ROCA_Unit_Guard.description>
   <ROCA_Unit_Medical.label>卫生连</ROCA_Unit_Medical.label>
   <ROCA_Unit_Medical.brigadeTag>卫生</ROCA_Unit_Medical.brigadeTag>
   <ROCA_Unit_Medical.formations.0.label>卫生排</ROCA_Unit_Medical.formations.0.label>
   <ROCA_Unit_Medical.formations.1.label>卫生连</ROCA_Unit_Medical.formations.1.label>
-  <ROCA_Unit_Medical.description>负责救护伤员的部队。配发医药、睡袋与医疗床，武器很少。</ROCA_Unit_Medical.description>
+  <ROCA_Unit_Medical.description>负责救护伤员的部队。配发医药、睡袋与医疗床。</ROCA_Unit_Medical.description>
   <ROCA_Unit_Chemical.label>防化连</ROCA_Unit_Chemical.label>
   <ROCA_Unit_Chemical.brigadeTag>防化</ROCA_Unit_Chemical.brigadeTag>
   <ROCA_Unit_Chemical.formations.0.label>防化排</ROCA_Unit_Chemical.formations.0.label>
   <ROCA_Unit_Chemical.formations.1.label>防化连</ROCA_Unit_Chemical.formations.1.label>
-  <ROCA_Unit_Chemical.description>负责烟幕与污染环境作业的部队。人人配发面具，另有烟幕与燃烧弹发射器、烟罐背包和消防背包。</ROCA_Unit_Chemical.description>
+  <ROCA_Unit_Chemical.description>负责施放烟幕与清理污染环境的工兵部队。配发防毒面具、烟幕与燃烧弹发射器、烟罐包和消防泡沫背包，并有少量 A 级防护服供先行进入污染区的人员使用。</ROCA_Unit_Chemical.description>
   <ROCA_Unit_Maintenance.label>维修连</ROCA_Unit_Maintenance.label>
   <ROCA_Unit_Maintenance.brigadeTag>维修</ROCA_Unit_Maintenance.brigadeTag>
   <ROCA_Unit_Maintenance.formations.0.label>维修排</ROCA_Unit_Maintenance.formations.0.label>
   <ROCA_Unit_Maintenance.formations.1.label>维修连</ROCA_Unit_Maintenance.formations.1.label>
-  <ROCA_Unit_Maintenance.description>维持机械与步行框架运作的部队。配发零部件、钢材与机工连体服，武器很少。</ROCA_Unit_Maintenance.description>
+  <ROCA_Unit_Maintenance.description>维持机械与步行框架运作的机修保障部队。配发零部件、钢材与机工连体服。</ROCA_Unit_Maintenance.description>
 </LanguageData>

@@ -17,7 +17,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Infantry</defName>
     <label>infantry</label>
-    <description>A standard infantry unit. Balanced equipment, few special weapons.</description>
+    <description>A standard infantry combat unit.</description>
     <brigadeTag>IR</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Infantry</symbol>
     <order>0</order>
@@ -122,7 +122,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Recon</defName>
     <label>reconnaissance company</label>
-    <description>A light unit that scouts ahead. Issued long-range rifles early and night vision sooner than the infantry, but fewer helmets and uniforms.</description>
+    <description>A light unit that moves ahead of the main force. Issued long-range rifles and given priority for night vision equipment.</description>
     <brigadeTag>RB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Recon</symbol>
     <order>5</order>
@@ -202,7 +202,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Weapons</defName>
     <label>weapons company</label>
-    <description>Built around machine guns and rockets, with fewer rifles.</description>
+    <description>A fire unit built around light and heavy machine guns, able to suppress the enemy in support of the infantry's advance.</description>
     <brigadeTag>WB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Weapons</symbol>
     <order>10</order>
@@ -303,7 +303,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Mortar</defName>
     <label>mortar company</label>
-    <description>Indirect fire on foot. Issued portable 81mm mortars and the shells to feed them, with fewer rifles.</description>
+    <description>An indirect-fire unit that moves on foot. Issued portable 81mm mortars and shells.</description>
     <brigadeTag>FAB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Mortar</symbol>
     <order>20</order>
@@ -414,7 +414,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_AntiArmor</defName>
     <label>anti-armor company</label>
-    <description>Hunts tanks and heavy mechanoids. Issued portable TOW launchers, and later Javelins, whose missiles defeat reactive armour, backed by shoulder-fired rockets.</description>
+    <description>A unit that fights tanks and heavy mechanical units. It is not as safe as an armored unit, but it can at least slow the enemy down. Issued portable TOW launchers and Javelin launchers, whose missiles can both defeat reactive armor, backed by shoulder-fired rockets.</description>
     <brigadeTag>ATB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/AntiArmor</symbol>
     <order>25</order>
@@ -525,7 +525,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_AirDefense</defName>
     <label>air defense company</label>
-    <description>Guards the sky over the base. Issued Stinger launchers, missiles and a portable search radar that lets them shoot down enemy drop pods.</description>
+    <description>Keeps watch over the nearby airspace and engages targets with anti-air missiles when needed. Issued light missile launchers, missiles and a portable search radar, which let it shoot down enemy drop pods before they land.</description>
     <brigadeTag>ADB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/AirDefense</symbol>
     <order>30</order>
@@ -539,7 +539,7 @@
         <minCount>1</minCount>
         <maxCount>3</maxCount>
         <items>
-          <li><thingDef>ROCA_Apparel_StingerLauncher</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+          <li><thingDef>FFF_Apparel_StingerLauncher</thingDef><minCooperationLevel>4</minCooperationLevel></li>
         </items>
       </li>
       <li>
@@ -549,7 +549,7 @@
         <minCount>2</minCount>
         <maxCount>6</maxCount>
         <items>
-          <li><thingDef>ROCA_Missile_Stinger</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+          <li><thingDef>FFF_Missile_Stinger</thingDef><minCooperationLevel>4</minCooperationLevel></li>
         </items>
       </li>
       <li>
@@ -614,7 +614,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_MilitaryPolice</defName>
     <label>military police company</label>
-    <description>Guards and keeps order. Issued sidearms, goggles and a marksman rifle.</description>
+    <description>A unit that handles security and public order, issued sidearms, goggles and marksman rifles.</description>
     <brigadeTag>MPB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/MilitaryPolice</symbol>
     <order>40</order>
@@ -703,7 +703,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_SpecialForces</defName>
     <label>special forces team</label>
-    <description>A small elite team. High-grade equipment in small numbers.</description>
+    <description>A small elite team. High-grade equipment, but issued in small numbers.</description>
     <brigadeTag>SFB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/SpecialForces</symbol>
     <order>50</order>
@@ -720,6 +720,7 @@
         <maxCount>6</maxCount>
         <items>
           <li><thingDef>ROCA_T91AR</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_XT68AR</thingDef><minCooperationLevel>5</minCooperationLevel></li>
           <li><thingDef>ROCA_XT107SMG</thingDef><minCooperationLevel>5</minCooperationLevel></li>
         </items>
       </li>
@@ -784,7 +785,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Guard</defName>
     <label>garrison company</label>
-    <description>A reserve unit raised in numbers to hold ground. Everyone is issued a rifle, helmet and uniform, but only old patterns.</description>
+    <description>A reserve unit that holds its positions by weight of numbers. Issued the most basic rifles, steel helmets and uniforms, but only in old patterns.</description>
     <brigadeTag>GDB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Guard</symbol>
     <order>5</order>
@@ -869,7 +870,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Medical</defName>
     <label>medical company</label>
-    <description>Keeps the wounded alive. Issued medicine, bedrolls and hospital beds, with few weapons.</description>
+    <description>A unit that cares for the wounded. Issued medicine, bedrolls and hospital beds.</description>
     <brigadeTag>MDB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Medical</symbol>
     <order>12</order>
@@ -969,7 +970,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Chemical</defName>
     <label>chemical company</label>
-    <description>Lays smoke and works in contaminated ground. Issued masks for everyone, smoke and incendiary launchers, smokepop belts and firefoam packs.</description>
+    <description>An engineer unit that lays smoke and clears contaminated ground. Issued gas masks, smoke and incendiary launchers, smokepop packs and firefoam packs, along with a few Level A protective suits for those who enter contaminated areas first.</description>
     <brigadeTag>CMB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Chemical</symbol>
     <order>45</order>
@@ -1025,6 +1026,15 @@
         </items>
       </li>
       <li>
+        <key>HazmatSuit</key>
+        <perSoldier>0.125</perSoldier>
+        <minCount>1</minCount>
+        <maxCount>3</maxCount>
+        <items>
+          <li><thingDef>ROCA_Apparel_HazmatSuit</thingDef><minCooperationLevel>4</minCooperationLevel></li>
+        </items>
+      </li>
+      <li>
         <key>Rifle</key>
         <perSoldier>0.25</perSoldier>
         <minCount>1</minCount>
@@ -1069,7 +1079,7 @@
   <ROCALogistic.ROCA_UnitTypeDef>
     <defName>ROCA_Unit_Maintenance</defName>
     <label>maintenance company</label>
-    <description>Keeps machines and walker frames running. Issued components, steel and mechanic coveralls, with few weapons.</description>
+    <description>A maintenance and support unit that keeps machines and walker frames running. Issued components, steel and mechanic coveralls.</description>
     <brigadeTag>MTB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Maintenance</symbol>
     <order>70</order>

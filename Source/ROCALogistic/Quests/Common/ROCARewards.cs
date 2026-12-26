@@ -36,6 +36,9 @@ namespace ROCALogistic
     {
         public string pawnName;
         public string rankLabel;
+
+        /// <summary>Above 0: days credited toward the time in rank instead of a promotion.</summary>
+        public int creditDays;
         public SkillDef skill;
         public float skillXp;
 
@@ -43,7 +46,7 @@ namespace ROCALogistic
         {
             get
             {
-                yield return QuestPartUtility.GetStandardRewardStackElement("ROCA_Reward_Promotion".Translate(rankLabel),
+                yield return QuestPartUtility.GetStandardRewardStackElement(creditDays > 0 ? "ROCA_Reward_Credit".Translate(creditDays) : "ROCA_Reward_Promotion".Translate(rankLabel),
                     (Rect r) =>
                     {
                         if (RewardDMCTex.Merit != null)
@@ -61,13 +64,15 @@ namespace ROCALogistic
             }
         }
 
-        public override string GetDescription(RewardsGeneratorParams parms) => "ROCA_Reward_PromotionTip".Translate(pawnName, rankLabel).Resolve();
+        public override string GetDescription(RewardsGeneratorParams parms) =>
+            (creditDays > 0 ? "ROCA_Reward_CreditTip".Translate(pawnName, creditDays) : "ROCA_Reward_PromotionTip".Translate(pawnName, rankLabel)).Resolve();
 
         public override void ExposeData()
         {
             base.ExposeData();
             Scribe_Values.Look(ref pawnName, "pawnName");
             Scribe_Values.Look(ref rankLabel, "rankLabel");
+            Scribe_Values.Look(ref creditDays, "creditDays");
             Scribe_Defs.Look(ref skill, "skill");
             Scribe_Values.Look(ref skillXp, "skillXp");
         }

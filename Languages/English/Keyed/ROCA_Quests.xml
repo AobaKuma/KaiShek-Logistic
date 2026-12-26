@@ -56,7 +56,7 @@
 
   <!-- {0} = the staff officer's full name -->
   <ROCA_DocQuest_ArrivedLabel>Staff documents arrived</ROCA_DocQuest_ArrivedLabel>
-  <ROCA_DocQuest_ArrivedText1>The paperwork from {0} has arrived by drop pod near our trade beacons or the colony centre. The command expects every document back intact.</ROCA_DocQuest_ArrivedText1>
+  <ROCA_DocQuest_ArrivedText1>The paperwork from {0} has arrived by drop pod near our trade beacons or the colony center. The command expects every document back intact.</ROCA_DocQuest_ArrivedText1>
   <ROCA_DocQuest_ArrivedText2>Sealed document cases have landed near our trade beacons. The covering note is signed by {0}: "Process, stamp, return. All of it."</ROCA_DocQuest_ArrivedText2>
   <ROCA_DocQuest_ArrivedText3>The garrison command's backlog has arrived. {0} asks that work begin as soon as possible: the staff section is already behind schedule.</ROCA_DocQuest_ArrivedText3>
 
@@ -100,4 +100,9 @@
   <ROCA_Reward_SkillXpTip>{0} gains {2} {1} experience from the course.</ROCA_Reward_SkillXpTip>
   <ROCA_Reward_Payment>Payment ~{0}</ROCA_Reward_Payment>
   <ROCA_Reward_PaymentTip>Sent by drop pod once the depot signs for the goods. {0} is the contract estimate; the final amount follows the market value of what we actually deliver.</ROCA_Reward_PaymentTip>
+
+  <!-- 舊存檔補上的陣營 -->
+  <ROCA_Factions_AddedLabel>New factions</ROCA_Factions_AddedLabel>
+  <ROCA_Factions_AddedGarrison>{0} has {1} bases on this planet. You can trade with them, and their quartermasters may ask you to deliver supplies or look after cargo.</ROCA_Factions_AddedGarrison>
+  <ROCA_Factions_AddedNorimco>{0} is on this planet as well. Its machines are hostile to all humans, and may raid your colony.</ROCA_Factions_AddedNorimco>
 </LanguageData>

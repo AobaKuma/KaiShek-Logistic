@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<LanguageData>
-  <ROCA_Stinger_Warhead.label>刺針彈頭</ROCA_Stinger_Warhead.label>
-  <ROCA_Stinger_Warhead.description>尺寸配合刺針的小型高爆彈頭。</ROCA_Stinger_Warhead.description>
-  <ROCA_Stinger_Warhead.designWord>高爆</ROCA_Stinger_Warhead.designWord>
-  <ROCA_Stinger_Guidance.label>刺針尋標器</ROCA_Stinger_Guidance.label>
-  <ROCA_Stinger_Guidance.description>追蹤熱源的被動紅外線尋標器。若有室內房間比室外熱至少 15°C，會鎖定其中最熱的一間；沒有有效目標時依慣性墜落。</ROCA_Stinger_Guidance.description>
-  <ROCA_Stinger_Guidance.designWord>紅外</ROCA_Stinger_Guidance.designWord>
-</LanguageData>

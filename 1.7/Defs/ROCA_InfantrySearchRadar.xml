@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    步兵搜索雷達（DESIGN_SupplyRequisition.md §3.7），複製自 DMSE_InfantrySearchRadar。
+    有運作中的我方搜索雷達時，刺針才能在敵方空投落地前接戰。
+    刺針飛彈與發射具在 FFF（1.7/Missiles/Defs/Missile/FFF_Stinger.xml），本模組的製作條件見 ../Patches/ROCA_Stinger.xml。
+  -->
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>ROCA_InfantrySearchRadar</defName>
+    <label>infantry search radar</label>
+    <description>A lightweight search radar that detects enemy drop pods and missiles before they arrive, so that light missile launcher crews can engage them. Its range is short and it cannot guide missiles.\n\nCarried in the inventory and set up on an adjacent cell while drafted. A built-in battery runs it for about 18 hours and recharges when it is set up near a power grid.</description>
+    <uiIconPath>Things/Building/Security/ROCA/Radar_SearchIcon</uiIconPath>
+    <techLevel>Industrial</techLevel>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/Radar_Stand</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.3,1.3)</drawSize>
+      <drawRotated>false</drawRotated>
+    </graphicData>
+    <size>(1,1)</size>
+    <altitudeLayer>Building</altitudeLayer>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <rotatable>true</rotatable>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.25</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <pathCost>30</pathCost>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <minifiedDef>FFF_MinifiedTurret</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <recipeMaker>
+      <workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+      <workSkill>Crafting</workSkill>
+      <effectWorking>Smith</effectWorking>
+      <soundWorking>Recipe_Smith</soundWorking>
+      <recipeUsers>
+        <li>TableMachining</li>
+      </recipeUsers>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <researchPrerequisite>ROCA_FieldAirDefense</researchPrerequisite>
+    </recipeMaker>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>80</MaxHitPoints>
+      <WorkToBuild>6000</WorkToBuild>
+      <WorkToMake>9000</WorkToMake>
+      <Mass>12</Mass>
+      <Flammability>0.4</Flammability>
+    </statBases>
+    <costList>
+      <Steel>60</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>120</basePowerConsumption>
+        <showPowerNeededIfOff>false</showPowerNeededIfOff>
+      </li>
+      <li Class="Fortified.CompProperties_BuiltInBattery">
+        <capacity>90</capacity>
+        <chargeWatts>400</chargeWatts>
+      </li>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+      <li Class="Fortified.CompProperties_SearchRadar">
+        <worldDetectionRange>3.5</worldDetectionRange>
+        <searchDistance>80</searchDistance>
+        <powerLevel>1</powerLevel>
+        <antiStealthLevel>0</antiStealthLevel>
+        <ticksPerDistance>8</ticksPerDistance>
+      </li>
+      <li Class="Fortified.CompProperties_TurretFacingRenderer">
+        <texPath>Things/Building/Security/ROCA/Radar_SearchHead</texPath>
+        <drawSize>(1.3,1.3)</drawSize>
+        <altitudeOffset>0.01</altitudeOffset>
+        <rotationSpeedDegPerTick>4</rotationSpeedDegPerTick>
+        <idleTurnDegreesPerTick>3</idleTurnDegreesPerTick>
+        <idleTurnDuration>600</idleTurnDuration>
+        <idleTurnIntervalMin>1</idleTurnIntervalMin>
+        <idleTurnIntervalMax>2</idleTurnIntervalMax>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MinifiedThingDeployableGraphicExt">
+        <graphicData>
+          <texPath>Things/Building/Security/ROCA/Radar_SearchPack</texPath>
+          <graphicClass>Graphic_Single</graphicClass>
+          <drawSize>1</drawSize>
+        </graphicData>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+</Defs>

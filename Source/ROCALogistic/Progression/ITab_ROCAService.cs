@@ -184,7 +184,7 @@ namespace ROCALogistic
             {
                 chips.Add(new Chip(h.branch.LabelCap, h.branch.description) { icon = h.branch.Icon });
             }
-            chips.Add(new Chip(h.TimeInRankText));
+            chips.Add(new Chip(h.TimeInRankText, "ROCA_Tab_TimeInRankTip".Translate(ROCA_DMCSettingsDef.Settings.creditCapFraction.ToStringPercent("0"))));
             if (DMCServiceAge.Bound(h))
             {
                 float left = DMCServiceAge.YearsLeft(h.pawn);

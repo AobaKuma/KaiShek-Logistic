@@ -143,8 +143,8 @@
 
 | 欄位 | 等級 4 | 等級 5 新增 |
 |---|---|---|
-| 發射具 | `ROCA_Apparel_StingerLauncher` ※ | — |
-| 飛彈 | `ROCA_Missile_Stinger` ※ | — |
+| 發射具 | `FFF_Apparel_StingerLauncher` ※ | — |
+| 飛彈 | `FFF_Missile_Stinger` ※ | — |
 | 雷達 | `ROCA_InfantrySearchRadar` ※ | — |
 | 步槍 | `ROCA_T86AR` | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 | — |
@@ -164,7 +164,7 @@
 
 | 欄位 | 等級 5 | 等級 6 新增 |
 |---|---|---|
-| 主武器 | `ROCA_T91AR`、`ROCA_XT107SMG` | — |
+| 主武器 | `ROCA_T91AR`、`ROCA_XT68AR`、`ROCA_XT107SMG` | — |
 | 頭盔 | `ROCA_Apparel_Helmet` | — |
 | 制服／面具 | `ROCA_Apparel_FieldUniform`、`ROCA_Apparel_MaskPouch` | — |
 | 背心 | `ROCA_Apparel_ProtectiveVestBlack` | — |
@@ -205,7 +205,7 @@
 |---|---|---|
 | 守備連（等級 3 起） | 步槍 `ROCA_T65AR`、`ROCA_T57R`（1，4～24）；等級 4 加 `ROCA_Turret_T74GPMG`（0.125，1～3） | M1 鋼盔、BDU、面具（1，4～24） |
 | 衛生連（等級 3 起） | 醫藥 `MedicineIndustrial`，等級 4 加 `Penoxycyline`（2，10～40）；病床 `Bedroll`，等級 4 加 `HospitalBed`（0.25，1～6） | 手槍、步槍（0.25，1～6）；鋼盔、BDU、面具（0.5） |
-| 化學兵連（等級 4 起） | 面具（1，4～24）；發射器 `Gun_SmokeLauncher`，等級 5 加 `Gun_IncendiaryLauncher`（0.125，1～3）；`Apparel_SmokepopBelt`、`Apparel_FirefoampopPack`（0.25，1～6） | 步槍（0.25）；鋼盔、BDU、背心（0.5） |
+| 化學兵連（等級 4 起） | 面具（1，4～24）；發射器 `Gun_SmokeLauncher`，等級 5 加 `Gun_IncendiaryLauncher`（0.125，1～3）；`Apparel_SmokepopBelt`、`Apparel_FirefoampopPack`（0.25，1～6）；`ROCA_Apparel_HazmatSuit`（0.125，1～3） | 步槍（0.25）；鋼盔、BDU、背心（0.5） |
 | 保修連（等級 5 起） | `ComponentIndustrial`（1，5～20）；`ROCA_Apparel_MechanicCoverall`；`Steel`（10，100～300）；等級 6 加 `ComponentSpacer`（0.05，1～2） | 手槍、步槍（0.25）；鋼盔、面具（0.5） |
 
 CE 移除了 `Gun_SmokeLauncher`，所以 CE 下化學兵連改為等級 4 就有燃燒彈發射器、彈藥單多出 `Ammo_30x64mmFuel_Incendiary` 與 `_Foam`、等級 5 加 `ROCA_Apparel_CBRNMask`（沒有品質的品項現在由「司令部配發品不收」擋下，不需先補品質）。
@@ -240,35 +240,31 @@ CE 移除了 `Gun_SmokeLauncher`，所以 CE 下化學兵連改為等級 4 就�
 
 CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制擋不住。因此沒有品質、又列在任何補給清單上的物品一律拒收捐贈，玩家自製的也一樣。
 
-### 3.7 新裝備：刺針（自 DMSE 複製）
+### 3.7 新裝備：刺針（FFF 共用）與步兵搜索雷達
 
-刺針用到的程式都已在 FFF，而 FFF 是本模組的必要前置，所以只要複製 Def 與貼圖，**不需要依賴 DMSE**。**[XML]**
+2026-12-25 起，刺針飛彈與發射具只有一份，放在 FFF 的 Missile 系統（`1.7/Missiles/Defs/Missile/FFF_Stinger.xml`），本模組與 DMSE 共用。舊存檔的 `ROCA_*`、`DMSE_*` 名稱由 `FFF_StingerRenames.xml` 轉換。**不需要依賴 DMSE**。**[XML]**
 
-| DMSE 來源 | 本模組 | 調整 |
-|---|---|---|
-| `DMSE_Apparel_SamLauncher` | `ROCA_Apparel_StingerLauncher` | 移除軍刀巡飛彈（`extraAmmoDefs` 與第二個射擊模式） |
-| `DMSE_Projectile_Stinger` | `ROCA_Projectile_Stinger` | — |
-| `DMSE_Missile_Stinger` | `ROCA_Missile_Stinger` | 改用 `MissileItemExtension` 固定構型，不帶裝配介面；材料的鎢鋼與沖壓零件換成原版材料 |
-| `DMSE_MissileBody_Stinger`、`DMSE_Incoming_Stinger`、`DMSE_Launch_Stinger` | 同名改 `ROCA_` 前綴 | 父項直接用 `FFF_Missile*ProjectileBase` |
-| `DMSE_Light_Warhead_HE`、`DMSE_Light_Guidance_IR` | 同上 | 只相容刺針彈體 |
-| `DMSE_Namer_Stinger`、`DMSE_NamerPack_Stinger` | 不複製 | 只有裝配介面會用到命名 |
-| `DMSE_LaunchFx_Manpads` | `ROCA_LaunchFx_Stinger` | 發射煙霧設定 |
-| `DMSE_InfantrySearchRadar` | `ROCA_InfantrySearchRadar` | 併入 `DMSE_InfantryDeviceBase` 的內容 |
-| CE 補丁中的刺針段落 | `1.7/CombatExtended` | 發射具體積、彈體破片、穿甲 |
+| 內容 | 位置 |
+|---|---|
+| 發射具 `FFF_Apparel_StingerLauncher`、飛彈 `FFF_Missile_Stinger`、彈體、部件、投射物、貼圖與翻譯 | FFF `1.7/Missiles` |
+| CE 數值（體積、破片、穿甲、命中率） | FFF `1.7/CE/Patches/FFF_Stinger_CE.xml` |
+| 本模組的製作條件、不可交易、升空外觀 | `1.7/Patches/ROCA_Stinger.xml` |
+| DMSE 的製作條件、買賣、裝配介面、輕型巡飛彈的射擊模式 | DMSE `1.7/Patches/Patch_FFF_Stinger.xml` |
+| 步兵搜索雷達 `ROCA_InfantrySearchRadar`（複製自 DMSE） | `1.7/Defs/ROCA_InfantrySearchRadar.xml` 與 `1.7/CombatExtended/Patches/ROCA_InfantrySearchRadar_CE.xml` |
 
 **雷達是必要的。** FFF 只有在地圖上有運作中的我方搜索雷達時，才會攔下敵方空投並交給發射具接戰；沒有雷達時空投照常落地。刺針不靠雷達只能對付末端俯衝的飛彈，而飛彈主要來自 DMSE。因此雷達要和發射具一起配發。它可收進背包，內建電池約可用 18 小時。
 
-實作在 `1.7/Defs/ROCA_Stinger.xml` 與 `1.7/CombatExtended/Patches/ROCA_Stinger_CE.xml`：
+實作要點：
 
-- 貼圖都已複製到本模組（`Textures/Things/Weapon/ROCA_Stinger`、`Textures/Things/Building/Security/ROCA/Radar_*`），發射具的背負貼圖以 Krita 重畫（`Source/Art/krita_stinger.py`、`Source/Art/Krita/Stinger_Worn_*.kra`），發射特效改用 FFF 的，點火音效改用原版 `Shot_IncendiaryLauncher`。
-- 三項都在 `TableMachining` 製作，需 `ROCA_Research_B`；都不可交易，也不能捐贈。
+- 刺針貼圖在 FFF 的 `1.7/Missiles/Textures/Things/Weapon/FFF_Stinger`，雷達貼圖在本模組的 `Textures/Things/Building/Security/ROCA/Radar_*`；發射具的背負貼圖以 Krita 重畫（`Source/Art/krita_stinger.py`、`Source/Art/Krita/Stinger_Worn_*.kra`），發射特效改用 FFF 的，點火音效改用原版 `Shot_IncendiaryLauncher`。
+- 三項都在 `TableMachining` 製作，需 `ROCA_Research_B`（啟用 DMSE 時刺針改依 DMSE 的研究）；都不可交易，也不能捐贈。
 - 實測預警時間 640 ticks。射手瞄準 90 ticks、每次發射後冷卻 300 ticks，所以一名射手對同一批空投最多射兩枚。射擊 14 級時每枚命中率約 50%。
-- CE 的射擊精度尺度不同（約 2～2.8），FFF 直接相乘會讓命中率變成 100%，所以 CE 補丁把 `maxHitChance` 降為 0.24。DMSE 的刺針也有同樣問題，根本修正在 FFF。
+- CE 的射擊精度尺度不同（約 2～2.8），FFF 直接相乘會讓命中率變成 100%，所以 FFF 的 CE 補丁把 `maxHitChance` 降為 0.24，DMSE 也一併套用。
 - 沒有人員的空投（包括 DMC 的補給貨櫃）不會被攔。
 - 發射具在腰帶層，不能與面具攜行袋或通訊背包同時穿戴。
 - 只啟用 FFF 時，不會出現 NPC 飛彈陣地事件（已測）。
-- **發布順序：** 雷達的內建電池（`CompProperties_BuiltInBattery`）在 2026-12-22 的工作坊版 FFF 還沒有。要先發布新版 FFF，再發布本模組，否則會有 XML 紅字，雷達也只能接電網。
-- 與 DMSE 同時啟用時會有兩套刺針。defName 不衝突，但彈藥不互通；需要時可用條件補丁把對方的飛彈加進 `extraAmmoDefs`。
+- **發布順序：** 雷達的內建電池（`CompProperties_BuiltInBattery`）在 2026-12-22 的工作坊版 FFF 還沒有。刺針本體也在新版 FFF。要先發布新版 FFF，再發布本模組與 DMSE，否則會有 XML 紅字，刺針會消失，雷達也只能接電網。
+- 與 DMSE 同時啟用時只有一種刺針：材料與研究依 DMSE，機械加工臺也能製作，發射具可另外裝填輕型巡飛彈，並維持不可交易。
 
 ### 3.8 新裝備：反裝甲武器
 
@@ -291,7 +287,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 - **CE**：現有的 M72 在 CE 版使用 40mm 榴彈，對 59 式幾乎無效，尚未更動。
 - **貼圖**：`Source/Art/krita_tow.py`（拖式）、`krita_tow_worn.py`（拖式背負圖，簡化重畫）、`krita_javelin.py`（紅隼二型、標槍）與 `krita_m72.py`（M72），在 Krita 執行。紅隼一型使用作者原稿（原先掛在 M72 名下），由 `export_guns.py` 輸出。拖式的底圖由 `tow_split.py` 自 `TOW/reference.png` 拆出，米色部分成為遮罩。
 - **連身工作服貼圖**：重畫順序為 `Source/Art/coverall_bodies.py`（由 DMS 制服描出五種體型的外形，體型不變就不用重跑）→ 在 Krita 依序執行 `krita_common.py`、`krita_apparel.py`、`krita_coverall.py`，並於第二次呼叫 `flush()` → `apparel_slice.py coverall` 切成 16 張貼圖與遮罩。布料以白灰階繪製供塗裝，名條與軍種條不塗裝。外框沿用衣物的寬度，不套用下面的武器黑邊規則。
-- **飛行服與飛行頭盔貼圖**：做法同上，外形共用 `coverall_bodies.json`；在 Krita 依序執行 `krita_common.py`、`krita_apparel.py`、`krita_flight.py`，並於第二次呼叫 `flush()` → `apparel_slice.py flight` 切成 24 張貼圖與遮罩。可塗裝的只有飛行服布料與盔殼；抗 G 褲、救生背心、吊帶、遮陽鏡與氧氣面罩不塗裝。
+- **飛行服與飛行頭盔貼圖**：做法同上，外形共用 `coverall_bodies.json`；在 Krita 依序執行 `krita_common.py`、`krita_apparel.py`、`krita_flight.py`，並於第二次呼叫 `flush()` → `apparel_slice.py flight` 切成 30 張貼圖與遮罩。可塗裝的只有飛行服布料與盔殼；抗 G 褲、救生背心、吊帶、遮陽鏡與氧氣面罩不塗裝。穿戴時遮陽鏡是半透明的：頭盔貼圖在鏡片處挖空，`FlightGlass*`（鏡片）與 `FlightLining`（內襯）由 `renderNodeProperties` 另外疊上；深淺由 `krita_flight.py` 的 `TINT` 決定。物品圖示的鏡片仍是實色。
 - **黑邊**：全部武器貼圖統一為原版粗細：128px 貼圖上 3px，即遊戲內 0.0234 格。貼圖內部不留純黑線，改為周圍顏色的深色過渡；工兵鏟的孔洞除外。
   - 工具是 `Source/Art/outline_width.py`。既有武器的原圖在 `Source/Art/WeaponOriginals`，`--all` 由原圖重新產生貼圖；`export_guns.py` 輸出時會自動更新原圖並套用。顯示尺寸不是 1 格的武器要登記在 `DRAW`。
   - Krita 腳本重新輸出後，依序執行 `--set 1.6 …/TOW_Base.png`、`--drawn`，再執行 `tow_bake.py`。
@@ -518,7 +514,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 | `Source/ROCALogistic/Weapons/` | 新增：砲塔塗裝與專用彈藥、標槍發射具與聚能彈頭 |
 | `1.7/Exosuit/Defs/ROCA_DMC_UnitType_Armor.xml` | 新增：裝甲連，隨 Exosuit Framework 載入 |
 | `1.7/Defs/ROCA_Mortar81.xml` | 新增：便攜式迫砲 |
-| `1.7/Defs/ROCA_Stinger.xml` | 新增：刺針全套與步兵搜索雷達 |
+| `1.7/Defs/ROCA_InfantrySearchRadar.xml`、`1.7/Patches/ROCA_Stinger.xml` | 新增：步兵搜索雷達；FFF 刺針的製作條件 |
 | `1.7/CombatExtended/Patches/` | 新增：迫砲與刺針的 CE 補丁 |
 | `Textures/` | 迫砲新圖；從 DMSE 複製刺針與雷達貼圖 |
 | `1.7/Defs/DMC/ROCA_DMC_Supply.xml` | 新增：三種貨櫃 |

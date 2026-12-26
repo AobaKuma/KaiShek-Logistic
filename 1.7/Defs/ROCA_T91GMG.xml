@@ -10,7 +10,7 @@
   <ThingDef ParentName="BaseArtilleryBuilding">
     <defName>ROCA_Turret_T91GMG</defName>
     <label>T91 grenade machine gun</label>
-    <description>A belt-fed 40 mm grenade machine gun on a tripod, crewed by one soldier. It lobs bursts of high-explosive grenades that break up groups of infantry at long range, but do little to heavy armour.\n\nIt needs a clear line of sight and cannot hit close targets. A soldier can pick it up and carry it folded on the back.</description>
+    <description>A belt-fed 40 mm grenade machine gun on a tripod, crewed by one soldier. It lobs bursts of high-explosive grenades that break up groups of infantry at long range, but do little to heavy armor.\n\nIt needs a clear line of sight to the target and cannot hit targets that are too close. A soldier can pick it up and carry it folded on the back.</description>
     <techLevel>Industrial</techLevel>
     <uiIconPath>Things/Building/Security/ROCA/T91GMG_Icon</uiIconPath>
     <graphicData>
@@ -84,7 +84,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>ROCA_Apparel_T91GMG</defName>
     <label>T91 grenade machine gun (folded)</label>
-    <description>A belt-fed 40 mm grenade machine gun, folded with its tripod to be carried on the back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nIt lobs bursts of high-explosive grenades that break up groups of infantry at long range, but do little to heavy armour. It needs a clear line of sight and cannot hit close targets.</description>
+    <description>A belt-fed 40 mm grenade machine gun, folded with its tripod to be carried on the back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nIt lobs bursts of high-explosive grenades that break up groups of infantry at long range, but do little to heavy armor. It needs a clear line of sight to the target and cannot hit targets that are too close.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Turret_T91GMG</ThingDef>
     </descriptionHyperlinks>
@@ -127,7 +127,7 @@
         <Crafting>7</Crafting>
       </skillRequirements>
       <researchPrerequisites>
-        <li>ROCA_Research_B</li>
+        <li>ROCA_HeavySupport</li>
       </researchPrerequisites>
     </recipeMaker>
     <thingCategories>

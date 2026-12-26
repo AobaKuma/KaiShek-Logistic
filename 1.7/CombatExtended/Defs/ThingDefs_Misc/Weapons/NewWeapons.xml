@@ -5,7 +5,7 @@
   <ThingDef ParentName="BaseMakeableGun">
     <defName>ROCA_T65K2AR</defName>
     <label>T65K2 assault rifle</label>
-    <description>The standard-issue assault rifle every rifle trainee learns on. Heavier than newer designs, but with excellent range and stability.</description>
+    <description>The standard-issue assault rifle every rifle trainee learns on. Heavier than newer designs, but with excellent range and stability. Its mechanism, however, never seems very willing to switch to three-round burst or full auto.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -58,7 +58,7 @@
       </li>
     </comps>
     <recipeMaker>
-      <researchPrerequisite>ROCA_Research_A</researchPrerequisite>
+      <researchPrerequisite>ROCA_SquadSupport</researchPrerequisite>
     </recipeMaker>
     <tools>
       <li Class="CombatExtended.ToolCE">
@@ -100,7 +100,7 @@
   <ThingDef ParentName="FFF_MinifiedTurretEquippable">
     <defName>ROCA_T74GPMG</defName>
     <label>T74 general-purpose machine gun</label>
-    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armour, can fire it from the hands.</description>
+    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armor, can fire it from the hands.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Turret_T74GPMG</ThingDef>
     </descriptionHyperlinks>
@@ -251,7 +251,7 @@
   <ThingDef ParentName="BaseMakeableGun">
     <defName>ROCA_M249SAW</defName>
     <label>M249 squad automatic weapon</label>
-    <description>A belt-fed light machine gun firing 5.56mm. Lighter than a true GPMG, giving the squad a mobile base of automatic fire.</description>
+    <description>A belt-fed light machine gun firing an intermediate round. Lighter than a true general-purpose machine gun, it gives the squad mobile automatic fire.</description>
     <modExtensions>
       <li Class="Fortified.HeavyEquippableExtension">
         <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
@@ -310,7 +310,7 @@
       </li>
     </comps>
     <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_HeavySupport</researchPrerequisite>
     </recipeMaker>
     <tools>
       <li Class="CombatExtended.ToolCE">
@@ -351,7 +351,7 @@
   <ThingDef ParentName="BaseMakeableGun">
     <defName>ROCA_FNMAG</defName>
     <label>FN MAG machine gun</label>
-    <description>A rugged belt-fed general-purpose machine gun firing full-power 7.62mm. The heaviest infantry weapon a soldier can carry, devastating in sustained fire.</description>
+    <description>A rugged belt-fed general-purpose machine gun firing full-power ammunition. It is the heaviest infantry weapon a single soldier can carry. Its sustained fire is devastating, and so is its appetite for ammunition.</description>
     <modExtensions>
       <li Class="Fortified.HeavyEquippableExtension">
         <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
@@ -411,7 +411,7 @@
       </li>
     </comps>
     <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_HeavySupport</researchPrerequisite>
     </recipeMaker>
     <tools>
       <li Class="CombatExtended.ToolCE">
@@ -453,7 +453,7 @@
   <ThingDef ParentName="BaseEquipment">
     <defName>ROCA_M72Rocket</defName>
     <label>66mm rocket launcher</label>
-    <description>A disposable single-shot anti-armour rocket launcher. One shot, then the tube is spent.</description>
+    <description>A lightweight, disposable, single-shot anti-armor rocket launcher. Its shaped-charge rocket is a credible threat to armored vehicles.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_M72Rocket</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -536,7 +536,7 @@
     <description>Craft 5 disposable 66mm rocket launchers.</description>
     <jobString>Making 66mm rocket launchers.</jobString>
     <workAmount>32500</workAmount>
-    <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    <researchPrerequisite>ROCA_SquadSupport</researchPrerequisite>
     <skillRequirements>
       <Crafting>4</Crafting>
     </skillRequirements>
@@ -563,7 +563,7 @@
     <description>Craft 1 disposable 66mm rocket launcher.</description>
     <jobString>Making 66mm rocket launchers.</jobString>
     <workAmount>8125</workAmount>
-    <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+    <researchPrerequisite>ROCA_SquadSupport</researchPrerequisite>
     <skillRequirements>
       <Crafting>4</Crafting>
     </skillRequirements>

@@ -47,8 +47,7 @@
         <li>TableMachining</li>
       </recipeUsers>
       <researchPrerequisites>
-        <li>WG_HeavyExoskeleton</li>
-        <li>ROCA_Research_B</li>
+        <li>ROCA_WalkerFrame</li>
       </researchPrerequisites>
       <skillRequirements>
         <Crafting>7</Crafting>

@@ -51,7 +51,7 @@
         <Crafting>8</Crafting>
       </skillRequirements>
       <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_PrecisionGuided</researchPrerequisite>
     </recipeMaker>
     <tickerType>Never</tickerType>
     <thingCategories>
@@ -175,7 +175,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>ROCA_Missile_Javelin</defName>
     <label>Javelin missile</label>
-    <description>An anti-tank missile in its launch tube, for the Javelin launcher. It strikes from above with a tandem warhead that goes straight through reactive armour. The empty tube is thrown away.</description>
+    <description>An anti-tank missile in its launch tube, for the Javelin launcher. After launch it climbs on a high trajectory to strike from above, and its tandem warhead goes straight through reactive armor.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Apparel_JavelinLauncher</ThingDef>
     </descriptionHyperlinks>
@@ -216,7 +216,7 @@
       <skillRequirements>
         <Crafting>8</Crafting>
       </skillRequirements>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_PrecisionGuided</researchPrerequisite>
       <unfinishedThingDef>UnfinishedGun</unfinishedThingDef>
     </recipeMaker>
     <modExtensions>
@@ -268,7 +268,7 @@
     <defName>ROCA_Javelin_Warhead</defName>
     <label>Javelin tandem warhead</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>Two shaped charges in line: the first sets off reactive armour, the second goes through the armour behind it.</description>
+    <description>Two shaped charges in line: the first sets off reactive armor, the second goes through the armor behind it.</description>
     <category>Warhead</category>
     <compatibleBodies><li>ROCA_MissileBody_Javelin</li></compatibleBodies>
     <warheadEffect Class="ROCALogistic.WarheadEffect_ShapedCharge">

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_XT68AR.label>XT68實驗型突擊步槍</ROCA_XT68AR.label>
+  <ROCA_XT68AR.description>少量試製的國造5.56公厘犢牛式步槍，布局參考AUG。彈匣位於握把後方，槍身短、出槍快，又不必縮短槍管。槍口裝有刺刀。</ROCA_XT68AR.description>
+  <ROCA_XT68AR.tools.stock.label>槍托</ROCA_XT68AR.tools.stock.label>
+  <ROCA_XT68AR.tools.barrel.label>槍管</ROCA_XT68AR.tools.barrel.label>
+  <ROCA_XT68AR.tools.bayonet_blade.label>刀刃</ROCA_XT68AR.tools.bayonet_blade.label>
+  <ROCA_XT68AR.tools.bayonet_point.label>刀尖</ROCA_XT68AR.tools.bayonet_point.label>
+</LanguageData>

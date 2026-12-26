@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_LivingBronzeBody.label>活化銅像</ROCA_LivingBronzeBody.label>
+  <ROCA_LivingBronzeBody.corePart.customLabel>青銅外殼</ROCA_LivingBronzeBody.corePart.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.bronze_head.customLabel>青銅頭部</ROCA_LivingBronzeBody.corePart.parts.bronze_head.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.archotech_core.customLabel>神秘核心</ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.archotech_core.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.left_eye.customLabel>左眼</ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.left_eye.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.right_eye.customLabel>右眼</ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.right_eye.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.left_ear.customLabel>左耳</ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.left_ear.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.right_ear.customLabel>右耳</ROCA_LivingBronzeBody.corePart.parts.bronze_head.parts.right_ear.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.psychic_filaments.customLabel>神秘細絲</ROCA_LivingBronzeBody.corePart.parts.psychic_filaments.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.left_half_of_the_base.customLabel>左腿</ROCA_LivingBronzeBody.corePart.parts.left_half_of_the_base.customLabel>
+  <ROCA_LivingBronzeBody.corePart.parts.right_half_of_the_base.customLabel>右腿</ROCA_LivingBronzeBody.corePart.parts.right_half_of_the_base.customLabel>
+</LanguageData>

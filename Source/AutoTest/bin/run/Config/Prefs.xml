@@ -2,19 +2,19 @@
 <PrefsData>
   <volumeMaster>1</volumeMaster>
   <volumeGame>1</volumeGame>
-  <volumeMusic>0.4426699</volumeMusic>
+  <volumeMusic>0.1707616</volumeMusic>
   <volumeAmbient>0.7235872</volumeAmbient>
   <volumeUI>1</volumeUI>
   <screenWidth>1600</screenWidth>
   <screenHeight>900</screenHeight>
-  <windowPositionX>146</windowPositionX>
-  <windowPositionY>340</windowPositionY>
+  <windowPositionX>2277</windowPositionX>
+  <windowPositionY>67</windowPositionY>
   <fullscreen>False</fullscreen>
   <scaleRelativeToSystem>True</scaleRelativeToSystem>
   <windowedSizeLogical>True</windowedSizeLogical>
   <uiScale>1</uiScale>
   <customCursorEnabled>True</customCursorEnabled>
-  <hatsOnlyOnMap>True</hatsOnlyOnMap>
+  <hatsOnlyOnMap>False</hatsOnlyOnMap>
   <plantWindSway>True</plantWindSway>
   <screenShakeIntensity>1</screenShakeIntensity>
   <textureCompression>True</textureCompression>
@@ -89,8 +89,8 @@
     <li>Actions\Spawn thing...\DMSE_PodItem_Relay</li>
   </debugActionPalette>
   <devPalettePosition>
-    <x>1427</x>
-    <y>14</y>
+    <x>1176</x>
+    <y>63</y>
   </devPalettePosition>
   <langFolderName>ChineseTraditional (繁體中文)</langFolderName>
   <logVerbose>False</logVerbose>

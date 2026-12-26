@@ -6,6 +6,7 @@
     - meritRequired：累計戰功達此值才能「申請」這一級；升級需玩家確認且不可逆。
     - minFrontToRequest：申請時戰線須至少此值（400 = 膠著以上）。
     - requiredRankHeld：申請時殖民地須有人持有此軍銜或同軌道更高軍銜（證明上一級開放的編制已用到）。
+    - requiredIntel：申請前須先解析的情報（DESIGN_ProgressionFlow.md §6.1）。
     - monthlyDecay：此等級下每作戰月的戰線損耗（再乘敘事者難度係數）。
     - enlistedRankCap / officerRankCap：可晉升到的最高軍銜；留空 = 該軌道不可晉升（軍官即不可任官）。
       已持有的軍銜不受影響，只限制「晉升」。
@@ -63,6 +64,7 @@
     <meritRequired>300</meritRequired>
     <minFrontToRequest>400</minFrontToRequest>
     <requiredRankHeld>ROCA_Rank_Sergeant</requiredRankHeld>
+    <requiredIntel>ROCA_Intel_OrderOfBattle</requiredIntel>
     <monthlyDecay>90</monthlyDecay>
     <enlistedRankCap>ROCA_Rank_SFC</enlistedRankCap>
     <officerRankCap>ROCA_Rank_FirstLieutenant</officerRankCap>
@@ -102,11 +104,12 @@
   <ROCALogistic.ROCA_CooperationLevelDef>
     <defName>ROCA_Coop_5</defName>
     <label>theater command</label>
-    <description>Your officers command in the theater. The NORIMCO knows your name and hits your sector hardest.</description>
+    <description>Your officers command in the theater. NORIMCO has taken note of your unit and hits your sector hardest.</description>
     <level>5</level>
     <meritRequired>1400</meritRequired>
     <minFrontToRequest>400</minFrontToRequest>
     <requiredRankHeld>ROCA_Rank_Major</requiredRankHeld>
+    <requiredIntel>ROCA_Intel_FireControl</requiredIntel>
     <monthlyDecay>180</monthlyDecay>
     <enlistedRankCap>ROCA_Rank_SergeantMajor</enlistedRankCap>
     <officerRankCap>ROCA_Rank_Colonel</officerRankCap>

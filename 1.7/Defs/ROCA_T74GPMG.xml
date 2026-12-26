@@ -12,7 +12,7 @@
   <ThingDef ParentName="BaseArtilleryBuilding">
     <defName>ROCA_Turret_T74GPMG</defName>
     <label>T74 general-purpose machine gun</label>
-    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armour, can fire it from the hands.\n\nSet up, it reaches further, settles on targets faster and shoots straighter. A drafted bearer can set it up on an adjacent cell and pick it up again afterwards.</description>
+    <description>A belt-fed general-purpose machine gun firing a full-power round. An ordinary soldier carries it in the pack and sets it up on its bipod to fire; only someone of large build, or with the strength of implants or power armor, can fire it from the hands.\n\nSet up, it reaches further, settles on targets faster and shoots straighter. A drafted bearer can set it up on an adjacent cell and pick it up again afterwards.</description>
     <techLevel>Industrial</techLevel>
     <uiIconPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</uiIconPath>
     <graphicData>
@@ -31,6 +31,8 @@
     <fillPercent>0.3</fillPercent>
     <minifiedDef>ROCA_T74GPMG</minifiedDef>
     <designationCategory Inherit="False" />
+    <!-- 父項要求迫擊砲研究；T74 只由工作臺製作，不需要。 -->
+    <researchPrerequisites Inherit="False" />
     <inspectorTabs Inherit="False" />
     <stuffCategories Inherit="False" />
     <costStuffCount>0</costStuffCount>
@@ -59,7 +61,7 @@
       <skillRequirements>
         <Crafting>7</Crafting>
       </skillRequirements>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_SquadSupport</researchPrerequisite>
     </recipeMaker>
     <comps>
       <li Class="CompProperties_Usable">

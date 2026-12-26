@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 欺敵與指揮網路（DESIGN_ProgressionFlow.md §4–6）：前兩項讓誘敵電台能引出首領二、三，第三項開放 M10 斬首作戰。 -->
+
+  <ResearchProjectDef>
+    <defName>ROCA_SignalDeception</defName>
+    <label>Electronic deception</label>
+    <description>Imitate the radio traffic of a larger unit, convincingly enough that NORIMCO comes looking for it.</description>
+    <prerequisites>
+      <li>ROCA_FieldComms</li>
+      <li>ROCA_Research_B</li>
+    </prerequisites>
+    <baseCost>1500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX>
+    <researchViewY>0</researchViewY>
+    <tab>ROCA_Research</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ROCA_StrategicDeception</defName>
+    <label>Strategic deception</label>
+    <description>Fake the signature of an entire headquarters. Only a target of that size draws out the enemy's assault mechs.</description>
+    <prerequisites>
+      <li>ROCA_SignalDeception</li>
+      <li>MultiAnalyzer</li>
+    </prerequisites>
+    <baseCost>2500</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <researchViewX>4</researchViewX>
+    <researchViewY>0</researchViewY>
+    <requiredAnalyzed>
+      <li>ROCA_Intel_FireControl</li>
+    </requiredAnalyzed>
+    <tab>ROCA_Research</tab>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_ROCARequiredAnalyzed">
+        <things>
+          <li>ROCA_Intel_FireControl</li>
+        </things>
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ROCA_CommandNetwork</defName>
+    <label>Command network analysis</label>
+    <description>Read the enemy's command network from the inside and find the node that directs the whole region.</description>
+    <prerequisites>
+      <li>ROCA_StrategicDeception</li>
+      <li>ROCA_PrecisionGuided</li>
+    </prerequisites>
+    <baseCost>5000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <researchViewX>5</researchViewX>
+    <researchViewY>0</researchViewY>
+    <requiredAnalyzed>
+      <li>ROCA_Intel_CipherKey</li>
+    </requiredAnalyzed>
+    <tab>ROCA_Research</tab>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_ROCARequiredAnalyzed">
+        <things>
+          <li>ROCA_Intel_CipherKey</li>
+        </things>
+      </li>
+    </modExtensions>
+  </ResearchProjectDef>
+
+</Defs>

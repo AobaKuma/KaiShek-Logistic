@@ -3,7 +3,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_XT98SR</defName>
 		<label>XT98 sniper rifle</label>
-		<description>a designated marksman rifle designed by the 205th Armory,chambered for the 7.62×51mm NATO cartridge.</description>
+		<description>A semi-automatic designated marksman rifle designed and manufactured by the 205th Armory.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_XT98</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -72,7 +72,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_T93K1SR</defName>
 		<label>T93K1 sniper rifle</label>
-		<description>a bolt-action sniper rifle designed and manufactured by the 205th Armory.</description>
+		<description>A bolt-action sniper rifle designed and manufactured by the 205th Armory.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T93K1</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -84,7 +84,7 @@
 			<li>RangedHeavy</li>
 		</weaponClasses>
 		<recipeMaker>
-			<researchPrerequisite>ROCA_Research_B</researchPrerequisite>
+			<researchPrerequisite>ROCA_NewRifle</researchPrerequisite>
 			<skillRequirements>
 				<Crafting>7</Crafting>
 			</skillRequirements>

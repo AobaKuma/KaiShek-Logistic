@@ -17,6 +17,17 @@ namespace ROCALogistic
     public class Building_ROCAPallet : Building
     {
         public bool Occupied => Spawned && this.OccupiedRect().Cells.Any(c => c.GetEdifice(Map) != null);
+
+        /// <summary>While it is free, how good a place for a crate it is.</summary>
+        public override string GetInspectString()
+        {
+            string text = base.GetInspectString();
+            if (!Spawned || Faction != Faction.OfPlayer || Occupied)
+            {
+                return text;
+            }
+            return text.NullOrEmpty() ? ROCAWarehouse.PalletReport(this) : text + "\n" + ROCAWarehouse.PalletReport(this);
+        }
     }
 
     /// <summary>A crate must stand on one pallet with its whole footprint, or in the loading area of the lifter that wants it. Applies to every CompRelocatable move.</summary>
@@ -75,6 +86,8 @@ namespace ROCALogistic
         private static readonly List<ThingDef> palletDefs = DefDatabase<ThingDef>.AllDefs.Where(d => typeof(Building_ROCAPallet).IsAssignableFrom(d.thingClass)).ToList();
         private static readonly List<ThingDef> lifterDefs = DefDatabase<ThingDef>.AllDefs.Where(d => d.HasComp(typeof(CompROCASupplyRequest))).ToList();
 
+        private static readonly List<ThingDef> crateDefs = DefDatabase<ThingDef>.AllDefs.Where(d => d.HasComp(typeof(CompROCAStoredCargo))).ToList();
+
         static ROCACrates()
         {
             // An empty pallet jack is not parked on a pallet, on a landing pad or in the way of a lifter that is being loaded.
@@ -89,6 +102,9 @@ namespace ROCALogistic
         public static bool NeedsJack(ThingDef crate) => crate.GetCompProperties<CompProperties_Relocatable>()?.cartUse == TowCartUse.Required;
 
         public static IEnumerable<Building_ROCAPallet> PalletsOn(Map map) => palletDefs.SelectMany(d => map.listerThings.ThingsOfDef(d)).OfType<Building_ROCAPallet>();
+
+        /// <summary>Storage crates standing on the map.</summary>
+        public static IEnumerable<Thing> CratesOn(Map map) => crateDefs.SelectMany(d => map.listerThings.ThingsOfDef(d));
 
         /// <summary>Cargo lifters standing on the map.</summary>
         public static IEnumerable<CompROCASupplyRequest> LiftersOn(Map map) => lifterDefs.SelectMany(d => map.listerThings.ThingsOfDef(d)).Select(t => t.TryGetComp<CompROCASupplyRequest>());

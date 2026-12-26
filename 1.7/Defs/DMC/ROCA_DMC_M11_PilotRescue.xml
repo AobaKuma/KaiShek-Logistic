@@ -5,7 +5,7 @@
        M11 飛行員搜救（DESIGN §6.2）：跳傘落地、雙腿骨折的飛行員倒在世界地圖的一處地點。
        地點本身沒有守軍；我方人員或機械體走近飛行員就會觸發無人軍團追兵，
        由 1～4 個地圖邊緣依序進場，方向數由威脅點數決定（也就是任務難度星數）。
-       把活著的飛行員帶回任一據點即完成。
+       觸發後過一段時間，運輸機會降落在飛行員附近，把飛行員送上機即完成（活著帶回任一據點也算）。
   ==================================================================== -->
 
   <PawnKindDef ParentName="ROCA_GarBase">
@@ -80,7 +80,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Operational order from the Defense Mobilization Command: one of our pilots has bailed out not far from [map_definite]. The rescue beacon is still transmitting, but the pilot is not moving.\n\nIf we accept, the pilot's position will be marked on the world map. Nobody is guarding the area, but NORIMCO can hear the beacon too: as soon as our people get close to the pilot, pursuers will close in from [edges]. The pilot cannot walk. Carry them out and bring them back alive to any of our settlements; a medevac will take over there.\n\nIf the pilot dies or is left behind, the order fails and the front suffers a [frontLoss] setback. The beacon will not last: if we do not get there in time, NORIMCO will.</li>
+        <li>questDescription->Operational order from the Defense Mobilization Command: one of our pilots has bailed out near [map_definite] from a badly damaged aircraft. The rescue beacon is still working, and its readings show that it has not moved for a long time.\n\nIf we accept, the pilot's position will be marked on the world map. NORIMCO has picked up the beacon too, and is closing in from [edges]. Once we have made contact and confirmed that the pilot is alive, command will send a transport, which lands about [transportTime] later to evacuate the pilot. Hold the position until then.\n\nIf the pilot dies or is left behind, the order fails and the front suffers a [frontLoss] setback. The beacon will not last: if we do not get there in time, the pilot will fall into NORIMCO's hands.</li>
         <li>edges(directions==1)->one side of the area</li>
         <li>edges(directions==2)->up to two sides of the area</li>
         <li>edges(directions==3)->up to three sides of the area</li>
@@ -148,6 +148,8 @@
           <!-- 觸發後第一批的延遲、各方向之間的間隔（60 = 1 秒） -->
           <firstGroupDelayTicks>240</firstGroupDelayTicks>
           <groupIntervalTicks>600</groupIntervalTicks>
+          <!-- 觸發後多久運輸機降落（2500 = 遊戲內 1 小時）；被摧毀時也隔這麼久再派一架 -->
+          <transportDelayTicks>5000</transportDelayTicks>
         </li>
       </nodes>
     </root>

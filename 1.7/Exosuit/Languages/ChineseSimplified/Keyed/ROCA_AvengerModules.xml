@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<LanguageData>
-  <ROCA_ModuleAmmo_Burst>连射</ROCA_ModuleAmmo_Burst>
-  <ROCA_ModuleAmmo_Tip>每格可连射一次，装填一格需要 {0} 个{1}。</ROCA_ModuleAmmo_Tip>
-</LanguageData>

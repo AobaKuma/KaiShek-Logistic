@@ -48,7 +48,7 @@
   <ThingDef ParentName="ROCACapBase">
     <defName>ROCA_Apparel_FieldCap</defName>
     <label>field cap</label>
-    <description>A soft cap worn around camp and off the battlefield, in camouflage or in the colour of the wearer's branch of service. It offers no real protection but its brim shades the eyes and eases the heat of a blazing sun.</description>
+    <description>A soft cap worn around camp and off the battlefield for shade, available in several colors. It offers no real protection, but at least its brim keeps the sun off and reduces the risk of heatstroke.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FieldCap/FieldCap_icon</texPath>
       <shaderType>CutoutComplex</shaderType>
@@ -76,7 +76,7 @@
   <ThingDef ParentName="ROCACapBase">
     <defName>ROCA_Apparel_OfficerCap</defName>
     <label>officer cap</label>
-    <description>An ornate service cap worn by commissioned officers on formal occasions. Its colour marks the wearer's branch of service.</description>
+    <description>An ornate service cap worn by commissioned officers on formal occasions. Its color marks the wearer's branch of service.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105Helmet/EMBH105HelmetEyeCover_south</texPath>
     </graphicData>
@@ -101,7 +101,7 @@
   <ThingDef ParentName="ROCAHelmetBase">
     <defName>ROCA_Apparel_M1Helmet</defName>
     <label>M1 field helmet</label>
-    <description>A mass-produced steel helmet of an obsolete pattern. No longer manufactured, but vast stockpiles keep it in service as basic protection for trainees.</description>
+    <description>A mass-produced steel helmet of an obsolete pattern. No longer manufactured, but vast stockpiles keep it in service as basic equipment for recruits.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/M1Helmet/M1Helmet</texPath>
       <shaderType>CutoutComplex</shaderType>
@@ -197,6 +197,34 @@
     <apparel>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmet</wornGraphicPath>
       <useWornGraphicMask>true</useWornGraphicMask>
+      <!-- 鏡片在頭盔貼圖上是洞，看得到臉。由下而上：頭盔內襯（48）→ 頭（50）→ 頭盔（70 起）→ 半透明鏡片（78）。
+           鏡片要獨立一層：衣物用的 Cutout 著色器會丟掉半透明像素。 -->
+      <renderNodeProperties>
+        <li>
+          <workerClass>PawnRenderNodeWorker_Apparel_Head</workerClass>
+          <parentTagDef>ApparelHead</parentTagDef>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightLining</texPath>
+          <shaderTypeDef>Cutout</shaderTypeDef>
+          <baseLayer>48</baseLayer>
+          <visibleFacing>
+            <li>South</li>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+        </li>
+        <li>
+          <workerClass>PawnRenderNodeWorker_Apparel_Head</workerClass>
+          <parentTagDef>ApparelHead</parentTagDef>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightGlass</texPath>
+          <shaderTypeDef>Transparent</shaderTypeDef>
+          <baseLayer>78</baseLayer>
+          <visibleFacing>
+            <li>South</li>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+        </li>
+      </renderNodeProperties>
       <tags Inherit="False">
         <li>ROCA_Pilot</li>
       </tags>
@@ -211,7 +239,7 @@
   <ThingDef ParentName="ROCAHelmetBase">
     <defName>ROCA_Apparel_FlightHelmetOxygen</defName>
     <label>flight helmet (oxygen mask)</label>
-    <description>A light aircrew helmet with a tinted visor and an oxygen mask clipped in place. The mask keeps out some of the bad air on the ground too, though its hose is no longer connected to anything.</description>
+    <description>A light aircrew helmet with a tinted visor and an oxygen mask clipped in place. The mask keeps out some of the bad air on the ground too.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmetOxygen</texPath>
       <shaderType>CutoutComplex</shaderType>
@@ -235,6 +263,32 @@
     <apparel>
       <wornGraphicPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmetOxygen</wornGraphicPath>
       <useWornGraphicMask>true</useWornGraphicMask>
+      <renderNodeProperties>
+        <li>
+          <workerClass>PawnRenderNodeWorker_Apparel_Head</workerClass>
+          <parentTagDef>ApparelHead</parentTagDef>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightLining</texPath>
+          <shaderTypeDef>Cutout</shaderTypeDef>
+          <baseLayer>48</baseLayer>
+          <visibleFacing>
+            <li>South</li>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+        </li>
+        <li>
+          <workerClass>PawnRenderNodeWorker_Apparel_Head</workerClass>
+          <parentTagDef>ApparelHead</parentTagDef>
+          <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightGlassOxygen</texPath>
+          <shaderTypeDef>Transparent</shaderTypeDef>
+          <baseLayer>78</baseLayer>
+          <visibleFacing>
+            <li>South</li>
+            <li>East</li>
+            <li>West</li>
+          </visibleFacing>
+        </li>
+      </renderNodeProperties>
       <tags Inherit="False">
         <li>ROCA_Pilot</li>
       </tags>

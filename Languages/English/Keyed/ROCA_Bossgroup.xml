@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Boss_Command>Draw out the enemy...</ROCA_Boss_Command>
+  <ROCA_Boss_CommandDesc>Choose which unit this station pretends to be, then who operates it. An elite enemy group comes for it within a day.\n\nThe station is used up by the broadcast. Two calls must be at least 2 days apart.</ROCA_Boss_CommandDesc>
+  <ROCA_Boss_Option>Draw out: {0} ({1})</ROCA_Boss_Option>
+  <ROCA_Boss_NeedResearch>needs research: {0}</ROCA_Boss_NeedResearch>
+  <ROCA_Boss_NoEnemy>there is no enemy left to answer</ROCA_Boss_NoEnemy>
+  <ROCA_Boss_NotHome>only works at a home base</ROCA_Boss_NotHome>
+  <ROCA_Boss_Cooldown>the enemy will not take the bait again for {0}</ROCA_Boss_Cooldown>
+  <ROCA_Boss_Pending>{0} already on its way</ROCA_Boss_Pending>
+  <ROCA_Boss_Confirm>Broadcast as bait for the {0}?\n\nThis draws the following force of {1} to this map, in half a day to a day:\n\n{2}\n\nWhen the last leader is destroyed it leaves behind: {3}. If a leader gets away, nothing is left, and you can try again.\n\nThe station is used up.</ROCA_Boss_Confirm>
+  <ROCA_Boss_ConfirmAnalyzed>The {0} has already been analyzed. The enemy now sends a stronger group each time.</ROCA_Boss_ConfirmAnalyzed>
+  <ROCA_Boss_CalledLabel>{0} drawn out</ROCA_Boss_CalledLabel>
+  <ROCA_Boss_CalledText>{0} has picked up the false traffic and is sending a {1} with its escort. It will be here in half a day to a day:\n\n{2}\n\nGet everyone into position.</ROCA_Boss_CalledText>
+  <ROCA_Boss_ArrivedLabel>{0} arrived</ROCA_Boss_ArrivedLabel>
+  <ROCA_Boss_ArrivedText>The group sent by {0} has reached the area.\n\n{1}\n\nIts strength:\n\n{2}\n\nIt will form up for a while before attacking.</ROCA_Boss_ArrivedText>
+  <ROCA_Boss_Alert>{0} incoming</ROCA_Boss_Alert>
+  <ROCA_Boss_AlertText>The decoy broadcast has drawn out a {0} with its escort. It arrives within a day.\n\nExpected strength:\n\n{1}</ROCA_Boss_AlertText>
+  <ROCA_Boss_DefeatedLabel>{0} destroyed</ROCA_Boss_DefeatedLabel>
+  <ROCA_Boss_DefeatedText>The last {0} of the group has been destroyed. In the wreck lies something worth having: {1}.</ROCA_Boss_DefeatedText>
+  <ROCA_Boss_DefeatedStudy>Select a colonist and right-click the {0} to have it analyzed at a research bench. That opens further research.</ROCA_Boss_DefeatedStudy>
+  <ROCA_Boss_DefeatedReward>The Defense Mobilization Command has taken note. Front: {0}, merit +{1}.</ROCA_Boss_DefeatedReward>
+  <ROCA_Boss_LogReason>Destroyed the {0}</ROCA_Boss_LogReason>
+  <ROCA_Boss_EscapedLabel>{0} got away</ROCA_Boss_EscapedLabel>
+  <ROCA_Boss_EscapedText>The {0} is no longer within reach, and took the {1} with it.\n\nBuild another decoy station to draw out the group again.</ROCA_Boss_EscapedText>
+</LanguageData>

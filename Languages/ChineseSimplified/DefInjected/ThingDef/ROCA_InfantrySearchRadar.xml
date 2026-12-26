@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_InfantrySearchRadar.label>步兵搜索雷达</ROCA_InfantrySearchRadar.label>
+  <ROCA_InfantrySearchRadar.description>轻量化的搜索雷达，能在敌方空投与导弹抵达前发现它们，让轻型导弹发射器的射手接战。探测距离短，无法制导导弹。\n\n可放在背包中携带，征召后部署到相邻的格子。内置电池约可运作 18 小时，部署在电网附近时会自动充电。</ROCA_InfantrySearchRadar.description>
+  <ROCA_InfantrySearchRadar.comps.CompUsable.useLabel>拾起{0_label}</ROCA_InfantrySearchRadar.comps.CompUsable.useLabel>
+</LanguageData>

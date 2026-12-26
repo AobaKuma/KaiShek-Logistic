@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_AwakeningBronzeIncoming.label>大型铜像（落下中）</ROCA_AwakeningBronzeIncoming.label>
+  <ROCA_AwakeningBronze.label>来路不明的大型铜像</ROCA_AwakeningBronze.label>
+  <ROCA_AwakeningBronze.description>一尊从天而降、毫发无损的大型铜像。表面的材质不管怎么看都是普通的铸铜，上面的碑文却刻着有序而繁复的奇怪文字，铜像的笑容虽然端庄，却有些令人心里发毛。\n\n铜像嗡鸣着神秘的能量，能感觉到它的活跃程度不断上升。你可以派殖民者抑制它，防止它活化。也可以标记为研究对象：彻底了解之后，或许也能利用它的神秘性质。\n\n你可以攻击它，但受损会让活跃度上升。</ROCA_AwakeningBronze.description>
+  <ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.0.label>大型铜像研究进度</ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.0.label>
+  <ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.0.text>{PAWN_nameDef}确认这尊铜像是空心的、有温度，而且里面有东西在隐约地脉动。青铜中布满难以言说的细丝；无论这尊铜像当初是以谁为原型铸造、又被赋予了纪念碑的基座，它都绝对不是普通的铜像。\n\n如果不加以抑制，它的活跃度会随时间上升。损伤会让上升更快。</ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.0.text>
+  <ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.1.label>大型铜像研究进度</ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.1.label>
+  <ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.1.text>{PAWN_nameDef}对大型铜像有了更多了解。铜像认为这片土地在法理上归它统治。无论是放着不管还是企图拆毁，在它看来都是当地军人不服管教，它会从未知的维度送来无尽的活化铜像大军整顿军纪。整个过程中，它只是坐着。\n\n{PAWN_nameDef}认为可以让它把殖民地当成自己的部队，但这需要更多研究。</ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.1.text>
+  <ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.2.label>大型铜像研究完成</ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.2.label>
+  <ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.2.text>{PAWN_nameDef}已完成{PAWN_possessive}对大型铜像的研究，并且知道该怎么向它报告了。\n\n你现在可以向铜像请求增援。活化铜像会从神秘维度浮现，为殖民地作战，歼灭来犯之敌，最多停留半天；偶尔会有几尊留下来，变成普通的铜像。每次请求之间需要间隔 15 天。\n\n{PAWN_pronoun}也找到了使用暗黑超凡碎片永久停用铜像的方法。停用后就不能再研究它或请求增援。在那之前它的活跃度仍会上升，请继续抑制。</ROCA_AwakeningBronze.comps.CompStudyUnlocks.studyNotes.2.text>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.onCooldownString>增援冷却时间</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.onCooldownString>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activateLabelString>请求增援...</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activateLabelString>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activateDescString>向大型铜像报告并请求增援。活化铜像会出现在它周围，在停留期间（最多 12 小时）攻击地图上的所有敌人。偶尔会有铜像在完成任务后变成再普通不过的雕像，失去其神秘性质。\n\n殖民地面临的威胁越强，来的铜像越多。</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activateDescString>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.guiLabelString>选择执行人员</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.guiLabelString>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.jobString>请求铜像增援</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.jobString>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activatingStringPending>向大型铜像报告</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activatingStringPending>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activatingString>向大型铜像报告：{1}秒</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.activatingString>
+  <ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.messageCooldownEnded>大型铜像可以再次派出增援了。</ROCA_AwakeningBronze.comps.CompBronzeSummonInteractor.messageCooldownEnded>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activateLabelString>停用...</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activateLabelString>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activateDescString>永久且安全地停用大型铜像。它将不会再活化，但也不能再研究或请求增援。\n\n需要2块暗黑超凡碎片。</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activateDescString>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.guiLabelString>选择执行人员</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.guiLabelString>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.jobString>停用大型铜像</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.jobString>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activatingStringPending>停用大型铜像</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activatingStringPending>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activatingString>停用大型铜像：{1}秒</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.activatingString>
+  <ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.messageCompletedString>{PAWN_nameDef}成功地停用了大型铜像。</ROCA_AwakeningBronze.comps.CompObeliskDeactivationInteractor.messageCompletedString>
+  <ROCA_LivingBronze.label>活化铜像</ROCA_LivingBronze.label>
+  <ROCA_LivingBronze.description>一尊离开台座的等身铜像，外形是一个面容端庄的军装男人。青铜外壳能够抵挡轻武器的射击，但它动作缓慢，对远处的敌人无可奈何。</ROCA_LivingBronze.description>
+  <ROCA_LivingBronze.tools.walking_cane.label>手杖</ROCA_LivingBronze.tools.walking_cane.label>
+  <ROCA_LivingBronze.tools.head.label>头部</ROCA_LivingBronze.tools.head.label>
+</LanguageData>

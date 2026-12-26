@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8" ?>
-<LanguageData>
-  <ROCA_ModuleAmmo_Burst>burst</ROCA_ModuleAmmo_Burst>
-  <ROCA_ModuleAmmo_Tip>One charge fires one burst. Each takes {0} {1} to reload.</ROCA_ModuleAmmo_Tip>
-</LanguageData>

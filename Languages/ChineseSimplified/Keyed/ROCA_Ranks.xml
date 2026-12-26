@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Promote>晋升</ROCA_Promote>
-  <ROCA_PromoteDesc>选择此地图上的一名军人进行晋升。★ 表示目前符合晋升资格。\n\n晋升需要：殖民地军人数达到门槛、停年、技能，以及尚有编制名额。任官少尉时选择兵科。</ROCA_PromoteDesc>
-  <ROCA_Promote_Max>没有可晋升的军阶。</ROCA_Promote_Max>
+  <ROCA_PromoteDesc>选择此地图上的一名军人进行晋升。★ 表示目前符合晋升资格。\n\n晋升需要：殖民地军人数达到门槛、任职年限、技能，以及尚有编制名额。授衔少尉时选择兵科。</ROCA_PromoteDesc>
+  <ROCA_Promote_Max>没有可晋升的军衔。</ROCA_Promote_Max>
   <ROCA_Discharge>解除军籍</ROCA_Discharge>
-  <ROCA_DischargeDesc>选择此地图上的一名军人解除军籍，移除其军阶、兵科与军事技能。</ROCA_DischargeDesc>
-  <ROCA_DischargeConfirm>确定解除 {0} 的军籍？其军阶与经历将会丢失。</ROCA_DischargeConfirm>
+  <ROCA_DischargeDesc>选择此地图上的一名军人解除军籍，移除其军衔、兵科与军事技能。</ROCA_DischargeDesc>
+  <ROCA_DischargeConfirm>确定解除 {0} 的军籍？其军衔与经历将会丢失。</ROCA_DischargeConfirm>
   <ROCA_RankLabelWithBranch>{0}（{1}）</ROCA_RankLabelWithBranch>
-  <ROCA_Tip_TimeInRank>停年：{0} 年</ROCA_Tip_TimeInRank>
+  <ROCA_Tip_TimeInRank>任职年限：{0}</ROCA_Tip_TimeInRank>
   <ROCA_PromotedMessage>{0} 晋升为 {1}。</ROCA_PromotedMessage>
 
   <ROCA_Block_Soldiers>需殖民地有 {0} 名军人（目前 {1}）</ROCA_Block_Soldiers>
-  <ROCA_Block_TimeInRank>停年 {0}/{1} 年</ROCA_Block_TimeInRank>
+  <ROCA_Block_TimeInRank>任职年限：{0}（还差 {1} 天）</ROCA_Block_TimeInRank>
   <ROCA_Block_Skill>需 {0} {1} 级（目前 {2}）</ROCA_Block_Skill>
-  <ROCA_Block_Billet>编制员额已满（{0}/{1}）</ROCA_Block_Billet>
+  <ROCA_Block_Billet>编制名额已满（{0}/{1}）</ROCA_Block_Billet>
   <ROCA_Block_Incapable>无法行动</ROCA_Block_Incapable>
 
   <ROCA_Record_Soldiers>军人数：{0}</ROCA_Record_Soldiers>
@@ -42,7 +42,7 @@
   <ROCA_Tab_Strength>部队兵力</ROCA_Tab_Strength>
   <ROCA_Tab_RowSoldiers>军人数</ROCA_Tab_RowSoldiers>
   <ROCA_Tab_RowLimit>晋升上限</ROCA_Tab_RowLimit>
-  <ROCA_Tab_RowNextRank>下一阶</ROCA_Tab_RowNextRank>
+  <ROCA_Tab_RowNextRank>下一军衔</ROCA_Tab_RowNextRank>
   <ROCA_Tab_NextRankValue>{0}（需 {1} 人）</ROCA_Tab_NextRankValue>
   <ROCA_Tab_Career>经历</ROCA_Tab_Career>
   <ROCA_Tab_Abilities>技能</ROCA_Tab_Abilities>
@@ -54,5 +54,5 @@
   <ROCA_Assembly_NoSoldiers>此地图上没有军人。</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}：{1}</ROCA_Assembly_RosterEntry>
   <ROCA_Tab_ServiceAge>服役至 {0} 岁</ROCA_Tab_ServiceAge>
-  <ROCA_Tab_ServiceAgeTip>年满 {0} 岁仍未升上少尉就会强制退伍。剩余 {1} 年。</ROCA_Tab_ServiceAgeTip>
+  <ROCA_Tab_ServiceAgeTip>年满 {0} 岁仍未晋升为少尉就会强制退伍。剩余 {1} 年。</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

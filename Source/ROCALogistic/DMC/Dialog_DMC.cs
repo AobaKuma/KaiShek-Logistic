@@ -17,6 +17,12 @@ namespace ROCALogistic
         public static readonly Texture2D Critical = SolidColorMaterials.NewSolidColorTexture(new Color(0.75f, 0.18f, 0.16f));
         public static readonly Texture2D Merit = SolidColorMaterials.NewSolidColorTexture(new Color(0.30f, 0.45f, 0.70f));
 
+        /// <summary>Mission tier marks 1 to 6, after those of Anomaly research (drawn by Source/Art/krita_mission_tiers.py).</summary>
+        private static readonly Texture2D[] MissionTiers = Enumerable.Range(1, 6)
+            .Select(i => ContentFinder<Texture2D>.Get("UI/ROCA_MissionTiers/Tier_" + i)).ToArray();
+
+        public static Texture2D ForTier(int tier) => MissionTiers[Mathf.Clamp(tier, 1, MissionTiers.Length) - 1];
+
         public static Texture2D ForBand(DMCFrontBand band)
         {
             switch (band)
@@ -196,6 +202,7 @@ namespace ROCALogistic
             {
                 Line(rect, ref y, "ROCA_DMC_StatusGrace".Translate(c.GraceDaysLeft.ToString("0")), Good);
             }
+            Line(rect, ref y, "ROCA_Stage_Line".Translate(ROCABossgroups.StageLabel, ROCABossgroups.NextStep), Color.white, "ROCA_Stage_Tip".Translate());
             y += 8f;
 
             // log
@@ -269,6 +276,7 @@ namespace ROCALogistic
             }
             string terms = "ROCA_DMC_NextRequirements".Translate(next.meritRequired, Mathf.RoundToInt(next.minFrontToRequest),
                     next.requiredRankHeld != null ? next.requiredRankHeld.LabelCap.ToString() : "-")
+                + (next.requiredIntel != null ? "\n" + "ROCA_DMC_NextRequirementIntel".Translate(next.requiredIntel.label) : TaggedString.Empty)
                 + "\n\n" + "ROCA_DMC_NextPreview".Translate(c.MonthlyDecay.ToString("0"), c.MonthlyDecayAt(next).ToString("0"),
                     c.ForecastDays.ToString("0"), c.ForecastDaysAt(next).ToString("0"));
             Rect btn = new Rect(rect.x, y + 4f, 320f, 34f);
@@ -406,7 +414,17 @@ namespace ROCALogistic
 
         // ================================================================== orders
 
+        private const float TierIconSize = 32f;
+
         private Vector2 ordersScroll;
+
+        /// <summary>What the tier badge means: the cooperation level that opens the mission, and its difficulty in the Quests tab.</summary>
+        public static string MissionTierTip(QuestScriptDef def, DefModExtension_DMCMission ext)
+        {
+            ROCA_CooperationLevelDef opens = ROCA_CooperationLevelDef.Ordered.FirstOrDefault(l => l.missionTier >= ext.tier);
+            return "ROCA_DMC_MissionTierTip".Translate(ext.tier, opens != null ? WorldComponent_DMC.LevelLabel(opens) : "-",
+                WorldComponent_DMCMissions.MissionStars(def));
+        }
 
         private void DrawOrders(Rect rect, WorldComponent_DMC c)
         {
@@ -418,12 +436,13 @@ namespace ROCALogistic
             float y = rect.y;
             Line(rect, ref y, "ROCA_DMC_OrdersTiming".Translate(m.DaysUntilOrder.ToString("0.#"), m.DaysUntilBoardRefresh.ToString("0.#")), Color.white,
                 "ROCA_DMC_OrdersRewardNote".Translate(WorldComponent_DMCMissions.BandRewardFactor(c.Band).ToStringPercent(),
-                    WorldComponent_DMC.BandLabel(c.Band), c.level?.missionTier ?? 0));
+                    WorldComponent_DMC.BandLabel(c.Band)));
             y += 6f;
 
             Rect outRect = new Rect(rect.x, y, rect.width, rect.yMax - y);
             float rowH = 34f;
-            int active = m.Records.Count;
+            List<Quest> issued = m.OpenQuests.ToList();
+            int active = issued.Count;
             float viewH = 30f + Mathf.Max(1, m.Board.Count) * rowH + 40f + Mathf.Max(1, active) * rowH;
             Rect view = new Rect(0f, 0f, outRect.width - 16f, viewH);
             Widgets.BeginScrollView(outRect, ref ordersScroll, view);
@@ -447,11 +466,18 @@ namespace ROCALogistic
                 Widgets.DrawLightHighlight(row);
                 DefModExtension_DMCMission ext = offer.def.GetModExtension<DefModExtension_DMCMission>();
                 Text.Anchor = TextAnchor.MiddleLeft;
-                Widgets.Label(new Rect(row.x + 6f, row.y, row.width * 0.32f, row.height),
-                    WorldComponent_DMCMissions.MissionLabel(offer.def) + " (T" + (ext?.tier ?? 0) + ")");
+                Rect tierRect = new Rect(Mathf.Round(row.x + row.width * 0.33f - 16f - TierIconSize), row.y + (row.height - TierIconSize) / 2f, TierIconSize, TierIconSize);
+                Rect nameRect = new Rect(row.x + 6f, row.y, tierRect.x - row.x - 12f, row.height);
+                string name = WorldComponent_DMCMissions.MissionLabel(offer.def);
+                Widgets.Label(nameRect, name.Truncate(nameRect.width));
                 Rect rewardRect = new Rect(row.x + row.width * 0.33f, row.y, row.width * 0.45f, row.height);
                 if (ext != null)
                 {
+                    GUI.DrawTexture(tierRect, DMCTex.ForTier(ext.tier));
+                    if (Mouse.IsOver(tierRect))
+                    {
+                        Tip(tierRect, MissionTierTip(offer.def, ext));
+                    }
                     Widgets.Label(rewardRect, ext.paysOwnReward ? "ROCA_DMC_OrdersRewardOwn".Translate() : "ROCA_DMC_OrdersReward".Translate(
                         ROCA_DMCSettingsDef.FrontDegree(ext.frontReward * boardFactor), Mathf.RoundToInt(ext.meritReward * boardFactor)));
                     Tip(rewardRect, "ROCA_DMC_OrdersFailTip".Translate(ROCA_DMCSettingsDef.FrontDegree(ext.frontPenaltyOnFail)));
@@ -483,13 +509,8 @@ namespace ROCALogistic
                 Widgets.Label(new Rect(0f, vy, view.width, rowH), "ROCA_Tab_None".Translate());
                 GUI.color = Color.white;
             }
-            foreach (DMCMissionRecord rec in m.Records.ToList())
+            foreach (Quest q in issued)
             {
-                Quest q = WorldComponent_DMCMissions.QuestById(rec.questId);
-                if (q == null)
-                {
-                    continue;
-                }
                 Rect row = new Rect(0f, vy, view.width, rowH);
                 Text.Anchor = TextAnchor.MiddleLeft;
                 string state = q.State == QuestState.NotYetAccepted ? "ROCA_DMC_OrdersStateOffered".Translate() : "ROCA_DMC_OrdersStateOngoing".Translate();

@@ -7,7 +7,7 @@
   </ROCA_DMC_M11_PilotRescue.questNameRules.rulesStrings>
 
   <ROCA_DMC_M11_PilotRescue.questDescriptionRules.rulesStrings>
-    <li>questDescription->防禦動員司令部作戰命令：一名我軍飛行員在[map_definite]附近跳傘。求救信標仍在發訊，但飛行員沒有移動。\n\n接受後，飛行員的位置會標示在世界地圖上。當地沒有守軍，但無人軍團同樣收得到信標：我們的人一靠近飛行員，追兵就會從[edges]逼近。飛行員無法行走，請把人揹出來，活著帶回我們任一據點，後送人員會在那裡接手。\n\n若飛行員死亡或被留下，命令失敗，戰線後退：[frontLoss]。信標撐不了太久：若沒有及時趕到，先到的就會是無人軍團。</li>
+    <li>questDescription->防禦動員司令部作戰命令：一名我軍飛行員在飛行器嚴重受損後在[map_definite]附近跳傘。飛行員身上的求救信標仍在工作讀數顯示在很長一段時間中其位置沒有任何移動。\n\n接受後，飛行員的位置會標示在世界地圖上。同樣接收到求救信標的無人軍團正在從[edges]逼近。與飛行員接觸並確認存活後，司令部將會派出運輸機在約[transportTime]後降落並撤離飛行員，在此之前請堅守位置。\n\n若飛行員死亡或被留下則任務失敗，對我方的戰線產生[frontLoss]影響。信標撐不了太久，若沒有及時趕到飛行員將落入無人軍團手上。</li>
     <li>edges(directions==1)->單一方向</li>
     <li>edges(directions==2)->最多兩個方向</li>
     <li>edges(directions==3)->最多三個方向</li>

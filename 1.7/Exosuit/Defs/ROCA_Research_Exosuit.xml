@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 步行框架的研究，需要 Exosuit Framework。 -->
+
+  <ResearchProjectDef>
+    <defName>ROCA_WalkerFrame</defName>
+    <label>Walker frame</label>
+    <description>Unlocks the Avenger walker frame and its matching weapon rack, loading arms and rocket pod modules.</description>
+    <prerequisites>
+      <li>ROCA_Research_B</li>
+      <li>WG_HeavyExoskeleton</li>
+    </prerequisites>
+    <baseCost>2000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <researchViewX>3</researchViewX>
+    <researchViewY>5</researchViewY>
+    <tab>ROCA_Research</tab>
+  </ResearchProjectDef>
+
+  <ResearchProjectDef>
+    <defName>ROCA_WalkerArmament</defName>
+    <label>Avenger armament</label>
+    <description>Unlocks heavy weapon modules for the Avenger, such as the Javelin launcher and the heavy autocannon.</description>
+    <prerequisites>
+      <li>ROCA_WalkerFrame</li>
+      <li>ROCA_PrecisionGuided</li>
+    </prerequisites>
+    <baseCost>3000</baseCost>
+    <techLevel>Industrial</techLevel>
+    <requiredResearchBuilding>HiTechResearchBench</requiredResearchBuilding>
+    <requiredResearchFacilities>
+      <li>MultiAnalyzer</li>
+    </requiredResearchFacilities>
+    <researchViewX>5</researchViewX>
+    <researchViewY>5</researchViewY>
+    <tab>ROCA_Research</tab>
+  </ResearchProjectDef>
+
+</Defs>

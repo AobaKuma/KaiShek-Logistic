@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Bossgroup_Command.label>前線指揮部</ROCA_Bossgroup_Command.label>
+  <ROCA_Bossgroup_Command.leaderDescription>{LEADERKIND_label}指揮周圍所有的機械，使它們能夠以更高效的方式交換情報並做出行動。摧毀它整支部隊就會失去這項優勢。</ROCA_Bossgroup_Command.leaderDescription>
+  <ROCA_Bossgroup_Armor.label>裝甲先鋒</ROCA_Bossgroup_Armor.label>
+  <ROCA_Bossgroup_Armor.leaderDescription>{LEADERKIND_label}具有能夠抵禦輕兵器的裝甲並攜帶威脅性的直射砲。</ROCA_Bossgroup_Armor.leaderDescription>
+  <ROCA_Bossgroup_Assault.label>突擊群</ROCA_Bossgroup_Assault.label>
+  <ROCA_Bossgroup_Assault.leaderDescription>{LEADERKIND_label}的反應裝甲在耗盡前能夠擋下數次的飛彈直擊，隨行的部隊還帶著導引飛彈。</ROCA_Bossgroup_Assault.leaderDescription>
+</LanguageData>

@@ -31,6 +31,28 @@
     <li>questDescription->[questAskerReason][questTrainee]\n\n[questExplain][questEndExplain]\n\n[questBoarding]\n\n[questWarning]</li>
   </ROCA_OfficerTraining.questDescriptionRules.rulesStrings>
 
+  <!-- ===================== 在職進修 ===================== -->
+  <ROCA_RefresherTraining.questNameRules.rulesStrings>
+    <li>questName->在職進修：[trainee_nameFull]</li>
+    <li>questName->進修令：[trainee_nameFull]</li>
+  </ROCA_RefresherTraining.questNameRules.rulesStrings>
+
+  <ROCA_RefresherTraining.questDescriptionRules.rulesStrings>
+    <li>questAskerReason->[issuerFactionName]的教官[asker_nameFull]核准了我們的申請。</li>
+    <li>questAskerReason->[issuerFactionName]教育訓練組核給了一個進修名額，由[asker_nameFull]署名。</li>
+
+    <li>questExplain->司令部會派聯絡運輸機接[trainee_nameDef]去參加為期 [trainingDays] 天的[courseName]，期間伙食、住宿與醫療由司令部負擔。</li>
+    <li>questExplain->[asker_nameDef]會派一架聯絡運輸機，把[trainee_nameDef]送到訓練營參加 [trainingDays] 天的[courseName]。</li>
+
+    <li>questCredit->進修不會晉升，但受訓的每一天都以兩天計入停年。每一階只能參加一次。</li>
+
+    <li>questBoarding->接受任務後，[trainee_nameDef]須在兩天內登機，否則名額會讓給別人。</li>
+
+    <li>questWarning->受訓期間，[trainee_nameDef]受[issuerFactionName]軍紀管轄。若[playerFactionName]與司令部敵對，學員將遭到扣押。</li>
+
+    <li>questDescription->[questAskerReason][questExplain]\n\n[questCredit]\n\n[questBoarding]\n\n[questWarning]</li>
+  </ROCA_RefresherTraining.questDescriptionRules.rulesStrings>
+
   <!-- ===================== 後勤供應鏈 ===================== -->
   <ROCA_SupplyChain.questNameRules.rulesStrings>
     <li>questName->供應合約：[categoryLabel]</li>

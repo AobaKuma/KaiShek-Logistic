@@ -6,7 +6,8 @@
          ROCA_Drone_LightDogge     輕型機器狗    遙控無人機，近戰時引爆攜帶的爆炸物
          ROCA_Mech_MGWalker        機槍步行者    六足平台，次口徑步槍／一次性反坦克火箭
          ROCA_Mech_MGCarrier       機槍運載車    履帶車，重機槍＋反坦克制導飛彈技能（需裝填飛彈）
-         ROCA_Mech_ArmouredWalker  裝甲步行者    低壓加農砲＋遙控輕機槍砲塔＋反人員榴彈技能
+         ROCA_Mech_FieldCommandVehicle 野戰指揮車 輪式指揮車室，重機槍；附近的同陣營機械瞄準較快（首領一）
+         ROCA_Mech_ArmouredWalker  裝甲步行者    低壓加農砲／野戰無後座力砲／輕型速射砲（擇一）＋遙控輕機槍砲塔＋反人員榴彈技能
        全部只依賴原版與 FFF；貼圖 Things/Pawn/Mechanoid/ROCA/* 為正式貼圖，來源 Source/Art/norimco_mechs.py
        （LightDogge、MGWalker、ArmouredWalker 由腳本繪製；
          MGCarrier 使用 Elephant）。
@@ -191,8 +192,8 @@
   <!-- ==================== 機槍步行者 Machinegun Walker ==================== -->
   <ThingDef ParentName="ROCA_BaseCombatMech">
     <defName>ROCA_Mech_MGWalker</defName>
-    <label>machinegun walker</label>
-    <description>A six-legged remote-controlled platform that mounts an intermediate-calibre rifle or a disposable anti-tank rocket launcher. Platforms like this combine sustained, stable fire with a low silhouette, and they are deployed in large numbers across heavy firefights to ambush enemy infantry and armoured vehicles.</description>
+    <label>machine gun walker</label>
+    <description>A six-legged remote-controlled platform that mounts an intermediate-caliber rifle or a disposable anti-tank rocket launcher. Platforms like this combine sustained, stable fire with a low silhouette, and they are deployed in large numbers across heavy firefights to ambush enemy infantry and armored vehicles.</description>
     <statBases>
       <MoveSpeed>3.6</MoveSpeed>
       <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
@@ -268,7 +269,7 @@
 
   <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
     <defName>ROCA_Mech_MGWalker</defName>
-    <label>machinegun walker</label>
+    <label>machine gun walker</label>
     <race>ROCA_Mech_MGWalker</race>
     <combatPower>90</combatPower>
     <lifeStages>
@@ -293,7 +294,7 @@
 
   <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
     <defName>ROCA_Mech_MGWalker_AT</defName>
-    <label>machinegun walker (anti-tank)</label>
+    <label>machine gun walker (anti-tank)</label>
     <race>ROCA_Mech_MGWalker</race>
     <combatPower>110</combatPower>
     <lifeStages>
@@ -318,7 +319,7 @@
   <!-- ==================== 機槍運載車 Machinegun Carrier ==================== -->
   <ThingDef ParentName="ROCA_BaseCombatMech">
     <defName>ROCA_Mech_MGCarrier</defName>
-    <label>machinegun carrier</label>
+    <label>machine gun carrier</label>
     <description>An unmanned tracked vehicle that mounts a heavy machine gun and anti-tank guided missiles. Although it is only about half the size of a small car, its firepower and endurance threaten most targets on the battlefield.\n\nThe guided missile launcher draws from an internal magazine that must be loaded with guided missiles: select a colonist and right-click the carrier to load it.</description>
     <statBases>
       <MoveSpeed>3.4</MoveSpeed>
@@ -392,7 +393,7 @@
 
   <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
     <defName>ROCA_Mech_MGCarrier</defName>
-    <label>machinegun carrier</label>
+    <label>machine gun carrier</label>
     <race>ROCA_Mech_MGCarrier</race>
     <combatPower>180</combatPower>
     <abilities>
@@ -417,11 +418,133 @@
     <weaponMoney>9999~9999</weaponMoney>
   </PawnKindDef>
 
+  <!-- ==================== 野戰指揮車 Field Command Vehicle（首領一） ==================== -->
+  <!-- 裝甲刻意低於裝甲步行者，66 火箭能造成明顯傷害；威脅在光環，不在火力。
+       加入一般襲擊的時機由 BossDef（ROCA_Bossgroups.xml）控制，每批最多一輛。 -->
+  <HediffDef>
+    <defName>ROCA_Hediff_CommandLink</defName>
+    <label>command link</label>
+    <description>Targets are assigned by a field command vehicle nearby, so this machine aims faster. The link ends when the vehicle is destroyed or out of reach.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <defaultLabelColor>(0.75, 0.85, 0.65)</defaultLabelColor>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>65</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors>
+          <AimingDelayFactor>0.7</AimingDelayFactor>
+        </statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <ThingDef ParentName="ROCA_BaseCombatMech">
+    <defName>ROCA_Mech_FieldCommandVehicle</defName>
+    <label>field command vehicle</label>
+    <description>A wheeled command shelter with an antenna array, from which NORIMCO directs its forward units. Machines near it share its targeting data and aim faster.\n\nIt carries only a single heavy machine gun, and its armor stops small arms but not rockets.</description>
+    <statBases>
+      <MoveSpeed>3.0</MoveSpeed>
+      <ArmorRating_Sharp>0.45</ArmorRating_Sharp>
+      <ArmorRating_Blunt>0.25</ArmorRating_Blunt>
+      <ArmorRating_Heat>0.4</ArmorRating_Heat>
+      <StaggerDurationFactor>0.1</StaggerDurationFactor>
+      <BandwidthCost MayRequire="Ludeon.RimWorld.Biotech">4</BandwidthCost>
+      <WastepacksPerRecharge MayRequire="Ludeon.RimWorld.Biotech">5</WastepacksPerRecharge>
+    </statBases>
+    <race>
+      <body>ROCA_MechBody_Tracked</body>
+      <baseBodySize>2.4</baseBodySize>
+      <baseHealthScale>3.0</baseHealthScale>
+      <mechWeightClass>Heavy</mechWeightClass>
+    </race>
+    <tools>
+      <li>
+        <label>hull</label>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>16</power>
+        <cooldownTime>3.5</cooldownTime>
+        <linkedBodyPartsGroup>HeadAttackTool</linkedBodyPartsGroup>
+        <ensureLinkedBodyPartsGroupAlwaysUsable>true</ensureLinkedBodyPartsGroupAlwaysUsable>
+      </li>
+    </tools>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_ROCACommandAura">
+        <hediff>ROCA_Hediff_CommandLink</hediff>
+        <radius>14.9</radius>
+      </li>
+      <li Class="Fortified.CompProperties_VehicleWeapon">
+        <defaultWeapon>ROCA_MechGun_CarrierHMG</defaultWeapon>
+        <!-- 武器站架在車室頂上 -->
+        <drawData>
+          <dataNorth>
+            <offset>(0,0,0.35)</offset>
+          </dataNorth>
+          <dataSouth>
+            <offset>(0,0,0.45)</offset>
+          </dataSouth>
+          <dataEast>
+            <offset>(0.35,0,0.75)</offset>
+          </dataEast>
+          <dataWest>
+            <offset>(-0.35,0,0.75)</offset>
+          </dataWest>
+        </drawData>
+        <inheritCarrierPaint>true</inheritCarrierPaint>
+        <turretRotationFollowPawn>false</turretRotationFollowPawn>
+        <rotationSmoothTime>0.1</rotationSmoothTime>
+      </li>
+    </comps>
+    <modExtensions>
+      <li Class="Fortified.MechWeaponExtension">
+        <EnableWeaponFilter>true</EnableWeaponFilter>
+        <UsableWeaponTags>
+          <li>ROCA_MechMountedHMG</li>
+        </UsableWeaponTags>
+        <EnableTechLevelFilter>false</EnableTechLevelFilter>
+      </li>
+    </modExtensions>
+    <butcherProducts>
+      <Steel>80</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </butcherProducts>
+  </ThingDef>
+
+  <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
+    <defName>ROCA_Mech_FieldCommandVehicle</defName>
+    <label>field command vehicle</label>
+    <race>ROCA_Mech_FieldCommandVehicle</race>
+    <combatPower>250</combatPower>
+    <maxPerGroup>1</maxPerGroup>
+    <lifeStages>
+      <li>
+        <bodyGraphicData>
+          <texPath>Things/Pawn/Mechanoid/ROCA/FieldCommandVehicle</texPath>
+          <shaderType>CutoutComplex</shaderType>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <drawSize>3.2</drawSize>
+          <shadowData>
+            <volume>(1.5, 0.8, 1.2)</volume>
+          </shadowData>
+        </bodyGraphicData>
+      </li>
+    </lifeStages>
+    <weaponTags>
+      <li>ROCA_MechMountedHMG</li>
+    </weaponTags>
+    <weaponMoney>9999~9999</weaponMoney>
+  </PawnKindDef>
+
   <!-- ==================== 裝甲步行者 Armoured Walker ==================== -->
   <ThingDef ParentName="ROCA_BaseCombatMech">
     <defName>ROCA_Mech_ArmouredWalker</defName>
-    <label>armoured walker</label>
-    <description>A medium-armoured walking drone. It mounts a low-pressure cannon for obstacle clearing and anti-fortification work at the front of amphibious landings, along with a remote light machine gun turret and anti-personnel grenade dischargers to suppress infantry that try to close in.</description>
+    <label>armored walker</label>
+    <description>A medium-armored walking drone. It usually mounts a low-pressure cannon for obstacle clearing and anti-fortification work at the front of amphibious landings, and some carry a field recoilless gun or a light rapid-fire gun instead, along with a remote light machine gun turret and anti-personnel grenade dischargers to suppress infantry that try to close in.</description>
     <statBases>
       <MoveSpeed>3.8</MoveSpeed>
       <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
@@ -472,7 +595,7 @@
       </li>
     </tools>
     <comps>
-      <!-- 主武器（低壓加農砲）位置：沿用鬣蜥的繪製偏移 -->
+      <!-- 主武器位置：沿用鬣蜥的繪製偏移。生成時依標籤 ROCA_MechMountedCannon 抽一種；defaultWeapon 用於沒有武器時與維修 -->
       <li Class="Fortified.CompProperties_VehicleWeapon">
         <defaultWeapon>ROCA_MechGun_LowPressureCannon</defaultWeapon>
         <drawData>
@@ -552,7 +675,7 @@
 
   <PawnKindDef ParentName="ROCA_BaseCombatMechKind">
     <defName>ROCA_Mech_ArmouredWalker</defName>
-    <label>armoured walker</label>
+    <label>armored walker</label>
     <race>ROCA_Mech_ArmouredWalker</race>
     <combatPower>300</combatPower>
     <maxPerGroup>6</maxPerGroup>

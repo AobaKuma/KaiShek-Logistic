@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_BronzeAwakens_Label>Great bronze awakens</ROCA_BronzeAwakens_Label>
+  <ROCA_BronzeAwakens_Text>The great bronze has awakened. It is not pleased with the unrest on this land.\n\nLiving bronzes are emerging around it and preparing to attack the colony. Once they are all out it will calm down, and its activity will build up again.\n\nThey are slow and can only fight at close range, but their bronze shells stop most small arms.</ROCA_BronzeAwakens_Text>
+  <ROCA_BronzeCalled_Label>Bronze reinforcements</ROCA_BronzeCalled_Label>
+  <ROCA_BronzeCalled_Text>{PAWN_nameDef} has reported to the great bronze. The request was approved, with orders to push the front line five meters forward.\n\n{COUNT} living bronzes have appeared around it. They will advance to attack every enemy on the map and return to their unit once the enemy has been dealt with, or in {TIME} at the latest.</ROCA_BronzeCalled_Text>
+  <ROCA_BronzeStays>Reinforcement: returns to its unit once the enemy has been dealt with, or in {TIME}</ROCA_BronzeStays>
+  <ROCA_BronzeLeft>The living bronzes have completed their mission and returned to their unit.</ROCA_BronzeLeft>
+  <ROCA_BronzeRemains>A living bronze has decided to stay and has become an ordinary standing statue.</ROCA_BronzeRemains>
+  <ROCA_BronzeNoEnemies>No enemies on the map</ROCA_BronzeNoEnemies>
+</LanguageData>

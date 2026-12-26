@@ -9,8 +9,7 @@
 > 會依載入順序互相覆蓋。舊的 `WeaponUtilityVanilla.dll`(副武器切換)已無武器使用,一併移除。
 > 編譯:`dotnet build Source/ROCA.CE/ROCA.CE.csproj -c Release`(需要已安裝 1.7 版 Combat Extended)。
 >
-> 需要 Exosuit Framework 型別的程式碼在 `Source/ROCA.Exosuit` 與 `Source/ROCA.Exosuit.CE`,編譯到 `1.7/Exosuit/Assemblies` 與
-> `1.7/ExosuitCE/Assemblies`,先編譯前者。
+> 模塊彈藥的程式在 Exosuit Framework(`Exosuit.CompModuleAmmo`),`ROCA.dll` 不可引用框架型別。
 
 > 依賴:**Fortified Features Framework** (`AOBA.Framework`)。
 > 本模組的重武器限制 (`HeavyEquippableExtension`)、防彈板 (`CompBulletproofPlate`)、
@@ -48,6 +47,7 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 | `Comps/CompMaskPouch.cs` | 面具攜行袋邏輯:部署/收納 gizmo、9 秒著裝、施加/移除 `ROCA_Hediff_MaskDeployed`、防止重複戴面罩、隨穿戴者轉移自動清理。非玩家派系的穿戴者在毒氣接近時自動戴上，散去 20 秒後收起（每 60 tick 檢查一次，地圖沒有氣體時直接跳過）。 |
 | `Comps/CompProperties_RadioBackpack.cs` | 通訊背包 comp 屬性。 |
 | `Comps/CompRadioBackpack.cs` | 通訊背包:行動通訊選單(交易信標由 `Patch_MobileTradeBeacon` 提供)。 |
+| `HarmonyPatches/Patch_ToxicWhenBurning.cs` | PU 地板（`1.7/Defs/ROCA_Floors.xml`，貼圖由 `Source/Art/krita_floors.py` 產生）：TerrainDef 或 TerrainTemplateDef（跟地毯一樣每種顏色一個地板，`ToxicFloors.CopyToColours` 在啟動時補上擴充）掛 `ModExtension_ToxicWhenBurning` 時，地板上的火每 150 tick 依火勢放出毒氣。`ToxicFumes.Release` 也供危險貨箱使用；沒有 Biotech 時改為直接傷害同一房間內附近的人。 |
 | `HarmonyPatches/Patch_MobileTradeBeacon.cs` | 讓通訊背包週遭物品可進行軌道貿易。 |
 | `Progression/ROCA_RankDef.cs` | 官階 Def（國軍完整官階，二兵～一級上將）：`promoteFrom` 晉升圖、殖民地軍人數門檻、停年、技能門檻、編制員額、技能/支援/被動屬性。 |
 | `Progression/ROCA_BranchDef.cs` | 軍官兵科 Def（步兵連/火力連/迫砲連），任官少尉時選擇，依官階累積授予支援與屬性。 |
@@ -57,6 +57,9 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 | `Progression/Hediff_ROCARank.cs` | 兵籍資料：軍階、兵科、經歷、停年、支援冷卻；屬性由軍階+兵科動態組成。 |
 | `Progression/ITab_ROCAService.cs` | 「軍籍」檢視分頁（有軍階的 Pawn 才顯示）：軍銜章、兵科、停年、晉升路線與阻礙原因、部隊兵力、經歷、技能、支援狀態、被動效果。啟動時自動掛到所有 Humanlike 種族。 |
 | `Progression/Patch_CharacterCardRank.cs` | 在原版「角色」分頁的標籤列（爵位之前）顯示軍銜章與官階，點擊開啟「軍籍」分頁。 |
+| `Anomaly/CompLivingBronze.cs` | 來路不明的大型銅像（需 Anomaly）：繼承原版 `CompObelisk`，滿活性時依襲擊點數陸續叫出活化銅像，自己留在原地、活性歸零重新累積；`CompBronzeSummonInteractor` 為調查完成後的增援指令。 |
+| `Anomaly/CompLivingBronzeBody.cs` | 活化銅像實體：召喚來的友軍在敵人清空或到時後傳送離開，有機率原地變成蔣中正立像。 |
+| `Anomaly/IncidentWorker_GreatBronze.cs` | 墜落事件，沿用原版方尖碑，改用自己的墜落物。 |
 | `Progression/ROCAInsignia.cs` | 軍銜章：RankDef 的 `insignia` 可指定 `texPath` 貼圖，否則以程序產生的星/梅花/V 形與槓組合繪製。 |
 | `Progression/PromotionCeremony.cs` | 晉升典禮：軍官晉升（受訓任官的階級除外）若部隊中有更高階軍官，須由在場上級主持典禮授階（在集合場上舉行，候選人出列、非值勤軍人列隊觀禮，完成後授階與心情加成）；沒有這樣的軍官時改走 `Quests/Conferral`。 |
 | `DMC/DMCRewardChoice.cs`、`DMC/Reward_ROCADMC.cs` | 動員司令部任務的原版獎勵多選一：依 `missionRewardOptions` 建立選項，結算時用 `DMCRewardChoice.Chosen` 讀取玩家接受的那一項；物資由原版 `QuestPart_DropPods` 在 `dmcMissionSuccess` 訊號時空投。 |

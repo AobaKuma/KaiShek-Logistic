@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_Mech_FieldCommandVehicle.label>野战指挥车</ROCA_Mech_FieldCommandVehicle.label>
+  <ROCA_Mech_FieldCommandVehicle.description>装有天线阵列的轮式指挥车室，无人军团以它指挥前线部队。附近的机械共享它的目标数据，因此瞄准较快。\n\n它只有一挺重机枪，装甲挡得住轻武器，但挡不住火箭。</ROCA_Mech_FieldCommandVehicle.description>
+  <ROCA_Mech_FieldCommandVehicle.tools.hull.label>车体</ROCA_Mech_FieldCommandVehicle.tools.hull.label>
+  <ROCA_DecoyStation.label>诱敌电台</ROCA_DecoyStation.label>
+  <ROCA_DecoyStation.description>由无线电机与高耸的天线组成，用来伪造一支值得猎杀的部队的通信。操作人员会故意让无人军团发现己方位置，在一天内引来一支精锐部队。\n\n击毁该部队的首领会留下情报，解析后可开放新的研究。能伪装成哪些目标，取决于通信与欺骗方面的研究。\n\n需要电力。每座电台只能使用一次。</ROCA_DecoyStation.description>
+  <ROCA_Intel_OrderOfBattle.label>敌军作战序列</ROCA_Intel_OrderOfBattle.label>
+  <ROCA_Intel_OrderOfBattle.description>从野战指挥车的存储器取出的地图标注与部队记录。它揭露了本地区无人军团的编制，也足以证明这支部队值得配发更新的装备。\n\n选取殖民者后右键点击它，即可带到研究台解析。</ROCA_Intel_OrderOfBattle.description>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.completedLetterLabel>作战序列解析完成</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.completedLetter>{PAWN_labelShort}已经解析完敌军作战序列。\n\n只要符合其他条件，就能开始下列研究：{RESEARCH}。</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.completedLetter>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.activateLabelString>解析…</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.activateLabelString>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.activateDescString>指派人员在研究台解析敌军作战序列。</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.activateDescString>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.jobString>解析敌军作战序列</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.jobString>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.guiLabelString>选择负责解析的人员</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.guiLabelString>
+  <ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.inspectString>可由殖民者解析。</ROCA_Intel_OrderOfBattle.comps.CompAnalyzableUnlockResearch.inspectString>
+  <ROCA_Intel_FireControl.label>敌军火控模块</ROCA_Intel_FireControl.label>
+  <ROCA_Intel_FireControl.description>从装甲步行者上拆下的火控模块。它追踪目标的方式，正是精确制导武器所缺的那一块。\n\n选取殖民者后右键点击它，即可带到研究台解析。</ROCA_Intel_FireControl.description>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.completedLetterLabel>火控模块解析完成</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.completedLetter>{PAWN_labelShort}已经解析完敌军火控模块。\n\n只要符合其他条件，就能开始下列研究：{RESEARCH}。</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.completedLetter>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.activateLabelString>解析…</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.activateLabelString>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.activateDescString>指派人员在研究台解析敌军火控模块。</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.activateDescString>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.jobString>解析敌军火控模块</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.jobString>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.guiLabelString>选择负责解析的人员</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.guiLabelString>
+  <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.inspectString>可由殖民者解析。</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.inspectString>
+  <ROCA_Intel_CipherKey.label>敌军加密密钥</ROCA_Intel_CipherKey.label>
+  <ROCA_Intel_CipherKey.description>59 式突击机兵与上级通信时使用的密钥设备。有了它，就能从内部读取敌军的指挥网络。\n\n选取殖民者后右键点击它，即可带到研究台解析。</ROCA_Intel_CipherKey.description>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetterLabel>加密密钥解析完成</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetter>{PAWN_labelShort}已经解析完敌军加密密钥。\n\n只要符合其他条件，就能开始下列研究：{RESEARCH}。</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetter>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.activateLabelString>解析…</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.activateLabelString>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.activateDescString>指派人员在研究台解析敌军加密密钥。</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.activateDescString>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.jobString>解析敌军加密密钥</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.jobString>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.guiLabelString>选择负责解析的人员</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.guiLabelString>
+  <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.inspectString>可由殖民者解析。</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.inspectString>
+</LanguageData>

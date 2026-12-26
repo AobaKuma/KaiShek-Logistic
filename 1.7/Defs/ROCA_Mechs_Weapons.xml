@@ -48,7 +48,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechGun_CarrierHMG</defName>
     <label>mounted heavy machine gun</label>
-    <description>A heavy machine gun on a remote weapon station, built for the machinegun carrier.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A heavy machine gun on a remote weapon station, built for the machine gun carrier.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
     <graphicData>
       <!-- 與車體 elephant 同畫布比例，drawSize 必須與 PawnKindDef 的車體相同；遮罩為 Gun_ElephantTurret_m -->
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_ElephantTurret</texPath>
@@ -142,6 +142,131 @@
     </weaponTags>
   </ThingDef>
 
+  <!-- ============ 裝甲步行者：野戰無後座力砲（主武器選項，反裝甲） ============
+       三種主武器共用標籤 ROCA_MechMountedCannon，生成時依 generateCommonality 抽一種；
+       貼圖：Source/Art/krita_mech_guns.py。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_RecoillessGun</defName>
+    <label>recoilless gun shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Bomb</damageDef>
+      <damageAmountBase>65</damageAmountBase>
+      <armorPenetrationBase>1.2</armorPenetrationBase>
+      <explosionRadius>1.1</explosionRadius>
+      <speed>75</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_MechMountedGunBase">
+    <defName>ROCA_MechGun_RecoillessGun</defName>
+    <label>field recoilless gun</label>
+    <description>A light field recoilless gun moved from its tripod to a walker mount, with a spotting rifle over the barrel. Its shaped-charge shells reach further and pierce far more armor than the low-pressure cannon's, but burst over a small area, and each shot throws up a cloud of dust behind the gun.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <generateCommonality>0.6</generateCommonality>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_RecoillessGun</texPath>
+      <drawSize>2.4</drawSize>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.45</AccuracyTouch>
+      <AccuracyShort>0.70</AccuracyShort>
+      <AccuracyMedium>0.78</AccuracyMedium>
+      <AccuracyLong>0.68</AccuracyLong>
+      <RangedWeapon_Cooldown>5</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_RecoillessGun</defaultProjectile>
+        <warmupTime>2.5</warmupTime>
+        <range>38.9</range>
+        <minRange>5.9</minRange>
+        <burstShotCount>1</burstShotCount>
+        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+        <soundCast>Shot_TurretSniper</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>16</muzzleFlashScale>
+        <forcedMissRadius>0.1</forcedMissRadius>
+      </li>
+    </verbs>
+    <comps>
+      <!-- 砲尾後噴的塵煙，只有外觀 -->
+      <li Class="Fortified.CompProperties_CastFlecker">
+        <fleck>DustPuffThick</fleck>
+        <burstAmount>14</burstAmount>
+        <burstSway>16</burstSway>
+        <burstAngle>180</burstAngle>
+        <fleckSizeRange>(1,2.5)</fleckSizeRange>
+        <burstSpeedRange>(0.8,2)</burstSpeedRange>
+        <burstOffsetRange>(1.5,4)</burstOffsetRange>
+      </li>
+    </comps>
+    <weaponTags>
+      <li>ROCA_MechMountedCannon</li>
+    </weaponTags>
+  </ThingDef>
+
+  <!-- ============ 裝甲步行者：輕型速射砲（主武器選項，連射） ============
+       車載速射砲的簡化版：單管、三發連射、一般穿甲彈，沒有錐形破片。 -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_LightRapidGun</defName>
+    <label>rapid-fire gun shell</label>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Big</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.4</drawSize>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>34</damageAmountBase>
+      <armorPenetrationBase>0.65</armorPenetrationBase>
+      <stoppingPower>4</stoppingPower>
+      <speed>90</speed>
+    </projectile>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_MechMountedGunBase">
+    <defName>ROCA_MechGun_LightRapidGun</defName>
+    <label>light rapid-fire gun</label>
+    <description>A cut-down rapid-fire gun for walkers, simplified from the heavy quick-firing systems carried by ships and super-heavy mechs. A small revolver loader feeds it three armor-piercing shells at a time. It hits single targets hard and keeps firing, but its solid shells do little against groups and fortifications.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <generateCommonality>0.4</generateCommonality>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_LightRapidGun</texPath>
+      <drawSize>2.4</drawSize>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.45</AccuracyTouch>
+      <AccuracyShort>0.62</AccuracyShort>
+      <AccuracyMedium>0.68</AccuracyMedium>
+      <AccuracyLong>0.55</AccuracyLong>
+      <RangedWeapon_Cooldown>4</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_LightRapidGun</defaultProjectile>
+        <warmupTime>2.4</warmupTime>
+        <range>36.9</range>
+        <minRange>3.9</minRange>
+        <burstShotCount>3</burstShotCount>
+        <ticksBetweenBurstShots>28</ticksBetweenBurstShots>
+        <soundCast>Shot_Autocannon</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>14</muzzleFlashScale>
+      </li>
+    </verbs>
+    <weaponTags>
+      <li>ROCA_MechMountedCannon</li>
+    </weaponTags>
+  </ThingDef>
+
   <!-- ============ 裝甲步行者：遙控輕機槍砲塔（子砲塔） ============ -->
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechTurret_RemoteLMG</defName>
@@ -182,7 +307,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>ROCA_GuidedMissile</defName>
     <label>guided missile</label>
-    <description>A general-purpose anti-tank guided missile in a sealed launch canister. Unmanned platforms with a missile magazine, such as the machinegun carrier, can be loaded with it: select a colonist and right-click the vehicle.</description>
+    <description>A general-purpose anti-tank guided missile in a sealed launch canister. Unmanned platforms with a missile magazine, such as the machine gun carrier, can be loaded with it: select a colonist and right-click the vehicle.</description>
     <graphicData>
       <texPath>Things/Item/Resource/ROCA/GuidedMissile</texPath>
       <graphicClass>Graphic_StackCount</graphicClass>
@@ -218,7 +343,7 @@
       <recipeUsers>
         <li>TableMachining</li>
       </recipeUsers>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_PrecisionGuided</researchPrerequisite>
       <skillRequirements>
         <Crafting>6</Crafting>
       </skillRequirements>

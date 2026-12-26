@@ -37,9 +37,9 @@
 
   <!-- 入伍視窗 -->
   <ROCA_DMC_EnlistTitle>向司令部報到</ROCA_DMC_EnlistTitle>
-  <ROCA_DMC_EnlistDesc>入伍軍銜：{0}</ROCA_DMC_EnlistDesc>
+  <ROCA_DMC_EnlistDesc>入伍軍階：{0}</ROCA_DMC_EnlistDesc>
   <ROCA_DMC_EnlistConfirm>編入（{0} 人）</ROCA_DMC_EnlistConfirm>
-  <ROCA_DMC_Enlisted>{0} 名殖民者已編入，軍銜為{1}。</ROCA_DMC_Enlisted>
+  <ROCA_DMC_Enlisted>{0} 名殖民者已編入，軍階為{1}。</ROCA_DMC_Enlisted>
 
   <!-- 信件 -->
   <ROCA_DMC_HintLabel>徵兵廣播</ROCA_DMC_HintLabel>
@@ -49,11 +49,11 @@
   <ROCA_DMC_MobilizedLabel>動員令</ROCA_DMC_MobilizedLabel>
   <ROCA_DMC_MobilizedText>殖民地現已配屬於{0}。\n\n戰線進度：{1} / {2}。每個作戰月（{4} 天）約損耗 {3}。一旦歸零，司令部即告覆滅：不能再晉升、入伍或呼叫支援。\n\n執行作戰任務與捐贈武器裝備都能推進戰線。可隨時透過通訊台聯絡司令部，取得最新的戰況報告。</ROCA_DMC_MobilizedText>
   <ROCA_DMC_MigratedLabel>指揮鏈恢復</ROCA_DMC_MigratedLabel>
-  <ROCA_DMC_MigratedText>你的軍人現已列入{0}的名冊。該司令部正在遠方戰線與 NORIMCO 機械化部隊作戰。既有軍銜全部保留。\n\n從現在起，戰線會隨時間損耗；一旦歸零，司令部即告覆滅，不再授予晉升與支援。可透過通訊台聯絡司令部，取得戰況報告。</ROCA_DMC_MigratedText>
+  <ROCA_DMC_MigratedText>你的軍人現已列入{0}的名冊。該司令部正在遠方戰線與 NORIMCO 機械化部隊作戰。既有軍階全部保留。\n\n從現在起，戰線會隨時間損耗；一旦歸零，司令部即告覆滅，不再授予晉升與支援。可透過通訊台聯絡司令部，取得戰況報告。</ROCA_DMC_MigratedText>
   <ROCA_DMC_BandLabel>戰況：{0}</ROCA_DMC_BandLabel>
   <ROCA_DMC_BandText>防禦動員司令部回報：目前戰況為「{0}」。\n\n戰線進度：{1} / {2}。依目前損耗，防線約在 {3} 天後崩潰。</ROCA_DMC_BandText>
   <ROCA_DMC_CollapseLabel>司令部失聯</ROCA_DMC_CollapseLabel>
-  <ROCA_DMC_CollapseText>{0}的最後一段通訊是一道斷斷續續的命令：各部撤退，以獨立單位繼續作戰。接著頻道就沉寂了。\n\n戰線已經崩潰。你的軍人保有原本的軍銜與訓練，但從此不能再晉升、入伍或呼叫支援。前線再也沒有部隊牽制無人軍團，之後的無人軍團襲擊會更猛烈。</ROCA_DMC_CollapseText>
+  <ROCA_DMC_CollapseText>{0}的最後一段通訊是一道斷斷續續的命令：各部撤退，以獨立單位繼續作戰。接著頻道就沉寂了。\n\n戰線已經崩潰。你的軍人保有原本的軍階與訓練，但從此不能再晉升、入伍或呼叫支援。前線再也沒有部隊牽制無人軍團，之後的無人軍團襲擊會更猛烈。</ROCA_DMC_CollapseText>
 
   <!-- 戰況分段 -->
   <ROCA_DMC_Band_Advantage>優勢</ROCA_DMC_Band_Advantage>
@@ -92,7 +92,7 @@
   <ROCA_DMC_LevelUpBack>「還不是時候。」（返回）</ROCA_DMC_LevelUpBack>
 
   <ROCA_DMC_LevelAssignedLabel>合作等級核定</ROCA_DMC_LevelAssignedLabel>
-  <ROCA_DMC_LevelAssignedText>依據你的軍人目前持有的軍銜，防禦動員司令部將你們的合作等級核定為 {0}。所有軍銜都不會被收回。\n\n此等級的每月戰線損耗：{1}。{2}</ROCA_DMC_LevelAssignedText>
+  <ROCA_DMC_LevelAssignedText>依據你的軍人目前持有的軍階，防禦動員司令部將你們的合作等級核定為 {0}。所有軍階都不會被收回。\n\n此等級的每月戰線損耗：{1}。{2}</ROCA_DMC_LevelAssignedText>
   <ROCA_DMC_LevelAssignedGrace>\n\n司令部調整期間，接下來 {0} 天的損耗減半。</ROCA_DMC_LevelAssignedGrace>
   <ROCA_DMC_LevelReadyLabel>可申請更高合作等級</ROCA_DMC_LevelReadyLabel>
   <ROCA_DMC_LevelReadyText>你們的戰功已達合作等級 {0} 的門檻。其他申請條件也符合後（見「合作」分頁），可透過通訊台向防禦動員司令部提出申請。
@@ -131,8 +131,8 @@
   <ROCA_DMC_ReportText>防禦動員司令部本月戰報。\n\n戰線進度：{0} / {1}（{2}）\n本月變化：{3}（損耗 -{4}，任務與捐贈 {5}）\n\n合作等級：{6}，每月損耗 {7}。\n若沒有新的作戰，防線約在 {8} 天後崩潰。</ROCA_DMC_ReportText>
 
   <ROCA_DMC_LevelNeedFront>戰線 {0} / {1}（需膠著以上）</ROCA_DMC_LevelNeedFront>
-  <ROCA_DMC_LevelNeedRank>需有人持有{0}或更高軍銜</ROCA_DMC_LevelNeedRank>
-  <ROCA_DMC_NextRequirements>申請條件：\n- 戰功 {0}\n- 戰線至少 {1}\n- 有人持有{2}以上軍銜</ROCA_DMC_NextRequirements>
+  <ROCA_DMC_LevelNeedRank>需有人持有{0}或更高軍階</ROCA_DMC_LevelNeedRank>
+  <ROCA_DMC_NextRequirements>申請條件：\n- 戰功 {0}\n- 戰線至少 {1}\n- 有人持有{2}以上軍階</ROCA_DMC_NextRequirements>
   <ROCA_DMC_ScenPartSummary>殖民者開局即以「{0}」身分在防禦動員司令部服役（合作等級 1，不需招募官）。</ROCA_DMC_ScenPartSummary>
 
   <!-- Recruiter visit (DESIGN §3.1) -->
@@ -143,8 +143,8 @@
   <ROCA_DMC_BroadcastBanned>「發生了上次那種事，招募中心不會再派人過去。{0} 天後再聯絡吧。」</ROCA_DMC_BroadcastBanned>
   <ROCA_DMC_BroadcastOnTheWay>「招募官已經在路上了，大約 {0} 天後抵達。」</ROCA_DMC_BroadcastOnTheWay>
   <ROCA_DMC_RecruiterArrivedLabel>招募官到訪</ROCA_DMC_RecruiterArrivedLabel>
-  <ROCA_DMC_RecruiterArrived>{1}人才招募中心的招募官{RECRUITER_labelShort}帶著少數護衛來到你的殖民地，預計停留約一天半。\n\n選取一名殖民者，對招募官按右鍵即可交談。加入後，殖民者才能取得軍銜、接受命令並呼叫支援。{2}</ROCA_DMC_RecruiterArrived>
-  <ROCA_DMC_RecruiterArrivedRequested>你向{1}請求的招募官{RECRUITER_labelShort}已帶著少數護衛抵達，預計停留約一天半。\n\n選取一名殖民者，對招募官按右鍵即可交談。加入後，殖民者才能取得軍銜、接受命令並呼叫支援。{2}</ROCA_DMC_RecruiterArrivedRequested>
+  <ROCA_DMC_RecruiterArrived>{1}人才招募中心的招募官{RECRUITER_labelShort}帶著少數護衛來到你的殖民地，預計停留約一天半。\n\n選取一名殖民者，對招募官按右鍵即可交談。加入後，殖民者才能取得軍階、接受命令並呼叫支援。{2}</ROCA_DMC_RecruiterArrived>
+  <ROCA_DMC_RecruiterArrivedRequested>你向{1}請求的招募官{RECRUITER_labelShort}已帶著少數護衛抵達，預計停留約一天半。\n\n選取一名殖民者，對招募官按右鍵即可交談。加入後，殖民者才能取得軍階、接受命令並呼叫支援。{2}</ROCA_DMC_RecruiterArrivedRequested>
   <ROCA_DMC_RecruiterArrivedScreening>\n\n由於先前發生過攻擊招募小組的事件，這次會多一道安全審查。</ROCA_DMC_RecruiterArrivedScreening>
   <ROCA_DMC_TalkToRecruiter>與招募官{0}交談</ROCA_DMC_TalkToRecruiter>
   <ROCA_DMC_RecruiterIntro>{RECRUITER_labelShort}向{PAWN_labelShort}俐落地回了個禮，手上拿著一疊表格。
@@ -198,11 +198,12 @@
   <ROCA_DMC_Mission_ROCA_SupplyChain>物資運補</ROCA_DMC_Mission_ROCA_SupplyChain>
   <ROCA_DMC_Mission_ROCA_PLANOutpostAssault>前哨拔除</ROCA_DMC_Mission_ROCA_PLANOutpostAssault>
   <ROCA_DMC_OrdersTiming>下一份命令：約 {0} 天後　清單更新：{1} 天後</ROCA_DMC_OrdersTiming>
-  <ROCA_DMC_OrdersRewardNote>目前戰況（{1}）獎勵 ×{0}。\n從待命清單接取的命令獎勵少 10%。\n目前合作等級最高可接 T{2} 任務。</ROCA_DMC_OrdersRewardNote>
+  <ROCA_DMC_OrdersRewardNote>目前戰況（{1}）獎勵 ×{0}。\n從待命清單接取的命令獎勵少 10%。\n合作等級越高，可接的任務種類越多。</ROCA_DMC_OrdersRewardNote>
   <ROCA_DMC_OrdersBoard>待命命令</ROCA_DMC_OrdersBoard>
   <ROCA_DMC_OrdersReward>戰線推進：{0}　戰功 +{1}</ROCA_DMC_OrdersReward>
   <ROCA_DMC_OrdersRewardOwn>依目標而定</ROCA_DMC_OrdersRewardOwn>
   <ROCA_DMC_OrdersFailTip>失敗時戰線後退：{0}</ROCA_DMC_OrdersFailTip>
+  <ROCA_DMC_MissionTierTip>任務階級 {0}\n合作等級達到「{1}」後開放此階級的任務。\n\n任務難度：{2} 星（最高 3 星）</ROCA_DMC_MissionTierTip>
   <ROCA_DMC_OrdersTake>接取命令</ROCA_DMC_OrdersTake>
   <ROCA_DMC_OrdersTaken>已收到命令。請到任務頁接受後開始執行。</ROCA_DMC_OrdersTaken>
   <ROCA_DMC_OrderCannotRun>這份命令目前無法執行。</ROCA_DMC_OrderCannotRun>
@@ -215,8 +216,13 @@
   <ROCA_DMC_MissionCredited>防禦動員司令部記上「{0}」的戰果。戰線推進：{1}，戰功 +{2}。</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>「{0}」失敗。戰線後退：{1}。</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>傷兵抵達</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的空投艙正在殖民地附近降落。\n\n他們會臨時加入殖民地。請把他們救到床上並治療。後送穿梭機 {2} 天後抵達，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
-  <ROCA_DMC_M3_Evacuated>後送穿梭機已接走 {0} 名康復中的士兵。</ROCA_DMC_M3_Evacuated>
+  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的空投艙正在殖民地附近降落。\n\n他們會臨時加入殖民地。請把他們救到床上並治療。{2} 天後他們會歸建並自行離開，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_Leaving>收容期滿，{0} 名士兵歸建防禦動員司令部，正離開殖民地。仍倒地的人會留到康復後再走。</ROCA_DMC_M3_Leaving>
+  <ROCA_DMC_M3_JoinLabel>申請留隊：{PAWN_nameDef}</ROCA_DMC_M3_JoinLabel>
+  <ROCA_DMC_M3_JoinTitle>{PAWN_nameDef}希望加入殖民地</ROCA_DMC_M3_JoinTitle>
+  <ROCA_DMC_M3_JoinText>{PAWN_nameDef}在這裡受到妥善照顧，不想在期滿後歸建，申請轉調到殖民地長期服役。\n\n若接受，{PAWN_nameDef}會保留軍階，正式成為殖民者，並計入傷兵收容任務的存活人數。收容期滿前都可以答覆。</ROCA_DMC_M3_JoinText>
+  <ROCA_DMC_M3_JoinedLabel>新兵報到：{PAWN_nameDef}</ROCA_DMC_M3_JoinedLabel>
+  <ROCA_DMC_M3_JoinedText>{PAWN_nameDef}已轉調到殖民地，正式成為殖民者。</ROCA_DMC_M3_JoinedText>
 
   <!-- M5 -->
   <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>情報回收</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
@@ -225,8 +231,15 @@
   <!-- M11 -->
   <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>飛行員搜救</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
   <ROCA_DMC_M11_PursuitLabel>追兵來襲</ROCA_DMC_M11_PursuitLabel>
-  <ROCA_DMC_M11_PursuitText>無人軍團察覺到{PAWN_nameDef}周圍的動靜，追兵正從以下方向逼近：{EDGES}。\n\n{PAWN_nameDef}無法行走，暫時由我們照料。可以直接把飛行員揹出地圖邊緣，也可以守住陣地、解決追兵後再組成遠行隊離開。</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_PursuitText>無人軍團察覺到{PAWN_nameDef}周圍的動靜，追兵正從以下方向逼近：{EDGES}。\n\n{PAWN_nameDef}無法行走，暫時由我們照料。司令部已派出運輸機，{TIME}後會降落在飛行員附近：守到運輸機抵達，再把人送上機。在那之前不要撤離，留下飛行員就等於命令失敗。</ROCA_DMC_M11_PursuitText>
   <ROCA_DMC_M11_GroupArrived>無人軍團追兵已進入本區，方向：{EDGE}。</ROCA_DMC_M11_GroupArrived>
+  <ROCA_DMC_M11_TransportLabel>運輸機抵達</ROCA_DMC_M11_TransportLabel>
+  <ROCA_DMC_M11_TransportText>接應{PAWN_nameDef}的運輸機已經到了。\n\n選取一名殖民者，對{PAWN_nameDef}或運輸機按右鍵，把人送上機。{PAWN_nameDef}一登機，運輸機就會起飛，任務隨即完成。\n\n{PAWN_nameDef}無法加入遠行隊。在運輸機起飛前離開，等於把飛行員留在這裡。</ROCA_DMC_M11_TransportText>
+  <ROCA_DMC_M11_TransportAlert>運輸機等候飛行員</ROCA_DMC_M11_TransportAlert>
+  <ROCA_DMC_M11_TransportETA>運輸機將在{TIME}後抵達</ROCA_DMC_M11_TransportETA>
+  <ROCA_DMC_M11_TransportSent>司令部已派出運輸機接應飛行員，{TIME}後抵達。</ROCA_DMC_M11_TransportSent>
+  <ROCA_DMC_M11_TransportLost>運輸機已被摧毀。司令部會再派一架，{TIME}後抵達。</ROCA_DMC_M11_TransportLost>
+  <ROCA_DMC_M11_LoadPilot>把{PAWN_nameDef}送上{TRANSPORT_label}</ROCA_DMC_M11_LoadPilot>
   <ROCA_DMC_M11_Delivered>後送人員已接走{PAWN_nameDef}。</ROCA_DMC_M11_Delivered>
   <ROCA_DMC_M11_PilotDied>{PAWN_nameDef}已死亡，搜救失敗。</ROCA_DMC_M11_PilotDied>
   <ROCA_DMC_M11_PilotLost>{PAWN_nameDef}已不在我們手上，搜救失敗。</ROCA_DMC_M11_PilotLost>
@@ -267,11 +280,11 @@
   <ROCA_Settings_PlanPressure>戰線失利會加強無人軍團襲擊</ROCA_Settings_PlanPressure>
   <ROCA_Settings_PlanPressureDesc>戰況劣勢（×1.1）、危急（×1.15）以及司令部覆滅後（×1.2），無人軍團對殖民地的襲擊點數提高。</ROCA_Settings_PlanPressureDesc>
   <ROCA_Settings_Remnants>覆滅後的潰散殘部</ROCA_Settings_Remnants>
-  <ROCA_Settings_RemnantsDesc>司令部覆滅數天後，會有 1～3 名帶著原軍銜的士兵抵達殖民地並加入。</ROCA_Settings_RemnantsDesc>
+  <ROCA_Settings_RemnantsDesc>司令部覆滅數天後，會有 1～3 名帶著原軍階的士兵抵達殖民地並加入。</ROCA_Settings_RemnantsDesc>
   <ROCA_DMC_RemnantsLabel>潰散殘部抵達</ROCA_DMC_RemnantsLabel>
   <ROCA_DMC_RemnantsText>已經潰散的防禦動員司令部有士兵穿越戰線，來到我們的殖民地：{0}。
 
-他們的部隊已經不在了。他們保有原本的軍銜，並加入了我們。</ROCA_DMC_RemnantsText>
+他們的部隊已經不在了。他們保有原本的軍階，並加入了我們。</ROCA_DMC_RemnantsText>
   <ROCA_DMC_Log_MeritLost>{0}：戰功 −{1}（傷亡）</ROCA_DMC_Log_MeritLost>
   <ROCA_DMC_MissionCasualtyMerit>{0}：任務中有士兵陣亡，戰功 −{1}。</ROCA_DMC_MissionCasualtyMerit>
   <ROCA_DMC_OrdersCancelled>防禦動員司令部已經不在了，{0} 項命令隨之取消。</ROCA_DMC_OrdersCancelled>
@@ -327,6 +340,7 @@
   <ROCA_DMC_Slot_Medicine>醫藥</ROCA_DMC_Slot_Medicine>
   <ROCA_DMC_Slot_Bed>病床</ROCA_DMC_Slot_Bed>
   <ROCA_DMC_Slot_Protective>煙幕與滅火裝備</ROCA_DMC_Slot_Protective>
+  <ROCA_DMC_Slot_HazmatSuit>防護服</ROCA_DMC_Slot_HazmatSuit>
   <ROCA_DMC_Slot_Parts>零件</ROCA_DMC_Slot_Parts>
   <ROCA_DMC_Slot_AdvancedParts>高級零件</ROCA_DMC_Slot_AdvancedParts>
   <ROCA_DMC_Slot_Material>材料</ROCA_DMC_Slot_Material>

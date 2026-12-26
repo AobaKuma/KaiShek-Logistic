@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 首領群、誘敵電台與情報（DESIGN_ProgressionFlow.md §5）。
+       不繼承 Biotech 的 BaseBossgroup：沒有 Biotech 時它不存在。
+       BossDef 登記的兵種在首領被擊敗、或超過 appearAfterTicks 之前，不會出現在一般襲擊裡。 -->
+
+  <!-- ==================== 任務 ==================== -->
+  <QuestScriptDef>
+    <defName>ROCA_Bossgroup</defName>
+    <defaultHidden>true</defaultHidden>
+    <autoAccept>true</autoAccept>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->boss group</li><!-- hidden -->
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->boss group</li><!-- hidden -->
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="ROCALogistic.QuestNode_Root_ROCABossgroup">
+      <!-- 準備時間：0.5 天起，有訪客在場時最多延到 1 天 -->
+      <earliestTicks>30000~50000</earliestTicks>
+      <latestTicks>60000</latestTicks>
+    </root>
+  </QuestScriptDef>
+
+  <!-- ==================== 首領一：前線指揮 ==================== -->
+  <BossDef>
+    <defName>ROCA_Boss_FieldCommandVehicle</defName>
+    <kindDef>ROCA_Mech_FieldCommandVehicle</kindDef>
+    <appearAfterTicks>3600000</appearAfterTicks><!-- 60 天 -->
+  </BossDef>
+
+  <BossgroupDef>
+    <defName>ROCA_Bossgroup_Command</defName>
+    <label>forward command group</label>
+    <boss>ROCA_Boss_FieldCommandVehicle</boss>
+    <workerClass>ROCALogistic.BossgroupWorker_ROCA</workerClass>
+    <quest>ROCA_Bossgroup</quest>
+    <rewardDef>ROCA_Intel_OrderOfBattle</rewardDef>
+    <leaderDescription>The {LEADERKIND_label} directs every machine around it, letting them share information and act more efficiently. Destroying it costs the whole group that advantage.</leaderDescription>
+    <repeatWaveStartIndex>1</repeatWaveStartIndex>
+    <waves>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <ROCA_Drone_LightDogge>4</ROCA_Drone_LightDogge>
+          <ROCA_Mech_PLANSynthroid_Rifle>4</ROCA_Mech_PLANSynthroid_Rifle>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <ROCA_Drone_LightDogge>6</ROCA_Drone_LightDogge>
+          <ROCA_Mech_PLANSynthroid_Rifle>4</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_MGWalker>2</ROCA_Mech_MGWalker>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>1</bossCount>
+        <escorts>
+          <ROCA_Mech_MGCarrier>1</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>4</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_LMG>2</ROCA_Mech_PLANSynthroid_LMG>
+          <ROCA_Mech_MGWalker>2</ROCA_Mech_MGWalker>
+        </escorts>
+      </li>
+    </waves>
+    <modExtensions>
+      <li Class="Fortified.CallableExtension" />
+      <li Class="ROCALogistic.DefModExtension_ROCABossgroup">
+        <stage>1</stage>
+        <research>ROCA_FieldComms</research>
+        <frontReward>60</frontReward>
+        <meritReward>30</meritReward>
+        <creditDays>15</creditDays>
+      </li>
+    </modExtensions>
+  </BossgroupDef>
+
+  <!-- ==================== 首領二：裝甲先鋒 ==================== -->
+  <BossDef>
+    <defName>ROCA_Boss_ArmouredWalker</defName>
+    <kindDef>ROCA_Mech_ArmouredWalker</kindDef>
+    <appearAfterTicks>7200000</appearAfterTicks><!-- 120 天 -->
+  </BossDef>
+
+  <BossgroupDef>
+    <defName>ROCA_Bossgroup_Armor</defName>
+    <label>armored spearhead</label>
+    <boss>ROCA_Boss_ArmouredWalker</boss>
+    <workerClass>ROCALogistic.BossgroupWorker_ROCA</workerClass>
+    <quest>ROCA_Bossgroup</quest>
+    <rewardDef>ROCA_Intel_FireControl</rewardDef>
+    <leaderDescription>The {LEADERKIND_label} has armor that can withstand small arms and carries a dangerous direct-fire gun.</leaderDescription>
+    <repeatWaveStartIndex>1</repeatWaveStartIndex>
+    <waves>
+      <li>
+        <bossCount>2</bossCount>
+        <escorts>
+          <ROCA_Mech_MGCarrier>1</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>4</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_MGWalker_AT>2</ROCA_Mech_MGWalker_AT>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>2</bossCount>
+        <escorts>
+          <ROCA_Mech_MGCarrier>2</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>4</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_LMG>2</ROCA_Mech_PLANSynthroid_LMG>
+          <ROCA_Mech_MGWalker_AT>2</ROCA_Mech_MGWalker_AT>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>3</bossCount>
+        <escorts>
+          <ROCA_Mech_FieldCommandVehicle>1</ROCA_Mech_FieldCommandVehicle>
+          <ROCA_Mech_MGCarrier>2</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>6</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_DMR>2</ROCA_Mech_PLANSynthroid_DMR>
+        </escorts>
+      </li>
+    </waves>
+    <modExtensions>
+      <li Class="Fortified.CallableExtension" />
+      <li Class="ROCALogistic.DefModExtension_ROCABossgroup">
+        <stage>2</stage>
+        <research>ROCA_SignalDeception</research>
+        <frontReward>120</frontReward>
+        <meritReward>70</meritReward>
+        <creditDays>20</creditDays>
+      </li>
+    </modExtensions>
+  </BossgroupDef>
+
+  <!-- ==================== 首領三：突擊群 ==================== -->
+  <BossDef>
+    <defName>ROCA_Boss_Type59Tank</defName>
+    <kindDef>ROCA_Mech_Type59Tank</kindDef>
+    <appearAfterTicks>10800000</appearAfterTicks><!-- 180 天 -->
+  </BossDef>
+
+  <BossgroupDef>
+    <defName>ROCA_Bossgroup_Assault</defName>
+    <label>assault group</label>
+    <boss>ROCA_Boss_Type59Tank</boss>
+    <workerClass>ROCALogistic.BossgroupWorker_ROCA</workerClass>
+    <quest>ROCA_Bossgroup</quest>
+    <rewardDef>ROCA_Intel_CipherKey</rewardDef>
+    <leaderDescription>The reactive armor of the {LEADERKIND_label} can stop several direct missile hits before it is used up, and its escort also carries guided missiles.</leaderDescription>
+    <repeatWaveStartIndex>1</repeatWaveStartIndex>
+    <waves>
+      <li>
+        <bossCount>2</bossCount>
+        <escorts>
+          <ROCA_Mech_FieldCommandVehicle>1</ROCA_Mech_FieldCommandVehicle>
+          <ROCA_Mech_ArmouredWalker>2</ROCA_Mech_ArmouredWalker>
+          <ROCA_Mech_MGCarrier>2</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>6</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_DMR>2</ROCA_Mech_PLANSynthroid_DMR>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>2</bossCount>
+        <escorts>
+          <ROCA_Mech_FieldCommandVehicle>1</ROCA_Mech_FieldCommandVehicle>
+          <ROCA_Mech_ArmouredWalker>3</ROCA_Mech_ArmouredWalker>
+          <ROCA_Mech_MGCarrier>2</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>6</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_LMG>2</ROCA_Mech_PLANSynthroid_LMG>
+          <ROCA_Mech_PLANSynthroid_DMR>2</ROCA_Mech_PLANSynthroid_DMR>
+        </escorts>
+      </li>
+      <li>
+        <bossCount>3</bossCount>
+        <escorts>
+          <ROCA_Mech_FieldCommandVehicle>1</ROCA_Mech_FieldCommandVehicle>
+          <ROCA_Mech_ArmouredWalker>3</ROCA_Mech_ArmouredWalker>
+          <ROCA_Mech_MGCarrier>3</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_PLANSynthroid_Rifle>8</ROCA_Mech_PLANSynthroid_Rifle>
+          <ROCA_Mech_PLANSynthroid_LMG>2</ROCA_Mech_PLANSynthroid_LMG>
+          <ROCA_Mech_PLANSynthroid_DMR>2</ROCA_Mech_PLANSynthroid_DMR>
+          <ROCA_Drone_LightDogge>6</ROCA_Drone_LightDogge>
+        </escorts>
+      </li>
+    </waves>
+    <modExtensions>
+      <li Class="Fortified.CallableExtension" />
+      <li Class="ROCALogistic.DefModExtension_ROCABossgroup">
+        <stage>3</stage>
+        <research>ROCA_StrategicDeception</research>
+        <frontReward>200</frontReward>
+        <meritReward>120</meritReward>
+        <creditDays>30</creditDays>
+      </li>
+    </modExtensions>
+  </BossgroupDef>
+
+  <!-- ==================== 誘敵電台 ==================== -->
+  <JobDef>
+    <defName>ROCA_OperateDecoyStation</defName>
+    <driverClass>ROCALogistic.JobDriver_ROCAOperateDecoy</driverClass>
+    <reportString>broadcasting from TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+  <ThingDef ParentName="BuildingBase">
+    <defName>ROCA_DecoyStation</defName>
+    <label>decoy station</label>
+    <description>A radio set and a tall antenna that imitate the traffic of a unit worth hunting. A soldier at the set can let NORIMCO find this position on purpose, which draws one of its elite groups here within a day.\n\nDestroying the leader of that group leaves behind intelligence that opens further research. What the station can imitate depends on research in signals and deception.\n\nNeeds power. Each station can be used once.</description>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/DecoyStation</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.6,2.6)</drawSize>
+      <drawOffset>(0,0,0.35)</drawOffset>
+      <shadowData>
+        <volume>(1.7, 0.6, 0.8)</volume>
+        <offset>(0, 0, -0.3)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <fillPercent>0.5</fillPercent>
+    <hasInteractionCell>true</hasInteractionCell>
+    <interactionCellOffset>(0,0,-1)</interactionCellOffset>
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <tickerType>Normal</tickerType>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2610</uiOrder>
+    <constructEffect>ConstructMetal</constructEffect>
+    <statBases>
+      <MaxHitPoints>200</MaxHitPoints>
+      <WorkToBuild>4000</WorkToBuild>
+      <Flammability>0.5</Flammability>
+      <Mass>60</Mass>
+    </statBases>
+    <costList>
+      <Steel>150</Steel>
+      <ComponentIndustrial>4</ComponentIndustrial>
+    </costList>
+    <constructionSkillPrerequisite>4</constructionSkillPrerequisite>
+    <researchPrerequisites>
+      <li>ROCA_FieldComms</li>
+    </researchPrerequisites>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Medium</destroySound>
+    </building>
+    <comps>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Flickable" />
+      <li Class="CompProperties_Power">
+        <compClass>CompPowerTrader</compClass>
+        <basePowerConsumption>200</basePowerConsumption>
+      </li>
+      <li Class="ROCALogistic.CompProperties_ROCADecoyStation">
+        <job>ROCA_OperateDecoyStation</job>
+        <operateTicks>900</operateTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- ==================== 情報 ==================== -->
+  <!-- 由任務在最後一輛首領被擊毀時生成，種族不掛掉落。解析一次就永久有效；多的只能賣掉。 -->
+  <ThingDef Name="ROCA_IntelBase" ParentName="ResourceBase" Abstract="True">
+    <techLevel>Industrial</techLevel>
+    <stackLimit>1</stackLimit>
+    <healthAffectsPrice>false</healthAffectsPrice>
+    <drawGUIOverlay>false</drawGUIOverlay>
+    <tradeability>Sellable</tradeability>
+    <thingCategories>
+      <li>Manufactured</li>
+    </thingCategories>
+    <soundInteract>Metal_Drop</soundInteract>
+    <soundDrop>Metal_Drop</soundDrop>
+    <statBases>
+      <MaxHitPoints>60</MaxHitPoints>
+      <Mass>1</Mass>
+      <Flammability>0.5</Flammability>
+      <DeteriorationRate>1</DeteriorationRate>
+    </statBases>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_IntelBase">
+    <defName>ROCA_Intel_OrderOfBattle</defName>
+    <label>enemy order of battle</label>
+    <description>Map overlays and unit records pulled from the memory of a field command vehicle. They show how NORIMCO is organized in this region, and that this unit can be trusted with newer equipment.\n\nSelect a colonist and right-click it to analyze it at a research bench.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/ROCA/Intel_OrderOfBattle</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>300</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>720590101</analysisID>
+        <analysisDurationHours>2</analysisDurationHours>
+        <destroyedOnAnalyzed>true</destroyedOnAnalyzed>
+        <completedLetterLabel>Order of battle analyzed</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} has worked through the enemy order of battle.\n\nIt opens the following research, once its other requirements are met: {RESEARCH}.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Analyze...</activateLabelString>
+        <activateDescString>Have someone analyze the enemy order of battle at a research bench.</activateDescString>
+        <jobString>Analyze the enemy order of battle</jobString>
+        <guiLabelString>Choose who should analyze this</guiLabelString>
+        <inspectString>Can be analyzed by a colonist.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_IntelBase">
+    <defName>ROCA_Intel_FireControl</defName>
+    <label>enemy fire control module</label>
+    <description>A fire control module taken out of an armored walker. The way it tracks a target is exactly what precision-guided weapons are still missing.\n\nSelect a colonist and right-click it to analyze it at a research bench.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/ROCA/Intel_FireControl</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>500</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>720590102</analysisID>
+        <analysisDurationHours>3</analysisDurationHours>
+        <destroyedOnAnalyzed>true</destroyedOnAnalyzed>
+        <completedLetterLabel>Fire control module analyzed</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} has worked through the enemy fire control module.\n\nIt opens the following research, once its other requirements are met: {RESEARCH}.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Analyze...</activateLabelString>
+        <activateDescString>Have someone analyze the enemy fire control module at a research bench.</activateDescString>
+        <jobString>Analyze the enemy fire control module</jobString>
+        <guiLabelString>Choose who should analyze this</guiLabelString>
+        <inspectString>Can be analyzed by a colonist.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_IntelBase">
+    <defName>ROCA_Intel_CipherKey</defName>
+    <label>enemy cipher key</label>
+    <description>The key device a Type-59 assault mech uses to talk to its headquarters. With it the enemy command network can be read from the inside.\n\nSelect a colonist and right-click it to analyze it at a research bench.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/ROCA/Intel_CipherKey</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.9</drawSize>
+    </graphicData>
+    <statBases>
+      <MarketValue>800</MarketValue>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_CompAnalyzableUnlockResearch">
+        <analysisID>720590103</analysisID>
+        <analysisDurationHours>4</analysisDurationHours>
+        <destroyedOnAnalyzed>true</destroyedOnAnalyzed>
+        <completedLetterLabel>Cipher key analyzed</completedLetterLabel>
+        <completedLetter>{PAWN_labelShort} has worked through the enemy cipher key.\n\nIt opens the following research, once its other requirements are met: {RESEARCH}.</completedLetter>
+        <completedLetterDef>PositiveEvent</completedLetterDef>
+        <activateTexPath>UI/Icons/Study</activateTexPath>
+        <activateLabelString>Analyze...</activateLabelString>
+        <activateDescString>Have someone analyze the enemy cipher key at a research bench.</activateDescString>
+        <jobString>Analyze the enemy cipher key</jobString>
+        <guiLabelString>Choose who should analyze this</guiLabelString>
+        <inspectString>Can be analyzed by a colonist.</inspectString>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

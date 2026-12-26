@@ -1,47 +1,54 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <ROCA_Storage_Cond_Roofed>Fully roofed</ROCA_Storage_Cond_Roofed>
-  <ROCA_Storage_Cond_Indoors>Inside an enclosed room</ROCA_Storage_Cond_Indoors>
-  <ROCA_Storage_Cond_Temperature>Temperature between {0} and {1}</ROCA_Storage_Cond_Temperature>
-  <ROCA_Storage_Cond_Pallet>Set down on a cargo pallet</ROCA_Storage_Cond_Pallet>
-  <ROCA_Storage_Cond_Clean>Room cleanliness at least 0</ROCA_Storage_Cond_Clean>
+  <ROCA_Storage_Cond_Roofed>a roof</ROCA_Storage_Cond_Roofed>
+  <ROCA_Storage_Cond_Indoors>an enclosed room</ROCA_Storage_Cond_Indoors>
+  <ROCA_Storage_Cond_Temperature>a temperature between {0} and {1}</ROCA_Storage_Cond_Temperature>
+  <ROCA_Storage_Cond_Pallet>a cargo pallet</ROCA_Storage_Cond_Pallet>
+  <ROCA_Storage_Cond_Clean>clean surroundings (cleanliness at least 0)</ROCA_Storage_Cond_Clean>
   <ROCA_Storage_Viol_Moving>being moved</ROCA_Storage_Viol_Moving>
   <ROCA_Storage_Integrity>Cargo integrity: {0}</ROCA_Storage_Integrity>
   <ROCA_Storage_Inactive>order closed</ROCA_Storage_Inactive>
-  <ROCA_Storage_AllMet>Storage standard: met</ROCA_Storage_AllMet>
-  <ROCA_Storage_Unmet>Storage standard NOT met: {0}</ROCA_Storage_Unmet>
+  <ROCA_Storage_AllMet>Well stored</ROCA_Storage_AllMet>
+  <ROCA_Storage_Unmet>Spoiling. Needs: {0}</ROCA_Storage_Unmet>
+  <ROCA_Storage_UnmetGrace>Will begin to spoil in {0}. Needs: {1}</ROCA_Storage_UnmetGrace>
+  <ROCA_Storage_Standard_None>none</ROCA_Storage_Standard_None>
   <ROCA_Storage_Standard_Basic>basic</ROCA_Storage_Standard_Basic>
   <ROCA_Storage_Standard_Standard>standard</ROCA_Storage_Standard_Standard>
   <ROCA_Storage_Standard_Strict>strict</ROCA_Storage_Standard_Strict>
   <ROCA_Storage_DescStoring>Storage period remaining: {0}.</ROCA_Storage_DescStoring>
   <ROCA_Storage_DescPickup>Hand the cargo over to the lifter within {0}.</ROCA_Storage_DescPickup>
   <ROCA_Storage_DescIntegrity>Average cargo integrity: {0} (needs {1}).</ROCA_Storage_DescIntegrity>
-  <ROCA_Storage_ArrivedLabel>Cargo for storage</ROCA_Storage_ArrivedLabel>
-  <ROCA_Storage_ArrivedText>{6} has dropped {0}x {1} near the colony for long-term storage. Move them onto cargo pallets in a store that meets the {3} standard and keep them there for {2} days.\n\n{4}\n\n{7}\n\nIntegrity drops every hour a crate is not stored to standard. {6} will reject the cargo if average integrity is below {5}.</ROCA_Storage_ArrivedText>
-  <ROCA_Storage_Warning>Stored cargo no longer meets its storage standard and is losing integrity.</ROCA_Storage_Warning>
-  <ROCA_Storage_PickupLabel>Cargo lifter for stored cargo</ROCA_Storage_PickupLabel>
-  <ROCA_Storage_PickupText>The storage period is over. A cargo lifter has landed to collect {0}x {1}.\n\nGet the cargo aboard and confirm the handover within {2} days. The lifter's "Auto-load cargo" button has haulers move the crates up to it; the lifter winches aboard whatever stands within two cells of it.</ROCA_Storage_PickupText>
-  <ROCA_Storage_RaidLabel>Raid on the depot</ROCA_Storage_RaidLabel>
-  <ROCA_Storage_RaidText>NORIMCO has learned that the colony is holding war stocks for {0}. A raiding party is moving in to destroy them.</ROCA_Storage_RaidText>
+  <ROCA_Storage_ArrivedLabel>Crates arrived</ROCA_Storage_ArrivedLabel>
+  <ROCA_Storage_ArrivedText>{0}x {1} from {6} have arrived. Look after them for {2} days, until a cargo lifter comes to collect them.\n\nYou have {8} hours to put the crates away. They need:\n{4}\n\n{9}</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_Warning>The cargo you are keeping is badly stored and has begun to spoil.</ROCA_Storage_Warning>
+  <ROCA_Storage_PickupLabel>Cargo lifter arrived</ROCA_Storage_PickupLabel>
+  <ROCA_Storage_PickupText>A cargo lifter has arrived to collect {0}x {1}. It will take off in {2} days. Load all the crates before then.</ROCA_Storage_PickupText>
+  <ROCA_Storage_RaidLabel>Raid: storehouse</ROCA_Storage_RaidLabel>
+  <ROCA_Storage_RaidText>NORIMCO has learned that you are keeping supplies for {0}. They have sent a party to destroy them.</ROCA_Storage_RaidText>
   <ROCA_Storage_Delivered>Stored cargo handed over at {0} integrity.</ROCA_Storage_Delivered>
-  <ROCA_Storage_FailLabel>Storage order failed</ROCA_Storage_FailLabel>
-  <ROCA_Storage_FailLost>Some of the stored cargo was destroyed or taken off the map. The storage order has failed.</ROCA_Storage_FailLost>
-  <ROCA_Storage_FailSpoiled>Stored cargo has completely spoiled. The storage order has failed.</ROCA_Storage_FailSpoiled>
-  <ROCA_Storage_FailLifter>The cargo lifter was destroyed before the handover. The storage order has failed.</ROCA_Storage_FailLifter>
-  <ROCA_Storage_FailDeadline>The cargo was not handed over in time. The lifter has left and the storage order has failed.</ROCA_Storage_FailDeadline>
-  <ROCA_Storage_FailRejected>{2} rejected the cargo: average integrity {0}, below the required {1}. The storage order has failed.</ROCA_Storage_FailRejected>
+  <ROCA_Storage_FailLabel>Quest failed</ROCA_Storage_FailLabel>
+  <ROCA_Storage_FailLost>A crate you were keeping has been destroyed or lost.</ROCA_Storage_FailLost>
+  <ROCA_Storage_FailSpoiled>The cargo you were keeping has completely spoiled.</ROCA_Storage_FailSpoiled>
+  <ROCA_Storage_FailLifter>The cargo lifter was destroyed before it was fully loaded.</ROCA_Storage_FailLifter>
+  <ROCA_Storage_FailDeadline>The cargo lifter waited for the crates in vain, and has left.</ROCA_Storage_FailDeadline>
+  <ROCA_Storage_FailRejected>{2} rejected the cargo. Its average integrity was only {0}, and at least {1} was needed.</ROCA_Storage_FailRejected>
 
 
-  <ROCA_Storage_CargoRaidLabel>Cargo raid</ROCA_Storage_CargoRaidLabel>
-  <ROCA_Storage_CargoRaidText>A {0} strike team is moving in. They are not after the colony: they are going straight for the stored cargo, and will pull back once they have wrecked enough of it.\n\nIf a container is destroyed, the storage order fails.</ROCA_Storage_CargoRaidText>
-  <ROCA_Storage_InspectionLabel>Depot inspection</ROCA_Storage_InspectionLabel>
-  <ROCA_Storage_InspectionText>{5} has sent {0} to inspect the stored cargo. The inspector will stay by the cargo for {1} days.\n\nIf the cargo is stored to standard for at least {2} of the hours the inspector is here, the store will be certified and each container regains {3} integrity. Otherwise each container loses {4}.\n\nKeep the inspector safe: if the inspector is killed, the storage order fails.</ROCA_Storage_InspectionText>
-  <ROCA_Storage_InspectionPassLabel>Inspection passed</ROCA_Storage_InspectionPassLabel>
-  <ROCA_Storage_InspectionPassText>The inspector found the cargo stored to standard for {0} of the inspection (required: {1}). Each container regains {2} integrity. Average integrity is now {3}.</ROCA_Storage_InspectionPassText>
-  <ROCA_Storage_InspectionFailLabel>Inspection failed</ROCA_Storage_InspectionFailLabel>
-  <ROCA_Storage_InspectionFailText>The inspector found the cargo stored to standard for only {0} of the inspection (required: {1}). Each container loses {2} integrity. Average integrity is now {3}.</ROCA_Storage_InspectionFailText>
-  <ROCA_Storage_FailInspector>The inspector from {0} was killed at our depot. The storage order has failed.</ROCA_Storage_FailInspector>
+  <ROCA_Storage_CargoRaidLabel>Raid: crates</ROCA_Storage_CargoRaidLabel>
+  <ROCA_Storage_CargoRaidText>A party from {0} is approaching. They have no interest in your colonists. They only want to destroy the crates you are keeping.\n\nIf any of the crates is destroyed, the quest will fail.</ROCA_Storage_CargoRaidText>
+  <ROCA_Storage_InspectionLabel>Inspector arrived</ROCA_Storage_InspectionLabel>
+  <ROCA_Storage_InspectionText>{0}, an inspector from {5}, has arrived and will stay for {1} days to look over the cargo.\n\nIf the cargo is well stored most of the time, the inspector will help tidy up the crates, and their integrity will rise by {3}. Otherwise the inspector will open the crates to check them, and their integrity will drop by {4}.\n\nIf {0} dies, the quest will fail.</ROCA_Storage_InspectionText>
+  <ROCA_Storage_InspectionPassLabel>Inspector satisfied</ROCA_Storage_InspectionPassLabel>
+  <ROCA_Storage_InspectionPassText>The inspector could find nothing to complain about, and seems a little disappointed.\n\nThe integrity of each crate rises by {2}. It is now {3} on average.</ROCA_Storage_InspectionPassText>
+  <ROCA_Storage_InspectionFailLabel>Inspector dissatisfied</ROCA_Storage_InspectionFailLabel>
+  <ROCA_Storage_InspectionFailText>The inspector took every crate apart, and did not entirely put them back together.\n\nThe integrity of each crate drops by {2}. It is now {3} on average.</ROCA_Storage_InspectionFailText>
+  <ROCA_Storage_FailInspector>The inspector from {0} died at your colony. {0} does not intend to send another.</ROCA_Storage_FailInspector>
+  <ROCA_Storage_CertifiedLabel>A reliable storehouse</ROCA_Storage_CertifiedLabel>
+  <ROCA_Storage_CertifiedText>The inspector's report has reached {0}. It is a single line: "Has a roof, has a floor, has no rats."\n\n{0} will keep trusting you with cargo, including the kind that other storehouses refuse to take, but will not send an inspector every time.</ROCA_Storage_CertifiedText>
+  <ROCA_Storage_SpoilingAlertLabel>Cargo spoiling</ROCA_Storage_SpoilingAlertLabel>
+  <ROCA_Storage_SpoilingAlertText>These crates are badly stored, and the cargo inside is slowly spoiling:\n{0}\n\nMove them onto pallets in a suitable place, or improve the room they are in.\n\n(Select a crate to see what it needs.)</ROCA_Storage_SpoilingAlertText>
+  <ROCA_Storage_SpoilingAlertLine>{0} ({1} integrity)</ROCA_Storage_SpoilingAlertLine>
 
   <!-- 貨盤與搬移 -->
   <ROCA_Storage_HandlingHand>These crates are small enough to be pushed by hand. A hand pallet jack is faster for the 1x2 ones.</ROCA_Storage_HandlingHand>
@@ -50,8 +57,17 @@
   <ROCA_SupplyPod_NeedsJack>The crates are marked, but they can only be moved with a hand pallet jack and there is none on this map.</ROCA_SupplyPod_NeedsJack>
   <ROCA_Pallet_MustBeOn>Must stand entirely on one cargo pallet, or next to the cargo lifter that came for it.</ROCA_Pallet_MustBeOn>
   <ROCA_Pallet_UnderCrate>{0} is standing there. Build the pallet somewhere else and move the crate onto it.</ROCA_Pallet_UnderCrate>
+  <ROCA_Pallet_Standard>Storage conditions: {0}</ROCA_Pallet_Standard>
+  <ROCA_Pallet_NextStandard>For the next level: {0}</ROCA_Pallet_NextStandard>
   <ROCA_SupplyPod_CarryMarked>The stored crates will be moved up to the lifter.</ROCA_SupplyPod_CarryMarked>
   <ROCA_Storage_FallbackIssuer>the command</ROCA_Storage_FallbackIssuer>
+
+  <!-- 接受前的倉庫現況 -->
+  <ROCA_Storage_SurveyReady>Your storehouse can hold all {0} crates.</ROCA_Storage_SurveyReady>
+  <ROCA_Storage_SurveyShort>Your storehouse can only hold {0} of the {1} crates.</ROCA_Storage_SurveyShort>
+  <ROCA_Storage_SurveyUnmet>The free pallets still need: {0}.</ROCA_Storage_SurveyUnmet>
+  <ROCA_Storage_SurveyNoPallet>There are not enough free pallets.</ROCA_Storage_SurveyNoPallet>
+  <ROCA_Storage_SurveyNoJack>You have no hand pallet jack, so these crates cannot be moved.</ROCA_Storage_SurveyNoJack>
 
   <!-- 裝卸場 -->
   <ROCA_Dock_PadImpassable>part of the pad cannot be walked on</ROCA_Dock_PadImpassable>
@@ -64,4 +80,39 @@
   <ROCA_Dock_Loading>Lifter on the pad: {0} / {1} {2} aboard. The dock crew loads requested cargo from the apron.</ROCA_Dock_Loading>
   <ROCA_Dock_Loaded>Loaded: {0}</ROCA_Dock_Loaded>
   <ROCA_Dock_PadOffMap>The landing pad would be too close to the map edge.</ROCA_Dock_PadOffMap>
+
+  <!-- Danger labels on the cargo -->
+  <ROCA_Hazard_Toxic>toxic</ROCA_Hazard_Toxic>
+  <ROCA_Hazard_ToxicDesc>Gives off toxic gas as soon as it is damaged.</ROCA_Hazard_ToxicDesc>
+  <ROCA_Hazard_Flammable>flammable</ROCA_Hazard_Flammable>
+  <ROCA_Hazard_FlammableDesc>Catches fire easily, and the fire spreads.</ROCA_Hazard_FlammableDesc>
+  <ROCA_Hazard_Corrodible>corrodible</ROCA_Hazard_Corrodible>
+  <ROCA_Hazard_CorrodibleDesc>Slowly loses hit points while it is warmer than {0}.</ROCA_Hazard_CorrodibleDesc>
+  <ROCA_Hazard_Explosive>explosive</ROCA_Hazard_Explosive>
+  <ROCA_Hazard_ExplosiveDesc>May explode at any moment once it is below {1} of its hit points.</ROCA_Hazard_ExplosiveDesc>
+  <ROCA_Hazard_Separator>, </ROCA_Hazard_Separator>
+  <ROCA_Hazard_Stat>Hazards</ROCA_Hazard_Stat>
+  <ROCA_Hazard_Inspect>Hazards: {0}</ROCA_Hazard_Inspect>
+  <ROCA_Hazard_Note>This cargo is dangerous:</ROCA_Hazard_Note>
+  <ROCA_Hazard_NoteLine>{0}: {1}</ROCA_Hazard_NoteLine>
+  <ROCA_Hazard_Corroding>Corroding: warmer than {0}</ROCA_Hazard_Corroding>
+  <ROCA_Hazard_Leaking>Leaking toxic gas</ROCA_Hazard_Leaking>
+  <ROCA_Hazard_Unstable>May explode at any moment</ROCA_Hazard_Unstable>
+  <ROCA_Hazard_CorrodingMessage>{0} is corroding in the heat.</ROCA_Hazard_CorrodingMessage>
+  <ROCA_Hazard_LeakingMessage>{0} is damaged and leaking toxic gas.</ROCA_Hazard_LeakingMessage>
+  <ROCA_Hazard_UnstableMessage>{0} is badly damaged and may explode at any moment.</ROCA_Hazard_UnstableMessage>
+  <ROCA_Hazard_AlertLabel>Dangerous cargo</ROCA_Hazard_AlertLabel>
+  <ROCA_Hazard_AlertText>These crates are a threat to colonists nearby:\n{0}\n\nRepair the damaged crates. A corroding crate has to be moved somewhere cooler first, or it will keep getting damaged after the repair.\n\n(Colonists only repair crates inside the home area.)</ROCA_Hazard_AlertText>
+  <ROCA_Hazard_AlertLine>{0} ({1})</ROCA_Hazard_AlertLine>
+  <ROCA_Storage_SurveyTooWarm>All pallets that can take these crates are warmer than {0}. The cargo would corrode there.</ROCA_Storage_SurveyTooWarm>
+
+  <!-- Fire division sign -->
+  <ROCA_FireDivision_Inspect>Fire division {0}: {1}</ROCA_FireDivision_Inspect>
+  <ROCA_FireDivision_1>everything explodes at once</ROCA_FireDivision_1>
+  <ROCA_FireDivision_2>explodes piece by piece, with fragments</ROCA_FireDivision_2>
+  <ROCA_FireDivision_3>burns fiercely</ROCA_FireDivision_3>
+  <ROCA_FireDivision_4>burns, without much of a blast</ROCA_FireDivision_4>
+  <ROCA_FireDivision_Cargo>Rated for: {0}</ROCA_FireDivision_Cargo>
+  <ROCA_FireDivision_None>Blank: no cargo with a fire division here</ROCA_FireDivision_None>
+  <ROCA_FireDivision_SouthFaceOnly>Must be hung on the south face of a wall.</ROCA_FireDivision_SouthFaceOnly>
 </LanguageData>

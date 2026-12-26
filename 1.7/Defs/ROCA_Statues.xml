@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- 蔣中正雕像：純裝飾，建造選單「雜項」直接建造，可拆下搬運與出售
+       貼圖由 Source/Art/krita_statues.py 產生；遮罩紅色區（像身）吃材質色與油漆，台座固定為花崗石色 -->
+  <ThingDef Name="ROCA_StatueBase" ParentName="BuildingBase" Abstract="True">
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <pathCost>50</pathCost>
+    <size>(1,1)</size>
+    <rotatable>true</rotatable>
+    <!-- 預設面向鏡頭；不寫的話建造時會先看到背面 -->
+    <defaultPlacingRot>South</defaultPlacingRot>
+    <drawerType>MapMeshOnly</drawerType>
+    <noRightClickDraftAttack>true</noRightClickDraftAttack>
+    <techLevel>Industrial</techLevel>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2020</uiOrder>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsArt</li>
+    </thingCategories>
+    <stuffCategories>
+      <li>Metallic</li>
+      <li>Stony</li>
+    </stuffCategories>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <researchPrerequisites>
+      <li>ComplexFurniture</li>
+    </researchPrerequisites>
+    <building>
+      <paintable>true</paintable>
+    </building>
+    <comps>
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <!-- 立像除了拆下打包，也能整座搬移：有手動油壓拖板車就用，沒有就徒手推（FFF 的 CompRelocatable，設定同 1x2 貨箱） -->
+  <ThingDef ParentName="ROCA_StatueBase">
+    <defName>ROCA_Statue_ChiangKaiShek</defName>
+    <label>statue of Chiang Kai-shek</label>
+    <description>A standing statue in a Zhongshan suit, smiling, with a walking cane at its side. There are plenty of scary stories about these, but at least this bronze no longer climbs down to walk around at night.\n\nIt can be uninstalled and moved, or moved whole by hand or with a pallet jack.</description>
+    <graphicData>
+      <texPath>Things/Building/Art/ROCA/ChiangStatue</texPath>
+      <!-- 搬運時不跟著車旋轉，保持直立 -->
+      <graphicClass>Fortified.Graphic_MultiUpright</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(3,3)</drawSize>
+      <damageData>
+        <rect>(0.05,0,0.9,1)</rect>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <uiIconScale>0.42</uiIconScale>
+    <uiIconOffset>(0,0.2)</uiIconOffset>
+    <fillPercent>0.5</fillPercent>
+    <statBases>
+      <MaxHitPoints>250</MaxHitPoints>
+      <WorkToBuild>14000</WorkToBuild>
+      <Mass>40</Mass>
+      <Beauty>35</Beauty>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <costStuffCount>150</costStuffCount>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
+    <constructionSkillPrerequisite>5</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_StatueBase">
+    <defName>ROCA_Bust_ChiangKaiShek</defName>
+    <label>bust of Chiang Kai-shek</label>
+    <description>A bust on a stone plinth, for units without the budget or the ceiling height for the standing statue. Wherever it is placed, it seems to be staring at someone.\n\nIt can be uninstalled and moved wherever you like.</description>
+    <graphicData>
+      <texPath>Things/Building/Art/ROCA/ChiangBust</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <drawSize>(2,2)</drawSize>
+      <damageData>
+        <rect>(0.15,0,0.7,1)</rect>
+      </damageData>
+    </graphicData>
+    <uiIconScale>0.6</uiIconScale>
+    <uiIconOffset>(0,0.12)</uiIconOffset>
+    <fillPercent>0.35</fillPercent>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <WorkToBuild>5000</WorkToBuild>
+      <Mass>15</Mass>
+      <Beauty>15</Beauty>
+      <Flammability>1.0</Flammability>
+    </statBases>
+    <costStuffCount>60</costStuffCount>
+    <constructionSkillPrerequisite>3</constructionSkillPrerequisite>
+  </ThingDef>
+
+  <!-- 大型銅像：參考中正紀念堂的坐姿銅像。固定青銅色（原版沒有青銅材料），仍可上漆；尺寸與規則比照原版大型石碑（SteleGrand），不能打包 -->
+  <ThingDef ParentName="ROCA_StatueBase">
+    <defName>ROCA_Memorial_ChiangKaiShek</defName>
+    <label>great bronze of Chiang Kai-shek</label>
+    <description>An enormous seated bronze in a long robe, smiling from its armchair. It will not stand up, but people passing by still straighten their collars without thinking.</description>
+    <size>(3,3)</size>
+    <graphicData>
+      <texPath>Things/Building/Art/ROCA/ChiangMemorial</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <shaderType>CutoutComplex</shaderType>
+      <color>(130,98,74)</color>
+      <drawSize>(5,5)</drawSize>
+      <damageData>
+        <rect>(0.05,0.05,2.9,2.9)</rect>
+      </damageData>
+    </graphicData>
+    <castEdgeShadows>true</castEdgeShadows>
+    <uiIconScale>0.7</uiIconScale>
+    <uiIconOffset>(0,0.08)</uiIconOffset>
+    <fillPercent>0.5</fillPercent>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Heavy</terrainAffordanceNeeded>
+    <minifiedDef IsNull="True" />
+    <thingCategories Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <statBases>
+      <MaxHitPoints>900</MaxHitPoints>
+      <WorkToBuild>45000</WorkToBuild>
+      <Beauty>90</Beauty>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>500</Steel>
+    </costList>
+    <constructionSkillPrerequisite>8</constructionSkillPrerequisite>
+  </ThingDef>
+
+</Defs>

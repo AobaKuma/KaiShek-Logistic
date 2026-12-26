@@ -63,13 +63,15 @@
 
   <FactionDef ParentName="FactionBase">
     <defName>ROCA_GarrisonCommand</defName>
-    <label>ROC garrison command</label>
-    <description>An independent territorial garrison formation of the same expeditionary army the lost squad once belonged to. Cut off from central command after the landing went wrong, these reservists and line troops hold fortified positions with standard-issue hardware. Disciplined and well-equipped, they treat strangers with cautious pragmatism — whether they become allies or rivals depends entirely on how they are approached.</description>
+    <label>garrison command</label>
+    <description>A territorial garrison formation that provides troops for the expeditionary army's bases. Cut off from central command since NORIMCO launched its landing operation, these reservists and regular troops hold their defensive positions with standard-issue equipment. Disciplined and well equipped, they treat strangers with cautious pragmatism.</description>
     <pawnSingular>soldier</pawnSingular>
     <pawnsPlural>soldiers</pawnsPlural>
     <listOrderPriority>35</listOrderPriority>
     <settlementGenerationWeight>1</settlementGenerationWeight>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <!-- 沒有這項時，「建立世界」頁面不會放入這個陣營（預設 -1），requiredCountAtGameStart 只管快速開局 -->
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
     <canSiege>true</canSiege>
     <canStageAttacks>true</canStageAttacks>
     <leaderTitle>garrison commander</leaderTitle>

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -5,13 +7,15 @@ using Verse;
 namespace ROCALogistic
 {
     /// <summary>
-    /// 戰傷救護 — fully heals the target's worst bleeding wound, but inflicts crush damage
-    /// scaled inversely to the medic's Medicine skill (a poor medic can kill the patient).
+    /// 戰傷救護 — stops the target's worst bleeding wound (heals it, or dresses the stump of a lost part), but inflicts
+    /// crush damage scaled inversely to the medic's Medicine skill (a poor medic can kill the patient). That damage never bleeds.
     /// </summary>
     public class CompProperties_AbilityCombatFirstAid : CompProperties_AbilityEffect
     {
         public int minCrush = 1;   // crush inflicted at Medicine 20
         public int maxCrush = 12;  // crush inflicted at Medicine 0
+        /// <summary>Must not leave bleeding injuries: vanilla's Crush cuts the skin, which bleeds like a gunshot.</summary>
+        public DamageDef crushDamage;
 
         public CompProperties_AbilityCombatFirstAid()
         {
@@ -33,7 +37,11 @@ namespace ROCALogistic
             }
             Pawn medic = parent.pawn;
 
-            // Heal the single worst bleeding wound.
+            int skill = medic?.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
+            float t = Mathf.Clamp01(skill / 20f);
+            float dressing = Mathf.Lerp(0.3f, 1f, t);
+
+            // Stop the single worst bleeding wound.
             Hediff worst = null;
             float worstRate = 0f;
             foreach (Hediff h in patient.health.hediffSet.hediffs)
@@ -44,18 +52,27 @@ namespace ROCALogistic
                     worst = h;
                 }
             }
-            if (worst != null)
+            if (worst is Hediff_MissingPart)
             {
-                worst.Heal(worst.Severity + 1f);
+                // A stump bleeds by the size of the lost part, not by severity, so healing does nothing to it.
+                worst.Tended(dressing, 1f, 1);
+            }
+            else
+            {
+                worst?.Heal(worst.Severity + 1f);
             }
 
             // Inflict crush, scaled by inverse Medicine skill.
-            int skill = medic?.skills?.GetSkill(SkillDefOf.Medicine)?.Level ?? 0;
-            float t = Mathf.Clamp01(skill / 20f);
             int crush = Mathf.RoundToInt(Mathf.Lerp(Props.maxCrush, Props.minCrush, t));
             if (crush > 0)
             {
-                patient.TakeDamage(new DamageInfo(DamageDefOf.Crush, crush, 0f, -1f, medic));
+                HashSet<Hediff> before = patient.health.hediffSet.hediffs.ToHashSet();
+                patient.TakeDamage(new DamageInfo(Props.crushDamage ?? DamageDefOf.Blunt, crush, 0f, -1f, medic));
+                // It can still take off a finger or a toe: dressed on the spot, so first aid never opens a new bleeding wound.
+                foreach (Hediff h in patient.health.hediffSet.hediffs.Where(h => h.Bleeding && !before.Contains(h)).ToList())
+                {
+                    h.Tended(dressing, 1f, 1);
+                }
             }
 
             Messages.Message("ROCA_FirstAid_Done".Translate(medic.LabelShortCap, patient.LabelShortCap),

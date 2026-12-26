@@ -7,7 +7,12 @@
   <ROCA_DMC_M3_Casualties.modExtensions.0.label>收容伤患</ROCA_DMC_M3_Casualties.modExtensions.0.label>
   <ROCA_DMC_M5_IntelRecovery.modExtensions.0.label>情报回收</ROCA_DMC_M5_IntelRecovery.modExtensions.0.label>
   <ROCA_DMC_M6_PersonnelLoan.modExtensions.0.label>人员派遣</ROCA_DMC_M6_PersonnelLoan.modExtensions.0.label>
-  <ROCA_DMC_M7_LongStorage.modExtensions.0.label>长期仓储</ROCA_DMC_M7_LongStorage.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage_T1.modExtensions.0.label>长期仓储：小批寄存</ROCA_DMC_M7_LongStorage_T1.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage_T2.modExtensions.0.label>长期仓储：一般物资</ROCA_DMC_M7_LongStorage_T2.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage.modExtensions.0.label>长期仓储：战备物资</ROCA_DMC_M7_LongStorage.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage_T4.modExtensions.0.label>长期仓储：防区仓库</ROCA_DMC_M7_LongStorage_T4.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage_T5.modExtensions.0.label>长期仓储：疏散物资</ROCA_DMC_M7_LongStorage_T5.modExtensions.0.label>
+  <ROCA_DMC_M7_LongStorage_T6.modExtensions.0.label>长期仓储：战略储备</ROCA_DMC_M7_LongStorage_T6.modExtensions.0.label>
   <ROCA_DMC_M8_StrongholdAssault.modExtensions.0.label>据点突击</ROCA_DMC_M8_StrongholdAssault.modExtensions.0.label>
   <ROCA_DMC_M9_HoldLine.modExtensions.0.label>防线支撑</ROCA_DMC_M9_HoldLine.modExtensions.0.label>
   <ROCA_PLANOutpostAssault.modExtensions.0.label>突袭前哨</ROCA_PLANOutpostAssault.modExtensions.0.label>

@@ -34,7 +34,7 @@
       </operations>
     </match>
   </Operation>
-  <!-- 復仇者模塊。命中率與射程的理由見 ROCA_Stinger_CE.xml、ROCA_Javelin_CE.xml；.50 機槍的彈藥視為模塊自帶，只受冷卻限制。 -->
+  <!-- 復仇者模塊。命中率與射程的理由見 FFF 的 FFF_Stinger_CE.xml、ROCA_Javelin_CE.xml；.50 機槍的彈藥視為模塊自帶，只受冷卻限制。 -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerAirDefense"]</xpath>
     <match Class="PatchOperationSequence">
@@ -100,7 +100,7 @@
       </operations>
     </match>
   </Operation>
-  <!-- 兩種模塊的裝填物與原版相同（66 火箭彈、鈾），投射物用 CE 的：70 mm 火箭、20x102 mm -->
+  <!-- 火箭炮的裝填物與原版相同（66 火箭彈），投射物是 70 mm 火箭；機炮用 CE 的彈匣與 20x102 mm 彈藥 -->
   <Operation Class="PatchOperationConditional">
     <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerRocketPod"]</xpath>
     <match Class="PatchOperationSequence">
@@ -174,7 +174,7 @@
           </statBases>
           <Properties>
             <recoilAmount>1.9</recoilAmount>
-            <verbClass>ROCAExosuit.CE.Verb_ShootCEModuleAmmo</verbClass>
+            <verbClass>CombatExtended.Verb_ShootCE</verbClass>
             <hasStandardCommand>true</hasStandardCommand>
             <defaultProjectile>Bullet_20x102mmNATO_AP</defaultProjectile>
             <warmupTime>1.6</warmupTime>
@@ -185,8 +185,14 @@
             <soundCastTail>GunTail_Heavy</soundCastTail>
             <muzzleFlashScale>15</muzzleFlashScale>
           </Properties>
+          <!-- 與 MobileDragoon 的 20 mm 機炮相同 -->
+          <AmmoUser>
+            <magazineSize>80</magazineSize>
+            <reloadTime>8</reloadTime>
+            <ammoSet>AmmoSet_20x102mmNATO</ammoSet>
+          </AmmoUser>
           <FireModes>
-            <!-- 彈藥按連射計算，所以只有全長連射 -->
+            <aimedBurstShotCount>5</aimedBurstShotCount>
             <noSingleShot>true</noSingleShot>
             <aiUseBurstMode>TRUE</aiUseBurstMode>
             <aiAimMode>SuppressFire</aiAimMode>
@@ -195,6 +201,91 @@
             <li>NoSwitch</li>
             <li>CE_AI_Suppressive</li>
           </weaponTags>
+        </li>
+        <!-- 彈藥在槍的彈匣裡，模塊不再計算連射次數 -->
+        <li Class="PatchOperationRemove">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_AvengerAutocannon"]/comps/li[@Class="Exosuit.CompProperties_ModuleAmmo"]</xpath>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_AvengerAutocannon" or defName="ROCA_Apparel_AvengerAutocannon"]/description</xpath>
+          <value>
+            <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry. Fits on the right shoulder.\n\nThe pilot can take the gun in hand or put it back on the frame at any time. It cannot be used without the frame. It fires 20x102mm NATO ammunition carried by the pilot.</description>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/ThingDef[defName="ROCA_Gun_T82"]/tools</xpath>
+          <value>
+            <tools>
+              <li Class="CombatExtended.ToolCE">
+                <label>barrel</label>
+                <capacities>
+                  <li>Blunt</li>
+                  <li>Poke</li>
+                </capacities>
+                <power>14</power>
+                <cooldownTime>2.6</cooldownTime>
+                <armorPenetrationBlunt>4.8</armorPenetrationBlunt>
+                <linkedBodyPartsGroup>Barrel</linkedBodyPartsGroup>
+              </li>
+            </tools>
+          </value>
+        </li>
+      </operations>
+    </match>
+  </Operation>
+  <!-- 拆下來的模塊是物品，體積與裝在機體上的相同 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="ROCA_Module_Avenger"]</xpath>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_Avenger"]/statBases</xpath>
+          <value>
+            <Bulk>300</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_AvengerAirDefense"]/statBases</xpath>
+          <value>
+            <Bulk>120</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_AvengerLoaderArm"]/statBases</xpath>
+          <value>
+            <Bulk>100</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_AvengerJavelin"]/statBases</xpath>
+          <value>
+            <Bulk>80</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_AvengerRocketPod"]/statBases</xpath>
+          <value>
+            <Bulk>80</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_AvengerAutocannon"]/statBases</xpath>
+          <value>
+            <Bulk>120</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Module_WeaponRack"]/statBases</xpath>
+          <value>
+            <Bulk>30</Bulk>
+          </value>
+        </li>
+        <li Class="PatchOperationAdd">
+          <xpath>Defs/ThingDef[defName="ROCA_Apparel_WeaponRack"]/statBases</xpath>
+          <value>
+            <Bulk>30</Bulk>
+            <WornBulk>0</WornBulk>
+          </value>
         </li>
       </operations>
     </match>

@@ -7,11 +7,11 @@
   <ROCA_DischargeDesc>Choose a soldier on this map to discharge, removing their rank, branch and military abilities.</ROCA_DischargeDesc>
   <ROCA_DischargeConfirm>Discharge {0}? Their rank and service record will be lost.</ROCA_DischargeConfirm>
   <ROCA_RankLabelWithBranch>{0} ({1})</ROCA_RankLabelWithBranch>
-  <ROCA_Tip_TimeInRank>Time in rank: {0} years</ROCA_Tip_TimeInRank>
+  <ROCA_Tip_TimeInRank>Time in rank: {0}</ROCA_Tip_TimeInRank>
   <ROCA_PromotedMessage>{0} has been promoted to {1}.</ROCA_PromotedMessage>
 
   <ROCA_Block_Soldiers>needs {0} soldiers in colony (now {1})</ROCA_Block_Soldiers>
-  <ROCA_Block_TimeInRank>time in rank {0}/{1} years</ROCA_Block_TimeInRank>
+  <ROCA_Block_TimeInRank>time in rank: {0} ({1} more days)</ROCA_Block_TimeInRank>
   <ROCA_Block_Skill>{0} {1} required (now {2})</ROCA_Block_Skill>
   <ROCA_Block_Billet>billet full ({0}/{1})</ROCA_Block_Billet>
   <ROCA_Block_Incapable>incapacitated</ROCA_Block_Incapable>

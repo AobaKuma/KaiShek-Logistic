@@ -6,7 +6,7 @@
   <ROCA_Unit_Infantry.formations.1.label>步兵連</ROCA_Unit_Infantry.formations.1.label>
   <ROCA_Unit_Infantry.formations.2.label>步兵營</ROCA_Unit_Infantry.formations.2.label>
   <ROCA_Unit_Infantry.description>標準的步兵作戰部隊。</ROCA_Unit_Infantry.description>
-  <ROCA_Unit_Recon.label>偵查連</ROCA_Unit_Recon.label>
+  <ROCA_Unit_Recon.label>偵察連</ROCA_Unit_Recon.label>
   <ROCA_Unit_Recon.brigadeTag>偵察</ROCA_Unit_Recon.brigadeTag>
   <ROCA_Unit_Recon.description>走在主力前方的輕裝部隊。配發遠射程步槍以及優先取得夜視裝備的配發權。</ROCA_Unit_Recon.description>
   <ROCA_Unit_Weapons.label>火力連</ROCA_Unit_Weapons.label>
@@ -28,7 +28,7 @@
   <ROCA_Unit_AntiArmor.description>對抗戰車與重型機械單位的部隊，雖然並不如裝甲單位來的安全但至少能夠做到一定的遲滯。配發可攜式拖式飛彈架，以及標槍飛彈發射具，兩者的飛彈都能擊穿反應裝甲，並以肩射火箭支援。</ROCA_Unit_AntiArmor.description>
   <ROCA_Unit_AirDefense.label>防空連</ROCA_Unit_AirDefense.label>
   <ROCA_Unit_AirDefense.brigadeTag>防空</ROCA_Unit_AirDefense.brigadeTag>
-  <ROCA_Unit_AirDefense.description>對近空區域進行警戒並在必要時操作防空導彈攔截目標，配發刺針發射具、飛彈與便攜式搜索雷達，可在敵空投落地前將其擊落。</ROCA_Unit_AirDefense.description>
+  <ROCA_Unit_AirDefense.description>對近空區域進行警戒並在必要時操作防空飛彈攔截目標，配發輕型飛彈發射器、飛彈與便攜式搜索雷達，可在敵空投落地前將其擊落。</ROCA_Unit_AirDefense.description>
   <ROCA_Unit_MilitaryPolice.label>憲兵連</ROCA_Unit_MilitaryPolice.label>
   <ROCA_Unit_MilitaryPolice.brigadeTag>憲兵</ROCA_Unit_MilitaryPolice.brigadeTag>
   <ROCA_Unit_MilitaryPolice.description>負責警備與治安的部隊，配有手槍、護目鏡及精準步槍。</ROCA_Unit_MilitaryPolice.description>
@@ -50,7 +50,7 @@
   <ROCA_Unit_Chemical.brigadeTag>化學兵</ROCA_Unit_Chemical.brigadeTag>
   <ROCA_Unit_Chemical.formations.0.label>化學兵排</ROCA_Unit_Chemical.formations.0.label>
   <ROCA_Unit_Chemical.formations.1.label>化學兵連</ROCA_Unit_Chemical.formations.1.label>
-  <ROCA_Unit_Chemical.description>負責施放煙幕與清理汙染環境的工兵部隊。配發防毒面具、煙幕與燃燒彈發射器以及煙罐包和消防泡沫背包。</ROCA_Unit_Chemical.description>
+  <ROCA_Unit_Chemical.description>負責施放煙幕與清理汙染環境的工兵部隊。配發防毒面具、煙幕與燃燒彈發射器、煙罐包和消防泡沫背包，並有少量 A 級防護服供先行進入汙染區的人員使用。</ROCA_Unit_Chemical.description>
   <ROCA_Unit_Maintenance.label>保修連</ROCA_Unit_Maintenance.label>
   <ROCA_Unit_Maintenance.brigadeTag>保修</ROCA_Unit_Maintenance.brigadeTag>
   <ROCA_Unit_Maintenance.formations.0.label>保修排</ROCA_Unit_Maintenance.formations.0.label>

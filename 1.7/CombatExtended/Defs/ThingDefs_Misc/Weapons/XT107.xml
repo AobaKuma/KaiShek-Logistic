@@ -3,7 +3,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_XT107SMG</defName>
 		<label>XT107 submachine gun</label>
-		<description>a variant of HK MP5 manufactured by the 205th Armory.</description>
+		<description>A variant of the MP5 submachine gun designed and produced by the 205th Armory.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_XT107SMG</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -59,7 +59,7 @@
 			</li>
 		</comps>
 		<recipeMaker>
-			<researchPrerequisite>BlowbackOperation</researchPrerequisite>
+			<researchPrerequisite>ROCA_Research_C</researchPrerequisite>
 		</recipeMaker>
 		<tools>
 			<li Class="CombatExtended.ToolCE">

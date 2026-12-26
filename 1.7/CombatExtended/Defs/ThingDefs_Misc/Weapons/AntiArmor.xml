@@ -126,7 +126,7 @@
   <ThingDef ParentName="BaseMakeableGun">
     <defName>ROCA_Kestrel</defName>
     <label>Kestrel rocket launcher</label>
-    <description>A locally made single-shot anti-armour rocket. The tube is thrown away after firing. It hits harder than the 66mm rocket, but its single warhead is stopped by reactive armour, one block at a time.</description>
+    <description>A single-use shoulder-fired anti-armor rocket. The tube is thrown away after firing. It hits harder than the 66mm rocket, but its single warhead is stopped by reactive armor.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -134,7 +134,7 @@
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_AntiArmorOps</researchPrerequisite>
     </recipeMaker>
     <statBases>
       <WorkToMake>9000</WorkToMake>
@@ -223,7 +223,7 @@
   <ThingDef ParentName="BaseMakeableGun">
     <defName>ROCA_Kestrel2</defName>
     <label>Kestrel II rocket launcher</label>
-    <description>The second Kestrel: lighter, with a better sight, a longer reach and a rocket that goes through more armour. It is still a single shot with a single warhead, so reactive armour stops it, one block at a time.</description>
+    <description>The second generation of the Kestrel: lighter, with a better sight, a longer reach and a rocket that goes through thicker armor. Its single warhead is still stopped by reactive armor.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel2</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -231,7 +231,7 @@
     </graphicData>
     <soundInteract>Interact_Rifle</soundInteract>
     <recipeMaker>
-      <researchPrerequisite>ROCA_Research_C</researchPrerequisite>
+      <researchPrerequisite>ROCA_PrecisionGuided</researchPrerequisite>
     </recipeMaker>
     <statBases>
       <WorkToMake>12000</WorkToMake>

@@ -17,6 +17,13 @@ namespace ROCALogistic
         public ROCA_RankDef rank;
         public ROCA_BranchDef branch;
         public int tickRankAchieved = -1;
+
+        /// <summary>Credited toward the time in rank besides the time served (<see cref="ROCATimeInRank"/>). Lost on promotion.</summary>
+        public int creditTicks;
+
+        /// <summary>The in-service course was already attended in this rank.</summary>
+        public bool refresherTaken;
+
         public List<ROCA_RankDef> history = new List<ROCA_RankDef>();
         private Dictionary<ROCA_SupportDef, int> supportLastUsed = new Dictionary<ROCA_SupportDef, int>();
 
@@ -49,11 +56,8 @@ namespace ROCALogistic
 
         public override bool Visible => false;
 
-        /// <summary>Time in rank (停年) in in-game years (60 days).</summary>
-        public float YearsInRank => tickRankAchieved == -1 ? 0f
-            : (Find.TickManager.TicksGame - tickRankAchieved) / (float)GenDate.TicksPerYear;
-
-        public string TimeInRankText => "ROCA_Tip_TimeInRank".Translate(ROCARankUtil.YearsText(YearsInRank));
+        /// <summary>Time in rank (停年): served, credited, and what the next rank asks for.</summary>
+        public string TimeInRankText => "ROCA_Tip_TimeInRank".Translate(ROCATimeInRank.Text(this));
 
         public override HediffStage CurStage
         {
@@ -171,6 +175,8 @@ namespace ROCALogistic
             Scribe_Values.Look(ref serviceAgeExempt, "rocaServiceAgeExempt");
             Scribe_Values.Look(ref serviceAgeKnown, "rocaServiceAgeKnown");
             Scribe_Values.Look(ref tickRankAchieved, "rocaTickRankAchieved", -1);
+            Scribe_Values.Look(ref creditTicks, "rocaCreditTicks");
+            Scribe_Values.Look(ref refresherTaken, "rocaRefresherTaken");
             Scribe_Collections.Look(ref history, "rocaRankHistory", LookMode.Def);
             Scribe_Collections.Look(ref supportLastUsed, "rocaSupportLastUsed", LookMode.Def, LookMode.Value,
                 ref tmpSupportKeys, ref tmpSupportValues);

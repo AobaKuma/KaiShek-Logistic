@@ -96,6 +96,9 @@ namespace ROCALogistic
             return pod?.GetCompProperties<CompProperties_Transporter>()?.massCapacity ?? 0f;
         }
 
+        public int ChallengeRatingFor(float points) =>
+            Mathf.Clamp(Mathf.RoundToInt(pointsToChallengeRatingCurve?.Evaluate(points) ?? 1f), 1, 3);
+
         protected override void RunInt()
         {
             Slate slate = QuestGen.slate;
@@ -110,7 +113,7 @@ namespace ROCALogistic
                 .RandomElement();
 
             float points = slate.Get("points", 300f);
-            int challengeRating = Mathf.Clamp(Mathf.RoundToInt(pointsToChallengeRatingCurve?.Evaluate(points) ?? 1f), 1, 3);
+            int challengeRating = ChallengeRatingFor(points);
             quest.challengeRating = challengeRating;
 
             int totalStages = Mathf.Clamp(
@@ -298,6 +301,7 @@ namespace ROCALogistic
                 {
                     Complete();
                     Find.SignalManager.SendSignal(new Signal(signalChainCompleted));
+                    WorldComponent_ROCAStorage.Get?.Notify_ContractCompleted();
                 }
                 else
                 {

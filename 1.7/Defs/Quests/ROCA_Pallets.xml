@@ -11,6 +11,16 @@
     <label>cargo pallet</label>
   </DesignatorDropdownGroupDef>
 
+  <!-- 有貨盤的房間顯示為「倉庫」。只是名稱；倉儲任務看的是空貨盤本身（Warehouse.cs） -->
+  <RoomRoleDef>
+    <defName>ROCA_Warehouse</defName>
+    <label>warehouse</label>
+    <workerClass>ROCALogistic.RoomRoleWorker_ROCAWarehouse</workerClass>
+    <relatedStats>
+      <li>Cleanliness</li>
+    </relatedStats>
+  </RoomRoleDef>
+
   <!-- 同機庫停機坪：地面層、非 edifice、可走過，貨箱才能疊在上面 -->
   <ThingDef Name="ROCA_PalletBase" ParentName="BuildingBase" Abstract="True">
     <description>A sturdy wooden pallet that keeps cargo off the ground and leaves room underneath for the forks of a pallet jack. Sealed storage crates can only be set down on a pallet, with the whole crate on the same one. Several small crates can share a larger pallet.</description>
@@ -169,6 +179,62 @@ It is returned to the nearest free jack parking spot, or to where it was taken f
         </acceptTags>
       </li>
     </comps>
+  </ThingDef>
+
+  <!-- ========== 火災危險等級牌（HazardSign.cs） ==========
+       只能掛在牆的南面，數字永遠正對鏡頭；顯示牆後房間（沒有才看自己這一側）最危險的貨物等級。
+       貼圖 FireDivision_0（空白）～_4，由 Source/Art/sign_slice.py 從作者的 Source/sign.kra 產生。 -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>ROCA_FireDivisionSign</defName>
+    <label>fire division sign</label>
+    <description>A sign that tells firefighters what to expect from the cargo inside a storehouse. It shows the fire division of the most dangerous cargo in the room behind the wall it hangs on, or in the room it hangs in if there is none behind the wall.
+
+1: everything explodes at once
+2: explodes piece by piece, with fragments
+3: burns fiercely
+4: burns, without much of a blast
+
+It can only be hung on the south face of a wall.</description>
+    <thingClass>ROCALogistic.Building_ROCAFireDivisionSign</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Signs/FireDivision_0</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.55,0.55)</drawSize>
+      <!-- 牆側面高 0.34 格，中心在牌子那一格的中心往北 0.715 格 -->
+      <drawOffset>(0,0,0.715)</drawOffset>
+      <drawRotated>false</drawRotated>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
+    </graphicData>
+    <uiIconPath>Things/Building/Misc/ROCA/Signs/FireDivision_1</uiIconPath>
+    <rotatable>false</rotatable>
+    <altitudeLayer>BuildingOnTop</altitudeLayer>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <blockWind>false</blockWind>
+    <clearBuildingArea>false</clearBuildingArea>
+    <terrainAffordanceNeeded IsNull="True" />
+    <tickerType>Rare</tickerType>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2604</uiOrder>
+    <statBases>
+      <MaxHitPoints>35</MaxHitPoints>
+      <WorkToBuild>150</WorkToBuild>
+      <Flammability>0</Flammability>
+    </statBases>
+    <costList>
+      <Steel>5</Steel>
+    </costList>
+    <building>
+      <isEdifice>false</isEdifice>
+      <isAttachment>true</isAttachment>
+      <artificialForMeditationPurposes>false</artificialForMeditationPurposes>
+    </building>
+    <placeWorkers>
+      <li>ROCALogistic.PlaceWorker_ROCASouthFaceOfWall</li>
+    </placeWorkers>
   </ThingDef>
 
   <!-- ========== 貨箱空投 ==========

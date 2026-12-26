@@ -276,7 +276,7 @@
   <QuestScriptDef>
     <defName>ROCA_SupplyChain</defName>
     <rootSelectionWeight>0.6</rootSelectionWeight>
-    <rootMinPoints>300</rootMinPoints>
+    <rootMinPoints>100</rootMinPoints>
     <defaultChallengeRating>1</defaultChallengeRating>
     <expireDaysRange>3~6</expireDaysRange>
     <questNameRules>

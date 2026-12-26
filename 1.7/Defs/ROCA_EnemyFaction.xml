@@ -10,10 +10,13 @@
   <FactionDef ParentName="FactionBase">
     <defName>ROCA_PLAN</defName>
     <label>NORIMCO</label>
-    <description>NORIMCO: Non-Operated Remote Intelligent &amp; Militarized Company Overwatch. An autonomous mechanised army that hunts the stranded soldiers of the Combined Logistics Command. Coordinated, relentless, and utterly without mercy.</description>
+    <description>An autonomous mechanized army on the offensive against the forces of the Combined Logistics Command, made up of large numbers of unmanned, remotely operated, intelligent military machines.</description>
     <pawnSingular>machine</pawnSingular>
     <pawnsPlural>machines</pawnsPlural>
     <requiredCountAtGameStart>1</requiredCountAtGameStart>
+    <!-- 沒有這項時，「建立世界」頁面不會放入這個陣營（預設 -1），requiredCountAtGameStart 只管快速開局 -->
+    <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
+    <displayInFactionSelection>false</displayInFactionSelection>
     <factionNameMaker>NamerFactionMechanoid</factionNameMaker>
     <factionIconPath>World/WorldObjects/Expanding/Mechanoids</factionIconPath>
     <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
@@ -51,6 +54,7 @@
           <ROCA_Mech_MGWalker>8</ROCA_Mech_MGWalker>
           <ROCA_Mech_MGWalker_AT>4</ROCA_Mech_MGWalker_AT>
           <ROCA_Mech_MGCarrier>5</ROCA_Mech_MGCarrier>
+          <ROCA_Mech_FieldCommandVehicle>2</ROCA_Mech_FieldCommandVehicle>
           <ROCA_Mech_ArmouredWalker>4</ROCA_Mech_ArmouredWalker>
           <Mech_Scyther>10</Mech_Scyther>
           <Mech_Pikeman>10</Mech_Pikeman>
@@ -69,7 +73,7 @@
   <ThingDef ParentName="MechCentipede">
     <defName>ROCA_Mech_Type59Tank</defName>
     <label>Type-59 assault mech</label>
-    <description>A tracked heavy mechanoid patterned after an ancient main battle tank. Slow but heavily armoured, it grinds forward under sustained fire and answers with a heavy charge cannon.</description>
+    <description>A tracked heavy mechanoid patterned after an ancient main battle tank. Slow but heavily armored, it grinds forward under sustained fire and answers with a heavy charge cannon.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
       <ArmorRating_Blunt>0.30</ArmorRating_Blunt>

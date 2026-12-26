@@ -49,7 +49,7 @@
   <HediffDef>
     <defName>ROCA_Hediff_PLANCommandCore</defName>
     <label>command core</label>
-    <description>A hardened command-and-control core bolted into the hull. It directs the whole theater offensive, and the armour around it halves incoming damage.</description>
+    <description>A hardened command-and-control core bolted into the hull. It directs the whole theater offensive, and the armor around it halves incoming damage.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.6, 0.3)</defaultLabelColor>
     <isBad>false</isBad>
@@ -279,7 +279,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Operational order from the Defense Mobilization Command, highest priority: signals intelligence has fixed the NORIMCO regional command node that directs the whole offensive in this theater. It is held by (*Threat)[enemiesCount] [enemiesLabel](/Threat), commanded by a heavily armoured [commanderLabel], and protected by its full alert network.\n\nDestroy it. Command expects heavy losses.\n\nThe position fix holds for [siteTimeout]. Once we are on the map, the node calls reinforcements after a countdown.</li>
+        <li>questDescription->Operational order from the Defense Mobilization Command, highest priority: signals intelligence has fixed the NORIMCO regional command node that directs the whole offensive in this theater. It is held by (*Threat)[enemiesCount] [enemiesLabel](/Threat), commanded by a heavily armored [commanderLabel], and protected by its full alert network.\n\nDestroy it. Command expects heavy losses.\n\nThe position fix holds for [siteTimeout]. Once we are on the map, the node calls reinforcements after a countdown.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="ROCALogistic.QuestNode_Root_ROCAPLANOutpost">
@@ -307,7 +307,11 @@
     <modExtensions>
       <li Class="ROCALogistic.DefModExtension_DMCMission">
         <label>Decapitation strike</label>
-        <tier>6</tier>
+        <tier>5</tier>
+        <!-- 合作等級 5：研究完成後直接下達，失敗或逾期 15 天後再下達；等級 6 起回到一般抽選。 -->
+        <requiredResearch>ROCA_CommandNetwork</requiredResearch>
+        <directBelowLevel>6</directBelowLevel>
+        <directRetryDays>15</directRetryDays>
         <paysOwnReward>true</paysOwnReward>
         <pointsFactor>3.0</pointsFactor>
         <frontReward>250</frontReward>

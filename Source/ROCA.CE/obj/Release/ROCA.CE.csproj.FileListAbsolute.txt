@@ -7,3 +7,4 @@ D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.CE\obj\Rel
 D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.CE\obj\Release\ROCA.CE.dll
 D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.CE\obj\Release\refint\ROCA.CE.dll
 D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\ROCA.CE\obj\Release\ref\ROCA.CE.dll
+C:\Users\user\AppData\Local\Temp\claude\s\405486932698\scratchpad\roca_ROCA.CE\ROCA.CE.dll

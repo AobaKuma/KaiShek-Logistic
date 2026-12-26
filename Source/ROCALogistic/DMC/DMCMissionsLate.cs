@@ -368,6 +368,9 @@ namespace ROCALogistic
                 Find.LetterStack.ReceiveLetter("ROCA_DMC_M6_BackLabel".Translate(), text,
                     lost.Count > 0 ? LetterDefOf.Death : LetterDefOf.PositiveEvent, new LookTargets(back), null, quest);
             }
+            // The days away count twice, on top of what the mission itself is worth.
+            ROCATimeInRank.Give(back, loanTicks / (float)GenDate.TicksPerDay, "ROCA_Credit_Loan".Translate());
+            WorldComponent_DMCMissions.Get?.Notify_Participants(quest, back);
             quest.End(lost.Count > 0 ? QuestEndOutcome.Fail : QuestEndOutcome.Success);
         }
 

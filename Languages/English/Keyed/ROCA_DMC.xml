@@ -198,11 +198,12 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_Mission_ROCA_SupplyChain>supply run</ROCA_DMC_Mission_ROCA_SupplyChain>
   <ROCA_DMC_Mission_ROCA_PLANOutpostAssault>outpost raid</ROCA_DMC_Mission_ROCA_PLANOutpostAssault>
   <ROCA_DMC_OrdersTiming>Next order: about {0} days. Board refresh: {1} days.</ROCA_DMC_OrdersTiming>
-  <ROCA_DMC_OrdersRewardNote>Rewards ×{0} at the current front status ({1}).\nOrders taken from the board pay 10% less.\nHighest mission tier at your cooperation level: T{2}.</ROCA_DMC_OrdersRewardNote>
+  <ROCA_DMC_OrdersRewardNote>Rewards ×{0} at the current front status ({1}).\nOrders taken from the board pay 10% less.\nHigher cooperation levels unlock more kinds of missions.</ROCA_DMC_OrdersRewardNote>
   <ROCA_DMC_OrdersBoard>Standby orders</ROCA_DMC_OrdersBoard>
   <ROCA_DMC_OrdersReward>Front: {0}, merit +{1}</ROCA_DMC_OrdersReward>
   <ROCA_DMC_OrdersRewardOwn>Depends on the target</ROCA_DMC_OrdersRewardOwn>
   <ROCA_DMC_OrdersFailTip>On failure, front setback: {0}</ROCA_DMC_OrdersFailTip>
+  <ROCA_DMC_MissionTierTip>Mission tier {0}\nMissions of this tier open at cooperation level "{1}".\n\nDifficulty: {2} of 3 stars</ROCA_DMC_MissionTierTip>
   <ROCA_DMC_OrdersTake>Take order</ROCA_DMC_OrdersTake>
   <ROCA_DMC_OrdersTaken>Order received. Accept it in the Quests tab to begin.</ROCA_DMC_OrdersTaken>
   <ROCA_DMC_OrderCannotRun>This order cannot be carried out right now.</ROCA_DMC_OrderCannotRun>
@@ -215,8 +216,13 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_MissionCredited>Defense Mobilization Command credits "{0}". Front advance: {1}, merit +{2}.</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>"{0}" failed. Front setback: {1}.</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>Wounded arriving</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>Drop pods carrying {0} wounded Defense Mobilization Command soldiers are coming down near the colony.\n\nThey join the colony temporarily. Rescue them to beds and treat them. At least {1} must still be alive when the medevac shuttle comes in {2} days.</ROCA_DMC_M3_ArrivedText>
-  <ROCA_DMC_M3_Evacuated>A medevac shuttle has collected {0} recovering soldiers.</ROCA_DMC_M3_Evacuated>
+  <ROCA_DMC_M3_ArrivedText>Drop pods carrying {0} wounded Defense Mobilization Command soldiers are coming down near the colony.\n\nThey join the colony temporarily. Rescue them to beds and treat them. They return to their units and leave on foot after {2} days. At least {1} must still be alive then.</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_Leaving>The stay is over: {0} soldiers have returned to the Defense Mobilization Command and are leaving the colony. Anyone still down stays until they have recovered.</ROCA_DMC_M3_Leaving>
+  <ROCA_DMC_M3_JoinLabel>Transfer request: {PAWN_nameDef}</ROCA_DMC_M3_JoinLabel>
+  <ROCA_DMC_M3_JoinTitle>{PAWN_nameDef} wishes to join the colony</ROCA_DMC_M3_JoinTitle>
+  <ROCA_DMC_M3_JoinText>{PAWN_nameDef} has been well looked after here, does not want to return to the front when the stay is over, and requests a permanent transfer to the colony.\n\nIf you accept, {PAWN_nameDef} will keep the same rank, become a full colonist and count as a survivor for the casualty reception order. You can answer any time before the stay is over.</ROCA_DMC_M3_JoinText>
+  <ROCA_DMC_M3_JoinedLabel>New recruit: {PAWN_nameDef}</ROCA_DMC_M3_JoinedLabel>
+  <ROCA_DMC_M3_JoinedText>{PAWN_nameDef} has been transferred to the colony and is now a full colonist.</ROCA_DMC_M3_JoinedText>
 
   <!-- M5 -->
   <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>intelligence recovery</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
@@ -225,8 +231,15 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <!-- M11 -->
   <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>pilot rescue</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
   <ROCA_DMC_M11_PursuitLabel>Pursuers inbound</ROCA_DMC_M11_PursuitLabel>
-  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now: carry {PAWN_objective} to the map edge, or hold the ground until the pursuers are dealt with and form a caravan.</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now. Command has sent a transport that will land near the pilot in {TIME}: hold the ground until then and get the pilot aboard. Do not pull out before that. Leaving the pilot behind fails the order.</ROCA_DMC_M11_PursuitText>
   <ROCA_DMC_M11_GroupArrived>NORIMCO pursuers have arrived. Direction: {EDGE}.</ROCA_DMC_M11_GroupArrived>
+  <ROCA_DMC_M11_TransportLabel>Transport arriving</ROCA_DMC_M11_TransportLabel>
+  <ROCA_DMC_M11_TransportText>The transport for {PAWN_nameDef} is here.\n\nSelect a colonist and right-click {PAWN_nameDef} or the transport to load the pilot. It takes off as soon as {PAWN_nameDef} is aboard, and the order is complete.\n\n{PAWN_nameDef} cannot join a caravan. Leaving before the transport takes off means leaving the pilot behind.</ROCA_DMC_M11_TransportText>
+  <ROCA_DMC_M11_TransportAlert>Transport waiting for pilot</ROCA_DMC_M11_TransportAlert>
+  <ROCA_DMC_M11_TransportETA>Transport arrives in {TIME}</ROCA_DMC_M11_TransportETA>
+  <ROCA_DMC_M11_TransportSent>Command has sent a transport for the pilot. It arrives in {TIME}.</ROCA_DMC_M11_TransportSent>
+  <ROCA_DMC_M11_TransportLost>The transport has been destroyed. Command is sending another; it arrives in {TIME}.</ROCA_DMC_M11_TransportLost>
+  <ROCA_DMC_M11_LoadPilot>Load {PAWN_nameDef} onto {TRANSPORT_label}</ROCA_DMC_M11_LoadPilot>
   <ROCA_DMC_M11_Delivered>A medevac has taken over {PAWN_nameDef}.</ROCA_DMC_M11_Delivered>
   <ROCA_DMC_M11_PilotDied>{PAWN_nameDef} is dead. The rescue has failed.</ROCA_DMC_M11_PilotDied>
   <ROCA_DMC_M11_PilotLost>{PAWN_nameDef} is no longer with us. The rescue has failed.</ROCA_DMC_M11_PilotLost>
@@ -240,7 +253,7 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_Mission_ROCA_DMC_M10_Decapitation>decapitation strike</ROCA_DMC_Mission_ROCA_DMC_M10_Decapitation>
   <ROCA_DMC_Log_EventOffensive>NORIMCO offensive</ROCA_DMC_Log_EventOffensive>
   <ROCA_DMC_EventOffensiveLabel>NORIMCO offensive</ROCA_DMC_EventOffensiveLabel>
-  <ROCA_DMC_EventOffensiveText>The NORIMCO has thrown a major offensive against the line. The Defense Mobilization Command gave up ground: front −{0}, now {1} / {2}.{3}</ROCA_DMC_EventOffensiveText>
+  <ROCA_DMC_EventOffensiveText>NORIMCO has thrown a major offensive against the line. The Defense Mobilization Command gave up ground: front −{0}, now {1} / {2}.{3}</ROCA_DMC_EventOffensiveText>
   <ROCA_DMC_EventOffensiveOrder>\n\nCommand has issued an order to stabilize the line. Completing it wins back {0}.</ROCA_DMC_EventOffensiveOrder>
   <ROCA_DMC_Log_EventCounter>Counteroffensive</ROCA_DMC_Log_EventCounter>
   <ROCA_DMC_EventCounterLabel>Counteroffensive</ROCA_DMC_EventCounterLabel>
@@ -274,7 +287,7 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
 Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_RemnantsText>
   <ROCA_DMC_Log_MeritLost>{0}: merit −{1} (casualties)</ROCA_DMC_Log_MeritLost>
   <ROCA_DMC_MissionCasualtyMerit>{0}: soldiers were killed on this mission. Merit −{1}.</ROCA_DMC_MissionCasualtyMerit>
-  <ROCA_DMC_OrdersCancelled>The Defense Mobilization Command is gone. {0} of its orders have been cancelled.</ROCA_DMC_OrdersCancelled>
+  <ROCA_DMC_OrdersCancelled>The Defense Mobilization Command is gone. {0} of its orders have been canceled.</ROCA_DMC_OrdersCancelled>
 
 
   <!-- DMC reward shown in the quest reward row -->
@@ -296,7 +309,7 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_EchelonPromote>Promote to {0}</ROCA_DMC_EchelonPromote>
   <ROCA_DMC_EchelonMax>already at the highest echelon</ROCA_DMC_EchelonMax>
   <ROCA_DMC_EchelonUpLabel>Force expanded: {0}</ROCA_DMC_EchelonUpLabel>
-  <ROCA_DMC_EchelonUpText>The Defense Mobilization Command now recognises your force as a {0}.\n\nNew unit types available: {1}.\n\nThe echelon is kept even if soldiers are lost later.</ROCA_DMC_EchelonUpText>
+  <ROCA_DMC_EchelonUpText>The Defense Mobilization Command now recognizes your force as a {0}.\n\nNew unit types available: {1}.\n\nThe echelon is kept even if soldiers are lost later.</ROCA_DMC_EchelonUpText>
   <ROCA_DMC_Log_Echelon>Force expanded to {0}</ROCA_DMC_Log_Echelon>
   <ROCA_DMC_Req_Cooperation>Cooperation level {0}</ROCA_DMC_Req_Cooperation>
   <ROCA_DMC_Req_Soldiers>{0} soldiers (currently {1})</ROCA_DMC_Req_Soldiers>
@@ -327,6 +340,7 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_Slot_Medicine>Medicine</ROCA_DMC_Slot_Medicine>
   <ROCA_DMC_Slot_Bed>Beds</ROCA_DMC_Slot_Bed>
   <ROCA_DMC_Slot_Protective>Smoke and firefoam gear</ROCA_DMC_Slot_Protective>
+  <ROCA_DMC_Slot_HazmatSuit>Protective suits</ROCA_DMC_Slot_HazmatSuit>
   <ROCA_DMC_Slot_Parts>Components</ROCA_DMC_Slot_Parts>
   <ROCA_DMC_Slot_AdvancedParts>Advanced components</ROCA_DMC_Slot_AdvancedParts>
   <ROCA_DMC_Slot_Material>Materials</ROCA_DMC_Slot_Material>
@@ -360,7 +374,7 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_FormNeedCommander>appoint a {0} first</ROCA_DMC_FormNeedCommander>
   <ROCA_DMC_TypeHeading>Unit type: {0}</ROCA_DMC_TypeHeading>
   <ROCA_DMC_TypeChoose>Unit type</ROCA_DMC_TypeChoose>
-  <ROCA_DMC_TypeFollows>Its character follows your {0}: {1}.</ROCA_DMC_TypeFollows>
+  <ROCA_DMC_TypeFollows>Unit type follows your {0}: {1}.</ROCA_DMC_TypeFollows>
   <ROCA_DMC_Form>Form as {0}</ROCA_DMC_Form>
   <ROCA_DMC_FormConfirm>Form the {0} as: {1}?\n\nChanging it later takes staff paperwork.</ROCA_DMC_FormConfirm>
   <ROCA_DMC_ReorganizeConfirm>Reorganize the {0} into: {1}?\n\n{2} documents must be processed at a research bench first.</ROCA_DMC_ReorganizeConfirm>
@@ -391,7 +405,7 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <!-- Supply requisition and enlistment issue -->
   <ROCA_DMC_Tab_Supply>Supply</ROCA_DMC_Tab_Supply>
   <ROCA_DMC_SupplyTerms>Every {0} days, delivered in {1}-{2} days</ROCA_DMC_SupplyTerms>
-  <ROCA_DMC_SupplyTermsTip>What can be requested depends on unit type ({0}) and cooperation level ({1}); how much depends on the number of soldiers ({2}).\n\nEquipment and ammunition are requested separately.</ROCA_DMC_SupplyTermsTip>
+  <ROCA_DMC_SupplyTermsTip>What can be requested depends on unit type ({0}) and cooperation level ({1}); how much depends on the number of soldiers ({2}).\n\nEquipment and ammunition are requested separately, each with its own cooldown.</ROCA_DMC_SupplyTermsTip>
   <ROCA_DMC_SupplyTermsQuality>, quality: {0}</ROCA_DMC_SupplyTermsQuality>
   <ROCA_DMC_SupplyOnTheWay>On the way: {0}</ROCA_DMC_SupplyOnTheWay>
   <ROCA_DMC_SupplyInStock>in stock: {0}</ROCA_DMC_SupplyInStock>

@@ -9,11 +9,11 @@
   <ROCA_Mech_MGWalker.tools.sensor_turret.label>感測砲塔</ROCA_Mech_MGWalker.tools.sensor_turret.label>
 
   <ROCA_Mech_MGCarrier.label>機槍運載車</ROCA_Mech_MGCarrier.label>
-  <ROCA_Mech_MGCarrier.description>一種能夠搭載重機槍及反坦克制導飛彈的無人履帶車輛。在尺寸只有半輛小轎車大小的同時，其火力與續航力都能對戰場上的大部分目標造成威脅。\n\n制導飛彈發射器從車內彈艙供彈，必須裝填制導飛彈：選取殖民者後右鍵點擊運載車即可裝填。</ROCA_Mech_MGCarrier.description>
+  <ROCA_Mech_MGCarrier.description>一種能夠搭載重機槍及反坦克導引飛彈的無人履帶車輛。在尺寸只有半輛小轎車大小的同時，其火力與續航力都能對戰場上的大部分目標造成威脅。\n\n導引飛彈發射器從車內彈艙供彈，必須裝填導引飛彈：選取殖民者後右鍵點擊運載車即可裝填。</ROCA_Mech_MGCarrier.description>
   <ROCA_Mech_MGCarrier.tools.hull.label>車體</ROCA_Mech_MGCarrier.tools.hull.label>
 
   <ROCA_Mech_ArmouredWalker.label>裝甲步行者</ROCA_Mech_ArmouredWalker.label>
-  <ROCA_Mech_ArmouredWalker.description>一種具備中等裝甲的步行無人機，安裝了一門低壓加農砲用於在兩棲登陸中進行前沿排障與反工事作戰，並有一門遙控輕機槍炮塔與反人員榴彈發射具用於壓制試圖靠近的步兵。</ROCA_Mech_ArmouredWalker.description>
+  <ROCA_Mech_ArmouredWalker.description>一種具備中等裝甲的步行無人機，通常安裝一門低壓加農砲，用於在兩棲登陸中進行前沿排障與反工事作戰，部分機體改裝野戰無後座力砲或輕型速射砲，並有一門遙控輕機槍砲塔與反人員榴彈發射具用於壓制試圖靠近的步兵。</ROCA_Mech_ArmouredWalker.description>
   <ROCA_Mech_ArmouredWalker.tools.left_leg.label>左腿</ROCA_Mech_ArmouredWalker.tools.left_leg.label>
   <ROCA_Mech_ArmouredWalker.tools.right_leg.label>右腿</ROCA_Mech_ArmouredWalker.tools.right_leg.label>
 
@@ -23,11 +23,17 @@
   <ROCA_Bullet_LowPressureCannon.label>低壓砲彈</ROCA_Bullet_LowPressureCannon.label>
   <ROCA_MechGun_LowPressureCannon.label>低壓加農砲</ROCA_MechGun_LowPressureCannon.label>
   <ROCA_MechGun_LowPressureCannon.description>發射高爆彈的短管低壓加農砲，用於在兩棲登陸的前沿排除障礙、摧毀工事。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_LowPressureCannon.description>
+  <ROCA_Bullet_RecoillessGun.label>無後座力砲彈</ROCA_Bullet_RecoillessGun.label>
+  <ROCA_MechGun_RecoillessGun.label>野戰無後座力砲</ROCA_MechGun_RecoillessGun.label>
+  <ROCA_MechGun_RecoillessGun.description>由三腳架改裝到步行機體上的輕型野戰無後座力砲，砲管上方附有測距槍。發射成形裝藥彈，射程與穿甲能力都高於低壓加農砲，但爆炸範圍小，每次發射都會在砲尾後方揚起大片塵土。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_RecoillessGun.description>
+  <ROCA_Bullet_LightRapidGun.label>速射砲彈</ROCA_Bullet_LightRapidGun.label>
+  <ROCA_MechGun_LightRapidGun.label>輕型速射砲</ROCA_MechGun_LightRapidGun.label>
+  <ROCA_MechGun_LightRapidGun.description>供步行機體使用的縮減型速射砲，由艦載與超重型機兵的重型速射砲系統簡化而來。小型轉輪裝彈機每次供應三發穿甲彈，能持續重擊單一目標，但實心彈對人群與工事的效果有限。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_LightRapidGun.description>
   <ROCA_MechTurret_RemoteLMG.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.label>
   <ROCA_MechTurret_RemoteLMG.description>裝在小型遙控砲塔內的輕機槍，用來阻止步兵接近載具。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechTurret_RemoteLMG.description>
 
-  <ROCA_GuidedMissile.label>制導飛彈</ROCA_GuidedMissile.label>
-  <ROCA_GuidedMissile.description>裝在密封發射筒中的通用反坦克制導飛彈。具備飛彈彈艙的無人平台（例如機槍運載車）可裝填此彈藥：選取殖民者後右鍵點擊載具。</ROCA_GuidedMissile.description>
-  <ROCA_Bullet_GuidedMissile.label>制導飛彈</ROCA_Bullet_GuidedMissile.label>
+  <ROCA_GuidedMissile.label>導引飛彈</ROCA_GuidedMissile.label>
+  <ROCA_GuidedMissile.description>裝在密封發射筒中的通用反坦克導引飛彈。具備飛彈彈艙的無人平台（例如機槍運載車）可裝填此彈藥：選取殖民者後右鍵點擊載具。</ROCA_GuidedMissile.description>
+  <ROCA_Bullet_GuidedMissile.label>導引飛彈</ROCA_Bullet_GuidedMissile.label>
   <ROCA_Bullet_MechAPGrenade.label>反人員榴彈</ROCA_Bullet_MechAPGrenade.label>
 </LanguageData>

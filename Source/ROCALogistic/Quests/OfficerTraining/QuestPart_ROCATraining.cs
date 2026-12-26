@@ -50,6 +50,9 @@ namespace ROCALogistic
         public float noTraitBonusXpFactor = 0.5f;
         public string outSignalFail;
 
+        /// <summary>Above 0: an in-service course of this many days, which are credited instead of a rank.</summary>
+        public int refresherDays;
+
         private bool done;
 
         public override void Notify_QuestSignalReceived(Signal signal)
@@ -70,7 +73,16 @@ namespace ROCALogistic
                 return;
             }
 
+            if (refresherDays > 0)
+            {
+                GraduateRefresher();
+                SendHome();
+                return;
+            }
+
             // ---- 1. promotion -------------------------------------------------
+            // The days away were already counted when the soldier was let go (ROCATimeInRank.DaysMissing);
+            // crediting them here would be pointless, as the new rank starts from zero.
             ROCA_RankDef current = ROCARankUtil.GetRank(trainee);
             string oldRankLabel = current != null
                 ? ROCAOfficerTrainingUtil.RankLabel(current, ROCARankUtil.GetBranch(trainee))
@@ -126,6 +138,36 @@ namespace ROCALogistic
                 LetterDefOf.PositiveEvent, trainee, faction, quest);
 
             // ---- 5. send home -------------------------------------------------
+            SendHome();
+        }
+
+        private void GraduateRefresher()
+        {
+            string courseText = courseName ?? "?";
+            bool credited = ROCATimeInRank.Give(new[] { trainee }, refresherDays, courseText, message: false).Count > 0;
+            Hediff_ROCARank h = ROCARankUtil.RankHediff(trainee);
+            if (h != null)
+            {
+                h.refresherTaken = true;
+            }
+            string[] vars =
+            {
+                "traineeName", trainee.LabelShort,
+                "issuerFactionName", faction.Name ?? "?",
+                "courseName", courseText,
+                "courseDays", refresherDays.ToString(),
+            };
+            RulePackDef pack = ROCA_QuestDefOf.ROCA_OfficerTrainingLetters;
+            string text = ROCAQuestText.Resolve(pack, "refresherLetterText", vars);
+            if (credited)
+            {
+                text += "\n\n" + "ROCA_Credit_Message".Translate(courseText.CapitalizeFirst(), trainee.LabelShort, refresherDays) + "\n" + h.TimeInRankText;
+            }
+            Find.LetterStack.ReceiveLetter(ROCAQuestText.Resolve(pack, "refresherLetterLabel", vars), text, LetterDefOf.PositiveEvent, trainee, faction, quest);
+        }
+
+        private void SendHome()
+        {
             QuestPart_LendColonistsToFaction lend = quest.PartsListForReading.OfType<QuestPart_LendColonistsToFaction>().FirstOrDefault();
             if (lend != null && lend.State == QuestPartState.Enabled)
             {
@@ -191,6 +233,7 @@ namespace ROCALogistic
             Scribe_Values.Look(ref passionUpgradeChance, "passionUpgradeChance", 0.25f);
             Scribe_Values.Look(ref noTraitBonusXpFactor, "noTraitBonusXpFactor", 0.5f);
             Scribe_Values.Look(ref outSignalFail, "outSignalFail");
+            Scribe_Values.Look(ref refresherDays, "refresherDays");
             Scribe_Values.Look(ref done, "done");
         }
     }
