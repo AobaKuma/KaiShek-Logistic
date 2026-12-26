@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   <ROCA_DefenseMobilization.label>防御动员司令部</ROCA_DefenseMobilization.label>
-  <ROCA_DefenseMobilization.description>仍在地平线彼端作战的上级指挥机构。防御动员司令部正顶住 NORIMCO 机械化部队的攻势，并为响应征召的军人授予军衔。没有人找得到它的据点；它只以加密军用频道上的一个声音存在。</ROCA_DefenseMobilization.description>
+  <ROCA_DefenseMobilization.description>仍在地平线彼端作战的上级指挥机构。防御动员司令部正在正面抵挡无人军团机械化部队的攻势，并为响应征召的军人授予军衔。</ROCA_DefenseMobilization.description>
   <ROCA_DefenseMobilization.pawnSingular>军人</ROCA_DefenseMobilization.pawnSingular>
   <ROCA_DefenseMobilization.pawnsPlural>军人</ROCA_DefenseMobilization.pawnsPlural>
   <ROCA_DefenseMobilization.leaderTitle>司令官</ROCA_DefenseMobilization.leaderTitle>

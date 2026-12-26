@@ -3,23 +3,24 @@
 	<ScenarioDef>
 		<defName>ROCA_Scenario</defName>
 		<label>Brothers in distress</label>
-		<description>Army combat platoons left behind when their mothership was attacked,had to stay on the planet to survive themselves.</description>
+		<description>An army unit that has lost contact with its mothership and has to stay on this planet and find a way to rejoin its forces.</description>
 		<scenario>
 			<name>brothers in distress</name>
-			<summary>Army combat platoons left behind when their mothership was attacked,had to stay on the planet to survive themselves.</summary>
+			<summary>A five-man army squad that went missing, a dog and a lawnmower.</summary>
 			<description>
-Unfortunately, the armies that were chasing us along the way attacked the mothership in orbit waiting for ground supplies
-Because the orbital attack was too sudden and heavy, the mothership command resolutely issued the order to launch the Johnson-Tanaka Drive after recovering crews in orbit, which means that they will leave the system and leave those who collect supplies on the planetry ground.
+Perhaps because we forgot to burn incense today, the army that has been chasing us all along attacked the mothership while it was in orbit waiting for supplies from the ground.
+The attack was so sudden and heavy that, after recovering the crews in orbit, the mothership's command gave the order to start the Johnson-Tanaka drive.
+This meant they would leave the system, abandoning those who were gathering supplies on the ground.
 
-After losing track of the mothership and contact with the headquarters, there was some conflict between the soldiers and officers who were all been left behind.
-But in the end the platoon leader decided to stay here for a long time until the mothership returned...
-just after one night, entire platoon was half missing.
+With the mothership gone and all contact lost, there was some conflict between the soldiers and officers left behind.
+In the end the platoon leader decided to set up camp here and wait until the mothership returns...
+But after just one night, half of the platoon had run off.
+All we have now is our gear, a dog from who knows where, the change in our pockets and limited supplies.
+Our goal is to rebuild the unit and find a way off this planet to rejoin our forces.
 
-All we have now are our gears, a dog from nowhere, change in pockets and supplies that don't last long
+Luckily, we found an abandoned piece of heavy equipment nearby...
 
-Luckily we found an abandoned heavy equipment nearby.
-
-A weeder
+It's a lawnmower.
 </description>
 			<playerFaction>
 				<def>PlayerFaction</def>
@@ -106,7 +107,7 @@ A weeder
 				</li>
 				<li Class="ScenPart_GameStartDialog">
 					<def>GameStartDialog</def>
-					<text>"Forget about that lawnmower, and tidy up at least so we don't have to sleep on the ground tonight..."</text>
+					<text>"Forget about that lawnmower and set up camp, so we don't have to sleep on the ground tonight..."</text>
 					<textKey>GameStartDialog</textKey>
 					<closeSound>GameStartSting</closeSound>
 				</li>

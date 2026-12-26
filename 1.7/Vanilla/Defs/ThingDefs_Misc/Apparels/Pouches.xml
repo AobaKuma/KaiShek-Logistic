@@ -99,7 +99,7 @@
     <!-- 衣物預設為 Never；CompMaskPouch 靠 tick 計時並戴上面具。 -->
     <tickerType>Normal</tickerType>
     <label>mask pouch T3-75</label>
-    <description>A carried protective-mask pouch. The infantryman can draw and don the mask within nine seconds and shed it once the filter is spent. Only basic protection, but enough for the gas threats common on the rim.</description>
+    <description>A carried protective-mask pouch. An infantryman can draw and don the mask when needed and shed it once the filter is spent. The protection is only basic, but it is enough for the gas threats common on the rim.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/MaskPouch/MaskPouch_icon</texPath>
     </graphicData>
@@ -121,7 +121,7 @@
   <ThingDef ParentName="ROCAHipPouchBase">
     <defName>ROCA_Apparel_NVGPouch</defName>
     <label>NVG pouch TS-83A2</label>
-    <description>A carried pouch holding a quick-mount binocular night-vision device. It is worn when drafted. While its battery lasts, it speeds up aiming and improves shooting in the dark.</description>
+    <description>A carried pouch holding a quick-mount binocular night-vision device. It is put on automatically when drafted. While its battery lasts, it speeds up aiming and improves shooting in the dark.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/NVGPouch/NVGPouch_icon</texPath>
     </graphicData>

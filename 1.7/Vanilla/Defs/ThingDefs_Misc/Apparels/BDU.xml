@@ -3,7 +3,7 @@
  <ThingDef ParentName="ArmorMachineableBase">
     <defName>ROCA_BDUPants</defName>
     <label>BDU pants</label>
-    <description>A pair of pants with a number of pouches and bags to store magazines and other equipment.</description>
+    <description>Standard-issue combat uniform pants, with protective padding and gear for carrying equipment.</description>
     <recipeMaker>
       <researchPrerequisite>ROCA_BDU</researchPrerequisite>
       <unfinishedThingDef>UnfinishedTechArmor</unfinishedThingDef>
@@ -169,8 +169,8 @@
 	<!-- 與野戰服（ROCA_Apparel_FieldUniform）相同：迷彩與黑色共用，顏色由 FFF 塗裝決定；鏡片、面罩等配件不上色 -->
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_Helmet</defName>
-		<label>EMBH105 helmet</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
+		<label>modular ballistic helmet</label>
+		<description>A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105_south</texPath>
 			<shaderType>CutoutComplex</shaderType>
@@ -193,8 +193,8 @@
 
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_HelmetCover</defName>
-		<label>EMBH105 helmet (covered)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
+		<label>modular ballistic helmet (covered)</label>
+		<description>A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105Cover_south</texPath>
 			<shaderType>CutoutComplex</shaderType>
@@ -217,8 +217,8 @@
 
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_HelmetEyeCover</defName>
-		<label>EMBH105 helmet (sun glasses)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
+		<label>modular ballistic helmet (goggles)</label>
+		<description>A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105EyeCover_south</texPath>
 			<shaderType>CutoutComplex</shaderType>
@@ -241,8 +241,8 @@
 
 	<ThingDef ParentName="ROCAHelmetBase">
 		<defName>ROCA_Apparel_HelmetGasMask</defName>
-		<label>EMBH105 helmet (gas mask)</label>
-		<description>A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable.</description>
+		<label>modular ballistic helmet (gas mask)</label>
+		<description>A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/EMBH105/EMBH105GasMask_south</texPath>
 			<shaderType>CutoutComplex</shaderType>

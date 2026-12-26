@@ -83,9 +83,9 @@
   <!-- EN: weapon mount -->
   <ROCA_MechBody_Tracked.corePart.parts.weapon_mount.customLabel>武器挂架</ROCA_MechBody_Tracked.corePart.parts.weapon_mount.customLabel>
 
-  <!-- EN: armoured bipedal walker -->
+  <!-- EN: armored bipedal walker -->
   <ROCA_MechBody_ArmouredWalker.label>装甲双足步行者</ROCA_MechBody_ArmouredWalker.label>
-  <!-- EN: armoured hull -->
+  <!-- EN: armored hull -->
   <ROCA_MechBody_ArmouredWalker.corePart.customLabel>装甲车体</ROCA_MechBody_ArmouredWalker.corePart.customLabel>
   <!-- EN: sensor mast -->
   <ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.customLabel>传感桅杆</ROCA_MechBody_ArmouredWalker.corePart.parts.sensor_mast.customLabel>

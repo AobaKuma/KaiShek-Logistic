@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_MissileMagazine_LoadHint>裝填方式：選取殖民者後右鍵點擊載具；每次發射消耗一枚{0}。</ROCA_MissileMagazine_LoadHint>
-  <ROCA_MissileMagazine_Empty>飛彈彈艙已空。選取殖民者後右鍵點擊載具即可裝填制導飛彈。</ROCA_MissileMagazine_Empty>
+  <ROCA_MissileMagazine_Empty>飛彈彈艙已空。選取殖民者後右鍵點擊載具即可裝填導引飛彈。</ROCA_MissileMagazine_Empty>
   <ROCA_MissileMagazine_Load>裝填{0}（{1}/{2}）</ROCA_MissileMagazine_Load>
   <ROCA_MissileMagazine_Full>彈艙已滿</ROCA_MissileMagazine_Full>
   <ROCA_MissileMagazine_NoAmmo>找不到可取得的{0}</ROCA_MissileMagazine_NoAmmo>

@@ -121,7 +121,7 @@
     <defName>ROCA_Ability_Surrender</defName>
     <label>psy-war broadcast</label>
     <iconPath>UI/Abilities/ROCA/Surrender</iconPath>
-    <description>Call on the enemy to lay down their arms. Usable only when your force on the map outnumbers theirs. Hostiles nearby may break and flee, dropping their weapons - more likely if they are wounded and the speaker is persuasive.</description>
+    <description>Call on the enemy to lay down their arms. Usable only when your force outnumbers theirs. Hostiles nearby may break and flee, dropping their weapons - more likely if they are wounded and the speaker is persuasive.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>900000</cooldownTicksRange>
     <targetRequired>false</targetRequired>

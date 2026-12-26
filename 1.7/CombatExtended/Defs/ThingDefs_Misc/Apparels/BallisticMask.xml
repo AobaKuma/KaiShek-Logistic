@@ -62,8 +62,8 @@
   <!-- 防彈面罩 (ballistic mask) -->
   <ThingDef ParentName="ROCAMaskBase">
     <defName>ROCA_Apparel_BallisticMask</defName>
-    <label>Ballistic Mask</label>
-    <description>A mask used to protect the face from fragmentation and also hides the info of the wearer.</description>
+    <label>ballistic mask</label>
+    <description>A mask that protects the face from fragments and hides the wearer's identity.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BallisticMask/BallisticMask_south</texPath>
     </graphicData>

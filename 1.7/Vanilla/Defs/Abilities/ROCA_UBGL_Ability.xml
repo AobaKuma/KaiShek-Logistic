@@ -8,7 +8,7 @@
 	<AbilityDef>
 		<defName>ROCA_Ability_UBGL</defName>
 		<label>fire underbarrel grenade</label>
-		<description>Fire the attached underbarrel grenade launcher, lobbing a 40mm grenade that explodes on impact. Once fired, it must be reloaded using steel.</description>
+		<description>Lob a high-explosive grenade from the launcher under the barrel. It must be reloaded after firing.</description>
 		<iconPath>UI/Abilities/ROCA/UBGL_icon_grenade</iconPath>
 		<aiCanUse>true</aiCanUse>
 		<verbProperties>

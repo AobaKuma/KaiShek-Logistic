@@ -9,10 +9,10 @@
   <ROCA_Ceremony_Unreachable>{0} cannot reach that place.</ROCA_Ceremony_Unreachable>
   <ROCA_Ceremony_Started>{0} is holding a promotion ceremony: {1} to {2}.</ROCA_Ceremony_Started>
   <ROCA_Ceremony_Interrupted>a participant left the ceremony</ROCA_Ceremony_Interrupted>
-  <ROCA_Ceremony_Cancelled>Promotion ceremony for {0} was cancelled: {1}.</ROCA_Ceremony_Cancelled>
+  <ROCA_Ceremony_Cancelled>Promotion ceremony for {0} was canceled: {1}.</ROCA_Ceremony_Cancelled>
   <ROCA_Ceremony_Failed>Promotion ceremony for {0} ended without promotion: {1}.</ROCA_Ceremony_Failed>
   <ROCA_Ceremony_LetterLabel>Promoted: {0}</ROCA_Ceremony_LetterLabel>
-  <ROCA_Ceremony_LetterText>{0} read the order and pinned the new insignia on {1}, now {2}. {3} soldiers stood in formation to witness it.
+  <ROCA_Ceremony_LetterText>{0} read the order and personally pinned the new insignia on {1}. {1} now holds the rank of {2}. {3} soldiers stood in formation to witness it.
 
 From now on {0} is {1}'s superior, and {1} is {0}'s subordinate.</ROCA_Ceremony_LetterText>
   <ROCA_Ceremony_PresiderAbsent>no superior officer present to preside</ROCA_Ceremony_PresiderAbsent>
@@ -34,7 +34,7 @@ Select an assembly ground and use "Promotion ceremony". If there is none, build 
   <ROCA_Ceremony_RoleCandidate>candidate</ROCA_Ceremony_RoleCandidate>
   <ROCA_Ceremony_RoleAttendees>In formation</ROCA_Ceremony_RoleAttendees>
   <ROCA_Ceremony_WindowTitle>Promotion ceremony</ROCA_Ceremony_WindowTitle>
-  <ROCA_Ceremony_WindowDesc>The presiding officer becomes the candidate's superior.</ROCA_Ceremony_WindowDesc>
+  <ROCA_Ceremony_WindowDesc>Once the ceremony is complete, the presiding officer becomes the candidate's superior.</ROCA_Ceremony_WindowDesc>
   <ROCA_Ceremony_Begin>Begin ceremony</ROCA_Ceremony_Begin>
   <ROCA_Ceremony_PickCandidate>Drag a soldier to the candidate slot.</ROCA_Ceremony_PickCandidate>
   <ROCA_Ceremony_Duration>Duration: {0}</ROCA_Ceremony_Duration>

@@ -3,11 +3,11 @@
   
   <!-- EN: Lost Squad -->
   <ROCA_PlayerColony.label>失聯部隊</ROCA_PlayerColony.label>
-  <!-- EN: An outpost for lost soldiers, waiting for their mothership return. -->
-  <ROCA_PlayerColony.description>一群被迫留在這顆星球的部隊,等待著艦船返航.</ROCA_PlayerColony.description>
-  <!-- EN: infantry -->
+  <!-- EN: A group of troops forced to stay on this planet, waiting for their ship to return. -->
+  <ROCA_PlayerColony.description>一群被迫留在這顆星球的部隊，等待著艦船返航。</ROCA_PlayerColony.description>
+  <!-- EN: soldier -->
   <ROCA_PlayerColony.pawnSingular>士兵</ROCA_PlayerColony.pawnSingular>
-  <!-- EN: infantries -->
+  <!-- EN: soldiers -->
   <ROCA_PlayerColony.pawnsPlural>士兵們</ROCA_PlayerColony.pawnsPlural>
   
 </LanguageData>

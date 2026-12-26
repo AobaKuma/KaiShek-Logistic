@@ -42,7 +42,7 @@
   <ROCA_Balance_Research>研究</ROCA_Balance_Research>
   <ROCA_Balance_ResearchDesc>从零开始的研究总量，含前置与工作台。</ROCA_Balance_ResearchDesc>
   <ROCA_Balance_Supply>补给</ROCA_Balance_Supply>
-  <ROCA_Balance_SupplyDesc>国防动员司令部配发所需的最低合作等级。</ROCA_Balance_SupplyDesc>
+  <ROCA_Balance_SupplyDesc>防御动员司令部配发所需的最低合作等级。</ROCA_Balance_SupplyDesc>
   <ROCA_Balance_Buy>可购</ROCA_Balance_Buy>
   <ROCA_Balance_BuyDesc>商队是否贩售。</ROCA_Balance_BuyDesc>
   <ROCA_Balance_Body>体型</ROCA_Balance_Body>

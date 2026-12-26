@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Ceremony_MenuLabel>{0}（晋升典礼）</ROCA_Ceremony_MenuLabel>
-  <ROCA_Ceremony_MenuDesc>军官晋升由上级军官授阶：由殖民地内的上级军官主持晋升典礼，非值勤的军人会列队观礼。若殖民地内没有人官阶更高，则由司令部派员前来授阶。</ROCA_Ceremony_MenuDesc>
+  <ROCA_Ceremony_MenuDesc>军官晋升由上级军官授衔：由殖民地内的上级军官主持晋升典礼，非值勤的军人会列队观礼。若殖民地内没有人军衔更高，则由司令部派员前来授衔。</ROCA_Ceremony_MenuDesc>
   <ROCA_Ceremony_Gizmo>主持晋升典礼</ROCA_Ceremony_Gizmo>
   <ROCA_Ceremony_GizmoDesc>在此集合场为符合资格、且有军官缺额的军人举行晋升典礼，由地图上的上级军官主持。</ROCA_Ceremony_GizmoDesc>
   <ROCA_Ceremony_PresidedBy>由 {0}（{1}）主持</ROCA_Ceremony_PresidedBy>
@@ -12,7 +12,7 @@
   <ROCA_Ceremony_Cancelled>{0} 的晋升典礼已取消：{1}。</ROCA_Ceremony_Cancelled>
   <ROCA_Ceremony_Failed>{0} 的晋升典礼结束但未能晋升：{1}。</ROCA_Ceremony_Failed>
   <ROCA_Ceremony_LetterLabel>晋升：{0}</ROCA_Ceremony_LetterLabel>
-  <ROCA_Ceremony_LetterText>{0} 宣读派令，亲手为 {1} 佩挂新的阶级章，{1} 正式晋升为 {2}。共有 {3} 名官兵列队观礼。
+  <ROCA_Ceremony_LetterText>{0} 宣读命令，亲手为 {1} 佩戴新的军衔标志，{1} 正式晋升为 {2}。共有 {3} 名官兵列队观礼。
 
 从此 {0} 是 {1} 的上级，{1} 是 {0} 的下级。</ROCA_Ceremony_LetterText>
   <ROCA_Ceremony_PresiderAbsent>没有在场的上级军官可主持</ROCA_Ceremony_PresiderAbsent>
@@ -20,28 +20,28 @@
   <ROCA_Ceremony_Unfit>{0} 无法参与</ROCA_Ceremony_Unfit>
   <ROCA_Ceremony_Drafted>{0} 正在征召中</ROCA_Ceremony_Drafted>
   <ROCA_Ceremony_Busy>{0} 已在典礼中</ROCA_Ceremony_Busy>
-  <ROCA_Ceremony_Say_Order>立正！宣读派令……</ROCA_Ceremony_Say_Order>
-  <ROCA_Ceremony_Say_Pin>佩挂阶级</ROCA_Ceremony_Say_Pin>
+  <ROCA_Ceremony_Say_Order>立正！宣读命令……</ROCA_Ceremony_Say_Order>
+  <ROCA_Ceremony_Say_Pin>佩戴军衔</ROCA_Ceremony_Say_Pin>
   <ROCA_Ceremony_Say_Done>礼成！</ROCA_Ceremony_Say_Done>
   <ROCA_Ceremony_AlertLabel>可举行晋升典礼</ROCA_Ceremony_AlertLabel>
-  <ROCA_Ceremony_AlertDesc>以下军人符合军官缺额的晋升资格，且有在场的上级军官可为其授阶：
+  <ROCA_Ceremony_AlertDesc>以下军人符合军官缺额的晋升资格，且有在场的上级军官可为其授衔：
 
 {0}
 
-选中集合场并使用「主持晋升典礼」。若尚无集合场，请从建造菜单的「杂项」分类建造。</ROCA_Ceremony_AlertDesc>
+选中集合场并使用“主持晋升典礼”。若尚无集合场，请从建造菜单的“杂项”分类建造。</ROCA_Ceremony_AlertDesc>
   <ROCA_Ceremony_NoCandidates>此地图上目前没有可通过典礼晋升的军人。</ROCA_Ceremony_NoCandidates>
   <ROCA_Ceremony_RolePresider>主持军官</ROCA_Ceremony_RolePresider>
   <ROCA_Ceremony_RoleCandidate>受衔者</ROCA_Ceremony_RoleCandidate>
   <ROCA_Ceremony_RoleAttendees>列队观礼</ROCA_Ceremony_RoleAttendees>
   <ROCA_Ceremony_WindowTitle>晋升典礼</ROCA_Ceremony_WindowTitle>
-  <ROCA_Ceremony_WindowDesc>典礼完成后，主持军官即成为受阶者的上级。</ROCA_Ceremony_WindowDesc>
+  <ROCA_Ceremony_WindowDesc>典礼完成后，主持军官即成为受衔者的上级。</ROCA_Ceremony_WindowDesc>
   <ROCA_Ceremony_Begin>开始典礼</ROCA_Ceremony_Begin>
-  <ROCA_Ceremony_PickCandidate>将一名军人拖到「受衔者」栏位。</ROCA_Ceremony_PickCandidate>
+  <ROCA_Ceremony_PickCandidate>将一名军人拖动至“受衔者”栏。</ROCA_Ceremony_PickCandidate>
   <ROCA_Ceremony_Duration>预计时间：{0}</ROCA_Ceremony_Duration>
   <ROCA_Ceremony_DurationTip>全员就位后起算。</ROCA_Ceremony_DurationTip>
   <ROCA_Ceremony_AttendeeCount>列队观礼：{0} / {1}</ROCA_Ceremony_AttendeeCount>
-  <ROCA_Ceremony_NoCeremonyRank>{0} 的下一个军阶不通过典礼授予</ROCA_Ceremony_NoCeremonyRank>
-  <ROCA_Ceremony_NotSuperior>{0} 的军阶未高于要授予的军阶</ROCA_Ceremony_NotSuperior>
+  <ROCA_Ceremony_NoCeremonyRank>{0} 的下一个军衔不通过典礼授予</ROCA_Ceremony_NoCeremonyRank>
+  <ROCA_Ceremony_NotSuperior>{0} 的军衔未高于要授予的军衔</ROCA_Ceremony_NotSuperior>
   <ROCA_Ceremony_FormationFull>队伍已满（{0} 人）</ROCA_Ceremony_FormationFull>
   <ROCA_Ceremony_Occupied>{0} 正在休息或忙于其他事务</ROCA_Ceremony_Occupied>
 </LanguageData>

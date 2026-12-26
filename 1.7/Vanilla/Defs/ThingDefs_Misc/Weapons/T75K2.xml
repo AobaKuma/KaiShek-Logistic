@@ -3,7 +3,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_T75K2HG</defName>
 		<label>T75K2 pistol</label>
-		<description>autopistol designed and produced by the 205th Armory.</description>
+		<description>A standard-issue automatic pistol designed and produced by the 205th Armory.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T75K2</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

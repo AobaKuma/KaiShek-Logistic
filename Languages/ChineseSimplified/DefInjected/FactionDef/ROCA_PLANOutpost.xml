@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
-  <ROCA_PLAN.label>无人军团（NORIMCO）</ROCA_PLAN.label>
-  <ROCA_PLAN.description>NORIMCO：无人操作且远程智能化的军用连级监控。一支猎杀联合后勤司令部残留官兵的自主机械化大军。协同严密、穷追不舍，毫无怜悯。</ROCA_PLAN.description>
+  <ROCA_PLAN.label>无人军团</ROCA_PLAN.label>
+  <ROCA_PLAN.description>一支进攻联合后勤司令部部队的自主机械化大军，由大量无人操作、远程智能化的军用机器组成。</ROCA_PLAN.description>
   <ROCA_PLAN.pawnSingular>机兵</ROCA_PLAN.pawnSingular>
   <ROCA_PLAN.pawnsPlural>机兵</ROCA_PLAN.pawnsPlural>
 

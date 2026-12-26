@@ -2,8 +2,8 @@
 <LanguageData>
   <!-- EN: T57 rifle -->
   <ROCA_T57R.label>T57步枪</ROCA_T57R.label>
-  <!-- EN: A license-built copy of the M14 with a wooden stock, chambered in full-power 7.62mm. Long, heavy and slow to fire, but it hits harder and further than the assault rifles that replaced it. Most now serve with reserve units and honor guards. -->
-  <ROCA_T57R.description>仿制M14的木托步枪，发射7.62毫米全威力弹。又长又重，射速也慢，但威力与射程都胜过后来取代它的突击步枪。如今多半配发给后备部队与仪仗队。</ROCA_T57R.description>
+  <!-- EN: A copy of the M14 with a wooden stock, chambered in full-power 7.62mm. Long, heavy and slow to fire, but it hits harder and further than the assault rifles that replaced it. Most now serve with reserve units and honor guards. -->
+  <ROCA_T57R.description>仿制M14的木托步枪，发射7.62毫米全威力弹。又长又重，射速也慢，但威力与射程都胜过后来取代它的突击步枪。如今多半配发给预备役部队与仪仗队。</ROCA_T57R.description>
   <ROCA_T57R.tools.stock.label>枪托</ROCA_T57R.tools.stock.label>
   <ROCA_T57R.tools.barrel.label>枪管</ROCA_T57R.tools.barrel.label>
 </LanguageData>

@@ -2,8 +2,8 @@
 <Defs>
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T65AR</defName>
-		<label>T65 Assault rifle</label>
-		<description>an assault rifle developed and manufactured by the Combined Logistics Command.</description>
+		<label>T65 assault rifle</label>
+		<description>A domestically built assault rifle designed on the pattern of the M16.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -74,8 +74,8 @@
 
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T65AR_Bayonet</defName>
-		<label>T65 Assault rifle (Bayonet)</label>
-		<description>an assault rifle developed and manufactured by the Combined Logistics Command., with a bayonet in case you run out of ammo.</description>
+		<label>T65 assault rifle (bayonet)</label>
+		<description>A domestically built assault rifle designed on the pattern of the M16. A bayonet is fitted.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65B</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

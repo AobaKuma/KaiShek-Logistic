@@ -40,9 +40,9 @@
   <ROCA_Balance_Skill>技能</ROCA_Balance_Skill>
   <ROCA_Balance_SkillDesc>配方要求的最高技能等級。</ROCA_Balance_SkillDesc>
   <ROCA_Balance_Research>研究</ROCA_Balance_Research>
-  <ROCA_Balance_ResearchDesc>從零開始的研究總量，含前置與工作臺。</ROCA_Balance_ResearchDesc>
+  <ROCA_Balance_ResearchDesc>從零開始的研究總量，含前置與工作台。</ROCA_Balance_ResearchDesc>
   <ROCA_Balance_Supply>補給</ROCA_Balance_Supply>
-  <ROCA_Balance_SupplyDesc>國防動員司令部配發所需的最低合作等級。</ROCA_Balance_SupplyDesc>
+  <ROCA_Balance_SupplyDesc>防禦動員司令部配發所需的最低合作等級。</ROCA_Balance_SupplyDesc>
   <ROCA_Balance_Buy>可購</ROCA_Balance_Buy>
   <ROCA_Balance_BuyDesc>商隊是否販售。</ROCA_Balance_BuyDesc>
   <ROCA_Balance_Body>體型</ROCA_Balance_Body>

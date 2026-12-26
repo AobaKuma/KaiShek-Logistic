@@ -6,7 +6,7 @@
   <ROCA_Gar_Officer.label>卫戍军官</ROCA_Gar_Officer.label>
   <ROCA_Gar_Pilot.label>空军飞行员</ROCA_Gar_Pilot.label>
   <ROCA_Gar_Quartermaster.label>卫戍军需官</ROCA_Gar_Quartermaster.label>
-  <ROCA_Gar_Reservist.label>卫戍后备役士兵</ROCA_Gar_Reservist.label>
+  <ROCA_Gar_Reservist.label>卫戍预备役士兵</ROCA_Gar_Reservist.label>
   <ROCA_Gar_Sergeant.label>卫戍士官</ROCA_Gar_Sergeant.label>
   <ROCA_Mech_Type59Tank.label>59式突击机甲</ROCA_Mech_Type59Tank.label>
 </LanguageData>

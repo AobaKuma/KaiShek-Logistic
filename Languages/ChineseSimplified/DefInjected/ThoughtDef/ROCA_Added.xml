@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ROCA_Thought_MusterOrderly.stages.orderly_muster.label>点名井然有序</ROCA_Thought_MusterOrderly.stages.orderly_muster.label>
-  <ROCA_Thought_MusterOrderly.stages.orderly_muster.description>点名利落、命令清楚，一天的好开始。</ROCA_Thought_MusterOrderly.stages.orderly_muster.description>
+  <ROCA_Thought_MusterOrderly.stages.orderly_muster.description>声音洪亮，点名利落，一天的好开始。</ROCA_Thought_MusterOrderly.stages.orderly_muster.description>
   <ROCA_Thought_MusterPerfect.stages.paradeperfect_muster.label>阅兵等级的点名</ROCA_Thought_MusterPerfect.stages.paradeperfect_muster.label>
-  <ROCA_Thought_MusterPerfect.stages.paradeperfect_muster.description>每个人站得笔直，每双靴子都擦得发亮。我们能征服全世界。</ROCA_Thought_MusterPerfect.stages.paradeperfect_muster.description>
+  <ROCA_Thought_MusterPerfect.stages.paradeperfect_muster.description>站姿笔直、装备整齐，看着就是一支纪律之师。</ROCA_Thought_MusterPerfect.stages.paradeperfect_muster.description>
   <ROCA_Thought_MusterShambolic.stages.shambolic_muster.label>点名乱七八糟</ROCA_Thought_MusterShambolic.stages.shambolic_muster.label>
   <ROCA_Thought_MusterShambolic.stages.shambolic_muster.description>那次点名真丢脸，一点纪律都没有。</ROCA_Thought_MusterShambolic.stages.shambolic_muster.description>
   <ROCA_Thought_MusterSloppy.stages.sloppy_muster.label>点名散漫</ROCA_Thought_MusterSloppy.stages.sloppy_muster.label>
-  <ROCA_Thought_MusterSloppy.stages.sloppy_muster.description>点名拖拖拉拉，队伍有一半步伐不齐。</ROCA_Thought_MusterSloppy.stages.sloppy_muster.description>
+  <ROCA_Thought_MusterSloppy.stages.sloppy_muster.description>点名拖拖拉拉，队伍大半步伐不齐。</ROCA_Thought_MusterSloppy.stages.sloppy_muster.description>
 </LanguageData>

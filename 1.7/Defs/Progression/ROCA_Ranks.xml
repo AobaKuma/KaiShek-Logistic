@@ -103,7 +103,7 @@
     <defName>ROCA_Rank_Corporal</defName>
     <label>corporal</label>
     <labelShort>CPL</labelShort>
-    <description>Junior NCO. Leads a fire team (伍).</description>
+    <description>Junior NCO. Leads a fire team.</description>
     <rankOrder>3</rankOrder>
     <track>Enlisted</track>
     <insignia>
@@ -145,7 +145,7 @@
     <defName>ROCA_Rank_Sergeant</defName>
     <label>sergeant</label>
     <labelShort>SGT</labelShort>
-    <description>Squad leader (班長). Directs the squad's fire.</description>
+    <description>Squad leader. Directs the squad's fire.</description>
     <rankOrder>4</rankOrder>
     <track>Enlisted</track>
     <insignia>
@@ -198,7 +198,7 @@
     <defName>ROCA_Rank_SFC</defName>
     <label>sergeant first class</label>
     <labelShort>SFC</labelShort>
-    <description>Third-class sergeant major (三等士官長). Senior NCO of a platoon.</description>
+    <description>Senior NCO of a platoon.</description>
     <rankOrder>6</rankOrder>
     <track>Enlisted</track>
     <insignia>
@@ -225,7 +225,7 @@
     <defName>ROCA_Rank_MasterSergeant</defName>
     <label>master sergeant</label>
     <labelShort>MSG</labelShort>
-    <description>Second-class sergeant major (二等士官長). Senior NCO of a company.</description>
+    <description>Senior NCO of a company.</description>
     <rankOrder>7</rankOrder>
     <track>Enlisted</track>
     <insignia>
@@ -252,7 +252,7 @@
     <defName>ROCA_Rank_SergeantMajor</defName>
     <label>sergeant major</label>
     <labelShort>SGM</labelShort>
-    <description>First-class sergeant major (一等士官長). The unit's most senior NCO.</description>
+    <description>The unit's most senior NCO.</description>
     <rankOrder>8</rankOrder>
     <track>Enlisted</track>
     <insignia>
@@ -335,7 +335,7 @@
     <defName>ROCA_Rank_FirstLieutenant</defName>
     <label>first lieutenant</label>
     <labelShort>1LT</labelShort>
-    <description>Platoon leader (排長).</description>
+    <description>Platoon leader.</description>
     <rankOrder>11</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -362,7 +362,7 @@
     <defName>ROCA_Rank_Captain</defName>
     <label>captain</label>
     <labelShort>CPT</labelShort>
-    <description>Company commander (連長).</description>
+    <description>Company commander.</description>
     <rankOrder>12</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -430,7 +430,7 @@
     <defName>ROCA_Rank_LtColonel</defName>
     <label>lieutenant colonel</label>
     <labelShort>LTC</labelShort>
-    <description>Battalion commander (營長). Can request battalion artillery.</description>
+    <description>Battalion commander. Can request battalion artillery.</description>
     <rankOrder>14</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -460,7 +460,7 @@
     <defName>ROCA_Rank_Colonel</defName>
     <label>colonel</label>
     <labelShort>COL</labelShort>
-    <description>Brigade or regiment commander (旅長).</description>
+    <description>Brigade commander.</description>
     <rankOrder>15</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -489,7 +489,7 @@
     <defName>ROCA_Rank_MajorGeneral</defName>
     <label>major general</label>
     <labelShort>MG</labelShort>
-    <description>General officer; division commander (師長). Commands division artillery.</description>
+    <description>General officer; division commander. Commands division artillery.</description>
     <rankOrder>16</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -520,7 +520,7 @@
     <defName>ROCA_Rank_LtGeneral</defName>
     <label>lieutenant general</label>
     <labelShort>LTG</labelShort>
-    <description>Corps commander (軍團指揮官).</description>
+    <description>Corps commander.</description>
     <rankOrder>17</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -548,7 +548,7 @@
     <defName>ROCA_Rank_General</defName>
     <label>general</label>
     <labelShort>GEN</labelShort>
-    <description>Second-class general (二級上將). Army-level command.</description>
+    <description>Army-level command.</description>
     <rankOrder>18</rankOrder>
     <track>Officer</track>
     <insignia>
@@ -576,7 +576,7 @@
     <defName>ROCA_Rank_GeneralFirstClass</defName>
     <label>general first class</label>
     <labelShort>GEN1</labelShort>
-    <description>First-class general (一級上將). The highest rank of the armed forces.</description>
+    <description>The highest rank of the armed forces.</description>
     <rankOrder>19</rankOrder>
     <track>Officer</track>
     <insignia>

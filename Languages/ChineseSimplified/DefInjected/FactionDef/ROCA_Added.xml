@@ -4,8 +4,8 @@
   <ROCA_GarrisonCommand.messageDefendersAttacking>来自{1}的{0}正在攻击你的{2}。</ROCA_GarrisonCommand.messageDefendersAttacking>
   <ROCA_PLAN.messageDefendersAttacking>来自{1}的{0}正在攻击你的{2}。</ROCA_PLAN.messageDefendersAttacking>
   <ROCA_PlayerColony.messageDefendersAttacking>来自{1}的{0}正在攻击你的{2}。</ROCA_PlayerColony.messageDefendersAttacking>
-  <ROCA_GarrisonCommand.label>国军卫戍司令部</ROCA_GarrisonCommand.label>
-  <ROCA_GarrisonCommand.description>与失联部队同属一支远征军的独立地区卫戍单位。登陆行动出错后便与中央指挥断了联系，这些后备役与正规部队以制式装备据守着防御阵地。他们纪律严明、装备精良，对陌生人抱持谨慎务实的态度：会成为盟友还是对手，全看你如何接触他们。</ROCA_GarrisonCommand.description>
+  <ROCA_GarrisonCommand.label>卫戍司令部</ROCA_GarrisonCommand.label>
+  <ROCA_GarrisonCommand.description>负责为远征军基地提供驻防兵力的地区卫戍单位。在无人军团发起登陆行动后便与中央指挥断了联系，这些预备役与正规部队以制式装备据守着防御阵地。他们纪律严明、装备精良，对陌生人抱持谨慎务实的态度。</ROCA_GarrisonCommand.description>
   <ROCA_GarrisonCommand.leaderTitle>卫戍司令</ROCA_GarrisonCommand.leaderTitle>
   <ROCA_GarrisonCommand.pawnSingular>士兵</ROCA_GarrisonCommand.pawnSingular>
   <ROCA_GarrisonCommand.pawnsPlural>士兵</ROCA_GarrisonCommand.pawnsPlural>

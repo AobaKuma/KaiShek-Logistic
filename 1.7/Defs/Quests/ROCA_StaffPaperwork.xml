@@ -98,7 +98,7 @@
         <li>doc_type(context==personnel)->transfer order</li>
         <li>doc_type(context==personnel)->sealed dossier</li>
         <li>details(context==personnel)->updating the strength returns of units cut off since the landing.</li>
-        <li>details(context==personnel)->summarising leave, discipline and promotion cases awaiting review.</li>
+        <li>details(context==personnel)->summarizing leave, discipline and promotion cases awaiting review.</li>
         <li>details(context==personnel)->tracing next of kin for soldiers listed as missing.</li>
 
         <li>subject(context==training)->training</li>
@@ -133,7 +133,7 @@
     <questDescriptionRules>
       <rulesStrings>
         <!-- 段1：[asker] 轉交積壓文書、原因、內容；段2：送達方式與處理方式；段3：條件與報酬 -->
-        <li>questDescription->[asker_nameFull], a staff officer with [issuerFactionName], has asked us to take on a backlog of paperwork. The command's staff section is [docReason], so the overflow is being farmed out to friendly units. Most of the batch is [docContents].\n\nIf we accept, the documents will arrive by drop pod near our trade beacons or the colony centre. Colonists assigned to research will take them to a research bench and work through them one by one.\n\n[asker_nameDef] made one condition clear: every document must come back intact. If a single one is destroyed, the contract is void.</li>
+        <li>questDescription->[asker_nameFull], a staff officer with [issuerFactionName], has asked us to take on a backlog of paperwork. The command's staff section is [docReason], so the overflow is being farmed out to friendly units. Most of the batch is [docContents].\n\nIf we accept, the documents will arrive by drop pod near our trade beacons or the colony center. Colonists assigned to research will take them to a research bench and work through them one by one.\n\n[asker_nameDef] made one condition clear: every document must come back intact. If a single one is destroyed, the contract is void.</li>
 
         <li>docReason->short of clerks after the last round of transfers</li>
         <li>docReason->months behind since the archive was lost in the landing</li>

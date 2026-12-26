@@ -7,17 +7,17 @@
   <ROCA_PLAN_Camera.label>无人军团监视摄像头</ROCA_PLAN_Camera.label>
   <ROCA_PLAN_Camera.description>挂在墙上的摄像头，监看正前方一条细长的区域。接在据点的警戒网络与发电机上。看不穿烟雾，也认不出伪装的入侵者。切断电源或用 EMP 可以让它失效。</ROCA_PLAN_Camera.description>
 
-  <ROCA_PLAN_FireSupportUplink.label>无人军团火力支持中继站</ROCA_PLAN_FireSupportUplink.label>
-  <ROCA_PLAN_FireSupportUplink.description>接在据点警戒网络上的测距球罩。警戒值升高后，它会锁定入侵者的位置，把射击任务转给地图外的迫击炮阵地，让高爆弹一路打到目标身上。只要有电、空旷处有目标，它就会不断调用；厚岩顶可以挡住砲弹。摧毁据点的发电机或用 EMP 打它，就能让它闭嘴。</ROCA_PLAN_FireSupportUplink.description>
+  <ROCA_PLAN_FireSupportUplink.label>无人军团火力支援中继站</ROCA_PLAN_FireSupportUplink.label>
+  <ROCA_PLAN_FireSupportUplink.description>接在据点警戒网络上的测距球罩。警戒值升高后，它会锁定入侵者的位置，把射击任务转给地图外的迫击炮阵地，让高爆弹一路打到目标身上。只要有电、空旷处有目标，它就会不断呼叫；厚岩顶可以挡住炮弹。摧毁据点的发电机或用 EMP 打它，就能让它闭嘴。</ROCA_PLAN_FireSupportUplink.description>
 
-  <ROCA_PLAN_ReinforcementUplink.label>无人军团增援调用中继站</ROCA_PLAN_ReinforcementUplink.label>
-  <ROCA_PLAN_ReinforcementUplink.description>接在据点警戒网络上的装甲发报机。警戒值过半后，它会调用本区的快速反应部队，部队随即以空投舱抵达、扫荡周边。发报机调用一次就会烧毁。在警报升高前摧毁据点的发电机或用 EMP 打它，就能阻止这次调用。</ROCA_PLAN_ReinforcementUplink.description>
+  <ROCA_PLAN_ReinforcementUplink.label>无人军团增援呼叫中继站</ROCA_PLAN_ReinforcementUplink.label>
+  <ROCA_PLAN_ReinforcementUplink.description>接在据点警戒网络上的装甲发报机。警戒值过半后，它会呼叫本区的快速反应部队，部队随即以空投舱抵达、扫荡周边。发报机呼叫一次就会烧毁。在警报升高前摧毁据点的发电机或用 EMP 打它，就能阻止这次呼叫。</ROCA_PLAN_ReinforcementUplink.description>
 
   <ROCA_PLAN_FieldGenerator.label>无人军团野战发电机</ROCA_PLAN_FieldGenerator.label>
   <ROCA_PLAN_FieldGenerator.description>为无人军团据点的摄像头与中继站供电的密封式野战发电机，不需补充燃料。摧毁它，摄像头会失明、中继站会失联；自带电源的传感杆则照常运作。</ROCA_PLAN_FieldGenerator.description>
 
   <ROCA_PLAN_SupplyContainer.label>无人军团补给集装箱</ROCA_PLAN_SupplyContainer.label>
-  <ROCA_PLAN_SupplyContainer.description>密封的无人军团后勤集装箱，装着守备机兵用的备料、燃料电池与存货。解锁后才能取出内容物。</ROCA_PLAN_SupplyContainer.description>
+  <ROCA_PLAN_SupplyContainer.description>密封的无人军团后勤集装箱，装着守备机兵用的备件、燃料电池与存货。解锁后才能取出内容物。</ROCA_PLAN_SupplyContainer.description>
   <ROCA_PLAN_SupplyContainer.comps.0.jobString>解锁集装箱</ROCA_PLAN_SupplyContainer.comps.0.jobString>
   <ROCA_PLAN_SupplyContainer.comps.0.activateLabelString>解锁集装箱……</ROCA_PLAN_SupplyContainer.comps.0.activateLabelString>
   <ROCA_PLAN_SupplyContainer.comps.0.activateDescString>解锁集装箱以取出内容物。</ROCA_PLAN_SupplyContainer.comps.0.activateDescString>

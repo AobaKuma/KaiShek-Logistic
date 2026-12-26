@@ -46,7 +46,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>medical orderly</title>
     <titleShort>corpsman</titleShort>
-    <description>Pushed by [PAWN_possessive] family toward medical school, [PAWN_nameDef] only made the grade for the defence-medicine track and enlisted instead. The barracks beat the suffocating air at home, and [PAWN_pronoun] learned to get along with all sorts. The work means [PAWN_pronoun] has no fear of the dead.</description>
+    <description>Pushed by [PAWN_possessive] family toward medical school, [PAWN_nameDef] only made the grade for the defense-medicine track and enlisted instead. The barracks beat the suffocating air at home, and [PAWN_pronoun] learned to get along with all sorts. The work means [PAWN_pronoun] has no fear of the dead.</description>
     <skillGains>
       <Medicine>4</Medicine>
       <Social>2</Social>
@@ -139,7 +139,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>volunteer soldier</title>
     <titleShort>volunteer</titleShort>
-    <description>Sold on the recruiting centre's glossy pamphlets in high school, [PAWN_nameDef] signed on as a volunteer the moment [PAWN_pronoun] graduated. Basic training shattered [PAWN_possessive] illusions about service life, and now [PAWN_possessive] future feels like a fog.</description>
+    <description>Sold on the recruiting center's glossy pamphlets in high school, [PAWN_nameDef] signed on as a volunteer the moment [PAWN_pronoun] graduated. Basic training shattered [PAWN_possessive] illusions about service life, and now [PAWN_possessive] future feels like a fog.</description>
     <skillGains>
       <Shooting>4</Shooting>
       <Melee>2</Melee>
@@ -196,7 +196,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>cushy-billet private</title>
     <titleShort>cruiser</titleShort>
-    <description>[PAWN_nameDef] had a nose for the soft posting. Every shady corner, every cushy detail, every easy billet somehow ended up with [PAWN_possessive] name on it, while the hard graft was left for everyone else.</description>
+    <description>[PAWN_nameDef] had a nose for the soft posting. Every cushy, easy billet somehow ended up with [PAWN_possessive] name on it, while the hard work was left for everyone else.</description>
     <skillGains>
       <Shooting>-2</Shooting>
       <Melee>-2</Melee>
@@ -314,7 +314,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>great war survivor</title>
     <titleShort>survivor</titleShort>
-    <description>After a brutal hi-tech war that left bodies heaped on both sides, all [PAWN_nameDef] could do was stay alive at any cost. [PAWN_pronoun] learned to hunt, to cook, to fashion survival tools - and grew strange in the doing.</description>
+    <description>After a brutal war with countless casualties, all [PAWN_nameDef] could do was stay alive at any cost. [PAWN_pronoun] learned to hunt, to cook, to fashion survival tools - and grew strange in the doing.</description>
     <skillGains>
       <Shooting>4</Shooting>
       <Cooking>2</Cooking>
@@ -336,7 +336,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>army recruiter</title>
     <titleShort>recruiter</titleShort>
-    <description>Crisp uniform, no weapon, just a thick stack of pamphlets. [PAWN_nameDef] targets visitors and newcomers to the colony, pitching the soldier's life - all honour, stability and security - to anyone who wanders past.</description>
+    <description>Crisp uniform, no weapon, just a thick stack of pamphlets. [PAWN_nameDef] targets visitors and newcomers to the colony, pitching the soldier's life - all honor, stability and security - to anyone who wanders past.</description>
     <skillGains>
       <Social>8</Social>
       <Intellectual>3</Intellectual>
@@ -383,7 +383,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>Liangshan operator</title>
     <titleShort>ghost</titleShort>
-    <description>Drawn from a mountain special-warfare unit, [PAWN_nameDef] trained brutally for jungle, alpine and extreme-environment combat. Fast, disciplined, and sent on high-risk decapitation and raid missions. In colony legend the Liangshan come and go like shadows, and the few who meet them rarely forget it.</description>
+    <description>Drawn from a mountain special-warfare unit, [PAWN_nameDef] trained brutally for jungle, alpine and extreme-environment combat. Fast and disciplined, [PAWN_pronoun] is often sent on high-risk decapitation and raid missions.</description>
     <skillGains>
       <Shooting>7</Shooting>
       <Melee>6</Melee>
@@ -580,7 +580,7 @@
     <slot>Childhood</slot>
     <title>prep-class junior</title>
     <titleShort>junior</titleShort>
-    <description>Sent young to a military preparatory class, [PAWN_nameDef] spent [PAWN_possessive] school years on drill squares and rifle ranges instead of playgrounds. Discipline came early - so did a wariness of strangers.</description>
+    <description>Sent young to a military preparatory class, [PAWN_nameDef] spent most of [PAWN_possessive] youth on drill squares and rifle ranges. Discipline came early, and so did wariness.</description>
     <skillGains>
       <Shooting>2</Shooting>
       <Melee>2</Melee>
@@ -601,7 +601,7 @@
     <slot>Childhood</slot>
     <title>fishing village child</title>
     <titleShort>fisher kid</titleShort>
-    <description>Raised on a wind-battered coast, [PAWN_nameDef] hauled nets before dawn and learned to read weather, tides and rope. Book learning never stuck, but [PAWN_possessive] hands knew how to keep a boat afloat.</description>
+    <description>Raised on a wind-battered coast, [PAWN_nameDef] hauled nets before dawn and learned to read weather, tides and rope. Book learning never stuck, but what [PAWN_pronoun] does know at least keeps a boat from going under.</description>
     <skillGains>
       <Animals>2</Animals>
       <Plants>2</Plants>
@@ -622,7 +622,7 @@
     <bodyTypeMale>Male</bodyTypeMale>
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>signals operator</title>
-    <titleShort>signaller</titleShort>
+    <titleShort>signaler</titleShort>
     <description>Where the radios go, [PAWN_nameDef] goes. [PAWN_pronoun] keeps the net alive, splicing cables and coaxing static-choked sets back to life under fire while everyone shouts for a clear channel.</description>
     <skillGains>
       <Intellectual>4</Intellectual>
@@ -644,9 +644,9 @@
     <slot>Adulthood</slot>
     <bodyTypeMale>Male</bodyTypeMale>
     <bodyTypeFemale>Female</bodyTypeFemale>
-    <title>armour driver</title>
+    <title>armor driver</title>
     <titleShort>driver</titleShort>
-    <description>An armoured-corps driver who lives in engine grease, [PAWN_nameDef] can nurse a balky transmission across broken ground and feels naked without a hull around [PAWN_objective]. Tight spaces and loud engines are home.</description>
+    <description>An armored-corps driver who lives in engine grease, [PAWN_nameDef] can nurse a balky transmission across broken ground and feels naked without a hull around [PAWN_objective]. Tight spaces and loud engines are home.</description>
     <skillGains>
       <Crafting>4</Crafting>
       <Construction>3</Construction>
@@ -670,7 +670,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>political warfare officer</title>
     <titleShort>commissar</titleShort>
-    <description>Morale, messaging, and keeping an eye on the watchers - that is [PAWN_nameDef]'s trade. [PAWN_pronoun] can rally a wavering platoon with a speech or bury a rumour before it spreads, though a rifle sits awkwardly in [PAWN_possessive] hands.</description>
+    <description>Morale, messaging, and keeping an eye on the watchers - that is [PAWN_nameDef]'s trade. [PAWN_pronoun] can rally a wavering platoon with a speech or bury a rumor before it spreads, though a rifle sits awkwardly in [PAWN_possessive] hands.</description>
     <skillGains>
       <Social>7</Social>
       <Intellectual>4</Intellectual>
@@ -818,7 +818,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>ejection survivor</title>
     <titleShort>ejectee</titleShort>
-    <description>The ejection seat saved [PAWN_nameDef]'s life and took a centimetre off [PAWN_possessive] height. [PAWN_pronoun] drifted at sea for two days before the search party spotted the orange suit. Cleared to fly again, [PAWN_pronoun] now checks [PAWN_possessive] life preserver more carefully than anyone - and still has not finished the report on the lost aircraft.</description>
+    <description>The ejection seat saved [PAWN_nameDef]'s life and took a centimeter off [PAWN_possessive] height. [PAWN_pronoun] drifted at sea for two days before the search party spotted the orange suit. Cleared to fly again, [PAWN_pronoun] now checks [PAWN_possessive] life preserver more carefully than anyone - and still has not finished the report on the lost aircraft.</description>
     <skillGains>
       <Medicine>4</Medicine>
       <Shooting>3</Shooting>
@@ -840,7 +840,7 @@
     <bodyTypeFemale>Female</bodyTypeFemale>
     <title>reconnaissance pilot</title>
     <titleShort>recon pilot</titleShort>
-    <description>[PAWN_nameDef]'s aircraft carried cameras and not a single round. The job was to fly alone over the enemy's most crowded air defences, hold straight and level until the pictures were taken, and then leave quickly. The photographs always came out sharp; [PAWN_possessive] hands only started shaking after landing.</description>
+    <description>[PAWN_nameDef]'s aircraft carried cameras and not a single round. The job was to fly alone over the enemy's most crowded air defenses, hold straight and level until the pictures were taken, and then leave quickly. The photographs always came out sharp; [PAWN_possessive] hands only started shaking after landing.</description>
     <skillGains>
       <Intellectual>5</Intellectual>
       <Artistic>3</Artistic>

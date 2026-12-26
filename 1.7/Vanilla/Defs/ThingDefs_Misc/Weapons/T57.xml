@@ -4,7 +4,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_T57R</defName>
 		<label>T57 rifle</label>
-		<description>A license-built copy of the M14 with a wooden stock, chambered in full-power 7.62mm. Long, heavy and slow to fire, but it hits harder and further than the assault rifles that replaced it. Most now serve with reserve units and honor guards.</description>
+		<description>A copy of the M14 with a wooden stock, chambered in full-power 7.62mm. Long, heavy and slow to fire, but it hits harder and further than the assault rifles that replaced it. Most now serve with reserve units and honor guards.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T57</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

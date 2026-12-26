@@ -45,7 +45,7 @@
   <ROCALogistic.ROCA_BranchDef>
     <defName>ROCA_Branch_Weapons</defName>
     <label>weapons company</label>
-    <description>Heavy-weapons officer (火力連). Machine guns and anti-armor; the company provides precise direct-fire support.</description>
+    <description>Heavy-weapons officer. Machine guns and anti-armor weapons; the company provides precise direct-fire support.</description>
     <order>1</order>
     <skillRequirements>
       <li><skill>Shooting</skill><minLevel>8</minLevel></li>
@@ -79,7 +79,7 @@
   <ROCALogistic.ROCA_BranchDef>
     <defName>ROCA_Branch_Mortar</defName>
     <label>mortar company</label>
-    <description>Indirect-fire officer (迫砲連). Computes firing data; the company lays mortar fire and smoke on call.</description>
+    <description>Indirect-fire officer. Computes firing data; the company lays mortar fire and smoke on call.</description>
     <order>2</order>
     <skillRequirements>
       <li><skill>Intellectual</skill><minLevel>6</minLevel></li>

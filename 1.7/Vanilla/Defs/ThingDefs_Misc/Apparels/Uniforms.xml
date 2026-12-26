@@ -5,7 +5,7 @@
   <ThingDef ParentName="ROCABDUBase">
     <defName>ROCA_Apparel_FieldUniform</defName>
     <label>field uniform</label>
-    <description>Standard-issue field uniform. It can be painted: line units wear the army's digital camouflage, while special forces and military police wear black.</description>
+    <description>Standard-issue field uniform, with camouflage patterns and colors that vary by unit. Regular units wear digital camouflage, while special forces and military police wear black.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDU/BDU_Male_south</texPath>
       <shaderType>CutoutComplex</shaderType>
@@ -31,7 +31,7 @@
   <ThingDef ParentName="ROCABDUBase">
     <defName>ROCA_Apparel_ServiceDress</defName>
     <label>service dress (type A)</label>
-    <description>A duty uniform worn out of combat. Its colour marks the wearer's branch of service.</description>
+    <description>A duty uniform worn out of combat. Its color marks the wearer's branch of service.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack_Male_south</texPath>
     </graphicData>
@@ -89,7 +89,7 @@
   <ThingDef ParentName="ROCABDUBase">
     <defName>ROCA_Apparel_OfficerDress</defName>
     <label>officer dress (type A)</label>
-    <description>A more ornate service uniform worn by commissioned officers on formal occasions. Its colour marks the wearer's branch of service.</description>
+    <description>A more ornate service uniform worn by commissioned officers on formal occasions. Its color marks the wearer's branch of service.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/BDUBlack/BDUBlack_Male_south</texPath>
     </graphicData>

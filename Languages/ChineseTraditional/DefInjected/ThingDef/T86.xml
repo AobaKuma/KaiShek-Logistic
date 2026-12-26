@@ -1,18 +1,18 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <LanguageData>
   
-  <!-- EN: T86 Assault rifle -->
+  <!-- EN: T86 assault rifle -->
   <ROCA_T86AR.label>T86突擊步槍</ROCA_T86AR.label>
-  <!-- EN: a gas-operated, magazine-fed, assault rifle designed by the 205th Armory. -->
+  <!-- EN: A gas-operated, magazine-fed assault rifle designed by the 205th Armory. -->
   <ROCA_T86AR.description>205兵工廠設計的氣動式、彈匣供彈突擊步槍。</ROCA_T86AR.description>
   <!-- EN: stock -->
   <ROCA_T86AR.tools.stock.label>槍托</ROCA_T86AR.tools.stock.label>
   <!-- EN: barrel -->
   <ROCA_T86AR.tools.barrel.label>槍管</ROCA_T86AR.tools.barrel.label>
   
-  <!-- EN: T86 Assault rifle (UBGL) -->
-  <ROCA_T86AR_UBGL.label>T86突擊步槍(下掛榴彈)</ROCA_T86AR_UBGL.label>
-  <!-- EN: a gas-operated, magazine-fed, assault rifle designed by the 205th Armory. with underbarrel grenade launcher. -->
+  <!-- EN: T86 assault rifle (UBGL) -->
+  <ROCA_T86AR_UBGL.label>T86突擊步槍（下掛榴彈）</ROCA_T86AR_UBGL.label>
+  <!-- EN: A gas-operated, magazine-fed assault rifle designed by the 205th Armory, fitted with an underbarrel grenade launcher. -->
   <ROCA_T86AR_UBGL.description>205兵工廠設計的氣動式、彈匣供彈突擊步槍，加掛槍管下榴彈發射器。</ROCA_T86AR_UBGL.description>
   <!-- EN: stock -->
   <ROCA_T86AR_UBGL.tools.stock.label>槍托</ROCA_T86AR_UBGL.tools.stock.label>

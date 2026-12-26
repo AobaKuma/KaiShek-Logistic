@@ -2,7 +2,7 @@
 <LanguageData>
 
   <ROCA_Mech_PLANSynthroid.label>无人军团人形机兵</ROCA_Mech_PLANSynthroid.label>
-  <ROCA_Mech_PLANSynthroid.description>一种能够使用人类武器的机器人，是古老地球时代的联合国在立法规范杀手机器人失败后普及的军用产品，具备大功率电机来做到与人类相同的越野能力。其透过优秀的性价比运行城市巷战与爆破物处理等危险性极高的任务。\n\n能使用任何人类可用的武器。</ROCA_Mech_PLANSynthroid.description>
+  <ROCA_Mech_PLANSynthroid.description>一种能够使用人类武器的机器人，是古老地球时代的联合国在立法规范杀手机器人失败后普及的军用产品，具备大功率电机来做到与人类相同的越野能力。其通过优秀的性价比执行城市巷战与爆破物处理等危险性极高的任务。\n\n能使用任何人类可用的武器。</ROCA_Mech_PLANSynthroid.description>
   <ROCA_Mech_PLANSynthroid.tools.head.label>头部</ROCA_Mech_PLANSynthroid.tools.head.label>
   <ROCA_Mech_PLANSynthroid.tools.left_fist.label>左拳</ROCA_Mech_PLANSynthroid.tools.left_fist.label>
   <ROCA_Mech_PLANSynthroid.tools.right_fist.label>右拳</ROCA_Mech_PLANSynthroid.tools.right_fist.label>

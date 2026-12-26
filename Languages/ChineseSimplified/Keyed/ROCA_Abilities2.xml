@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_QuickFire_NeedWeapon>需要装备 ROCA 枪械。</ROCA_QuickFire_NeedWeapon>
-  <ROCA_Squad_NoMates>附近没有伍兵。</ROCA_Squad_NoMates>
+  <ROCA_Squad_NoMates>附近没有同班士兵。</ROCA_Squad_NoMates>
   <ROCA_Surrender_Result>{0} 名敌人溃逃。</ROCA_Surrender_Result>
   <ROCA_Surrender_Outnumbered>我方战力未超过敌方。</ROCA_Surrender_Outnumbered>
 </LanguageData>

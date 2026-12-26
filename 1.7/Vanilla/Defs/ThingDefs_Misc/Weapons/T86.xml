@@ -2,8 +2,8 @@
 <Defs>
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T86AR</defName>
-		<label>T86 Assault rifle</label>
-		<description>a gas-operated, magazine-fed, assault rifle designed by the 205th Armory.</description>
+		<label>T86 assault rifle</label>
+		<description>A gas-operated, magazine-fed assault rifle designed by the 205th Armory.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T86</texPath>
 			<graphicClass>Graphic_Single</graphicClass>
@@ -74,8 +74,8 @@
 
 	<ThingDef ParentName="BaseHumanMakeableGun">
 		<defName>ROCA_T86AR_UBGL</defName>
-		<label>T86 Assault rifle (UBGL)</label>
-		<description>a gas-operated, magazine-fed, assault rifle designed by the 205th Armory with underbarrel grenade launcher.</description>
+		<label>T86 assault rifle (UBGL)</label>
+		<description>A gas-operated, magazine-fed assault rifle designed by the 205th Armory, fitted with an underbarrel grenade launcher.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T86UB</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

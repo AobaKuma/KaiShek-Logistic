@@ -6,7 +6,7 @@
   <ROCA_MaskPouch_Donning>戴上面具中…剩余 {0} 秒。</ROCA_MaskPouch_Donning>
   <ROCA_MaskPouch_Conflict>{0} 已经戴着面罩，无法再戴一个。</ROCA_MaskPouch_Conflict>
 
-  <!-- 穿在身上的可架設武器 -->
+  <!-- 穿在身上的可架设武器 -->
   <ROCA_SetUpTurret>架设{0}</ROCA_SetUpTurret>
   <ROCA_SetUpTurretDesc>架设在相邻的格子并开始操作。</ROCA_SetUpTurretDesc>
 </LanguageData>

@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <!-- Combat Extended only: these helmets are defined only in 1.7/CombatExtended. -->
 <LanguageData>
-  <!-- EN: EMBH105 helmet (night vision) -->
-  <ROCA_Apparel_HelmetNightVision.label>模組化防彈頭盔(夜視鏡)</ROCA_Apparel_HelmetNightVision.label>
-  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetNightVision.description>輕量化防彈頭盔,附有安裝模組化裝備的底座,相比鋼盔防禦力更好但是並不耐用.</ROCA_Apparel_HelmetNightVision.description>
+  <!-- EN: modular ballistic helmet (night vision) -->
+  <ROCA_Apparel_HelmetNightVision.label>模組化防彈頭盔（夜視鏡）</ROCA_Apparel_HelmetNightVision.label>
+  <!-- EN: A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable. -->
+  <ROCA_Apparel_HelmetNightVision.description>輕量化防彈頭盔，附有安裝模組化裝備的底座，相比鋼盔防禦力更好但是並不耐用。</ROCA_Apparel_HelmetNightVision.description>
 </LanguageData>

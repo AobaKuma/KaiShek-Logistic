@@ -284,10 +284,10 @@
   <!-- 裝甲步行者：雙足、主砲塔、上部裝甲 -->
   <BodyDef>
     <defName>ROCA_MechBody_ArmouredWalker</defName>
-    <label>armoured bipedal walker</label>
+    <label>armored bipedal walker</label>
     <corePart>
       <def>MechanicalThorax</def>
-      <customLabel>armoured hull</customLabel>
+      <customLabel>armored hull</customLabel>
       <height>Middle</height>
       <depth>Outside</depth>
       <groups>

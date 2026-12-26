@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ROCA_MorningMuster.ritualExpectedDesc>{RITUAL_label}每天早晨举行：部队在集合点列队点名，并接受当日命令。</ROCA_MorningMuster.ritualExpectedDesc>
-  <ROCA_MorningMuster.ritualExplanation>每天早晨在集合点举行。值星官点名，部队列队站好。点名井然有序能稳定一整天的士气；乱七八糟则会打击士气。</ROCA_MorningMuster.ritualExplanation>
+  <ROCA_MorningMuster.ritualExplanation>每天早晨在集合点由值星官召集部队列队举行。点名井然有序能够稳定一整天的士气。</ROCA_MorningMuster.ritualExplanation>
 </LanguageData>

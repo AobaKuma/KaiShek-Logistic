@@ -3,12 +3,12 @@
   
   <!-- EN: protective tactical vest -->
   <ROCA_Apparel_ProtectiveVestBlack.label>增强型战术背心</ROCA_Apparel_ProtectiveVestBlack.label>
-  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. -->
-  <ROCA_Apparel_ProtectiveVestBlack.description>增加了额外防弹与护垫的战术背心与装具,一般用于特战部队.</ROCA_Apparel_ProtectiveVestBlack.description>
+  <!-- EN: A tactical vest and harness with extra ballistic protection and padding, generally used by special forces. -->
+  <ROCA_Apparel_ProtectiveVestBlack.description>增加了额外防弹与护垫的战术背心与装具，一般用于特种部队。</ROCA_Apparel_ProtectiveVestBlack.description>
   
   <!-- EN: tactical vest -->
   <ROCA_Apparel_TacVest.label>战术背心</ROCA_Apparel_TacVest.label>
-  <!-- EN: A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. It can be painted: line units wear the army's digital camouflage, while military police wear black. -->
+  <!-- EN: A tactical vest with magazine pouches and harness. It can be painted: regular units use digital camouflage, while military police use black. -->
   <ROCA_Apparel_TacVest.description>附有弹匣袋与装具的战术背心，可以涂装。一般部队使用数码迷彩，宪兵部队则使用黑色。</ROCA_Apparel_TacVest.description>
   
   

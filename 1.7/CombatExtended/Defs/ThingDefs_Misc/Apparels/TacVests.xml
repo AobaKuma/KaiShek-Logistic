@@ -48,7 +48,7 @@
 	<ThingDef ParentName="ROCATacVestBase">
 		<defName>ROCA_Apparel_TacVest</defName>
 		<label>tactical vest</label>
-		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear. It can be painted: line units wear the army's digital camouflage, while military police wear black.</description>
+		<description>A tactical vest with magazine pouches and harness. It can be painted: regular units use digital camouflage, while military police use black.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/TacticalVest/TacticalVest_Male_south</texPath>
 			<shaderType>CutoutComplex</shaderType>
@@ -75,7 +75,7 @@
 	<ThingDef ParentName="ROCATacVestBase">
 		<defName>ROCA_Apparel_ProtectiveVestBlack</defName>
 		<label>protective tactical vest</label>
-		<description>A loadbearing vest with a number of pouches to store magazines and other equipment.\n\nSpeeds up reloading but is quite bulky to wear.</description>
+		<description>A tactical vest and harness with extra ballistic protection and padding, generally used by special forces.</description>
 		<graphicData>
 			<texPath>Things/Pawn/Humanlike/Apparel/ROCA/ProtectiveVestBlack/ProtectiveVestBlack_Male_south</texPath>
 		</graphicData>

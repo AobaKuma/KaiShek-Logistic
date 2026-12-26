@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Turret_T91GMG.label>T91 榴彈機槍</ROCA_Turret_T91GMG.label>
-  <ROCA_Turret_T91GMG.description>以三腳架架設、彈鏈供彈的 40 毫米榴彈機槍，由一名步兵操作。能在遠距離以連發高爆榴彈壓制成群的步兵，但對重裝甲效果有限。\n\n它需要與目標的視線可見，並且無法攻擊距離太近的目標。步兵可以拾起並連同腳架收在背上攜帶。</ROCA_Turret_T91GMG.description>
+  <ROCA_Turret_T91GMG.description>以三腳架架設、彈鏈供彈的 40 公厘榴彈機槍，由一名步兵操作。能在遠距離以連發高爆榴彈壓制成群的步兵，但對重裝甲效果有限。\n\n它需要與目標的視線可見，並且無法攻擊距離太近的目標。步兵可以拾起並連同腳架收在背上攜帶。</ROCA_Turret_T91GMG.description>
   <ROCA_Turret_T91GMG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_T91GMG.comps.CompUsable.useLabel>
   <ROCA_Apparel_T91GMG.label>T91 榴彈機槍（收起）</ROCA_Apparel_T91GMG.label>
-  <ROCA_Apparel_T91GMG.description>彈鏈供彈的 40 毫米榴彈機槍，連同腳架收起後由步兵背負。它相當沉重，會拖慢背負者的速度。徵召後可部署到相鄰格，用後可再拾起背上。\n\n能在遠距離以連發高爆榴彈壓制成群的步兵，但對重裝甲效果有限。它需要與目標的視線可見，並且無法攻擊距離太近的目標。</ROCA_Apparel_T91GMG.description>
+  <ROCA_Apparel_T91GMG.description>彈鏈供彈的 40 公厘榴彈機槍，連同腳架收起後由步兵背負。它相當沉重，會拖慢背負者的速度。徵召後可部署到相鄰格，用後可再拾起背上。\n\n能在遠距離以連發高爆榴彈壓制成群的步兵，但對重裝甲效果有限。它需要與目標的視線可見，並且無法攻擊距離太近的目標。</ROCA_Apparel_T91GMG.description>
   <ROCA_Gun_T91GMG.label>T91 榴彈機槍</ROCA_Gun_T91GMG.label>
-  <ROCA_Gun_T91GMG.description>架設在三腳架上的 40 毫米榴彈機槍。</ROCA_Gun_T91GMG.description>
+  <ROCA_Gun_T91GMG.description>架設在三腳架上的 40 公厘榴彈機槍。</ROCA_Gun_T91GMG.description>
 </LanguageData>

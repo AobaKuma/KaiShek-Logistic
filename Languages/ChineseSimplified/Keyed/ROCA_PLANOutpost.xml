@@ -17,7 +17,7 @@
   <ROCA_PLANOutpost_ClearedText_SupplyDepot>补给站守军已全数歼灭。前线的无人军团机兵会有一阵子缺油缺料，站内的存货就归我们了。</ROCA_PLANOutpost_ClearedText_SupplyDepot>
   <ROCA_PLANOutpost_ClearedText_CommandNode>前进指挥所守军已全数歼灭。失去指挥所后，这个区域的无人军团机兵已无法协同作战。</ROCA_PLANOutpost_ClearedText_CommandNode>
 
-  <ROCA_PLANUplink_FireMission>{0}已调用迫击炮射击！</ROCA_PLANUplink_FireMission>
-  <ROCA_PLANUplink_QuickReaction>{0}已调用无人军团快速反应部队！</ROCA_PLANUplink_QuickReaction>
+  <ROCA_PLANUplink_FireMission>{0}已呼叫迫击炮射击！</ROCA_PLANUplink_FireMission>
+  <ROCA_PLANUplink_QuickReaction>{0}已呼叫无人军团快速反应部队！</ROCA_PLANUplink_QuickReaction>
 
 </LanguageData>

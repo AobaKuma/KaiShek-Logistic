@@ -194,7 +194,7 @@
     <stages>
       <li>
         <label>orderly muster</label>
-        <description>A crisp roll call and clear orders. Good start to the day.</description>
+        <description>Loud voices and a crisp roll call. A good start to the day.</description>
         <baseMoodEffect>2</baseMoodEffect>
       </li>
     </stages>
@@ -207,7 +207,7 @@
     <stages>
       <li>
         <label>parade-perfect muster</label>
-        <description>Every soldier in line, every boot polished. We could take on the world.</description>
+        <description>Everyone standing straight, all kit squared away. You can see at a glance that this is a disciplined force.</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>
@@ -224,7 +224,7 @@
     <canStartAnytime>false</canStartAnytime>
     <mergeGizmosForObligations>false</mergeGizmosForObligations>
     <ritualExpectedDesc>{RITUAL_label} is held each morning: the garrison forms up at the muster spot for roll call and the day's orders.</ritualExpectedDesc>
-    <ritualExplanation>Held every morning at the muster spot. A duty officer calls the roll while the garrison stands in formation. A well-run muster steadies morale for the day; a shambolic one damages it.</ritualExplanation>
+    <ritualExplanation>Held every morning at the muster spot, where the duty officer calls the troops into formation. An orderly muster steadies morale for the whole day.</ritualExplanation>
     <ritualObligationTriggers>
       <li Class="ROCALogistic.RitualObligationTrigger_MorningMusterProperties">
         <triggerHour>6</triggerHour>
@@ -237,7 +237,7 @@
   <PreceptDef>
     <defName>ROCA_Ritual_MorningMuster</defName>
     <label>morning muster</label>
-    <description>Each morning the garrison forms up for roll call, inspection and the day's orders. Military discipline made routine.</description>
+    <description>Discipline is the lifeblood of an army. Every morning the troops must form up for roll call, inspection and the day's orders.</description>
     <issue>Ritual</issue>
     <preceptClass>Precept_Ritual</preceptClass>
     <ritualPatternBase>ROCA_MorningMuster</ritualPatternBase>

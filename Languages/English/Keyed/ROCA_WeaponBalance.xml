@@ -11,16 +11,16 @@
   <ROCA_Balance_Export>Export CSV</ROCA_Balance_Export>
   <ROCA_Balance_Exported>Table written to {0}</ROCA_Balance_Exported>
   <ROCA_Balance_Confirm>The firing range uses an empty strip of this map and removes what it puts there, but the game really runs on for {0}: colonists get hungry and events can happen. Use a test colony.\n\nStart?</ROCA_Balance_Confirm>
-  <ROCA_Balance_NoCE>The firing range follows the shooting rules of the game without Combat Extended.</ROCA_Balance_NoCE>
+  <ROCA_Balance_NoCE>The firing range follows the vanilla shooting rules and cannot be used while Combat Extended is active.</ROCA_Balance_NoCE>
   <ROCA_Balance_NoRoom>No empty strip of {0}x{1} cells on this map.</ROCA_Balance_NoRoom>
   <ROCA_Balance_NoEnemy>No hostile human faction to provide targets.</ROCA_Balance_NoEnemy>
   <ROCA_Balance_Turret>{0} (set up)</ROCA_Balance_Turret>
   <ROCA_Balance_OneUse>{0} (single use)</ROCA_Balance_OneUse>
   <ROCA_Balance_CycleTip>Warmup {0} s, cooldown {1} s, {2} rounds per burst</ROCA_Balance_CycleTip>
   <ROCA_Balance_DifficultyTip>Craft {0} / supply {1} / buy {2}. The easiest counts.</ROCA_Balance_DifficultyTip>
-  <ROCA_Balance_Note>{0} = 100 for strength and worth. Damage per second is before armour, for a soldier with Shooting {1} and a gun of normal quality. The measurement replaces the expected value in the strength once it has been taken.</ROCA_Balance_Note>
+  <ROCA_Balance_Note>{0} = 100 for strength and worth. Damage per second is before armor, for a soldier with Shooting {1} and a gun of normal quality. The measurement replaces the expected value in the strength once it has been taken.</ROCA_Balance_Note>
   <ROCA_Balance_Damage>Dmg / AP</ROCA_Balance_Damage>
-  <ROCA_Balance_DamageDesc>Damage and armour penetration of one round.</ROCA_Balance_DamageDesc>
+  <ROCA_Balance_DamageDesc>Damage and armor penetration of one round.</ROCA_Balance_DamageDesc>
   <ROCA_Balance_Cycle>Burst / cycle</ROCA_Balance_Cycle>
   <ROCA_Balance_CycleDesc>Rounds per burst, and seconds from one burst to the next.</ROCA_Balance_CycleDesc>
   <ROCA_Balance_Range>Range</ROCA_Balance_Range>
@@ -50,7 +50,7 @@
   <ROCA_Balance_Difficulty>Difficulty</ROCA_Balance_Difficulty>
   <ROCA_Balance_DifficultyDesc>0 to 100. Crafting: 40% research (full at 8000), 20% skill (15), 40% market value (1200). Supply: 20 per cooperation level. Buying: 25 plus up to 75 for the price (2000). The easiest way counts, plus 15 if it needs a larger body.</ROCA_Balance_DifficultyDesc>
   <ROCA_Balance_Strength>Strength</ROCA_Balance_Strength>
-  <ROCA_Balance_StrengthDesc>Damage per second against the reference, averaged over the distances (and the group, once measured), half of it against 50% armour, times the square root of the range ratio.</ROCA_Balance_StrengthDesc>
+  <ROCA_Balance_StrengthDesc>Damage per second against the reference, averaged over the distances (and the group, once measured), half of it against 50% armor, times the square root of the range ratio.</ROCA_Balance_StrengthDesc>
   <ROCA_Balance_Worth>Worth</ROCA_Balance_Worth>
   <ROCA_Balance_WorthDesc>Strength divided by half a fixed cost and half the difficulty against the reference. Red above 150, blue below 70.</ROCA_Balance_WorthDesc>
 </LanguageData>

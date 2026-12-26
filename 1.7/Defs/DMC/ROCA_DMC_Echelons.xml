@@ -33,7 +33,7 @@
     <defName>ROCA_Echelon_Company</defName>
     <label>company</label>
     <sizeMark>UI/ROCA_UnitSymbols/Size_Company</sizeMark>
-    <description>A company with its own officers. It can be reorganized as a specialised company.</description>
+    <description>A company with its own officers. It can be reorganized as a specialized company.</description>
     <order>10</order>
     <minCooperationLevel>3</minCooperationLevel>
     <minSoldiers>8</minSoldiers>
@@ -54,7 +54,7 @@
     <defName>ROCA_Echelon_Battalion</defName>
     <label>battalion</label>
     <sizeMark>UI/ROCA_UnitSymbols/Size_Battalion</sizeMark>
-    <description>A battalion-sized force, able to take on specialised duties.</description>
+    <description>A battalion-sized force, able to take on specialized duties.</description>
     <order>20</order>
     <minCooperationLevel>4</minCooperationLevel>
     <minSoldiers>13</minSoldiers>

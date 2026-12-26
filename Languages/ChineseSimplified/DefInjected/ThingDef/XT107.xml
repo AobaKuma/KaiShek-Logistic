@@ -3,8 +3,8 @@
   
   <!-- EN: XT107 submachine gun -->
   <ROCA_XT107SMG.label>XT107实验型冲锋枪</ROCA_XT107SMG.label>
-  <!-- EN: a variant of HK MP5 manufactured by the 205th Armory. -->
-  <ROCA_XT107SMG.description>联勤205厂设计并生产的MP5冲锋枪泛生型号</ROCA_XT107SMG.description>
+  <!-- EN: A variant of the MP5 submachine gun designed and produced by the 205th Armory. -->
+  <ROCA_XT107SMG.description>联勤205厂设计并生产的MP5冲锋枪衍生型号。</ROCA_XT107SMG.description>
   <!-- EN: barrel -->
   <ROCA_XT107SMG.tools.barrel.label>枪管</ROCA_XT107SMG.tools.barrel.label>
   

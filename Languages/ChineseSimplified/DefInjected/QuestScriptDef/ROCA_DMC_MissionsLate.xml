@@ -34,7 +34,7 @@
   </ROCA_DMC_M8_StrongholdAssault.questNameRules.rulesStrings>
 
   <ROCA_DMC_M8_StrongholdAssault.questDescriptionRules.rulesStrings>
-    <li>questDescription->防御动员司令部作战命令：一座无人军团大型据点撑住了本区的敌方防线，由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守，并接有会呼叫迫炮与快速反应部队的警戒网络。\n\n司令部命令突击须由军官带队。据点陷落时若我方没有任何军官在场，战线与战功只记 [noOfficerPercent]。\n\n坐标的有效期限还有 [siteTimeout]。进入地图后，据点会在倒数结束时呼叫增援。</li>
+    <li>questDescription->防御动员司令部作战命令：一座无人军团大型据点撑住了本区的敌方防线，由(*Threat)[enemiesCount] [enemiesLabel](/Threat)据守，并接有会呼叫迫击炮与快速反应部队的警戒网络。\n\n司令部命令突击须由军官带队。据点陷落时若我方没有任何军官在场，战线与战功只记 [noOfficerPercent]。\n\n坐标的有效期限还有 [siteTimeout]。进入地图后，据点会在倒数结束时呼叫增援。</li>
   </ROCA_DMC_M8_StrongholdAssault.questDescriptionRules.rulesStrings>
 
   <ROCA_DMC_M9_HoldLine.questNameRules.rulesStrings>

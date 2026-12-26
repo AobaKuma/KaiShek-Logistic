@@ -3,8 +3,8 @@
   
   <!-- EN: T85 grenade launcher -->
   <ROCA_T85GL.label>T85榴弹发射器</ROCA_T85GL.label>
-  <!-- EN: the T85 underbarrel launcher attach on the modify stock. -->
-  <ROCA_T85GL.description>安装在特制套件上的下挂榴弹发射器</ROCA_T85GL.description>
+  <!-- EN: An underbarrel grenade launcher mounted on a purpose-built kit. -->
+  <ROCA_T85GL.description>安装在特制套件上的下挂榴弹发射器。</ROCA_T85GL.description>
   <!-- EN: stock -->
   <ROCA_T85GL.tools.stock.label>枪托</ROCA_T85GL.tools.stock.label>
   <!-- EN: barrel -->

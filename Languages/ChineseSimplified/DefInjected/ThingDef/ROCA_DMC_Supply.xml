@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_SupplyCrate_Small.label>补给箱</ROCA_SupplyCrate_Small.label>
-  <ROCA_SupplyCrate_Small.description>防御动员司令部配发的密封装备货柜。安装后打开，即可取出内容物。空货柜可拆解回收钢铁。</ROCA_SupplyCrate_Small.description>
-  <ROCA_SupplyCrate_Medium.label>补给货柜</ROCA_SupplyCrate_Medium.label>
-  <ROCA_SupplyCrate_Medium.description>防御动员司令部配发的密封装备货柜。安装后打开，即可取出内容物。空货柜可拆解回收钢铁。</ROCA_SupplyCrate_Medium.description>
-  <ROCA_SupplyCrate_Large.label>大型补给货柜</ROCA_SupplyCrate_Large.label>
-  <ROCA_SupplyCrate_Large.description>防御动员司令部配发的密封装备货柜。安装后打开，即可取出内容物。空货柜可拆解回收钢铁。</ROCA_SupplyCrate_Large.description>
+  <ROCA_SupplyCrate_Small.description>防御动员司令部配发的密封装备集装箱。安装后打开，即可取出内容物。空集装箱可拆解回收钢铁。</ROCA_SupplyCrate_Small.description>
+  <ROCA_SupplyCrate_Medium.label>补给集装箱</ROCA_SupplyCrate_Medium.label>
+  <ROCA_SupplyCrate_Medium.description>防御动员司令部配发的密封装备集装箱。安装后打开，即可取出内容物。空集装箱可拆解回收钢铁。</ROCA_SupplyCrate_Medium.description>
+  <ROCA_SupplyCrate_Large.label>大型补给集装箱</ROCA_SupplyCrate_Large.label>
+  <ROCA_SupplyCrate_Large.description>防御动员司令部配发的密封装备集装箱。安装后打开，即可取出内容物。空集装箱可拆解回收钢铁。</ROCA_SupplyCrate_Large.description>
 </LanguageData>

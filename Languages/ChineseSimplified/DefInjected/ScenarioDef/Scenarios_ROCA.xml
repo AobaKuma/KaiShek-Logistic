@@ -2,24 +2,24 @@
 <LanguageData>
   
   <ROCA_Scenario.label>落难弟兄</ROCA_Scenario.label>
-  <ROCA_Scenario.description>一支陆军部队由于母舰的失联不得不停留在星球上想办法归队.</ROCA_Scenario.description>
+  <ROCA_Scenario.description>一支陆军部队由于母舰失联，不得不停留在星球上想办法归队。</ROCA_Scenario.description>
   <ROCA_Scenario.scenario.description>
-可能是由于今天没烧香，一直以来沿途追击着我们的军队袭击了在轨道上等待地面补给的母舰
-由于袭击过于突然且猛烈，母舰司令部在回收轨道上的人员后下达了启动约翰逊-田中引擎的指令
+可能是由于今天没烧香，一直以来沿途追击着我们的军队袭击了在轨道上等待地面补给的母舰。
+由于袭击过于突然且猛烈，母舰司令部在回收轨道上的人员后，下达了启动约翰逊-田中引擎的指令。
 这意味着他们将离开这个星系，把那些在地面上收集补给的人留下。
 
-在失去母舰的踪迹和联系后被留下的士兵和军官之间发生了一些冲突。
+在失去母舰的踪迹和联系后，被留下的士兵和军官之间发生了一些冲突。
 但最终排长还是决定在这里扎营等待，直到母舰回来……
 不过仅仅过了一个晚上，整个排就跑了一半。
 我们现在拥有的只是我们的装备，一只不知从何而来的狗，口袋里的零钱和有限的补给。
-我们的目标是重新组建部队并找到方法离开这颗星球归队。
+我们的目标是重新组建部队，并找到方法离开这颗星球归队。
 
-幸运的是，我们在附近发现了一台被遗弃的重设备...
+幸运的是，我们在附近发现了一台被遗弃的重型设备……
 
-是TM的割草机
+是台割草机。
 </ROCA_Scenario.scenario.description>
   <ROCA_Scenario.scenario.name>落难弟兄</ROCA_Scenario.scenario.name>
-  <ROCA_Scenario.scenario.parts.GameStartDialog.text>"别管那台割草机了，就地扎营好让我们今晚不用睡在地上..."</ROCA_Scenario.scenario.parts.GameStartDialog.text>
-  <ROCA_Scenario.scenario.summary>一支被失踪的陆军五人小队、一条狗和一挺割草机</ROCA_Scenario.scenario.summary>
+  <ROCA_Scenario.scenario.parts.GameStartDialog.text>“别管那台割草机了，就地扎营好让我们今晚不用睡在地上...”</ROCA_Scenario.scenario.parts.GameStartDialog.text>
+  <ROCA_Scenario.scenario.summary>一支“被失踪”的陆军五人小队、一条狗和一台割草机</ROCA_Scenario.scenario.summary>
   
 </LanguageData>

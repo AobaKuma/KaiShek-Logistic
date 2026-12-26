@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <ROCA_MorningMuster.letterText>{SPEAKER_labelShort}召集了晨间点名，士兵们正在集合点名。</ROCA_MorningMuster.letterText>
+  <ROCA_MorningMuster.letterText>{SPEAKER_labelShort}召集了晨间点名，士兵们正在集合。</ROCA_MorningMuster.letterText>
   <ROCA_MorningMuster.letterTitle>{RITUAL_labelCap}</ROCA_MorningMuster.letterTitle>
   <ROCA_MorningMuster.roles.0.label>值星官</ROCA_MorningMuster.roles.0.label>
 </LanguageData>

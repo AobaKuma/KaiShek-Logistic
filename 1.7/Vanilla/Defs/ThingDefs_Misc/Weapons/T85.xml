@@ -24,7 +24,7 @@
 	<ThingDef ParentName="BaseMakeableGun">
 		<defName>ROCA_T85GL</defName>
 		<label>T85 grenade launcher</label>
-		<description>the T85 underbarrel launcher attach on the modify stock.</description>
+		<description>An underbarrel grenade launcher mounted on a purpose-built kit.</description>
 		<graphicData>
 			<texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T85</texPath>
 			<graphicClass>Graphic_Single</graphicClass>

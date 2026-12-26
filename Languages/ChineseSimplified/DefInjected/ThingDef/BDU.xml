@@ -2,26 +2,24 @@
 <LanguageData>
 
 
-  <!-- EN: EMBH105 helmet -->
-  <ROCA_Apparel_Helmet.label>模组化防弹头盔</ROCA_Apparel_Helmet.label>
-  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_Helmet.description>轻量化防弹头盔,附有安装模组化装备的底座,相比钢盔防御力更好但是并不耐用.</ROCA_Apparel_Helmet.description>
+  <!-- EN: modular ballistic helmet -->
+  <ROCA_Apparel_Helmet.label>模块化防弹头盔</ROCA_Apparel_Helmet.label>
+  <!-- EN: A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable. -->
+  <ROCA_Apparel_Helmet.description>轻量化防弹头盔，附有安装模块化装备的底座，防御力优于钢盔，但并不耐用。</ROCA_Apparel_Helmet.description>
   
-  <!-- EN: EMBH105 helmet (covered) -->
-  <ROCA_Apparel_HelmetCover.label>模组化防弹头盔(覆面)</ROCA_Apparel_HelmetCover.label>
-  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetCover.description>轻量化防弹头盔,附有安装模组化装备的底座,相比钢盔防御力更好但是并不耐用.</ROCA_Apparel_HelmetCover.description>
+  <!-- EN: modular ballistic helmet (covered) -->
+  <ROCA_Apparel_HelmetCover.label>模块化防弹头盔（覆面）</ROCA_Apparel_HelmetCover.label>
+  <!-- EN: A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable. -->
+  <ROCA_Apparel_HelmetCover.description>轻量化防弹头盔，附有安装模块化装备的底座，防御力优于钢盔，但并不耐用。</ROCA_Apparel_HelmetCover.description>
   
-  <!-- EN: EMBH105 helmet (sun glasses) -->
-  <ROCA_Apparel_HelmetEyeCover.label>模组化防弹头盔(目镜)</ROCA_Apparel_HelmetEyeCover.label>
-  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetEyeCover.description>轻量化防弹头盔,附有安装模组化装备的底座,相比钢盔防御力更好但是并不耐用.</ROCA_Apparel_HelmetEyeCover.description>
+  <!-- EN: modular ballistic helmet (goggles) -->
+  <ROCA_Apparel_HelmetEyeCover.label>模块化防弹头盔（目镜）</ROCA_Apparel_HelmetEyeCover.label>
+  <!-- EN: A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable. -->
+  <ROCA_Apparel_HelmetEyeCover.description>轻量化防弹头盔，附有安装模块化装备的底座，防御力优于钢盔，但并不耐用。</ROCA_Apparel_HelmetEyeCover.description>
   
-  <!-- EN: EMBH105 helmet (gas mask) -->
-  <ROCA_Apparel_HelmetGasMask.label>模组化防弹头盔(防毒面具)</ROCA_Apparel_HelmetGasMask.label>
-  <!-- EN: A lightweight combat helmet with a complex design, made from composite material. More effective protection than plain steel but less durable. -->
-  <ROCA_Apparel_HelmetGasMask.description>轻量化防弹头盔,附有安装模组化装备的底座,相比钢盔防御力更好但是并不耐用.</ROCA_Apparel_HelmetGasMask.description>
-  
-  
-  </LanguageData>
-  
+  <!-- EN: modular ballistic helmet (gas mask) -->
+  <ROCA_Apparel_HelmetGasMask.label>模块化防弹头盔（防毒面具）</ROCA_Apparel_HelmetGasMask.label>
+  <!-- EN: A lightweight ballistic helmet with a mount for modular equipment. It protects better than a steel helmet but is not very durable. -->
+  <ROCA_Apparel_HelmetGasMask.description>轻量化防弹头盔，附有安装模块化装备的底座，防御力优于钢盔，但并不耐用。</ROCA_Apparel_HelmetGasMask.description>
+
+</LanguageData>
