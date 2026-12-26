@@ -188,7 +188,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseRPG7Grenade">
-    <defName>ROCA_Bullet_Kestrel2</defName>
+    <defName>ROCA_Bullet_KestrelII</defName>
     <label>Kestrel II rocket</label>
     <graphicData>
       <texPath>Things/Projectile/Rocket/M72LAW</texPath>
@@ -221,7 +221,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseMakeableGun">
-    <defName>ROCA_Kestrel2</defName>
+    <defName>ROCA_KestrelII</defName>
     <label>Kestrel II rocket launcher</label>
     <description>The second generation of the Kestrel: lighter, with a better sight, a longer reach and a rocket that goes through thicker armor. Its single warhead is still stopped by reactive armor.</description>
     <graphicData>
@@ -251,7 +251,7 @@
       <li Class="CombatExtended.VerbPropertiesCE">
         <verbClass>CombatExtended.Verb_ShootCEOneUse</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_Kestrel2</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_KestrelII</defaultProjectile>
         <warmupTime>1.7</warmupTime>
         <minRange>5</minRange>
         <range>55</range>

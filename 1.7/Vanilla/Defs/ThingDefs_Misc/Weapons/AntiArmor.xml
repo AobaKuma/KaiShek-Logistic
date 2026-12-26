@@ -246,7 +246,7 @@
   </ThingDef>
 
   <ThingDef ParentName="ROCA_AntiArmorRocketBase">
-    <defName>ROCA_Bullet_Kestrel2</defName>
+    <defName>ROCA_Bullet_KestrelII</defName>
     <label>Kestrel II rocket</label>
     <projectile>
       <damageDef>FFF_ShapeChargeBullet</damageDef>
@@ -258,7 +258,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseHumanMakeableGun">
-    <defName>ROCA_Kestrel2</defName>
+    <defName>ROCA_KestrelII</defName>
     <label>Kestrel II rocket launcher</label>
     <description>The second generation of the Kestrel: lighter, with a better sight, a longer reach and a rocket that goes through thicker armor. Its single warhead is still stopped by reactive armor.</description>
     <graphicData>
@@ -291,7 +291,7 @@
       <li>
         <verbClass>Verb_ShootOneUse</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_Kestrel2</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_KestrelII</defaultProjectile>
         <warmupTime>1.9</warmupTime>
         <minRange>4.9</minRange>
         <range>37.9</range>

@@ -160,10 +160,10 @@
         </li>
         <!-- CE 只會自動移除原版的射擊動詞，這把槍用的是自己的 -->
         <li Class="PatchOperationRemove">
-          <xpath>Defs/ThingDef[defName="ROCA_Gun_T82"]/verbs/li</xpath>
+          <xpath>Defs/ThingDef[defName="ROCA_Gun_T82AC"]/verbs/li</xpath>
         </li>
         <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
-          <defName>ROCA_Gun_T82</defName>
+          <defName>ROCA_Gun_T82AC</defName>
           <statBases>
             <Mass>0</Mass>
             <Bulk>0</Bulk>
@@ -213,7 +213,7 @@
           </value>
         </li>
         <li Class="PatchOperationReplace">
-          <xpath>Defs/ThingDef[defName="ROCA_Gun_T82"]/tools</xpath>
+          <xpath>Defs/ThingDef[defName="ROCA_Gun_T82AC"]/tools</xpath>
           <value>
             <tools>
               <li Class="CombatExtended.ToolCE">

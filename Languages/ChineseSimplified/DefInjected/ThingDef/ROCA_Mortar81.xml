@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
-  <ROCA_Turret_Mortar81.label>81mm步兵迫击炮</ROCA_Turret_Mortar81.label>
-  <ROCA_Turret_Mortar81.description>由步兵携行的前膛装填 81mm 迫击炮。收起后放在士兵的背包，征召后可部署到相邻格，用完再拾起。使用一般迫击炮弹。\n\n与固定迫击炮相比，它能打较近的目标、射击较快；但射程较短、散布较大，也较不耐打。</ROCA_Turret_Mortar81.description>
-  <ROCA_Turret_Mortar81.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_Mortar81.comps.CompUsable.useLabel>
-  <ROCA_Gun_Mortar81.label>81mm步兵迫击炮</ROCA_Gun_Mortar81.label>
-  <ROCA_Gun_Mortar81.description>便携式 81mm 迫击炮的炮管。</ROCA_Gun_Mortar81.description>
+  <ROCA_Turret_Mortar81mm.label>81mm步兵迫击炮</ROCA_Turret_Mortar81mm.label>
+  <ROCA_Turret_Mortar81mm.description>由步兵携行的前膛装填 81mm 迫击炮。收起后放在士兵的背包，征召后可部署到相邻格，用完再拾起。使用一般迫击炮弹。\n\n与固定迫击炮相比，它能打较近的目标、射击较快；但射程较短、散布较大，也较不耐打。</ROCA_Turret_Mortar81mm.description>
+  <ROCA_Turret_Mortar81mm.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_Mortar81mm.comps.CompUsable.useLabel>
+  <ROCA_Gun_Mortar81mm.label>81mm步兵迫击炮</ROCA_Gun_Mortar81mm.label>
+  <ROCA_Gun_Mortar81mm.description>便携式 81mm 迫击炮的炮管。</ROCA_Gun_Mortar81mm.description>
 </LanguageData>

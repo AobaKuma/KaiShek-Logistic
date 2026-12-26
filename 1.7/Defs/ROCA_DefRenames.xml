@@ -27,6 +27,57 @@
         <oldDefName>ROCA_Mech_Robot</oldDefName>
         <newDefName>ROCA_Mech_PLANSynthroid_Rifle</newDefName>
       </li>
+      <!-- ThingDef 名稱不能以數字結尾；自動產生的配方與安裝藍圖跟著改名 -->
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Gun_T82</oldDefName>
+        <newDefName>ROCA_Gun_T82AC</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Bullet_T82</oldDefName>
+        <newDefName>ROCA_Bullet_T82AC</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Kestrel2</oldDefName>
+        <newDefName>ROCA_KestrelII</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Bullet_Kestrel2</oldDefName>
+        <newDefName>ROCA_Bullet_KestrelII</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Turret_Mortar81</oldDefName>
+        <newDefName>ROCA_Turret_Mortar81mm</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Gun_Mortar81</oldDefName>
+        <newDefName>ROCA_Gun_Mortar81mm</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Bullet_762</oldDefName>
+        <newDefName>ROCA_Bullet_762mm</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>Blueprint_Install_ROCA_Turret_Mortar81</oldDefName>
+        <newDefName>Blueprint_Install_ROCA_Turret_Mortar81mm</newDefName>
+      </li>
+      <li>
+        <defType>RecipeDef</defType>
+        <oldDefName>Make_ROCA_Turret_Mortar81</oldDefName>
+        <newDefName>Make_ROCA_Turret_Mortar81mm</newDefName>
+      </li>
+      <li>
+        <defType>RecipeDef</defType>
+        <oldDefName>Make_ROCA_Kestrel2</oldDefName>
+        <newDefName>Make_ROCA_KestrelII</newDefName>
+      </li>
     </renames>
   </Fortified.DefRenameDef>
 </Defs>

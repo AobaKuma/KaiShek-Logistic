@@ -23,7 +23,7 @@
 
   <!-- 7.62 全威力機槍彈：T74 與 FN MAG。比 5.56 傷害與穿甲高，以較少的連發數平衡。 -->
   <ThingDef ParentName="BaseBullet">
-    <defName>ROCA_Bullet_762</defName>
+    <defName>ROCA_Bullet_762mm</defName>
     <label>7.62 mm bullet</label>
     <graphicData>
       <texPath>Things/Projectile/Bullet_Small</texPath>
@@ -142,7 +142,7 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_762</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_762mm</defaultProjectile>
         <warmupTime>1.8</warmupTime>
         <range>31.9</range>
         <burstShotCount>8</burstShotCount>
@@ -196,7 +196,7 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_762</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_762mm</defaultProjectile>
         <warmupTime>1.1</warmupTime>
         <range>36.9</range>
         <burstShotCount>10</burstShotCount>
@@ -325,7 +325,7 @@
       <li>
         <verbClass>Verb_Shoot</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_762</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_762mm</defaultProjectile>
         <warmupTime>1.7</warmupTime>
         <range>33.9</range>
         <burstShotCount>9</burstShotCount>

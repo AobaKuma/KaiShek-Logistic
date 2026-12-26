@@ -12,10 +12,10 @@
   <ROCA_Kestrel.label>红隼反装甲火箭</ROCA_Kestrel.label>
   <ROCA_Kestrel.description>一种一次性肩射反装甲火箭，发射后即抛弃发射筒。威力大于 66mm 火箭弹，但单一弹头会被反应装甲挡下。</ROCA_Kestrel.description>
   <ROCA_Kestrel.tools.tube.label>发射管</ROCA_Kestrel.tools.tube.label>
-  <ROCA_Kestrel2.label>红隼二型反装甲火箭</ROCA_Kestrel2.label>
-  <ROCA_Kestrel2.description>红隼的第二代：更轻、瞄准镜更好、射程更远，火箭弹也能打穿更厚的装甲。但单一弹头会被反应装甲挡下。</ROCA_Kestrel2.description>
-  <ROCA_Kestrel2.tools.tube.label>发射管</ROCA_Kestrel2.tools.tube.label>
-  <ROCA_Bullet_Kestrel2.label>红隼二型火箭弹</ROCA_Bullet_Kestrel2.label>
+  <ROCA_KestrelII.label>红隼二型反装甲火箭</ROCA_KestrelII.label>
+  <ROCA_KestrelII.description>红隼的第二代：更轻、瞄准镜更好、射程更远，火箭弹也能打穿更厚的装甲。但单一弹头会被反应装甲挡下。</ROCA_KestrelII.description>
+  <ROCA_KestrelII.tools.tube.label>发射管</ROCA_KestrelII.tools.tube.label>
+  <ROCA_Bullet_KestrelII.label>红隼二型火箭弹</ROCA_Bullet_KestrelII.label>
   <ROCA_Apparel_JavelinLauncher.label>标枪导弹发射器</ROCA_Apparel_JavelinLauncher.label>
   <ROCA_Apparel_JavelinLauncher.description>可重复使用的发射控制单元，配有热成像瞄准具，从肩上发射标枪反坦克导弹，可装一枚。\n\n导弹弹出发射筒后点火爬升，离开画面后从上方俯冲目标。导引头会锁定瞄准点附近露天处最危险的敌人并持续跟踪；附近没有敌人时，直接命中瞄准点。发射后不管，士兵发射后可立刻移动。发射时需要清楚的视线；无法在山体下发射，也打不到山体下的目标。</ROCA_Apparel_JavelinLauncher.description>
   <ROCA_Apparel_JavelinLauncher.verbs.fire_missile.label>发射导弹</ROCA_Apparel_JavelinLauncher.verbs.fire_missile.label>

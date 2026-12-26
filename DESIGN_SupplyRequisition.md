@@ -134,7 +134,7 @@
 
 | 欄位 | 等級 3 | 等級 4 新增 | 等級 5 新增 |
 |---|---|---|---|
-| 迫砲 | `ROCA_Turret_Mortar81` ※ | — | — |
+| 迫砲 | `ROCA_Turret_Mortar81mm` ※ | — | — |
 | 砲彈 | `Shell_HighExplosive`、`Shell_Smoke` | `Shell_Incendiary` | — |
 | 步槍 | `ROCA_T65K2AR`、`ROCA_T77SMG` | `ROCA_T86AR` | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 | 同左 | — |
@@ -177,7 +177,7 @@
 |---|---|---|---|---|---|
 | 發射具 | `ROCA_Apparel_TOW`（架設後為 `ROCA_Turret_TOW`） | `ROCA_Apparel_JavelinLauncher` | 0.05 | 1～2 | 是 |
 | 飛彈 | `ROCA_Missile_TOW`（CE：`Ammo_BGM71_HEAT`） | `ROCA_Missile_Javelin` | 0.25 | 2～6 | 是 |
-| 專用武器 | `ROCA_Kestrel`、`ROCA_M72Rocket` | `ROCA_Kestrel2` | 0.25 | 2～6 | 是 |
+| 專用武器 | `ROCA_Kestrel`、`ROCA_M72Rocket` | `ROCA_KestrelII` | 0.25 | 2～6 | 是 |
 | 步槍、鋼盔、制服、面具、背心 | 同防空連 | T91 | | | |
 
 **裝甲連**（旅級，等級 5 起）
@@ -225,8 +225,8 @@ CE 移除了 `Gun_SmokeLauncher`，所以 CE 下化學兵連改為等級 4 就�
 
 | 項目 | 做法（數值為建議） |
 |---|---|
-| 建築 | `ROCA_Turret_Mortar81`：1×1、需一人操作；有「拾起」指令（`Fortified.CompMinifyToInventory`） |
-| 砲身 | `ROCA_Gun_Mortar81`：`isMortar`，用 `CompProperties_ChangeableProjectile` 裝原版迫砲彈 |
+| 建築 | `ROCA_Turret_Mortar81mm`：1×1、需一人操作；有「拾起」指令（`Fortified.CompMinifyToInventory`） |
+| 砲身 | `ROCA_Gun_Mortar81mm`：`isMortar`，用 `CompProperties_ChangeableProjectile` 裝原版迫砲彈 |
 | 攜帶形態 | `minifiedDef` 用 `FFF_MinifiedTurret`：放在背包，不佔主武器；徵召後以按鈕部署到相鄰格 |
 | 與原版迫砲比較 | 可攜、部署快；最小射程較短、散布較大、耐久較低 |
 | 砲管 | 不使用原版的加強砲管耗損，避免野外無法補充 |
@@ -273,7 +273,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 | 拖式 `ROCA_Turret_TOW` | 收起時是腰帶層的衣服 `ROCA_Apparel_TOW`，徵召後架在相鄰格；直射，一次一枚 | 串聯彈頭，直接擊穿 |
 | 標槍 `ROCA_Apparel_JavelinLauncher` | 腰帶層發射具，可重複使用；攻頂、射後不理 | 串聯彈頭，直接擊穿 |
 | 紅隼 `ROCA_Kestrel` | 單發，發射後銷毀 | 被擋下，消耗一塊 |
-| 紅隼二型 `ROCA_Kestrel2` | 同上；較輕（5.1 對 7.6 kg）、較遠、穿甲較高 | 被擋下，消耗一塊 |
+| 紅隼二型 `ROCA_KestrelII` | 同上；較輕（5.1 對 7.6 kg）、較遠、穿甲較高 | 被擋下，消耗一塊 |
 
 - **串聯彈頭**：傷害類型 `ROCA_TandemHEAT` 列在 59 式 `CompProperties_DamageBlocker` 的 `excludedDamageDefs`。新增其他有反應裝甲的單位時要一併列入。
 - **反應裝甲**：FFF 的 `Comp_DamageBlocker` 只對穿戴的裝甲有效，直接掛在 59 式身上時不會觸發。改用 `ROCALogistic.CompReactiveArmor` 後才真正生效：擋下 8 次 20 點以上的傷害，每擋一次自傷 15。

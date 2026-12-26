@@ -751,7 +751,7 @@
     <description>A module carrying a T82 20 mm autocannon system, effective against lightly armored units and for suppressing infantry.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Module_AvengerAutocannon</ThingDef>
-      <ThingDef>ROCA_Gun_T82</ThingDef>
+      <ThingDef>ROCA_Gun_T82AC</ThingDef>
     </descriptionHyperlinks>
     <tickerType>Normal</tickerType>
     <graphicData>
@@ -823,7 +823,7 @@
         </occupiedSlots>
       </li>
       <li Class="Exosuit.CompProperties_ModuleWeapon">
-        <weapon>ROCA_Gun_T82</weapon>
+        <weapon>ROCA_Gun_T82AC</weapon>
       </li>
       <!-- 每次連射用一格彈藥 -->
       <li Class="Exosuit.CompProperties_ModuleAmmo">
@@ -846,7 +846,7 @@
 
   <!-- 只跟著模塊存在：放手就收回機體，不能製作、買賣或掉落 -->
   <ThingDef ParentName="BaseGun">
-    <defName>ROCA_Gun_T82</defName>
+    <defName>ROCA_Gun_T82AC</defName>
     <label>T82 autocannon</label>
     <description>A 20 mm revolver cannon taken from the T82 twin anti-aircraft gun and fitted with a carrying frame and an ammunition box so that a walker frame can hold it. Effective against lightly armored units and for suppressing infantry.</description>
     <descriptionHyperlinks>
@@ -882,7 +882,7 @@
       <li>
         <verbClass>Exosuit.Verb_ShootModuleAmmo</verbClass>
         <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_T82</defaultProjectile>
+        <defaultProjectile>ROCA_Bullet_T82AC</defaultProjectile>
         <warmupTime>2</warmupTime>
         <range>42.9</range>
         <burstShotCount>8</burstShotCount>
@@ -914,7 +914,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseBullet">
-    <defName>ROCA_Bullet_T82</defName>
+    <defName>ROCA_Bullet_T82AC</defName>
     <label>20 mm autocannon shell</label>
     <graphicData>
       <texPath>Things/Projectile/Bullet_Big</texPath>

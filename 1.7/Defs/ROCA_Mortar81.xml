@@ -11,7 +11,7 @@
     - 貼圖由 Source/Art/krita_mortar81.py 產生（外形參考 M29）；砲身圖以座鈑中心為轉軸。
   -->
   <ThingDef ParentName="BaseArtilleryBuilding">
-    <defName>ROCA_Turret_Mortar81</defName>
+    <defName>ROCA_Turret_Mortar81mm</defName>
     <label>81mm infantry mortar</label>
     <description>A muzzle-loaded 81mm mortar that an infantry crew carries into the field. Folded, it travels in a soldier's inventory; a drafted soldier can set it up on an adjacent cell and pick it up again afterwards. It fires standard mortar shells.\n\nIt reaches closer targets and fires faster than a fixed mortar, but has less range, scatters more and is less sturdy.</description>
     <techLevel>Industrial</techLevel>
@@ -70,7 +70,7 @@
       </li>
     </comps>
     <building>
-      <turretGunDef>ROCA_Gun_Mortar81</turretGunDef>
+      <turretGunDef>ROCA_Gun_Mortar81mm</turretGunDef>
       <turretBurstWarmupTime>3</turretBurstWarmupTime>
       <turretBurstCooldownTime>20</turretBurstCooldownTime>
       <turretTopDrawSize>2</turretTopDrawSize>
@@ -94,7 +94,7 @@
   </ThingDef>
 
   <ThingDef ParentName="BaseArtilleryWeapon">
-    <defName>ROCA_Gun_Mortar81</defName>
+    <defName>ROCA_Gun_Mortar81mm</defName>
     <label>81mm infantry mortar</label>
     <description>The tube of a portable 81mm mortar.</description>
     <graphicData>

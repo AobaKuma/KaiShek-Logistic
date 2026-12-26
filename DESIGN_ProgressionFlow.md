@@ -173,7 +173,7 @@
 | 節點 | 解鎖 | 補給開放的合作等級 |
 |---|---|---|
 | `ROCA_Research_A` | `ROCA_T57R`、`ROCA_T65AR`、`ROCA_T65AR_Bayonet`、`ROCA_T75K2HG`、`ROCA_T77SMG`、`ROCA_M7LBayonet`、`ROCA_SapperShowel` | 2～4 |
-| `ROCA_SquadSupport` ※ | `ROCA_T65K2AR`、`ROCA_Turret_T74GPMG`、`ROCA_M72Rocket`、`ROCA_Turret_Mortar81`（另需 `Mortars`） | 3 |
+| `ROCA_SquadSupport` ※ | `ROCA_T65K2AR`、`ROCA_Turret_T74GPMG`、`ROCA_M72Rocket`、`ROCA_Turret_Mortar81mm`（另需 `Mortars`） | 3 |
 | `ROCA_FieldComms` ※ | `ROCA_Apparel_RadioBackpack`、`ROCA_DecoyStation` ※（可召喚首領一） | — |
 | `ROCA_BDU` | 野戰服、軍便服、`ROCA_BDUPants`、`ROCA_Apparel_M1Helmet`、野戰小帽等（不變） | 2 |
 | `ROCA_VestGear` | EMBH105 系列頭盔、`ROCA_Apparel_TacVest`、`ROCA_Apparel_MaskPouch`、面罩、鎮暴目鏡（不變） | 2～4 |
@@ -186,7 +186,7 @@
 | `ROCA_WalkerFrame` ※ | `ROCA_Apparel_Avenger`、武器架、裝載臂、火箭炮；防空系統另需 `ROCA_FieldAirDefense` ※ | 5 |
 | `ROCA_SignalDeception` ※ | 誘敵電台可召喚首領二 | — |
 | `ROCA_Research_C` | `ROCA_XT68AR`、`ROCA_XT107SMG`、`ROCA_XT98SR` | 5～6 |
-| `ROCA_PrecisionGuided` ※ | `ROCA_Apparel_JavelinLauncher`、`ROCA_Missile_Javelin`、`ROCA_Kestrel2`、`ROCA_GuidedMissile` | 5 |
+| `ROCA_PrecisionGuided` ※ | `ROCA_Apparel_JavelinLauncher`、`ROCA_Missile_Javelin`、`ROCA_KestrelII`、`ROCA_GuidedMissile` | 5 |
 | `ROCA_WalkerArmament` ※ | 標槍發射器、機炮；預留尚未製作的 30mm 鏈砲 | 5 |
 | `ROCA_StrategicDeception` ※ | 誘敵電台可召喚首領三 | — |
 | `ROCA_CommandNetwork` ※ | 開放 M10 斬首作戰 | — |

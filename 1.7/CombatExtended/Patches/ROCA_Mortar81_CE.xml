@@ -5,15 +5,15 @@
     建築本體繼承 BaseArtilleryBuilding，CE 已把它改成 Building_TurretGunCE 並移除砲彈分頁。
   -->
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="ROCA_Turret_Mortar81"]/statBases</xpath>
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_Mortar81mm"]/statBases</xpath>
     <value><Bulk>20</Bulk></value>
   </Operation>
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/ThingDef[defName="ROCA_Turret_Mortar81"]/building/turretBurstCooldownTime</xpath>
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_Mortar81mm"]/building/turretBurstCooldownTime</xpath>
     <value><turretBurstCooldownTime>2</turretBurstCooldownTime></value>
   </Operation>
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]</xpath>
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81mm"]</xpath>
     <value>
       <statBases>
         <SightsEfficiency>0.4</SightsEfficiency>
@@ -22,7 +22,7 @@
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]</xpath>
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81mm"]</xpath>
     <value>
       <weaponTags>
         <li>TurretGun</li>
@@ -30,7 +30,7 @@
     </value>
   </Operation>
   <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]/comps</xpath>
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81mm"]/comps</xpath>
     <value>
       <li Class="CombatExtended.CompProperties_Charges">
         <chargeSpeeds>
@@ -47,7 +47,7 @@
     </value>
   </Operation>
   <Operation Class="PatchOperationReplace">
-    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81"]/verbs</xpath>
+    <xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81mm"]/verbs</xpath>
     <value>
       <verbs>
         <li Class="CombatExtended.VerbPropertiesCE">

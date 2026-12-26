@@ -344,7 +344,7 @@
         <minCount>1</minCount>
         <maxCount>3</maxCount>
         <items>
-          <li><thingDef>ROCA_Turret_Mortar81</thingDef><minCooperationLevel>3</minCooperationLevel></li>
+          <li><thingDef>ROCA_Turret_Mortar81mm</thingDef><minCooperationLevel>3</minCooperationLevel></li>
         </items>
       </li>
       <li>
@@ -468,7 +468,7 @@
         <maxCount>6</maxCount>
         <items>
           <li><thingDef>ROCA_Kestrel</thingDef><minCooperationLevel>4</minCooperationLevel></li>
-          <li><thingDef>ROCA_Kestrel2</thingDef><minCooperationLevel>5</minCooperationLevel></li>
+          <li><thingDef>ROCA_KestrelII</thingDef><minCooperationLevel>5</minCooperationLevel></li>
           <li><thingDef>ROCA_M72Rocket</thingDef><minCooperationLevel>4</minCooperationLevel></li>
         </items>
       </li>
@@ -788,7 +788,7 @@
     <description>A reserve unit that holds its positions by weight of numbers. Issued the most basic rifles, steel helmets and uniforms, but only in old patterns.</description>
     <brigadeTag>GDB</brigadeTag>
     <symbol>UI/ROCA_UnitSymbols/Guard</symbol>
-    <order>5</order>
+    <order>7</order>
     <minEchelon>ROCA_Echelon_Company</minEchelon>
     <requiredOfficerRank>ROCA_Rank_FirstLieutenant</requiredOfficerRank>
     <uniformPaint>ROCA_Paint_Camo</uniformPaint>

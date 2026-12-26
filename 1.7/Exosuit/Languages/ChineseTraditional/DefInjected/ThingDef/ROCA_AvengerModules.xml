@@ -31,8 +31,8 @@
 
   <ROCA_Module_AvengerAutocannon.label>復仇者機砲（模塊）</ROCA_Module_AvengerAutocannon.label>
   <ROCA_Apparel_AvengerAutocannon.label>復仇者機砲</ROCA_Apparel_AvengerAutocannon.label>
-  <ROCA_Gun_T82.label>T82 機砲</ROCA_Gun_T82.label>
-  <ROCA_Gun_T82.description>取自 T82 雙管防空機砲的 20 公厘轉膛砲，加裝攜行框架與彈箱，讓步行框架能夠手持。能有效對付輕裝甲單位並壓制步兵。</ROCA_Gun_T82.description>
-  <ROCA_Gun_T82.tools.barrel.label>砲管</ROCA_Gun_T82.tools.barrel.label>
-  <ROCA_Bullet_T82.label>20 公厘機砲彈</ROCA_Bullet_T82.label>
+  <ROCA_Gun_T82AC.label>T82 機砲</ROCA_Gun_T82AC.label>
+  <ROCA_Gun_T82AC.description>取自 T82 雙管防空機砲的 20 公厘轉膛砲，加裝攜行框架與彈箱，讓步行框架能夠手持。能有效對付輕裝甲單位並壓制步兵。</ROCA_Gun_T82AC.description>
+  <ROCA_Gun_T82AC.tools.barrel.label>砲管</ROCA_Gun_T82AC.tools.barrel.label>
+  <ROCA_Bullet_T82AC.label>20 公厘機砲彈</ROCA_Bullet_T82AC.label>
 </LanguageData>

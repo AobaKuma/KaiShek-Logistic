@@ -41,6 +41,7 @@
     <fillPercent>0.3</fillPercent>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <minifiedDef IsNull="True" /> <!-- folds into ROCA_Apparel_TOW, see CompProperties_FoldIntoApparel below -->
+    <thingCategories Inherit="False" />
     <designationCategory Inherit="False" />
     <inspectorTabs Inherit="False" />
     <stuffCategories Inherit="False" />

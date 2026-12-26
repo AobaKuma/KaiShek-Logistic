@@ -1318,7 +1318,7 @@ namespace ROCA_AutoTest
             Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 11f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour)); // daylight, for the colours in the screenshots
             WorldComponent_DMCSupply supply = WorldComponent_DMCSupply.Get;
             ROCA_UnitTypeDef unit = DefDatabase<ROCA_UnitTypeDef>.GetNamed("ROCA_Unit_Mortar");
-            ThingDef mortarDef = ThingDef.Named("ROCA_Turret_Mortar81"), he = ThingDef.Named("Shell_HighExplosive"), smoke = ThingDef.Named("Shell_Smoke");
+            ThingDef mortarDef = ThingDef.Named("ROCA_Turret_Mortar81mm"), he = ThingDef.Named("Shell_HighExplosive"), smoke = ThingDef.Named("Shell_Smoke");
             ROCA_RankDef oldRank = ROCARankUtil.GetRank(officer);
             ROCA_BranchDef oldBranch = ROCARankUtil.GetBranch(officer);
             ROCA_CooperationLevelDef oldLevel = dmc.level;
@@ -1336,8 +1336,14 @@ namespace ROCA_AutoTest
             Dictionary<ThingDef, int> want = new Dictionary<ThingDef, int> { [mortarDef] = 1, [he] = 4, [smoke] = 2 };
             foreach (int w in SupplyShot(officer, dmc, "51_DMC_Supply_Mortar", want)) { yield return w; }
             Check(!DMCDonation.Evaluate(DMCIssue.Make(he, 1, QualityCategory.Poor, null).First(), dmc.level).Accepted, "Issued shells cannot be donated back");
-            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("Make_ROCA_Turret_Mortar81");
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamedSilentFail("Make_ROCA_Turret_Mortar81mm");
             Check(recipe != null && recipe.ProducedThingDef == mortarDef && recipe.AllRecipeUsers.Any(u => u.defName == "TableMachining"), "It can be made at the machining table");
+            foreach (Fortified.DefRename r in DefDatabase<Fortified.DefRenameDef>.GetNamed("ROCA_DefRenames").renames)
+            {
+                // Some targets exist only with or without Combat Extended or Exosuit Framework.
+                if (GenDefDatabase.GetDefSilentFail(r.defType, r.newDefName, false) == null) { continue; }
+                Check(GenDefDatabase.GetDefSilentFail(r.defType, r.oldDefName, false) == null && BackCompatibility.BackCompatibleDefName(r.defType, r.oldDefName) == r.newDefName, "Old saves: " + r.oldDefName + " loads as " + r.newDefName);
+            }
 
             // delivery
             Check(RequestAndDrop(supply, want, map), "A mortar and shells are requested and dropped", supply.equipment.CanRequest(map).Reason);
@@ -1647,7 +1653,7 @@ namespace ROCA_AutoTest
             bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
             WorldComponent_DMCSupply supply = WorldComponent_DMCSupply.Get;
             ROCA_UnitTypeDef unit = DefDatabase<ROCA_UnitTypeDef>.GetNamed("ROCA_Unit_AntiArmor"), infantry = ROCA_UnitTypeDef.Default;
-            ThingDef tow = ThingDef.Named("ROCA_Apparel_TOW"), towRound = ThingDef.Named(ce ? "Ammo_BGM71_HEAT" : "ROCA_Missile_TOW"), kestrel = ThingDef.Named("ROCA_Kestrel"), kestrel2 = ThingDef.Named("ROCA_Kestrel2"),
+            ThingDef tow = ThingDef.Named("ROCA_Apparel_TOW"), towRound = ThingDef.Named(ce ? "Ammo_BGM71_HEAT" : "ROCA_Missile_TOW"), kestrel = ThingDef.Named("ROCA_Kestrel"), kestrel2 = ThingDef.Named("ROCA_KestrelII"),
                 javelin = ThingDef.Named("ROCA_Apparel_JavelinLauncher"), javelinRound = ThingDef.Named("ROCA_Missile_Javelin");
             ROCA_RankDef oldRank = ROCARankUtil.GetRank(officer);
             ROCA_BranchDef oldBranch = ROCARankUtil.GetBranch(officer);
@@ -1803,6 +1809,8 @@ namespace ROCA_AutoTest
             foreach (int w in Shot("67a_TOW_Carried")) { yield return w; }
             folded.HitPoints = folded.MaxHitPoints / 2;
             Check(!folded.Deploy(IntVec3.Invalid, officer) && folded.Wearer == officer, "Refused, it stays on the back");
+            Find.Selector.ClearSelection(); // a click into the window during the shot selects something else, and the button goes away
+            Find.Selector.Select(officer);
             Button().action(post + IntVec3.East);
             Check(folded.Destroyed && !officer.apparel.WornApparel.Contains(folded), "Set up, it is no longer worn");
             Building_Turret launcher = (post + IntVec3.East).GetEdifice(map) as Building_Turret;
@@ -1815,7 +1823,7 @@ namespace ROCA_AutoTest
             {
                 Thing shell = GenSpawn.Spawn(ThingDef.Named("Shell_HighExplosive"), post + new IntVec3(0, 0, 1), map);
                 Check(JobDriver_ManTurret.FindAmmoForTurret(officer, (Building_TurretGun)launcher)?.def == towRound, "Its crew loads TOW missiles, not a nearer shell");
-                Building_TurretGun mortar = (Building_TurretGun)GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("ROCA_Turret_Mortar81")), post + new IntVec3(-1, 0, 1), map);
+                Building_TurretGun mortar = (Building_TurretGun)GenSpawn.Spawn(ThingMaker.MakeThing(ThingDef.Named("ROCA_Turret_Mortar81mm")), post + new IntVec3(-1, 0, 1), map);
                 mortar.SetFaction(Faction.OfPlayer);
                 Check(JobDriver_ManTurret.FindAmmoForTurret(officer, mortar) is { } m && m.def != towRound, "A mortar crew does not load TOW missiles", JobDriver_ManTurret.FindAmmoForTurret(officer, mortar)?.LabelCap);
                 mortar.Destroy();
@@ -2206,7 +2214,7 @@ namespace ROCA_AutoTest
                     if (name == "AvengerAutocannon")
                     {
                         Out();
-                        Check(officer.equipment.Primary?.def.defName != "ROCA_Gun_T82", "The gun stays with the frame", officer.equipment.Primary?.def.defName);
+                        Check(officer.equipment.Primary?.def.defName != "ROCA_Gun_T82AC", "The gun stays with the frame", officer.equipment.Primary?.def.defName);
                         In();
                         Check(Worn(name) != null && CannonMenu(Worn(name)).options.Any(), "And can be taken out again");
                     }
@@ -2373,7 +2381,7 @@ namespace ROCA_AutoTest
         {
             Section("T74 machine gun");
             bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
-            ThingDef held = ThingDef.Named("ROCA_T74GPMG"), turret = ThingDef.Named("ROCA_Turret_T74GPMG"), bullet = ThingDef.Named(ce ? "Bullet_762x51mmNATO_FMJ" : "ROCA_Bullet_762");
+            ThingDef held = ThingDef.Named("ROCA_T74GPMG"), turret = ThingDef.Named("ROCA_Turret_T74GPMG"), bullet = ThingDef.Named(ce ? "Bullet_762x51mmNATO_FMJ" : "ROCA_Bullet_762mm");
             string IssuedBy(ThingDef d) => string.Join(",", ROCA_UnitTypeDef.Ordered.SelectMany(u => u.supplySlots.SelectMany(s => s.items.Where(x => x.thingDef == d).Select(x => u.defName + x.minCooperationLevel))));
             Check(IssuedBy(turret) == "ROCA_Unit_Guard4,ROCA_Unit_Weapons3" && IssuedBy(held) == "", "The weapons company and the garrison issue it", IssuedBy(turret) + " / " + IssuedBy(held));
             Check(DefDatabase<RecipeDef>.AllDefs.Count(r => r.ProducedThingDef == turret) == 1 && !DefDatabase<RecipeDef>.AllDefs.Any(r => r.ProducedThingDef == held), "One recipe, for the gun with its bipod");
@@ -2680,7 +2688,7 @@ namespace ROCA_AutoTest
                 Back();
                 (Command _, List<FloatMenuOption> options) = CannonMenu(module);
                 options.Last().action();
-                Check(officer.equipment.Primary?.def.defName == "ROCA_Gun_T82", "The pilot takes the gun in hand", officer.equipment.Primary?.def.defName);
+                Check(officer.equipment.Primary?.def.defName == "ROCA_Gun_T82AC", "The pilot takes the gun in hand", officer.equipment.Primary?.def.defName);
                 ThingComp magazine = officer.equipment.Primary.AllComps.FirstOrDefault(c => c.GetType().Name == "CompAmmoUser");
                 CompApparelReloadable uranium = module.GetComp<CompApparelReloadable>();
                 object Mag(string p) => AccessTools.Property(magazine.GetType(), p).GetValue(magazine);
@@ -2693,7 +2701,7 @@ namespace ROCA_AutoTest
                     Back();
                     officer.equipment.PrimaryEq.PrimaryVerb.TryStartCastOn(aim);
                     foreach (int w in Watch(300, null, 0)) { yield return w; }
-                    Check(shots.Count == 0 && officer.equipment.Primary?.def.defName == "ROCA_Gun_T82", "Empty, it does not fire and stays in hand", Seen() + ", " + officer.equipment.Primary);
+                    Check(shots.Count == 0 && officer.equipment.Primary?.def.defName == "ROCA_Gun_T82AC", "Empty, it does not fire and stays in hand", Seen() + ", " + officer.equipment.Primary);
                     foreach (string type in new[] { "HE", "AP" })
                     {
                         ThingDef round = ThingDef.Named("Ammo_20x102mmNATO_" + type);
@@ -3971,7 +3979,7 @@ namespace ROCA_AutoTest
                 "ROCA_T91AR", "ROCA_T91AR_Bayonet", "ROCA_T91AR_UBGL", "ROCA_T91SAR",
                 "ROCA_T65AR", "ROCA_T65AR_Bayonet", "ROCA_XT98SR", "ROCA_T93K1SR",
                 "ROCA_XT107SMG", "ROCA_T75K2HG", "ROCA_M72Rocket",
-                "ROCA_T57R", "ROCA_T77SMG", "ROCA_Kestrel", "ROCA_Kestrel2", "ROCA_XT68AR",
+                "ROCA_T57R", "ROCA_T77SMG", "ROCA_Kestrel", "ROCA_KestrelII", "ROCA_XT68AR",
             };
             if (!CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 19, 9).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out IntVec3 center))
             {
@@ -4942,9 +4950,9 @@ namespace ROCA_AutoTest
 
             Check(ThingDef.Named("ROCA_Turret_T74GPMG").researchPrerequisites.NullOrEmpty(), "The machine gun does not inherit the need for mortars");
             // Which project each item belongs to must not depend on Combat Extended.
-            foreach ((string item, string project) in new[] { ("ROCA_T57R", "ROCA_Research_A"), ("ROCA_T65AR", "ROCA_Research_A"), ("ROCA_T77SMG", "ROCA_Research_A"), ("ROCA_M72Rocket", "ROCA_SquadSupport"), ("ROCA_Turret_T74GPMG", "ROCA_SquadSupport"), ("ROCA_Turret_Mortar81", "ROCA_SquadSupport"),
+            foreach ((string item, string project) in new[] { ("ROCA_T57R", "ROCA_Research_A"), ("ROCA_T65AR", "ROCA_Research_A"), ("ROCA_T77SMG", "ROCA_Research_A"), ("ROCA_M72Rocket", "ROCA_SquadSupport"), ("ROCA_Turret_T74GPMG", "ROCA_SquadSupport"), ("ROCA_Turret_Mortar81mm", "ROCA_SquadSupport"),
                 ("ROCA_Apparel_RadioBackpack", "ROCA_FieldComms"), ("ROCA_T86AR", "ROCA_Research_B"), ("ROCA_T91AR", "ROCA_NewRifle"), ("ROCA_T93K1SR", "ROCA_NewRifle"), ("ROCA_M249SAW", "ROCA_HeavySupport"), ("ROCA_Apparel_T91GMG", "ROCA_HeavySupport"), ("ROCA_Apparel_TOW", "ROCA_AntiArmorOps"), ("ROCA_Kestrel", "ROCA_AntiArmorOps"),
-                ("ROCA_InfantrySearchRadar", "ROCA_FieldAirDefense"), ("ROCA_XT68AR", "ROCA_Research_C"), ("ROCA_Apparel_JavelinLauncher", "ROCA_PrecisionGuided"), ("ROCA_Kestrel2", "ROCA_PrecisionGuided") })
+                ("ROCA_InfantrySearchRadar", "ROCA_FieldAirDefense"), ("ROCA_XT68AR", "ROCA_Research_C"), ("ROCA_Apparel_JavelinLauncher", "ROCA_PrecisionGuided"), ("ROCA_KestrelII", "ROCA_PrecisionGuided") })
             {
                 List<RecipeDef> makes = DefDatabase<RecipeDef>.AllDefs.Where(r => r.ProducedThingDef?.defName == item).ToList();
                 Check(makes.Count > 0 && makes.All(r => Needs(r).Contains(R(project))), item + " needs " + project, string.Join("; ", makes.Select(r => r.defName + ": " + Names(Needs(r)))));
