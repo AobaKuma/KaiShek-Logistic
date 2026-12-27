@@ -351,7 +351,10 @@
   <ThingDef ParentName="BaseMakeableGun">
     <defName>ROCA_FNMAG</defName>
     <label>FN MAG machine gun</label>
-    <description>A rugged belt-fed general-purpose machine gun firing full-power ammunition. It is the heaviest infantry weapon a single soldier can carry. Its sustained fire is devastating, and so is its appetite for ammunition.</description>
+    <description>A rugged belt-fed general-purpose machine gun firing full-power ammunition. It is the heaviest infantry weapon a single soldier can carry. Its sustained fire is devastating, and so is its appetite for ammunition.\n\nAn ordinary soldier carries it in the pack and, once drafted, sets it up on an adjacent cell to fire; only someone of large build, or with the strength of implants or power armor, can fire it from the hands.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Turret_FNMAG</ThingDef>
+    </descriptionHyperlinks>
     <modExtensions>
       <li Class="Fortified.HeavyEquippableExtension">
         <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
@@ -399,6 +402,17 @@
       </li>
     </verbs>
     <comps>
+      <!-- 收進背包（拿得動的人則直接拿在手上），徵召後架成 ROCA_Turret_FNMAG；見 1.7/Defs/ROCA_FNMAG.xml。 -->
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+      <li Class="Fortified.CompProperties_DeployableGun">
+        <turret>ROCA_Turret_FNMAG</turret>
+      </li>
       <li Class="CombatExtended.CompProperties_AmmoUser">
         <magazineSize>100</magazineSize>
         <reloadTime>8</reloadTime>
@@ -446,6 +460,58 @@
         <DrawOffset>0,0</DrawOffset>
       </li>
     </modExtensions>
+  </ThingDef>
+
+  <!-- FN MAG 的架設槍身。CE 架設與拾起時會搬運彈匣，彈藥組與彈匣容量必須和 ROCA_FNMAG 相同。 -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>ROCA_Gun_FNMAG</defName>
+    <label>FN MAG machine gun</label>
+    <description>A general-purpose machine gun, set up on its bipod.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T74_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <weaponTags>
+      <li>TurretGun</li>
+    </weaponTags>
+    <statBases>
+      <SightsEfficiency>1.1</SightsEfficiency>
+      <ShotSpread>0.045</ShotSpread>
+      <SwayFactor>0.9</SwayFactor>
+      <Bulk>19</Bulk>
+      <RangedWeapon_Cooldown>0.5</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li Class="CombatExtended.VerbPropertiesCE">
+        <recoilAmount>1.2</recoilAmount>
+        <recoilPattern>Mounted</recoilPattern>
+        <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>Bullet_762x51mmNATO_FMJ</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>80</range>
+        <burstShotCount>18</burstShotCount>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+    <comps>
+      <li Class="CombatExtended.CompProperties_AmmoUser">
+        <magazineSize>100</magazineSize>
+        <reloadTime>8</reloadTime>
+        <ammoSet>AmmoSet_762x51mmNATO</ammoSet>
+      </li>
+      <li Class="CombatExtended.CompProperties_FireModes">
+        <aimedBurstShotCount>10</aimedBurstShotCount>
+        <aiUseBurstMode>TRUE</aiUseBurstMode>
+        <aiAimMode>SuppressFire</aiAimMode>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- ============ 66 火箭彈發射器 (LAW) ============
@@ -520,9 +586,6 @@
       </li>
     </tools>
     <modExtensions>
-      <li Class="Fortified.HeavyEquippableExtension">
-        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
-      </li>
       <li Class="CombatExtended.GunDrawExtension">
         <DrawSize>1.2,1.2</DrawSize>
         <DrawOffset>0,0</DrawOffset>

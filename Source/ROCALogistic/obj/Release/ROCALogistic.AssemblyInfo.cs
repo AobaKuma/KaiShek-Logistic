@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ROCA")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0c8219de98c712435676a4fe0566ce8bc943da47")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b72ef4a7be240f82791fbaae37d395a77806de3")]
 [assembly: System.Reflection.AssemblyProductAttribute("ROCA")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ROCA")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

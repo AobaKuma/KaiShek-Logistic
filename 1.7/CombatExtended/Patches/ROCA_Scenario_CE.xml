@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 「落難弟兄」劇本的子彈。隊員隨機帶的槍不是 5.56 就是 9mm（ROCA_Infantry 標籤）。
+       5.56：五把步槍各 180 發（與彈藥申請的每人配額相同），另給班用機槍 600 發。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ScenarioDef[defName="ROCA_Scenario"]/scenario/parts</xpath>
+    <value>
+      <li Class="ScenPart_StartingThing_Defined">
+        <def>StartingThing_Defined</def>
+        <thingDef>Ammo_556x45mmNATO_FMJ</thingDef>
+        <count>1500</count>
+      </li>
+      <li Class="ScenPart_StartingThing_Defined">
+        <def>StartingThing_Defined</def>
+        <thingDef>Ammo_9x19mmPara_FMJ</thingDef>
+        <count>150</count>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

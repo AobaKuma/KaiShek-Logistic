@@ -71,12 +71,14 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `110_Credit_ServiceTab`～`112_Refresher_Quest` | 停年抵免的服役分頁、晉升選單裡的在職進修、進修任務；另檢查抵免的上限、來源與歸零（`-Only credit`） |
 | `113_Campaign_Situation` / `114_Campaign_Cooperation` / `115_Campaign_Orders` | 戰況分頁的階段與下一步、合作分頁、命令分頁；另檢查逾期命令離開清單、合作等級的情報條件、M10 直接下達、舊存檔的情報遷移（`-Only campaign`，可加 `-NoBiotech`） |
 | `93_Pallets` | 三種貨盤（空的與放上貨箱），以及四個方向的油壓拖板車 |
+| `93b_Pallets_Plastic` | 三種塑膠貨盤：正面、側面、放上貨箱（`-Only crates`） |
 | `94_Containers` | 兩種配色的 2×3 補給貨櫃，各四個方向 |
 | `95_SupplyDepot` / `96_CommandNode` | 無人軍團前哨裡的補給貨櫃 |
 | `87_Pilot_Quest` / `87_Pilot_Found` / `87_Pilot_Pursuers` / `87_Pilot_Transport` / `87_Pilot_Takeoff` | M11 飛行員搜救：任務說明、倒地的飛行員、四個方向的追兵、等候中的運輸機、載著飛行員起飛（`-Only pilot`） |
 | `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、`67a`、`99_TOW_Worn`、`99b` 背負的拖式（後兩張在 `-Only stinger`）、標槍瞄準、升空與俯衝（`-Only antiarmor`） |
 | `96a`～`96d_WeaponBalance_*` | 武器平衡表：靶場量測中、量測後的表格（只在 `-Only balance1`～`balance4` 時執行，僅原版規則） |
 | `97a`～`97c_T74_*` | T74 排用機槍：架設射擊、朝北與朝西、體型 1.1 手持射擊（`-Only t74`，可加 `-CombatExtended`） |
+| `97d`、`97e_FNMAG_*` | FN MAG：收在背包時的架設按鈕、架設射擊；另檢查存讀檔、收回同一把槍、拆除還槍（`-Only fnmag`，可加 `-CombatExtended`） |
 | `98_T91GMG_Worn`、`98a`～`98c` | T91 榴彈機槍：背負（五種體型、四個方向）、背著、架設射擊、朝北與朝西（`-Only t91`，可加 `-CombatExtended`） |
 | `72`～`80_*` | 守備、衛生、化學兵、保修連：編制與補給分頁、大面積煙幕（`-Only services`） |
 | `54` / `55_*Attached` | 配屬排：編制分頁與合併後的補給清單（`-Only formation`） |

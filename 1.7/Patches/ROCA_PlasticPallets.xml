@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 塑膠貨盤（../Defs/Quests/ROCA_Pallets.xml）不能建造，要向商人買。駐軍指揮部沿用原版外鄉人商人，所以加在原版的商人上。 -->
+  <!-- 外鄉人與駐軍的據點、大宗貨物商隊 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Base_Outlander_Standard" or defName="Caravan_Outlander_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ROCA_PalletPlastic_Small</thingDef>
+        <countRange>0~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ROCA_PalletPlastic_Medium</thingDef>
+        <countRange>0~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ROCA_PalletPlastic_Large</thingDef>
+        <countRange>0~1</countRange>
+      </li>
+    </value>
+  </Operation>
+  <!-- 大宗貨物貿易船 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/TraderKindDef[defName="Orbital_BulkGoods"]/stockGenerators</xpath>
+    <value>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ROCA_PalletPlastic_Small</thingDef>
+        <countRange>1~3</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ROCA_PalletPlastic_Medium</thingDef>
+        <countRange>1~2</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>ROCA_PalletPlastic_Large</thingDef>
+        <countRange>0~2</countRange>
+      </li>
+    </value>
+  </Operation>
+</Patch>

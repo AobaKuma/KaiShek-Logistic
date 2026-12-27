@@ -417,7 +417,7 @@ namespace ROCALogistic
                 {
                     Thing t = ThingMaker.MakeThing(item.thingDef);
                     t.stackCount = Mathf.Min(left, item.thingDef.stackLimit);
-                    reward.items.Add(t);
+                    reward.items.Add(t.TryMakeMinified());
                 }
             }
             QuestPart_Choice.Choice choice = new QuestPart_Choice.Choice();

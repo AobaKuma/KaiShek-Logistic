@@ -4,7 +4,7 @@
   <!-- ======================= 貨盤、油壓拖板車、貨箱落地（Pallets.cs；DESIGN_LogisticsQuest.md §3.4） =======================
        倉儲任務的貨箱只能整個放在同一塊貨盤上（PlaceWorker_ROCAOnPallet，寫法同 FFF 的 UAV 停機坪），不能拆裝，
        用 FFF 的 CompRelocatable 搬移；2x2 以上的貨箱一定要有拖板車（CompTowCart，標籤 ROCA_PalletJack）。
-       貼圖：Source/Art/krita_pallets.py → pallets_slice.py。畫布比佔地多一格，所以 drawSize＝尺寸＋1。 -->
+       貼圖：Source/Art/krita_pallets.py、krita_pallets_plastic.py → pallets_slice.py。畫布比佔地多一格，所以 drawSize＝尺寸＋1。 -->
 
   <DesignatorDropdownGroupDef>
     <defName>ROCA_Pallets</defName>
@@ -107,6 +107,99 @@
     </statBases>
     <costList>
       <WoodLog>22</WoodLog>
+    </costList>
+  </ThingDef>
+
+  <!-- ========== 塑膠貨盤 ==========
+       不能建造：只能向商人購買（../../Patches/ROCA_PlasticPallets.xml）或由任務獎勵取得，以打包狀態入手，可拆裝。
+       擺放規則與木製貨盤相同。每格整潔 +0.4（同 PU 地板；原版把建築的整潔計入房間平均，有助於達到嚴格級的清潔度 ≥ 0），較耐用；
+       但更易燃，燃燒時放出毒氣（ModExtension_ToxicWhenBurning，同 PU 地板，打包時也一樣）。
+       costList 只決定拆除時回收的材料；價格由 MarketValue 決定。燒毀時不掉化合燃料，免得火上加油。 -->
+  <ThingDef Name="ROCA_PalletPlasticBase" ParentName="ROCA_PalletBase" Abstract="True">
+    <description>A molded plastic pallet that keeps cargo off the ground and leaves room underneath for the forks of a pallet jack. It has no splinters, soaks nothing up and wipes clean, so it helps keep a storeroom tidy, and it lasts longer than a wooden one. However, it burns readily and gives off toxic fumes for as long as it is on fire.\n\nSealed storage crates can only be set down on a pallet, with the whole crate on the same one. Several small crates can share a larger pallet.\n\nIt cannot be made here, only bought from traders or earned as a quest reward. It can be uninstalled and moved.</description>
+    <techLevel>Industrial</techLevel>
+    <minifiedDef>MinifiedThing</minifiedDef>
+    <thingCategories>
+      <li>BuildingsMisc</li>
+    </thingCategories>
+    <thingSetMakerTags>
+      <li>RewardStandardLowFreq</li>
+    </thingSetMakerTags>
+    <designationCategory IsNull="True" />
+    <designatorDropdown IsNull="True" />
+    <constructEffect>ConstructMetal</constructEffect>
+    <leaveResourcesWhenKilled>false</leaveResourcesWhenKilled>
+    <statBases>
+      <Flammability>1.0</Flammability>
+      <Beauty>0</Beauty>
+    </statBases>
+    <building>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+    </building>
+    <modExtensions>
+      <li Class="ROCALogistic.ModExtension_ToxicWhenBurning">
+        <gasPerFire>80</gasPerFire>
+      </li>
+    </modExtensions>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PalletPlasticBase">
+    <defName>ROCA_PalletPlastic_Small</defName>
+    <label>small plastic pallet</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/PalletPlastic_Small</texPath>
+      <drawSize>(2,3)</drawSize>
+    </graphicData>
+    <size>(1,2)</size>
+    <statBases>
+      <MaxHitPoints>90</MaxHitPoints>
+      <MarketValue>60</MarketValue>
+      <Mass>8</Mass>
+      <WorkToBuild>250</WorkToBuild>
+      <Cleanliness>0.8</Cleanliness>
+    </statBases>
+    <costList>
+      <Chemfuel>10</Chemfuel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PalletPlasticBase">
+    <defName>ROCA_PalletPlastic_Medium</defName>
+    <label>plastic pallet</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/PalletPlastic_Medium</texPath>
+      <drawSize>(3,3)</drawSize>
+    </graphicData>
+    <size>(2,2)</size>
+    <statBases>
+      <MaxHitPoints>150</MaxHitPoints>
+      <MarketValue>110</MarketValue>
+      <Mass>15</Mass>
+      <WorkToBuild>450</WorkToBuild>
+      <Cleanliness>1.6</Cleanliness>
+    </statBases>
+    <costList>
+      <Chemfuel>20</Chemfuel>
+    </costList>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_PalletPlasticBase">
+    <defName>ROCA_PalletPlastic_Large</defName>
+    <label>large plastic pallet</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/Pallets/PalletPlastic_Large</texPath>
+      <drawSize>(4,3)</drawSize>
+    </graphicData>
+    <size>(3,2)</size>
+    <statBases>
+      <MaxHitPoints>210</MaxHitPoints>
+      <MarketValue>160</MarketValue>
+      <Mass>22</Mass>
+      <WorkToBuild>650</WorkToBuild>
+      <Cleanliness>2.4</Cleanliness>
+    </statBases>
+    <costList>
+      <Chemfuel>30</Chemfuel>
     </costList>
   </ThingDef>
 

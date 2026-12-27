@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <ROCA_Turret_FNMAG.label>班用機槍</ROCA_Turret_FNMAG.label>
+  <ROCA_Turret_FNMAG.description>一種以兩腳架固定架設的彈鏈供彈通用機槍，維護簡單且十分耐用。\n\n較為強壯的士兵可以把它抬起來使用，但大部分時候還是需要先進行架設。</ROCA_Turret_FNMAG.description>
+  <ROCA_Turret_FNMAG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_FNMAG.comps.CompUsable.useLabel>
+  <ROCA_FNMAG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_FNMAG.comps.CompUsable.useLabel>
+  <ROCA_Gun_FNMAG.label>班用機槍</ROCA_Gun_FNMAG.label>
+  <ROCA_Gun_FNMAG.description>架設在兩腳架上的班用機槍。</ROCA_Gun_FNMAG.description>
+</LanguageData>

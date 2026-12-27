@@ -133,7 +133,7 @@
   <ROCA_DMC_LevelNeedFront>戰線 {0} / {1}（需膠著以上）</ROCA_DMC_LevelNeedFront>
   <ROCA_DMC_LevelNeedRank>需有人持有{0}或更高軍階</ROCA_DMC_LevelNeedRank>
   <ROCA_DMC_NextRequirements>申請條件：\n- 戰功 {0}\n- 戰線至少 {1}\n- 有人持有{2}以上軍階</ROCA_DMC_NextRequirements>
-  <ROCA_DMC_ScenPartSummary>殖民者開局即以「{0}」身分在防禦動員司令部服役（合作等級 1，不需招募官）。</ROCA_DMC_ScenPartSummary>
+  <ROCA_DMC_ScenPartSummary>殖民者開局即以「{0}」身分在防禦動員司令部服役（合作等級 {1}，不需招募官）。</ROCA_DMC_ScenPartSummary>
 
   <!-- Recruiter visit (DESIGN §3.1) -->
   <ROCA_DMC_AnswerBroadcast>回應{0}的徵兵廣播</ROCA_DMC_AnswerBroadcast>

@@ -287,7 +287,10 @@
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>ROCA_FNMAG</defName>
     <label>FN MAG machine gun</label>
-    <description>A rugged belt-fed general-purpose machine gun firing full-power ammunition. It is the heaviest infantry weapon a single soldier can carry. Its sustained fire is devastating, and so is its appetite for ammunition.</description>
+    <description>A rugged belt-fed general-purpose machine gun firing full-power ammunition. It is the heaviest infantry weapon a single soldier can carry. Its sustained fire is devastating, and so is its appetite for ammunition.\n\nAn ordinary soldier carries it in the pack and, once drafted, sets it up on an adjacent cell to fire; only someone of large build, or with the strength of implants or power armor, can fire it from the hands.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_Turret_FNMAG</ThingDef>
+    </descriptionHyperlinks>
     <modExtensions>
       <li Class="Fortified.HeavyEquippableExtension">
         <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
@@ -321,6 +324,19 @@
       <Steel>100</Steel>
       <ComponentIndustrial>10</ComponentIndustrial>
     </costList>
+    <comps>
+      <!-- 收進背包（拿得動的人則直接拿在手上），徵召後架成 ROCA_Turret_FNMAG；見 1.7/Defs/ROCA_FNMAG.xml。 -->
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="CompProperties_UseEffect">
+        <compClass>Fortified.CompMinifyToInventory</compClass>
+      </li>
+      <li Class="Fortified.CompProperties_DeployableGun">
+        <turret>ROCA_Turret_FNMAG</turret>
+      </li>
+    </comps>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>
@@ -356,16 +372,46 @@
     </tools>
   </ThingDef>
 
+  <!-- FN MAG 的架設槍身。CE 架設與拾起時會搬運彈匣，彈藥組與彈匣容量必須和 ROCA_FNMAG 相同。 -->
+  <ThingDef ParentName="BaseWeaponTurret">
+    <defName>ROCA_Gun_FNMAG</defName>
+    <label>FN MAG machine gun</label>
+    <description>A general-purpose machine gun, set up on its bipod.</description>
+    <graphicData>
+      <texPath>Things/Building/Security/ROCA/T74_Gun</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <AccuracyTouch>0.42</AccuracyTouch>
+      <AccuracyShort>0.54</AccuracyShort>
+      <AccuracyMedium>0.61</AccuracyMedium>
+      <AccuracyLong>0.51</AccuracyLong>
+      <RangedWeapon_Cooldown>2.4</RangedWeapon_Cooldown>
+    </statBases>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>ROCA_Bullet_762mm</defaultProjectile>
+        <warmupTime>1.1</warmupTime>
+        <range>38.9</range>
+        <burstShotCount>11</burstShotCount>
+        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+        <soundCast>Shot_AssaultRifle</soundCast>
+        <soundCastTail>GunTail_Heavy</soundCastTail>
+        <muzzleFlashScale>12</muzzleFlashScale>
+        <targetParams>
+          <canTargetLocations>true</canTargetLocations>
+        </targetParams>
+      </li>
+    </verbs>
+  </ThingDef>
+
   <!-- ============ 66 火箭彈發射器 (LAW) ============ -->
   <ThingDef ParentName="BaseHumanMakeableGun">
     <defName>ROCA_M72Rocket</defName>
     <label>66mm rocket launcher</label>
     <description>A lightweight, disposable, single-shot anti-armor rocket launcher. Its shaped-charge rocket is a credible threat to armored vehicles.</description>
-    <modExtensions>
-      <li Class="Fortified.HeavyEquippableExtension">
-        <EquippableDef>ROCA_HeavySupportWeapon</EquippableDef>
-      </li>
-    </modExtensions>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_M72Rocket</texPath>
       <graphicClass>Graphic_Single</graphicClass>

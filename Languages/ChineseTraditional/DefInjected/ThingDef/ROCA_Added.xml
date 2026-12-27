@@ -9,7 +9,7 @@
   <ROCA_Apparel_FlightSuit.label>飛行服</ROCA_Apparel_FlightSuit.label>
   <ROCA_Apparel_FlightSuit.description>空勤人員穿的阻燃連身服，外罩抗G褲、救生背心與傘具吊帶。訓練用的是鮮豔的橘色，好讓搜救隊找得到跳傘的飛行員；作戰任務則塗成橄欖綠，理由正好相反。</ROCA_Apparel_FlightSuit.description>
   <ROCA_Apparel_FlightHelmet.label>飛行頭盔</ROCA_Apparel_FlightHelmet.label>
-  <ROCA_Apparel_FlightHelmet.description>附深色遮陽鏡與內建耳機的輕量空勤頭盔。設計用來在座艙內與彈射時保護頭部免受碰撞，不是用來擋子彈的。</ROCA_Apparel_FlightHelmet.description>
+  <ROCA_Apparel_FlightHelmet.description>附深色遮陽鏡與內建耳機的輕量空勤頭盔。設計上並不防彈而是在座艙內與緊急彈射時保護頭部免受碰撞，。</ROCA_Apparel_FlightHelmet.description>
   <ROCA_Apparel_FlightHelmetOxygen.label>飛行頭盔（氧氣面罩）</ROCA_Apparel_FlightHelmetOxygen.label>
   <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮陽鏡的輕量空勤頭盔，並扣上了氧氣面罩。在地面上多少也能隔絕一些髒空氣。</ROCA_Apparel_FlightHelmetOxygen.description>
   <ROCA_Apparel_HelmetPASGT.label>PASGT頭盔</ROCA_Apparel_HelmetPASGT.label>
@@ -62,7 +62,7 @@
   <ROCA_WeaponCrate_T65Rifle.label>T65步槍箱</ROCA_WeaponCrate_T65Rifle.label>
   <ROCA_WeaponCrate_T65Rifle.description>密封的運輸箱，裝有十把T65突擊步槍。打開即可取出步槍。</ROCA_WeaponCrate_T65Rifle.description>
   <ROCA_FNMAG.label>班用機槍</ROCA_FNMAG.label>
-  <ROCA_FNMAG.description>堅固耐用的彈鏈供彈通用機槍，發射全威力彈藥。是單兵可攜帶的最重步兵武器，持續射擊時威力驚人，可彈藥消耗也同樣可觀。</ROCA_FNMAG.description>
+  <ROCA_FNMAG.description>堅固耐用的彈鏈供彈通用機槍，發射全威力彈藥。是單兵可攜帶的最重步兵武器，持續射擊時威力驚人，可彈藥消耗也同樣可觀。\n\n一般士兵可以收在背包裡攜帶，徵召後架設到相鄰格射擊；體型夠大，或有義肢、動力裝甲輔助的人才能直接提在手上開火。</ROCA_FNMAG.description>
   <ROCA_FNMAG.tools.barrel.label>槍管</ROCA_FNMAG.tools.barrel.label>
   <ROCA_FNMAG.tools.stock.label>槍托</ROCA_FNMAG.tools.stock.label>
   <ROCA_M249SAW.label>M249班用自動武器</ROCA_M249SAW.label>

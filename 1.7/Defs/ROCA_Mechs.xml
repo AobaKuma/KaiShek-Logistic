@@ -480,19 +480,19 @@
       </li>
       <li Class="Fortified.CompProperties_VehicleWeapon">
         <defaultWeapon>ROCA_MechGun_CarrierHMG</defaultWeapon>
-        <!-- 武器站架在車室頂上 -->
+        <!-- 位移對齊車體貼圖前甲板上的砲塔環 -->
         <drawData>
           <dataNorth>
-            <offset>(0,0,0.35)</offset>
+            <offset>(0,0,0.73)</offset>
           </dataNorth>
           <dataSouth>
-            <offset>(0,0,0.45)</offset>
+            <offset>(0,0,-0.59)</offset>
           </dataSouth>
           <dataEast>
-            <offset>(0.35,0,0.75)</offset>
+            <offset>(0.60,0,0.17)</offset>
           </dataEast>
           <dataWest>
-            <offset>(-0.35,0,0.75)</offset>
+            <offset>(-0.60,0,0.17)</offset>
           </dataWest>
         </drawData>
         <inheritCarrierPaint>true</inheritCarrierPaint>

@@ -7,7 +7,8 @@
     - minYearsInPreviousRank：停年（在前一階待滿的遊戲年數，1 年 = 60 天）。士官兵由一兵、軍官由少尉各從 0.25 年（15 天）起，每階加 0.25 年。
     - skillRequirements：個人技能門檻；軍官另外套用所選兵科（ROCA_BranchDef）的技能門檻。
     - billetSoldiersPer / billetMin / billetMax：編制員額。同一軌道（士兵/軍官）中「此階或更高」的人數上限
-      = clamp(max(billetMin, 軍人數 / billetSoldiersPer), billetMax)。0 = 不限。
+      = max(min(軍人數 / billetSoldiersPer, billetMax), 更高階人數 + billetMin)。billetSoldiersPer 0 = 不限。
+      billetMin 預設 2：每一階在更高階者之外都保有兩個名額，持有人升不上去時，仍有第二人能遞補到目前開放的最高軍銜。
     - abilities / supports：曾任此階即永久保有（依實際經歷）；statOffsets/statFactors 只在現任此階時生效。
     - 兵／士／官之間的晉升（上兵→下士、士官→少尉）與少校須先受訓：在軍階掛 ROCA_TrainingExtension。
     - 理論上地圖上只會有一個班；排以上的編制以「呼叫支援」的形式存在（見 ROCA_Supports.xml）。
@@ -483,7 +484,7 @@
     </statOffsets>
   </ROCALogistic.ROCA_RankDef>
 
-  <!-- ===================== 將官（終局目標，員額 1） ===================== -->
+  <!-- ===================== 將官（終局目標，每階員額 2） ===================== -->
 
   <ROCALogistic.ROCA_RankDef>
     <defName>ROCA_Rank_MajorGeneral</defName>
@@ -506,7 +507,7 @@
       <li><skill>Intellectual</skill><minLevel>10</minLevel></li>
     </skillRequirements>
     <billetSoldiersPer>25</billetSoldiersPer>
-    <billetMax>1</billetMax>
+    <billetMax>2</billetMax>
     <supports>
       <li>ROCA_Support_DivisionArtillery</li>
     </supports>
@@ -537,7 +538,7 @@
       <li><skill>Intellectual</skill><minLevel>11</minLevel></li>
     </skillRequirements>
     <billetSoldiersPer>30</billetSoldiersPer>
-    <billetMax>1</billetMax>
+    <billetMax>2</billetMax>
     <statOffsets>
       <SocialImpact>0.35</SocialImpact>
       <MentalBreakThreshold>-0.1</MentalBreakThreshold>
@@ -565,7 +566,7 @@
       <li><skill>Intellectual</skill><minLevel>12</minLevel></li>
     </skillRequirements>
     <billetSoldiersPer>40</billetSoldiersPer>
-    <billetMax>1</billetMax>
+    <billetMax>2</billetMax>
     <statOffsets>
       <SocialImpact>0.4</SocialImpact>
       <MentalBreakThreshold>-0.12</MentalBreakThreshold>
@@ -593,7 +594,7 @@
       <li><skill>Intellectual</skill><minLevel>13</minLevel></li>
     </skillRequirements>
     <billetSoldiersPer>50</billetSoldiersPer>
-    <billetMax>1</billetMax>
+    <billetMax>2</billetMax>
     <statOffsets>
       <SocialImpact>0.5</SocialImpact>
       <MentalBreakThreshold>-0.15</MentalBreakThreshold>

@@ -13,3 +13,4 @@ C:\Users\user\AppData\Local\Temp\claude\s\903995030404\scratchpad\rt\out\ROCA_Au
 C:\Users\user\AppData\Local\Temp\claude\s\476623616406\scratchpad\build2\ROCA_AutoTest.dll
 C:\Users\user\AppData\Local\Temp\claude\s\169084770733\scratchpad\out\at\ROCA_AutoTest.dll
 C:\Users\user\AppData\Local\Temp\claude\s\476623616406\scratchpad\bldt\ROCA_AutoTest.dll
+C:\Users\user\AppData\Local\Temp\claude\s\061313198298\scratchpad\harness\ROCA_AutoTest.dll

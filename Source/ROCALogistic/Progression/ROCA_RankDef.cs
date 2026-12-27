@@ -57,12 +57,13 @@ namespace ROCALogistic
         public List<ROCA_SkillReq> skillRequirements = new List<ROCA_SkillReq>();
 
         /// <summary>
-        /// Billet quota (編制員額). If &gt; 0, at most max(billetMin, soldiers / billetSoldiersPer) soldiers
-        /// of this track may hold this rank or higher. 0 = unlimited.
+        /// Billet quota (編制員額). If &gt; 0, at most max(soldiers / billetSoldiersPer, holders of higher ranks + billetMin)
+        /// soldiers of this track may hold this rank or higher. 0 = unlimited.
         /// </summary>
         public int billetSoldiersPer = 0;
-        public int billetMin = 1;
-        /// <summary>Hard cap on the billet; -1 = none.</summary>
+        /// <summary>Billets always kept for this rank itself. Two, so a holder who cannot advance does not block the ladder.</summary>
+        public int billetMin = 2;
+        /// <summary>Cap on the head count part of the billet; -1 = none. billetMin still applies.</summary>
         public int billetMax = -1;
 
         /// <summary>Entering this rank requires choosing an officer branch (only when the soldier has none yet).</summary>

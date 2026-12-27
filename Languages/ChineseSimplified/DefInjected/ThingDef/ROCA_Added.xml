@@ -62,7 +62,7 @@
   <ROCA_WeaponCrate_T65Rifle.label>T65步枪箱</ROCA_WeaponCrate_T65Rifle.label>
   <ROCA_WeaponCrate_T65Rifle.description>密封的运输箱，装有十把T65突击步枪。打开即可取出步枪。</ROCA_WeaponCrate_T65Rifle.description>
   <ROCA_FNMAG.label>FN MAG机枪</ROCA_FNMAG.label>
-  <ROCA_FNMAG.description>坚固耐用的弹链供弹通用机枪，发射全威力弹药。是单兵可携带的最重步兵武器，持续射击时威力惊人，但弹药消耗也同样可观。</ROCA_FNMAG.description>
+  <ROCA_FNMAG.description>坚固耐用的弹链供弹通用机枪，发射全威力弹药。是单兵可携带的最重步兵武器，持续射击时威力惊人，但弹药消耗也同样可观。\n\n普通士兵可以收在背包里携带，征召后架设到相邻格射击；体型够大，或有义肢、动力装甲辅助的人才能直接提在手上开火。</ROCA_FNMAG.description>
   <ROCA_FNMAG.tools.barrel.label>枪管</ROCA_FNMAG.tools.barrel.label>
   <ROCA_FNMAG.tools.stock.label>枪托</ROCA_FNMAG.tools.stock.label>
   <ROCA_M249SAW.label>M249班用自动武器</ROCA_M249SAW.label>

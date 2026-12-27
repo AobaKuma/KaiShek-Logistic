@@ -133,7 +133,7 @@ It raises the promotion limit, but monthly front attrition rises from {1} to {2}
   <ROCA_DMC_LevelNeedFront>front {0} / {1} (stalemate or better)</ROCA_DMC_LevelNeedFront>
   <ROCA_DMC_LevelNeedRank>someone must hold {0} or higher</ROCA_DMC_LevelNeedRank>
   <ROCA_DMC_NextRequirements>Requirements:\n- merit {0}\n- front at least {1}\n- a soldier of rank {2} or higher</ROCA_DMC_NextRequirements>
-  <ROCA_DMC_ScenPartSummary>The colonists are already enlisted with the Defense Mobilization Command as {0}s (cooperation level 1, no recruiter needed).</ROCA_DMC_ScenPartSummary>
+  <ROCA_DMC_ScenPartSummary>The colonists are already enlisted with the Defense Mobilization Command as {0}s (cooperation level {1}, no recruiter needed).</ROCA_DMC_ScenPartSummary>
 
   <!-- Recruiter visit (DESIGN §3.1) -->
   <ROCA_DMC_AnswerBroadcast>Answer {0}'s recruitment broadcast</ROCA_DMC_AnswerBroadcast>

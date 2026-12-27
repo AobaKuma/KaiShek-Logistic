@@ -14,6 +14,13 @@
       <Bulk>3</Bulk>
     </value>
   </Operation>
+  <!-- 三種首領情報（ROCA_Intel_*）：1 kg，與上面的數據核心（2 kg、3）同比例 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[@Name="ROCA_IntelBase"]/statBases</xpath>
+    <value>
+      <Bulk>1.5</Bulk>
+    </value>
+  </Operation>
   <Operation Class="PatchOperationAdd">
     <xpath>Defs/ThingDef[defName="ROCA_QuestDocument"]/statBases</xpath>
     <value>

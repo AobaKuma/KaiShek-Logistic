@@ -530,10 +530,10 @@ namespace ROCALogistic
         // ================================================================== mutations
 
         /// <summary>
-        /// First contact: the DMC begins tracking the front. Starts at cooperation level 1 unless
-        /// <paramref name="levelFromRanks"/> (old-save migration), which derives the level from ranks already held.
+        /// First contact: the DMC begins tracking the front. Starts at <paramref name="startLevel"/> (null = the lowest) with the merit
+        /// that level asks for, unless <paramref name="levelFromRanks"/> (old-save migration), which derives the level from ranks already held.
         /// </summary>
-        public void StartContact(bool sendLetter = true, bool levelFromRanks = false)
+        public void StartContact(bool sendLetter = true, bool levelFromRanks = false, ROCA_CooperationLevelDef startLevel = null)
         {
             if (contacted)
             {
@@ -552,7 +552,8 @@ namespace ROCALogistic
             if (!levelFromRanks)
             {
                 // Migrated saves leave this null; the next tick assigns it from existing ranks.
-                level = ROCA_CooperationLevelDef.Lowest;
+                level = startLevel ?? ROCA_CooperationLevelDef.Lowest;
+                merit = Mathf.Max(merit, level?.meritRequired ?? 0);
             }
             AddLog(0f, "ROCA_DMC_Log_Contact".Translate());
             if (sendLetter)

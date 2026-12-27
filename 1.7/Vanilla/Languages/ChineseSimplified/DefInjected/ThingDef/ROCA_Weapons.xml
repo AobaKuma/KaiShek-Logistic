@@ -41,6 +41,7 @@
   <ROCA_Kestrel.verbs.Verb_ShootOneUse.label>红隼反装甲火箭</ROCA_Kestrel.verbs.Verb_ShootOneUse.label>
   <ROCA_KestrelII.verbs.Verb_ShootOneUse.label>红隼二型反装甲火箭</ROCA_KestrelII.verbs.Verb_ShootOneUse.label>
   <ROCA_Gun_T74GPMG.verbs.Verb_Shoot.label>T74通用机枪</ROCA_Gun_T74GPMG.verbs.Verb_Shoot.label>
+  <ROCA_Gun_FNMAG.verbs.Verb_Shoot.label>FN MAG机枪</ROCA_Gun_FNMAG.verbs.Verb_Shoot.label>
   <ROCA_Gun_Mortar81mm.verbs.Verb_Shoot.label>81mm步兵迫击炮</ROCA_Gun_Mortar81mm.verbs.Verb_Shoot.label>
   <ROCA_XT68AR.verbs.Verb_Shoot.label>XT68突击步枪</ROCA_XT68AR.verbs.Verb_Shoot.label>
 </LanguageData>

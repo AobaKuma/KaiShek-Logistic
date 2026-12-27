@@ -6,7 +6,7 @@ namespace ROCALogistic
 {
     /// <summary>
     /// "Already enlisted" start (DESIGN §3.4): the colony begins attached to the Defense Mobilization
-    /// Command at cooperation level 1, and every starting colonist fit for service holds a rank. Skips the recruiter.
+    /// Command at <see cref="startingLevel"/>, and every starting colonist fit for service holds a rank. Skips the recruiter.
     /// Used by the Lost Squad scenario.
     /// </summary>
     public class ScenPart_DMCContacted : ScenPart
@@ -14,19 +14,28 @@ namespace ROCALogistic
         /// <summary>Rank given to every starting colonist. Null = the entry rank (private).</summary>
         public ROCA_RankDef startingRank;
 
+        /// <summary>Cooperation level the colony starts at. Null = the lowest.</summary>
+        public ROCA_CooperationLevelDef startingLevel;
+
+        private ROCA_CooperationLevelDef Level => startingLevel ?? ROCA_CooperationLevelDef.Lowest;
+
         private ROCA_RankDef Rank => startingRank ?? ROCARankUtil.LowestRank;
 
         public override string Summary(Scenario scen)
         {
-            return "ROCA_DMC_ScenPartSummary".Translate(Rank?.label ?? "-");
+            return "ROCA_DMC_ScenPartSummary".Translate(Rank?.label ?? "-", Level?.level ?? 1);
         }
 
         public override void DoEditInterface(Listing_ScenEdit listing)
         {
-            Rect rect = listing.GetScenPartRect(this, RowHeight);
-            if (Widgets.ButtonText(rect, Rank?.LabelCap ?? "-"))
+            Rect rect = listing.GetScenPartRect(this, RowHeight * 2f);
+            if (Widgets.ButtonText(rect.TopHalf(), Rank?.LabelCap ?? "-"))
             {
                 FloatMenuUtility.MakeMenu(ROCARankUtil.RanksAscending, r => r.LabelCap, r => () => startingRank = r);
+            }
+            if (Widgets.ButtonText(rect.BottomHalf(), WorldComponent_DMC.LevelLabel(Level)))
+            {
+                FloatMenuUtility.MakeMenu(ROCA_CooperationLevelDef.Ordered, l => WorldComponent_DMC.LevelLabel(l), l => () => startingLevel = l);
             }
         }
 
@@ -41,7 +50,7 @@ namespace ROCALogistic
             {
                 return;
             }
-            c.StartContact(sendLetter: false);
+            c.StartContact(sendLetter: false, startLevel: Level);
             ROCA_RankDef rank = Rank;
             if (rank == null)
             {
@@ -60,8 +69,9 @@ namespace ROCALogistic
         {
             base.ExposeData();
             Scribe_Defs.Look(ref startingRank, "startingRank");
+            Scribe_Defs.Look(ref startingLevel, "startingLevel");
         }
 
-        public override int GetHashCode() => base.GetHashCode() ^ (startingRank?.shortHash ?? 0);
+        public override int GetHashCode() => base.GetHashCode() ^ (startingRank?.shortHash ?? 0) ^ ((startingLevel?.shortHash ?? 0) << 16);
     }
 }

@@ -86,6 +86,12 @@
   <ROCA_Pallet_Medium.description>坚固的木制货盘，让货物不直接接触地面，底下留有搬运车货叉的空间。封存的仓储货箱只能放在货盘上，而且要整个落在同一块货盘上。较大的货盘可以放好几个小货箱。</ROCA_Pallet_Medium.description>
   <ROCA_Pallet_Large.label>大型货盘</ROCA_Pallet_Large.label>
   <ROCA_Pallet_Large.description>坚固的木制货盘，让货物不直接接触地面，底下留有搬运车货叉的空间。封存的仓储货箱只能放在货盘上，而且要整个落在同一块货盘上。较大的货盘可以放好几个小货箱。</ROCA_Pallet_Large.description>
+  <ROCA_PalletPlastic_Small.label>小型塑料货盘</ROCA_PalletPlastic_Small.label>
+  <ROCA_PalletPlastic_Small.description>一体成型的塑料货盘，让货物不直接接触地面，底下留有搬运车货叉的空间。没有木刺，不吸水，一擦就干净，有助于保持仓库整洁，也比木制货盘耐用，但是容易烧起来，而且只要还在燃烧就会不断放出毒烟。\n\n封存的仓储货箱只能放在货盘上，而且要整个落在同一块货盘上。较大的货盘可以放好几个小货箱。\n\n无法自行制造，只能向商人购买或由任务奖励取得。可以拆下搬走。</ROCA_PalletPlastic_Small.description>
+  <ROCA_PalletPlastic_Medium.label>塑料货盘</ROCA_PalletPlastic_Medium.label>
+  <ROCA_PalletPlastic_Medium.description>一体成型的塑料货盘，让货物不直接接触地面，底下留有搬运车货叉的空间。没有木刺，不吸水，一擦就干净，有助于保持仓库整洁，也比木制货盘耐用，但是容易烧起来，而且只要还在燃烧就会不断放出毒烟。\n\n封存的仓储货箱只能放在货盘上，而且要整个落在同一块货盘上。较大的货盘可以放好几个小货箱。\n\n无法自行制造，只能向商人购买或由任务奖励取得。可以拆下搬走。</ROCA_PalletPlastic_Medium.description>
+  <ROCA_PalletPlastic_Large.label>大型塑料货盘</ROCA_PalletPlastic_Large.label>
+  <ROCA_PalletPlastic_Large.description>一体成型的塑料货盘，让货物不直接接触地面，底下留有搬运车货叉的空间。没有木刺，不吸水，一擦就干净，有助于保持仓库整洁，也比木制货盘耐用，但是容易烧起来，而且只要还在燃烧就会不断放出毒烟。\n\n封存的仓储货箱只能放在货盘上，而且要整个落在同一块货盘上。较大的货盘可以放好几个小货箱。\n\n无法自行制造，只能向商人购买或由任务奖励取得。可以拆下搬走。</ROCA_PalletPlastic_Large.description>
   <ROCA_PalletJack.label>手动液压搬运车</ROCA_PalletJack.label>
   <ROCA_PalletJack.description>用手柄打压的液压搬运车。货叉伸进货盘，把货物顶起到刚好离开货盘的高度。需要搬移仓储货箱时，殖民者会自己去取车，用完再停好。\n\n大型货箱（2×2 以上）一定要有搬运车才能搬。较小的货箱可以徒手推，但用搬运车比较快。\n\n用完会停到最近的空停放点；没有停放点就停回原处。</ROCA_PalletJack.description>
   <ROCA_PalletJackSpot.label>搬运车停放点</ROCA_PalletJackSpot.label>

@@ -276,6 +276,7 @@ namespace ROCA_AutoTest
             WorldComponent_DMC dmc = WorldComponent_DMC.Get;
             Check(dmc != null && dmc.Active, "In contact with the Defense Mobilization Command from the start");
             Check(dmc?.Faction != null, "The DMC faction exists", dmc?.Faction?.Name);
+            StartingKitChecks(map, colonists, dmc);
             if (colonists.Count == 0 || dmc?.Faction == null)
             {
                 yield break;
@@ -524,6 +525,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in MachineGunSection(map, officer)) { yield return w; }
             }
+            if (Wanted("fnmag"))
+            {
+                foreach (int w in EmplacedGunSection(map, officer)) { yield return w; }
+            }
             if (Wanted("t91"))
             {
                 foreach (int w in GrenadeGunSection(map, officer)) { yield return w; }
@@ -639,6 +644,28 @@ namespace ROCA_AutoTest
                 other.Destroy();
             }
             return packs.FirstOrDefault();
+        }
+
+        /// <summary>What the Lost Squad scenario starts with: cooperation level 2 and a full squad kit, on the ground or already worn.</summary>
+        private static void StartingKitChecks(Map map, List<Pawn> colonists, WorldComponent_DMC dmc)
+        {
+            Check(dmc?.level?.level == 2 && dmc.merit == dmc.level.meritRequired, "Starts at cooperation level 2 with its merit", dmc?.level?.defName + ", merit " + dmc?.merit);
+            AcceptanceReport request = WorldComponent_DMCSupply.Get.equipment.CanRequest(map);
+            Check(request.Accepted, "Supplies can be requested from the start", request.Reason);
+            List<Thing> all = map.listerThings.AllThings.Where(t => t.def.category == ThingCategory.Item)
+                .Concat(colonists.SelectMany(p => p.apparel.WornApparel)).Concat(colonists.SelectMany(p => p.equipment.AllEquipmentListForReading)).ToList();
+            int Count(string defName) => all.Where(t => t.def.defName == defName).Sum(t => t.stackCount);
+            List<(string, int)> kit = new List<(string, int)> { ("ROCA_T65K2AR", 2), ("ROCA_M249SAW", 1), ("ROCA_Apparel_M1Helmet", 5), ("ROCA_Apparel_MaskPouch", 3), ("ROCA_Apparel_RadioBackpack", 1), ("ROCA_Apparel_JavelinLauncher", 1), ("ROCA_Weeder", 1) };
+            if (ModsConfig.IsActive("CETeam.CombatExtended"))
+            {
+                kit.Add(("Ammo_556x45mmNATO_FMJ", 1500));
+                kit.Add(("Ammo_9x19mmPara_FMJ", 150));
+            }
+            foreach ((string defName, int n) in kit) { Check(Count(defName) >= n, "Starting kit: " + defName, Count(defName) + " / " + n); }
+            int missiles = Count("ROCA_Missile_Javelin") + all.Select(t => t.TryGetComp<CompJavelinLauncher>()).Where(c => c != null).Sum(c => c.RemainingCharges);
+            Check(missiles == 1, "Exactly one Javelin missile, already in its launcher", missiles.ToString());
+            Info("Weapons in hand: " + string.Join(", ", colonists.Select(p => p.equipment.Primary?.def.defName ?? "none")));
+            Info("Scenario summary: " + Find.Scenario.GetFullInformationText().Replace("\n", " / "));
         }
 
         /// <summary>Echelon promotion, commanders, and the main unit's type: free the first time, paperwork afterwards.</summary>
@@ -784,6 +811,28 @@ namespace ROCA_AutoTest
                 // The top post is filled by whoever met minRankHeld, so it uses a billet of every lower rank as well.
                 bool fits = needed.Select((e, i) => ROCARankUtil.BilletAllowed(i == 0 ? top.minRankHeld : e.commanderRank, men) is int n && (n < 0 || n >= i + 1)).All(x => x);
                 Check(fits, "With " + men + " soldiers the billets allow every commander of a " + top.label, string.Join(", ", needed.Select(e => e.label + " " + ROCARankUtil.BilletAllowed(e.commanderRank, men))));
+            }
+
+            // one soldier stuck at every rank must not keep a second from the highest open rank
+            string full = "ROCA_Block_Billet".Translate(9, 9);
+            full = full.Substring(0, full.IndexOf('9'));
+            foreach (ROCARankTrack track in new[] { ROCARankTrack.Enlisted, ROCARankTrack.Officer })
+            {
+                foreach (Pawn p in ROCARankUtil.AllSoldiers().ToList()) { ROCARankUtil.SetRank(p, ROCARankUtil.LowestRank, null); }
+                int men = ROCARankUtil.ColonySoldierCount();
+                List<ROCA_RankDef> ladder = ROCARankUtil.RanksAscending.Where(r => r.track == track && r.billetSoldiersPer > 0 && r.requiredColonySoldiers <= men).ToList();
+                ROCA_BranchDef branch = track == ROCARankTrack.Officer ? BranchOf("Infantry") : null;
+                bool Full(Pawn p, ROCA_RankDef r) => ROCARankUtil.PromotionBlockers(p, r, branch).Any(x => x.StartsWith(full));
+                for (int i = 0; i < ladder.Count; i++) { ROCARankUtil.SetRank(extras[i], ladder[i], branch); }
+                Pawn climber = extras[ladder.Count], third = extras[ladder.Count + 1];
+                ROCA_RankDef highest = ladder.Last(), blocked = null;
+                foreach (ROCA_RankDef r in ladder)
+                {
+                    if (Full(climber, r)) { blocked = r; break; }
+                    ROCARankUtil.SetRank(climber, r, branch);
+                }
+                Check(blocked == null && ROCARankUtil.BilletHolders(highest, null) == 2, "With one soldier stuck at every rank, a second still reaches " + highest.label + " (" + men + " soldiers)", blocked == null ? null : "full at " + blocked.label);
+                Check(Full(third, highest), "A third " + highest.label + " is refused");
             }
 
             // losses do not lower the echelon
@@ -2338,6 +2387,11 @@ namespace ROCA_AutoTest
         private static IEnumerable<int> RocketSection(Map map)
         {
             Section("M72 rocket");
+            Pawn small = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+            small.apparel.DestroyAll();
+            bool carries = EquipmentUtility.CanEquip(ThingMaker.MakeThing(ThingDef.Named("ROCA_M72Rocket")), small, out string whyNot);
+            Check(carries && !EquipmentUtility.CanEquip(ThingMaker.MakeThing(ThingDef.Named("ROCA_M249SAW")), small), "An ordinary soldier can hold the rocket, but still not the M249", small.BodySize + ": " + whyNot);
+            small.Destroy();
             if (ModsConfig.IsActive("CETeam.CombatExtended")) { yield break; }
             ThingDef rocket = ThingDef.Named("ROCA_M72Rocket");
             Info("M72 value " + rocket.BaseMarketValue + ", Kestrel " + ThingDef.Named("ROCA_Kestrel").BaseMarketValue);
@@ -2475,6 +2529,149 @@ namespace ROCA_AutoTest
             race.baseBodySize = size;
             if (!raider.Destroyed) { raider.Destroy(); }
             raider.Corpse?.Destroy();
+            officer.drafter.Drafted = false;
+        }
+
+        /// <summary>The FN MAG: an ordinary gun that a soldier who cannot hold it carries in the pack and sets up. The emplacement keeps that same gun.</summary>
+        private static IEnumerable<int> EmplacedGunSection(Map map, Pawn officer)
+        {
+            Section("FN MAG machine gun");
+            bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
+            ThingDef gunDef = ThingDef.Named("ROCA_FNMAG"), turretDef = ThingDef.Named("ROCA_Turret_FNMAG"), bullet = ThingDef.Named(ce ? "Bullet_762x51mmNATO_FMJ" : "ROCA_Bullet_762mm");
+            Check(!turretDef.BuildableByPlayer && !DefDatabase<RecipeDef>.AllDefs.Any(r => r.ProducedThingDef == turretDef), "The emplacement cannot be built or made on its own");
+            if (!FiringRange(map, out IntVec3 middle)) { yield break; }
+            IntVec3 post = middle + new IntVec3(-10, 0, 0), east = post + IntVec3.East, field = middle + new IntVec3(8, 0, 0);
+            officer.jobs.StopAll();
+            officer.Position = post;
+            officer.Notify_Teleported();
+            officer.drafter.Drafted = true;
+            officer.equipment.DestroyAllEquipment();
+            ThingWithComps gun = (ThingWithComps)ThingMaker.MakeThing(gunDef);
+            gun.GetComp<CompQuality>().SetQuality(QualityCategory.Masterwork, null);
+            gun.HitPoints = gun.MaxHitPoints / 2;
+            GenSpawn.Spawn(gun, post + IntVec3.North, map);
+            Check(!EquipmentUtility.CanEquip(gun, officer, out string why), "An ordinary soldier cannot hold it", officer.BodySize + ": " + why);
+            CompUsable usable = gun.GetComp<CompUsable>();
+            FloatMenuOption pick = usable.CompFloatMenuOptions(officer).Single();
+            Check(!pick.Disabled, "On the ground, it can be picked up", pick.Label);
+            pick.action();
+            for (int i = 0; i < 600 && gun.Spawned; i++) { Find.TickManager.DoSingleTick(); }
+            Check(officer.inventory.innerContainer.Contains(gun) && officer.equipment.Primary == null, "Picked up, it goes into the pack", gun.ParentHolder + "");
+            officer.jobs.StopAll();
+            officer.Position = post;
+            officer.Notify_Teleported();
+            List<Command_Target> Buttons() { Select(officer); return officer.GetGizmos().OfType<Command_Target>().Where(c => c.defaultLabel == "FFF.DeployableGun.SetUp".Translate(turretDef.label)).ToList(); }
+            List<Command_Target> found = Buttons();
+            Check(found.Count == 1 && !found[0].Disabled, "From the pack, it has one button to set it up", found.Count.ToString());
+            if (found.Count == 0) { yield break; }
+            Find.CameraDriver.SetRootPosAndSize(officer.DrawPos, 6f);
+            foreach (int w in Shot("97d_FNMAG_Stowed", 0.5)) { yield return w; }
+            officer.drafter.Drafted = false;
+            Check(Buttons().Single().Disabled, "Not while undrafted");
+            officer.drafter.Drafted = true;
+            Thing wall = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, ThingDefOf.Steel), east, map);
+            Check(!gun.GetComp<Fortified.CompDeployableGun>().SetUp(east, officer) && officer.inventory.innerContainer.Contains(gun), "On a blocked cell, it stays in the pack");
+            wall.Destroy();
+            CompBiocodable code = gun.GetComp<CompBiocodable>();
+            if (code != null)
+            {
+                Pawn other = map.mapPawns.FreeColonists.First(p => p != officer);
+                code.CodeFor(other);
+                Check(Buttons().Single().Disabled, "Not when it is coded for someone else");
+                code.UnCode();
+            }
+
+            int Rounds(object t)
+            {
+                object ammo = t is Building_Turret ? AccessTools.Property(t.GetType(), "CompAmmo").GetValue(t) : ((ThingWithComps)t).AllComps.First(c => c.GetType().Name == "CompAmmoUser");
+                return (int)AccessTools.Property(ammo.GetType(), "CurMagCount").GetValue(ammo);
+            }
+            if (ce)
+            {
+                object ammo = gun.AllComps.First(c => c.GetType().Name == "CompAmmoUser");
+                AccessTools.Property(ammo.GetType(), "CurMagCount").SetValue(ammo, 37);
+                // Combat Extended fills a turret that is first put down away from home
+                Building_Turret full = (Building_Turret)ThingMaker.MakeThing(turretDef);
+                object fullAmmo = AccessTools.Property(full.GetType(), "CompAmmo").GetValue(full);
+                AccessTools.Property(fullAmmo.GetType(), "CurMagCount").SetValue(fullAmmo, 100);
+                ThingWithComps empty = (ThingWithComps)ThingMaker.MakeThing(gunDef);
+                object emptyAmmo = empty.AllComps.First(c => c.GetType().Name == "CompAmmoUser");
+                AccessTools.Property(emptyAmmo.GetType(), "CurMagCount").SetValue(emptyAmmo, 0);
+                full.GetComp<Fortified.CompEmplacedGun>().Hold(empty, officer);
+                Check(Rounds(full) == 0, "An empty gun does not become a loaded emplacement", Rounds(full).ToString());
+                LayAmmo(map, ThingDef.Named("Ammo_762x51mmNATO_FMJ"), 400, post + new IntVec3(-1, 0, 1));
+            }
+            Buttons().Single().action(east);
+            Building_Turret up = east.GetEdifice(map) as Building_Turret;
+            Check(up?.def == turretDef && !officer.inventory.innerContainer.Contains(gun) && !gun.Destroyed && officer.CurJobDef == JobDefOf.ManTurret, "Set up, and the soldier mans it", up + " / " + officer.CurJobDef);
+            if (up == null) { yield break; }
+            Check(up.HitPoints == up.MaxHitPoints / 2, "It is as worn as the gun", up.HitPoints + "/" + up.MaxHitPoints);
+            if (ce) { Check(Rounds(up) == 37 && Rounds(gun) == 0, "The rounds move to the emplacement", Rounds(up) + " / " + Rounds(gun)); }
+
+            Pawn raider = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("Mech_CentipedeBlaster"), Faction.OfMechanoids, PawnGenerationContext.NonPlayer));
+            raider.equipment?.DestroyAllEquipment();
+            GenSpawn.Spawn(raider, field, map);
+            raider.stances.stunner.StunFor(40000, null, false);
+            HashSet<int> shots = new HashSet<int>();
+            bool shown = false;
+            for (int i = 0; i < 6000 && shots.Count < 11; i++)
+            {
+                Find.TickManager.DoSingleTick();
+                foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => b.def == bullet)) { shots.Add(b.thingIDNumber); }
+                if (!shown && shots.Count >= 3)
+                {
+                    shown = true;
+                    Find.Selector.ClearSelection();
+                    Find.CameraDriver.SetRootPosAndSize(officer.DrawPos, 6f);
+                    foreach (int w in Shot("97e_FNMAG_SetUp_Firing", 0.1)) { yield return w; }
+                }
+                if (i % 60 == 0) { yield return 1; }
+            }
+            Check(shots.Count >= 11, "It fires", shots.Count + " rounds, " + officer.CurJobDef + ", target " + up.CurrentTarget);
+            if (!raider.Destroyed) { raider.Destroy(); }
+            raider.Corpse?.Destroy();
+            officer.jobs.StopAll();
+
+            string path = Path.Combine(GenFilePaths.SaveDataFolderPath, "fnmag_roundtrip.xml");
+            Scribe.saver.InitSaving(path, "test");
+            Thing saved = up;
+            Scribe_Deep.Look(ref saved, "turret");
+            Scribe.saver.FinalizeSaving();
+            string xml = File.ReadAllText(path);
+            Check(xml.Contains("<gun Class=") || xml.Contains("<def>ROCA_FNMAG</def>"), "The gun is saved inside the emplacement");
+            Check(xml.Contains("Masterwork"), "With its quality");
+            Thing read = null;
+            Scribe.loader.InitLoading(path);
+            Scribe_Deep.Look(ref read, "turret");
+            Scribe.loader.FinalizeLoading();
+            ThingWithComps readGun = AccessTools.Field(typeof(Fortified.CompEmplacedGun), "gun").GetValue(read.TryGetComp<Fortified.CompEmplacedGun>()) as ThingWithComps;
+            Check(readGun?.def == gunDef && readGun.TryGetQuality(out QualityCategory readQuality) && readQuality == QualityCategory.Masterwork, "Loaded again, it still holds that gun", readGun + "");
+
+            int loaded = ce ? Rounds(up) : 0;
+            up.GetComp<Fortified.CompEmplacedGun>().DoEffect(officer);
+            Check(up.Destroyed && officer.inventory.innerContainer.Contains(gun), "Picked up again, the same gun is back in the pack", gun.ParentHolder + "");
+            Check(gun.TryGetQuality(out QualityCategory q) && q == QualityCategory.Masterwork, "Its quality is unchanged", q.ToString());
+            if (ce) { Check(Rounds(gun) == loaded, "The rounds stay in the gun", loaded + " / " + Rounds(gun)); }
+
+            // someone who can hold it
+            RaceProperties race = ThingDefOf.Human.race;
+            float size = race.baseBodySize;
+            race.baseBodySize = 1.2001f / officer.ageTracker.CurLifeStage.bodySizeFactor;
+            Buttons().Single().action(east);
+            up = east.GetEdifice(map) as Building_Turret;
+            officer.jobs.StopAll();
+            up?.GetComp<Fortified.CompEmplacedGun>().DoEffect(officer);
+            Check(officer.equipment.Primary == gun, "At body size 1.2, it is picked up into the hands", officer.equipment.Primary + "");
+            found = Buttons();
+            Check(found.Count == 1, "From the hands, it has the button too", found.Count.ToString());
+            found.FirstOrDefault()?.action(east);
+            up = east.GetEdifice(map) as Building_Turret;
+            Check(up?.def == turretDef && officer.equipment.Primary == null, "Set up straight from the hands");
+            race.baseBodySize = size;
+            officer.jobs.StopAll();
+            up?.Destroy(DestroyMode.Deconstruct);
+            Check(gun.Spawned && gun.Position.InHorDistOf(east, 3f), "Deconstructed, it leaves the gun", gun.ParentHolder + "");
+            if (!gun.Destroyed) { gun.Destroy(); }
             officer.drafter.Drafted = false;
         }
 
@@ -5113,6 +5310,23 @@ namespace ROCA_AutoTest
             TickFor(450);
             Check(GasTotal() == 0, "The burned floor gives off nothing", "gas " + GasTotal());
             foreach (Thing t in map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToList()) { t.Destroy(); }
+
+            // Pallets on concrete, in the same closed room: only the plastic ones are toxic, standing or packed, and they leave no fuel behind.
+            foreach ((string name, bool packed) in new[] { ("ROCA_Pallet_Large", false), ("ROCA_PalletPlastic_Large", false), ("ROCA_PalletPlastic_Large", true) })
+            {
+                Room(TerrainDefOf.Concrete);
+                map.gasGrid.Debug_ClearAll();
+                Thing pallet = ThingMaker.MakeThing(ThingDef.Named(name));
+                Thing placed = GenSpawn.Spawn(packed ? pallet.MakeMinified() : pallet, center, map);
+                FireUtility.TryStartFireIn(center, map, 0.5f, null);
+                TickFor(600);
+                int gas = GasTotal();
+                Check(name.Contains("Plastic") ? gas > 0 : gas == 0, name + (packed ? ", packed" : "") + (name.Contains("Plastic") ? ": gives off tox gas when it burns" : ": burns without tox gas"), "gas " + gas);
+                if (!placed.Destroyed) { placed.TakeDamage(new DamageInfo(DamageDefOf.Flame, 9999f)); }
+                Check(placed.Destroyed && !outer.Cells.Any(c => c.GetFirstThing(map, ThingDefOf.Chemfuel) != null), name + (packed ? ", packed" : "") + ": burns up without leaving chemfuel");
+                foreach (Thing t in map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToList()) { t.Destroy(); }
+            }
+            map.gasGrid.Debug_ClearAll();
             Clean(TerrainDefOf.Concrete);
         }
 
@@ -5271,12 +5485,12 @@ namespace ROCA_AutoTest
                 root.containerDefs = crates;
             }
 
-            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 30, 22).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out IntVec3 center))
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 30, 30).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out IntVec3 center))
             {
                 Check(false, "Crates: found room");
                 yield break;
             }
-            foreach (IntVec3 c in CellRect.CenteredOn(center, 30, 22).Cells)
+            foreach (IntVec3 c in CellRect.CenteredOn(center, 30, 30).Cells)
             {
                 foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
                 map.terrainGrid.SetTerrain(c, TerrainDefOf.Concrete);
@@ -5325,6 +5539,28 @@ namespace ROCA_AutoTest
                 Put("ROCA_Pallet_" + size, Rot4.North);
                 Put("ROCA_Pallet_" + size, Rot4.North, cargo);
             }
+            // The plastic ones in the row below: from the front, from the side, and under a crate.
+            int wooden = px;
+            px = center.x - 14; pz = center.z - 13;
+            foreach ((string size, string cargo) in new[] { ("Small", "ROCA_StorageCrate_Ammo_Small"), ("Medium", "ROCA_StorageCrate_Missile_Medium"), ("Large", crates.First(d => d.size.x == 3).defName) })
+            {
+                Put("ROCA_PalletPlastic_" + size, Rot4.North);
+                Put("ROCA_PalletPlastic_" + size, Rot4.East);
+                Put("ROCA_PalletPlastic_" + size, Rot4.North, cargo);
+                ThingDef plastic = ThingDef.Named("ROCA_PalletPlastic_" + size), wood = ThingDef.Named("ROCA_Pallet_" + size);
+                Check(plastic.size == wood.size && plastic.placeWorkers.SequenceEqual(wood.placeWorkers), plastic.defName + ": same size and rules as the wooden one");
+                Check(Mathf.Approximately(plastic.GetStatValueAbstract(StatDefOf.Cleanliness), 0.4f * plastic.size.Area) && wood.GetStatValueAbstract(StatDefOf.Cleanliness) == 0f, plastic.defName + ": adds to the cleanliness of the room", plastic.GetStatValueAbstract(StatDefOf.Cleanliness).ToString());
+                Check(!plastic.BuildableByPlayer && plastic.Minifiable && plastic.designatorDropdown == null && plastic.uiIcon != BaseContent.BadTex && wood.BuildableByPlayer, plastic.defName + ": cannot be built, can be packed, and its picture loads");
+                string sellers = string.Join(", ", DefDatabase<TraderKindDef>.AllDefs.Where(k => k.stockGenerators.OfType<StockGenerator_SingleDef>().Any(g => g.HandlesThingDef(plastic))).Select(k => k.defName).OrderBy(n => n));
+                Check(sellers == "Base_Outlander_Standard, Caravan_Outlander_BulkGoods, Orbital_BulkGoods" && plastic.tradeability.TraderCanSell(), plastic.defName + ": traders sell it", sellers + " for " + plastic.BaseMarketValue);
+                Check(DefDatabase<ThingSetMakerDef>.GetNamed("Reward_ItemsStandard").root.AllGeneratableThingsDebug(new ThingSetMakerParams { totalMarketValueRange = new FloatRange(plastic.BaseMarketValue, plastic.BaseMarketValue * 3f) }).Contains(plastic), plastic.defName + ": can be a quest reward");
+            }
+            px = wooden; pz = center.z - 9;
+            // What a trader really carries: packed, one pallet a piece.
+            List<Thing> stock = Enumerable.Range(0, 5).SelectMany(_ => ThingSetMakerDefOf.TraderStock.root.Generate(new ThingSetMakerParams { traderDef = DefDatabase<TraderKindDef>.GetNamed("Orbital_BulkGoods"), tile = map.Tile })).ToList();
+            List<Thing> carried = stock.Where(t => t.GetInnerIfMinified() is Building_ROCAPallet).ToList();
+            Check(carried.Count > 0 && carried.All(t => t is MinifiedThing), "A bulk goods ship carries plastic pallets, packed", string.Join(", ", carried.Select(t => t.LabelCap)));
+            foreach (Thing t in stock) { t.Destroy(); }
             foreach (Rot4 rot in new[] { Rot4.North, Rot4.East, Rot4.South, Rot4.West }) { Put("ROCA_PalletJack", rot); }
             foreach (string name in new[] { "ROCA_Pallet_Small", "ROCA_Pallet_Medium", "ROCA_Pallet_Large", "ROCA_PalletJack", "ROCA_PalletJackSpot" })
             {
@@ -5338,9 +5574,11 @@ namespace ROCA_AutoTest
             foreach (int w in Shot("92_Crates_Right")) { yield return w; }
             Find.CameraDriver.SetRootPosAndSize((center + new IntVec3(1, 0, -8)).ToVector3Shifted(), 9f);
             foreach (int w in Shot("93_Pallets")) { yield return w; }
+            Find.CameraDriver.SetRootPosAndSize((center + new IntVec3(-3, 0, -12)).ToVector3Shifted(), 9f);
+            foreach (int w in Shot("93b_Pallets_Plastic")) { yield return w; }
 
             // The two supply containers share one picture and differ in colour.
-            foreach (Thing t in CellRect.CenteredOn(center, 30, 22).Cells.SelectMany(c => c.GetThingList(map)).Where(t => t.def.destroyable && t is not Pawn).Distinct().ToList()) { t.Destroy(); }
+            foreach (Thing t in CellRect.CenteredOn(center, 30, 30).Cells.SelectMany(c => c.GetThingList(map)).Where(t => t.def.destroyable && t is not Pawn).Distinct().ToList()) { t.Destroy(); }
             ThingDef[] containers = { ThingDef.Named("ROCA_CargoContainer_Medium"), ThingDef.Named("ROCA_PLAN_SupplyContainer") };
             foreach (ThingDef d in containers)
             {
@@ -7396,7 +7634,7 @@ namespace ROCA_AutoTest
             Quest paid = QuestUtility.GenerateQuestAndMakeAvailable(garrisonDef, paidSlate);
             List<Thing> promised = paid.PartsListForReading.OfType<QuestPart_Choice>().Single().choices.Single().rewards.OfType<Reward_Items>().Single().items.ToList();
             int Of(ThingDef d) => promised.Where(t => t.def == d).Sum(t => t.stackCount);
-            Check(Of(ThingDefOf.Steel) == 120 && Of(ThingDefOf.ComponentIndustrial) == 3 && promised.All(t => t.stackCount <= t.def.stackLimit), "The trial promises 120 steel and 3 components", string.Join(", ", promised.Select(t => t.LabelCap)));
+            Check(Of(ThingDefOf.Steel) == 120 && Of(ThingDefOf.ComponentIndustrial) == 3 && promised.Count(t => t is MinifiedThing && t.GetInnerIfMinified().def.defName == "ROCA_PalletPlastic_Medium") == 1 && promised.All(t => t.stackCount <= t.def.stackLimit), "The trial promises 120 steel, 3 components and a packed plastic pallet", string.Join(", ", promised.Select(t => t.LabelCap)));
             paid.Accept(null);
             Find.SignalManager.SendSignal(new Signal(paid.PartsListForReading.OfType<QuestPart_ROCALongStorage>().First().successSignal));
             Check(promised.All(t => t.MapHeld == map), "The reward comes down in drop pods", string.Join(", ", promised.Select(t => t.ParentHolder?.GetType().Name)));

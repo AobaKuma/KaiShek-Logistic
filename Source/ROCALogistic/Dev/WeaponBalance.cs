@@ -57,7 +57,7 @@ namespace ROCALogistic
             cooldown = !turret ? gun.GetStatValueAbstract(StatDefOf.RangedWeapon_Cooldown) : def.building.turretBurstCooldownTime >= 0f ? def.building.turretBurstCooldownTime : verb.defaultCooldownTime;
             cycle = Mathf.Max(0.1f, warmup + cooldown + (burst - 1) * verb.ticksBetweenBurstShots / 60f);
 
-            item = turret ? def.GetCompProperties<CompProperties_FoldIntoApparel>()?.apparel ?? def
+            item = turret ? def.GetCompProperties<CompProperties_FoldIntoApparel>()?.apparel ?? def.GetCompProperties<CompProperties_EmplacedGun>()?.gun ?? def
                 : typeof(MinifiedThing).IsAssignableFrom(def.thingClass) ? DefDatabase<ThingDef>.AllDefs.FirstOrDefault(d => d.minifiedDef == def) ?? def : def;
             ThingDef stuff = GenStuff.DefaultStuffFor(item);
             value = item.GetStatValueAbstract(StatDefOf.MarketValue, stuff);

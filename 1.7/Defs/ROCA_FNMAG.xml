@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    FN MAG 的陣地：由槍本身 ROCA_FNMAG 架設而成（FFF 的 CompProperties_DeployableGun ⇄ CompProperties_EmplacedGun，不需要本模組的程式）。
+    和 T74 不同，FN MAG 是一般的槍：NPC 會拿、有品質，直接生成也沒問題。架設時陣地收著原來那把槍，拾起時原樣交還。
+    槍與架設槍身 ROCA_Gun_FNMAG 在 1.7/Vanilla 與 1.7/CombatExtended 的 NewWeapons.xml。
+    陣地沒有配方，也不能建造；材料清單只用來計算價值，拆除時還槍而不是還材料。
+  -->
+  <ThingDef ParentName="BaseArtilleryBuilding">
+    <defName>ROCA_Turret_FNMAG</defName>
+    <label>FN MAG machine gun</label>
+    <description>A rugged belt-fed general-purpose machine gun, set up on its bipod. It reaches further, settles on targets faster and shoots straighter than from the hands.\n\nA soldier can pick it up and carry it on.</description>
+    <descriptionHyperlinks>
+      <ThingDef>ROCA_FNMAG</ThingDef>
+    </descriptionHyperlinks>
+    <techLevel>Industrial</techLevel>
+    <uiIconPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_T74</uiIconPath>
+    <graphicData>
+      <!-- 空白：兩腳架畫在槍身的貼圖上 -->
+      <texPath>Things/Building/Security/ROCA/T74_Base</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <damageData Inherit="False" />
+      <shadowData Inherit="False">
+        <volume>(0.3,0.2,0.3)</volume>
+        <offset>(0,0,0)</offset>
+      </shadowData>
+    </graphicData>
+    <size>(1,1)</size>
+    <pathCost>30</pathCost>
+    <fillPercent>0.3</fillPercent>
+    <minifiedDef IsNull="True" /> <!-- picked up as ROCA_FNMAG, see CompProperties_EmplacedGun below -->
+    <thingCategories Inherit="False" />
+    <designationCategory Inherit="False" />
+    <researchPrerequisites Inherit="False" />
+    <inspectorTabs Inherit="False" />
+    <stuffCategories Inherit="False" />
+    <costStuffCount>0</costStuffCount>
+    <costList Inherit="False">
+      <Steel>100</Steel>
+      <ComponentIndustrial>10</ComponentIndustrial>
+    </costList>
+    <resourcesFractionWhenDeconstructed>0</resourcesFractionWhenDeconstructed>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <Flammability>0.4</Flammability>
+      <WorkToBuild>2000</WorkToBuild>
+      <Mass>12</Mass>
+      <Beauty>-5</Beauty>
+      <ShootingAccuracyTurret>0.96</ShootingAccuracyTurret>
+    </statBases>
+    <comps>
+      <li Class="CompProperties_Usable">
+        <useJob>TriggerObject</useJob>
+        <useLabel>Pick up {0_label}</useLabel>
+      </li>
+      <li Class="Fortified.CompProperties_EmplacedGun">
+        <gun>ROCA_FNMAG</gun>
+      </li>
+    </comps>
+    <building>
+      <turretGunDef>ROCA_Gun_FNMAG</turretGunDef>
+      <turretBurstWarmupTime>1.1</turretBurstWarmupTime>
+      <turretBurstCooldownTime>2.4</turretBurstCooldownTime>
+      <turretTopDrawSize>1.25</turretTopDrawSize>
+      <destroySound>BuildingDestroyed_Metal_Small</destroySound>
+      <expandHomeArea>false</expandHomeArea>
+    </building>
+    <placeWorkers Inherit="False">
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+      <li>PlaceWorker_PreventInteractionSpotOverlap</li>
+    </placeWorkers>
+  </ThingDef>
+
+</Defs>

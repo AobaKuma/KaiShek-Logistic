@@ -30,9 +30,9 @@
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
-    <!-- Fortified.dll: workshop item 3498575851 first, else the local _Fortified-Framework mod folder. -->
-    <FortifiedDll>$(MSBuildThisFileDirectory)..\..\..\..\..\..\workshop\content\294100\3498575851\1.7\Assemblies\Fortified.dll</FortifiedDll>
-    <FortifiedDll Condition="!Exists('$(FortifiedDll)')">$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\1.7\Assemblies\Fortified.dll</FortifiedDll>
+    <!-- Fortified.dll: the local _Fortified-Framework mod folder first (same as the harness), else workshop item 3498575851. -->
+    <FortifiedDll Condition="'$(FortifiedDll)' == ''">$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\1.7\Assemblies\Fortified.dll</FortifiedDll>
+    <FortifiedDll Condition="!Exists('$(FortifiedDll)')">$(MSBuildThisFileDirectory)..\..\..\..\..\..\workshop\content\294100\3498575851\1.7\Assemblies\Fortified.dll</FortifiedDll>
   </PropertyGroup>
 
   <ItemGroup>

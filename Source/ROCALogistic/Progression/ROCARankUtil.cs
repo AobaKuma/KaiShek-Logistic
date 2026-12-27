@@ -112,22 +112,27 @@ namespace ROCALogistic
 
         private static ROCA_RankDef Lower(ROCA_RankDef a, ROCA_RankDef b) => a == null || b == null ? null : a.rankOrder <= b.rankOrder ? a : b;
 
-        /// <summary>How many soldiers of this rank's track may hold this rank or above. -1 = unlimited.</summary>
-        public static int BilletAllowed(ROCA_RankDef rank, int soldiers)
+        /// <summary>
+        /// How many soldiers of this rank's track may hold this rank or above. -1 = unlimited.
+        /// billetMin billets are always left on top of the <paramref name="seniors"/> (holders of higher ranks), so one
+        /// soldier stuck at each rank for want of skills can never keep a second from reaching the highest open rank.
+        /// </summary>
+        public static int BilletAllowed(ROCA_RankDef rank, int soldiers, int seniors = 0)
         {
             if (rank.billetSoldiersPer <= 0)
             {
                 return -1;
             }
-            int n = Mathf.Max(rank.billetMin, soldiers / rank.billetSoldiersPer);
+            int n = soldiers / rank.billetSoldiersPer;
             if (rank.billetMax > 0)
             {
                 n = Mathf.Min(n, rank.billetMax);
             }
-            return n;
+            return Mathf.Max(n, seniors + rank.billetMin);
         }
 
-        public static int BilletHolders(ROCA_RankDef rank, Pawn exclude)
+        /// <summary>Soldiers of the rank's track holding it or above, or only above it.</summary>
+        public static int BilletHolders(ROCA_RankDef rank, Pawn exclude, bool seniorsOnly = false)
         {
             int n = 0;
             foreach (Pawn p in AllSoldiers())
@@ -137,7 +142,7 @@ namespace ROCALogistic
                     continue;
                 }
                 ROCA_RankDef r = GetRank(p);
-                if (r != null && r.track == rank.track && r.rankOrder >= rank.rankOrder)
+                if (r != null && r.track == rank.track && (seniorsOnly ? r.rankOrder > rank.rankOrder : r.rankOrder >= rank.rankOrder))
                 {
                     n++;
                 }
@@ -223,7 +228,7 @@ namespace ROCALogistic
                     reasons.Add("ROCA_Block_Skill".Translate(req.skill.LabelCap, req.minLevel, req.CurrentLevel(pawn)));
                 }
             }
-            int allowed = BilletAllowed(target, soldiers);
+            int allowed = BilletAllowed(target, soldiers, BilletHolders(target, pawn, seniorsOnly: true));
             if (allowed >= 0)
             {
                 int holders = BilletHolders(target, pawn);

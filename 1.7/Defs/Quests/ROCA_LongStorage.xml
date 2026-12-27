@@ -1467,6 +1467,7 @@
           <fixedReward>
             <Steel>120</Steel>
             <ComponentIndustrial>3</ComponentIndustrial>
+            <ROCA_PalletPlastic_Medium>1</ROCA_PalletPlastic_Medium>
           </fixedReward>
         </li>
         <!-- 正規單：取得認證之前，沒有危險標籤的貨物 -->

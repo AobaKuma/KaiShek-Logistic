@@ -1,98 +1,55 @@
 ROCA auto test - UI screenshots
-Written 2026-12-27 04:21:00, 59 s after mod load, world seed "rocaautotest"
-FINISHED - 61 passed, 0 failed, 0 errors and 1 warnings logged
+Written 2026-12-27 21:04:49, 56 s after mod load, world seed "rocaautotest"
+FINISHED - 28 passed, 0 failed, 0 errors and 1 warnings logged
 
 == Arrival
 PASS  The scenario's start dialog is shown
       Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Yolanda (ROCA_Rank_Trooper), Tsuki (ROCA_Rank_Trooper), Lyfield (ROCA_Rank_Trooper), Lim (ROCA_Rank_Trooper), Darya (ROCA_Rank_Trooper)
+      Colonists: Kuba (ROCA_Rank_Trooper), Shooby (ROCA_Rank_Trooper), Banks (ROCA_Rank_Trooper), Hurst (ROCA_Rank_Trooper), Robinson (ROCA_Rank_Trooper)
 PASS  At least two colonists on the map   [5]
 PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
-PASS  The squad starts between 16 and 25 years old   [21, 25, 18, 18, 25]
+PASS  The squad starts between 16 and 25 years old   [19, 20, 19, 16, 20]
 PASS  Nobody in the starting squad is incapable of violence
 PASS  In contact with the Defense Mobilization Command from the start
 PASS  The DMC faction exists   [防禦動員司令部]
+PASS  Starts at cooperation level 2 with its merit   [ROCA_Coop_2, merit 100]
+PASS  Supplies can be requested from the start
+PASS  Starting kit: ROCA_T65K2AR   [2 / 2]
+PASS  Starting kit: ROCA_M249SAW   [1 / 1]
+PASS  Starting kit: ROCA_Apparel_M1Helmet   [5 / 5]
+PASS  Starting kit: ROCA_Apparel_MaskPouch   [4 / 3]
+PASS  Starting kit: ROCA_Apparel_RadioBackpack   [1 / 1]
+PASS  Starting kit: ROCA_Apparel_JavelinLauncher   [1 / 1]
+PASS  Starting kit: ROCA_Weeder   [1 / 1]
+PASS  Starting kit: Ammo_556x45mmNATO_FMJ   [1500 / 1500]
+PASS  Starting kit: Ammo_9x19mmPara_FMJ   [150 / 150]
+PASS  Exactly one Javelin missile, already in its launcher   [1]
+      Weapons in hand: ROCA_T91AR, ROCA_T65AR, ROCA_T91AR_Bayonet, ROCA_T91AR, ROCA_T91AR
+      Scenario summary:  / 可能是由於今天沒燒香，一直以來沿途追擊著我們的軍隊襲擊了在軌道上等待地面補給的母艦 / 由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令 / 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。 /  / 在失去母艦的蹤跡和聯繫後被留下的士兵和軍官之間發生了一些衝突。 / 但最終排長還是決定在這裡紮營等待，直到母艦回來…… / 不過僅僅過了一個晚上，整個排就跑了一半。 / 我們現在擁有的只是我們的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給。 / 好在電台還能用，當地的防禦動員司令部把我們當成建制部隊收編了。另外還有一枚沒人來得及打掉的標槍。 / 我們的目標是重新組建部隊並找到方法離開這顆星球歸隊。 /  / 幸運的是，我們在附近發現了一台被遺棄的重設備... /  / 是個割草機 /  /  / 你將以失聯部隊派系開始遊戲。 / 5人開局。 / 你的殖民者年齡將介於16至25歲之間。 / 殖民者開局即以「二兵」身分在防禦動員司令部服役（合作等級 2，不需招募官）。 /  / 起始資源: /    -白銀 x1450 /    -生存食品包 x30 /    -醫療包 x10 /    -零件 x5 /    -割草機 /    -鐵製工兵鏟 /    -增強型戰術背心 /    -T65K2突擊步槍 x2 /    -M249班用自動武器 /    -M1鋼盔 x5 /    -T3-75面具袋 x3 /    -背負式無線電 /    -標槍飛彈發射具 /    -哈士奇 x1 /    -棉布 x300 /    -5.56x45mm北約標準彈 (全金屬被甲彈) x1500 /    -9×19mm 魯格彈 (全金屬被甲彈) x150
 
 == Officer and NCO setup
-PASS  Yolanda is an infantry lieutenant
-PASS  Tsuki is a sergeant
-PASS  Yolanda wears ROCA_Apparel_MaskPouch
-PASS  Tsuki wears ROCA_Apparel_RadioBackpack
+PASS  Kuba is an infantry lieutenant
+PASS  Shooby is a sergeant
+PASS  Kuba wears ROCA_Apparel_MaskPouch
+PASS  Shooby wears ROCA_Apparel_RadioBackpack
 
-== Campaign stages and the command
-PASS  Three boss groups   [3]
-PASS  Cooperation level 3 needs the intelligence of stage 1   [需先解析敵軍作戰序列（以誘敵電台引出敵軍後取得）]
-PASS  and can be requested once it is analyzed
-PASS  Cooperation level 5 needs the intelligence of stage 2   [需先解析敵軍火控模組（以誘敵電台引出敵軍後取得）]
-PASS  and can be requested once it is analyzed
-PASS  Level 2 needs none
-PASS  Level 4 needs none
-PASS  Level 6 needs none
-PASS  A level already reached is kept
-      前期: 研究「野戰通信」，才能誘出前線指揮部
-      前期: 以誘敵電台誘出前線指揮部，取得敵軍作戰序列
-      前期: 在研究台解析敵軍作戰序列
-      中期: 研究「電子欺敵」，才能誘出裝甲先鋒
-      中期: 以誘敵電台誘出裝甲先鋒，取得敵軍火控模組
-      中期: 在研究台解析敵軍火控模組
-      後期: 研究「戰略欺敵」，才能誘出突擊群
-      後期: 以誘敵電台誘出突擊群，取得敵軍加密金鑰
-      後期: 在研究台解析敵軍加密金鑰
-      終局: 研究「指揮網路解析」，以開放任務：斬首作戰
-      終局: 合作等級達到 Lv.5 戰區指揮，即可接到任務：斬首作戰
-      終局: 完成司令部下達的任務：斬首作戰
-PASS  Every step has its own text   [12]
-      Screenshot 113_Campaign_Situation.png (PrintWindow)
-      Screenshot 114_Campaign_Cooperation.png (PrintWindow)
-PASS  M10 is not drawn before the last research
-PASS  At level 6 it is in the usual draw
-PASS  and is not ordered directly
-PASS  At level 5 it is not drawn
-PASS  nor ordered before the last research
-PASS  nor at level 4
-PASS  With both it is ordered at once   [切斷首腦]
-PASS  only once
-PASS  When the offer lapses it comes back after 15 days   [EndedOfferExpired, 15]
-PASS  The same after a failure   [15]
-PASS  Once it has succeeded it is not ordered again
-PASS  and the campaign is won   [無，戰役已經獲勝]
-PASS  New orders are listed as issued
-PASS  Lapsed offers are off the list at once, the open ones stay   [前線傷患 Ongoing, 傷兵收容 NotYetAccepted]
-PASS  ROCA_DMC_M1_DelayingAction: stars on the board match the quest   [2 / 2]
-PASS  ROCA_DMC_M3_Casualties: stars on the board match the quest   [1 / 1]
-PASS  ROCA_SupplyChain: stars on the board match the quest   [1 / 1]
-PASS  ROCA_DMC_E1_EmergencyRelief: stars on the board match the quest   [3 / 3]
-PASS  Tier 1 badge and tooltip   [任務階級 1 / 合作等級達到「Lv.1 動員編入」後開放此階級的任務。 /  / 任務難度：2 星（最高 3 星）]
-PASS  Tier 2 badge and tooltip   [任務階級 2 / 合作等級達到「Lv.2 編成部隊」後開放此階級的任務。 /  / 任務難度：2 星（最高 3 星）]
-PASS  Tier 3 badge and tooltip   [任務階級 3 / 合作等級達到「Lv.3 協同作戰」後開放此階級的任務。 /  / 任務難度：2 星（最高 3 星）]
-PASS  Tier 4 badge and tooltip   [任務階級 4 / 合作等級達到「Lv.4 配屬單位」後開放此階級的任務。 /  / 任務難度：3 星（最高 3 星）]
-PASS  Tier 5 badge and tooltip   [任務階級 5 / 合作等級達到「Lv.5 戰區指揮」後開放此階級的任務。 /  / 任務難度：3 星（最高 3 星）]
-PASS  Tier 6 badge and tooltip   [任務階級 6 / 合作等級達到「Lv.6 統合作戰」後開放此階級的任務。 /  / 任務難度：3 星（最高 3 星）]
-      Screenshot 115_Campaign_Orders.png (PrintWindow)
-PASS  and their records are cleared   [2]
-PASS  Only the emergency call that has just lapsed costs front   [500 -> 470, penalty 30]
-PASS  Finished orders leave the list
-PASS  Older save, B False, C False, level 2   [False False False]
-PASS  Older save, B True, C False, level 1   [True False False]
-PASS  Older save, B False, C False, level 3   [True False False]
-PASS  Older save, B True, C True, level 1   [True True False]
-PASS  Older save, B False, C False, level 5   [True True False]
-PASS  With intelligence from an older save the first fight is still the first wave
-PASS  Six projects need intelligence, and the spare lists match   [ROCA_Research_B, ROCA_VestGearAdv, ROCA_Research_C, ROCA_PrecisionGuided, ROCA_StrategicDeception, ROCA_CommandNetwork]
-PASS  Lists the game has emptied are put back
-PASS  The texts of the research window exist   [Biotech True: X未研究]
-PASS  The rule that keeps bosses out of raids knows its three kinds
-PASS  After the collapse nothing is ordered, and the steps stay readable   [以誘敵電台誘出前線指揮部，取得敵軍作戰序列]
+== Character card
+      Screenshot 04d_Card_Rank_Officer.png (PrintWindow)
+PASS  The character card shows the rank   [少尉]
+      Screenshot 04d_Card_Rank_NCO.png (PrintWindow)
+PASS  The character card shows the rank   [中士]
+PASS  No rank on the card after discharge
+      Screenshot 04e_Card_NoRank.png (PrintWindow)
 PASS  Every screenshot was written   [4 taken]
 PASS  No errors from this mod   [0]
 
 == Screenshots (4) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
       01_StartDialog.png
-      113_Campaign_Situation.png
-      114_Campaign_Cooperation.png
-      115_Campaign_Orders.png
+      04d_Card_Rank_Officer.png
+      04d_Card_Rank_NCO.png
+      04e_Card_NoRank.png
 
 == Errors logged (0)
 
 == Warnings logged (1)
-      [loading mods] Translation data for language Traditional Chinese has 360 errors. Generate translation report for more info.
+      [loading mods] Translation data for language Traditional Chinese has 723 errors. Generate translation report for more info.

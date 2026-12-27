@@ -7,7 +7,10 @@ using Verse;
 
 namespace ROCALogistic
 {
-    /// <summary>Put on a flammable TerrainDef, or on a TerrainTemplateDef for all its colours: a fire on it gives off tox gas for as long as the floor burns.</summary>
+    /// <summary>
+    /// Put on a flammable TerrainDef, or on a TerrainTemplateDef for all its colours: a fire on it gives off tox gas for as long as the floor burns.
+    /// On a flammable ThingDef: so does every fire in a cell the thing covers, also while it is packed up.
+    /// </summary>
     public class ModExtension_ToxicWhenBurning : DefModExtension
     {
         /// <summary>Gas from a fire of size 1 at every check (150 ticks). 255 fills one cell.</summary>
@@ -84,7 +87,7 @@ namespace ROCALogistic
 
 namespace ROCALogistic.HarmonyPatches
 {
-    /// <summary>Fires do their work every 150 ticks here; a fire attached to a pawn or a thing (parent) does not burn the floor.</summary>
+    /// <summary>Fires do their work every 150 ticks here; a fire attached to a pawn or a thing (parent) does not burn the floor or what stands there.</summary>
     [HarmonyPatch(typeof(Fire), "DoComplexCalcs")]
     public static class Patch_ToxicWhenBurning
     {
@@ -97,9 +100,14 @@ namespace ROCALogistic.HarmonyPatches
             Map map = __instance.Map;
             IntVec3 at = __instance.Position;
             ModExtension_ToxicWhenBurning ext = at.GetTerrain(map).GetModExtension<ModExtension_ToxicWhenBurning>();
-            if (ext != null && at.TerrainFlammableNow(map))
+            float gas = ext != null && at.TerrainFlammableNow(map) ? ext.gasPerFire : 0f;
+            foreach (Thing t in at.GetThingList(map))
             {
-                ToxicFumes.Release(at, map, GenMath.RoundRandom(ext.gasPerFire * __instance.fireSize));
+                gas += t.GetInnerIfMinified()?.def.GetModExtension<ModExtension_ToxicWhenBurning>()?.gasPerFire ?? 0f;
+            }
+            if (gas > 0f)
+            {
+                ToxicFumes.Release(at, map, GenMath.RoundRandom(gas * __instance.fireSize));
             }
         }
     }

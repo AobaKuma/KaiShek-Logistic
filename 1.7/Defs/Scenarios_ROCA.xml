@@ -16,6 +16,7 @@ With the mothership gone and all contact lost, there was some conflict between t
 In the end the platoon leader decided to set up camp here and wait until the mothership returns...
 But after just one night, half of the platoon had run off.
 All we have now is our gear, a dog from who knows where, the change in our pockets and limited supplies.
+At least the radio still works: the local Defense Mobilization Command has taken us on as a formed unit. We also have one Javelin that nobody got around to firing.
 Our goal is to rebuild the unit and find a way off this planet to rejoin our forces.
 
 Luckily, we found an abandoned piece of heavy equipment nearby...
@@ -99,6 +100,36 @@ It's a lawnmower.
 					<def>StartingThing_Defined</def>
 					<thingDef>ROCA_Apparel_ProtectiveVestBlack</thingDef>
 				</li>
+				<!-- 班用裝備。隊員（ROCA_Trooper）出場已穿制服與戰術背心，並隨機帶一把槍；這裡補班支援武器、備用步槍，以及不保證會有的頭盔。
+				     電台、標槍與面具攜行袋都佔腰帶層，數量剛好五人各一件。標槍發射具出場已裝填，等於一枚飛彈，不另外給彈。
+				     CE 的子彈在 1.7/CombatExtended/Patches/ROCA_Scenario_CE.xml。 -->
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_T65K2AR</thingDef>
+					<count>2</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_M249SAW</thingDef>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_Apparel_M1Helmet</thingDef>
+					<count>5</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_Apparel_MaskPouch</thingDef>
+					<count>3</count>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_Apparel_RadioBackpack</thingDef>
+				</li>
+				<li Class="ScenPart_StartingThing_Defined">
+					<def>StartingThing_Defined</def>
+					<thingDef>ROCA_Apparel_JavelinLauncher</thingDef>
+				</li>
 				<li Class="ScenPart_StartingAnimal">
 					<def>StartingAnimal</def>
 					<animalKind>Husky</animalKind>
@@ -116,9 +147,10 @@ It's a lawnmower.
 					<thingDef>Cloth</thingDef>
 					<count>300</count>
 				</li>
-				<!-- 已在籍開局：開局殖民者直接是防禦動員司令部的二等兵，不經招募官 -->
+				<!-- 已在籍開局：開局殖民者直接是防禦動員司令部的二等兵，合作等級 2，不經招募官 -->
 				<li Class="ROCALogistic.ScenPart_DMCContacted">
 					<def>ROCA_DMCContacted</def>
+					<startingLevel>ROCA_Coop_2</startingLevel>
 				</li>
 			</parts>
 		</scenario>

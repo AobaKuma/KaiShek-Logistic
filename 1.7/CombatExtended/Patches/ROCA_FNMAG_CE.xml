@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- FN MAG 陣地的 CE 數值，與 T74 相同。槍與架設槍身見 Defs 的 Weapons/NewWeapons.xml。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_FNMAG"]/costList</xpath>
+    <value><Chemfuel>25</Chemfuel></value>
+  </Operation>
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_Turret_FNMAG"]/building/turretBurstCooldownTime</xpath>
+    <value><turretBurstCooldownTime>0.5</turretBurstCooldownTime></value>
+  </Operation>
+</Patch>

@@ -50,65 +50,82 @@ def slots(x0, y0, x1, y1, n, fill=K2, across=True):
 
 VIEWS, DRAW, LINE = {}, {}, {}
 
-# ---------------------------------------------------------------- light dogge: the small wheel-legged quadruped with a round charge on its back
+# ---------------------------------------------------------------- light dogge: the small wheel-legged quadruped with a round charge between two rails on its back
+# The east picture is the author's own: Krita/Mech_LightDogge_east.kra, exported by walker_east.py. It is not drawn here, so nothing here overwrites it.
+# South and north are that picture turned a quarter. A point is (fwd, lat, down): px from the charge along the machine, + to the nose; px out from the centre line; px below the deck.
+# In the east picture it stands at x = 256 + fwd, y = 199 + lat * SQUASH + down on the near side; the charge's lid, 113 x 87, gives SQUASH. Every corner of the leg plates below lands on its corner there.
 DRAW['LightDogge'], LINE['LightDogge'] = 1.2, 8
+SQUASH = 87.4 / 112.7
 def tyre_end(x0, y0, x1, y1): return P(smooth([(x0 + 5, y0), (x1 - 5, y0), (x1, y0 + 8), (x1, y1 - 8), (x1 - 5, y1), (x0 + 5, y1), (x0, y1 - 8), (x0, y0 + 8)], 4), ('#404040', '#202020'), False)
 def slot(x0, y0, x1, y1, w=11, fill=S3, paint=True): return limb(x0, y0, x1, y1, w, w, fill, paint)
-# Dogge and walker carry one outline round the whole machine; the legs are short angular plates that belong to the hull, told apart by tone only.
-def dog_leg(y):    # left leg seen from the front or back: an angular thigh plate leaning in, the wheel below it
-    return (tyre_end(140, y + 66, 176, y + 134) + D(168, y + 66, 186, y + 100, K2) + P([(134, y + 22), (158, y), (208, y + 14), (208, y + 78), (184, y + 102), (142, y + 90)], S2)
-            + P([(134, y + 22), (158, y), (186, y + 8), (178, y + 84), (142, y + 90)], W2) + slot(158, y + 28, 161, y + 62))
-def drum(x, y, r):   # the charge: a black drum with a painted lid
-    return E(x, y + 24, r, r * .8, K3, False) + D(x - r, y, x + r, y + 24, K3) + E(x, y, r, r * .8, K1, False) + E(x, y, r * .86, r * .68, K2, False) + E(x, y + 3, r * .56, r * .44, S2) + E(x, y - 2, r * .56, r * .44, W2) + E(x, y - 5, r * .24, r * .18, W1)
-dog_back = P([(214, 112), (298, 112), (308, 126), (308, 344), (204, 344), (204, 126)], W3) + P([(218, 118), (294, 118), (300, 130), (300, 336), (212, 336), (212, 130)], W2)
-def charge(y): return drum(256, y, 72)
-VIEWS['LightDogge'] = {
-    'south': [dog_leg(134) + flip(dog_leg(134)) + dog_back + dog_leg(280) + flip(dog_leg(280))
-              + P([(204, 316), (308, 316), (314, 344), (300, 402), (212, 402), (198, 344)], S1) + P([(208, 316), (304, 316), (308, 344), (298, 362), (214, 362), (204, 344)], W1) + D(220, 368, 292, 392, K3, 6) + E(240, 380, 7, 7, GLASS, False) + E(272, 380, 7, 7, GLASS, False)
-              + D(222, 126, 290, 160, K2, 4) + charge(206) + D(218, 276, 294, 302, K1, 4) + D(218, 296, 294, 312, K3) + D(274, 264, 292, 282, K2, 4) + both(slot(222, 336, 236, 336))],
-    'north': [dog_leg(126) + flip(dog_leg(126)) + P([(222, 84), (290, 84), (302, 104), (302, 130), (210, 130), (210, 104)], W1) + dog_back + dog_leg(280) + flip(dog_leg(280))
-              + P([(204, 320), (308, 320), (298, 392), (214, 392)], S1) + P([(208, 320), (304, 320), (301, 344), (211, 344)], W2) + D(228, 354, 284, 380, K2, 5) + E(256, 367, 6, 6, RED, False)
-              + D(218, 118, 294, 146, K1, 4) + D(220, 106, 238, 126, K2, 4) + charge(206) + D(222, 276, 290, 298, K1, 4) + D(222, 292, 290, 308, K3)],
-}
-def dog_wheel(x, y, r=33): return E(x, y, r, r, '#262626', False) + E(x, y, r * .84, r * .84, '#343434', False) + E(x, y, r * .5, r * .5, S3) + E(x, y, r * .2, r * .2, K2, False)
-def dog_side(x):   # near leg from the side: thigh plate swept back, short shin forward to the wheel
-    return (dog_wheel(x + 6, 372) + P([(x - 52, 316), (x - 16, 300), (x + 20, 360), (x + 4, 382), (x - 14, 372)], S3)
-            + P([(x - 40, 226), (x + 14, 212), (x + 44, 240), (x + 34, 276), (x - 14, 332), (x - 50, 326), (x - 62, 290)], S1) + P([(x - 40, 226), (x + 14, 212), (x + 30, 228), (x - 24, 300), (x - 62, 290)], W1)
-            + slot(x - 36, 274, x - 20, 252, 12))
-VIEWS['LightDogge']['east'] = [P([(94, 204), (106, 186), (410, 186), (442, 200), (464, 228), (456, 262), (424, 284), (330, 284), (268, 302), (208, 284), (112, 284), (94, 262)], S1)
-              + P([(94, 204), (106, 186), (410, 186), (442, 200), (458, 220), (420, 234), (94, 234)], W2) + P([(410, 186), (442, 200), (458, 220), (420, 234), (404, 210)], W1)
-              + P([(432, 236), (462, 230), (456, 260), (434, 268)], K3, False) + E(448, 248, 6, 8, GLASS, False) + slot(236, 256, 288, 256, 13, K2, False) + sum((E(242 + 20 * k, 256, 4, 4, W3) for k in range(3)), [])
-              + D(118, 156, 176, 196, K1, 4) + D(118, 184, 176, 200, K3) + D(330, 156, 402, 196, K1, 4) + D(330, 184, 402, 200, K3) + D(376, 138, 396, 158, K2, 4)
-              + E(252, 176, 92, 24, K3, False) + D(160, 138, 344, 176, K2) + E(252, 138, 92, 26, K1, False) + E(252, 135, 76, 20, K2, False) + E(252, 132, 52, 14, S2) + E(252, 128, 52, 14, W2) + E(252, 122, 20, 7, W1)
-              + dog_side(166) + dog_side(362)]
+def dogge(side):
+    front, Y0 = side == 'south', 214
+    at = lambda fwd, lat, down=0: (256 + lat, Y0 + (fwd if front else -fwd) * SQUASH + down)
+    def Q(p, fill, paint=True): return P([at(*q) for q in p], fill, paint)
+    def sym(p, fill): return Q(p + [(f, -l, d) for f, l, d in p[::-1]], fill)
+    # legs: haunch plate and its lower faces; tyre seen end on (as long as its full width in the side view); shin, which points at the nose and so shows from the front only
+    def tyre(fwd, lat, down, drop=0):
+        x, y = at(fwd, lat, down)
+        return tyre_end(x - 16, y - 33 + drop, x + 16, y + 33 + drop)
+    rear = (tyre(-72, 82, 78, 0 if front else 20) + (Q([(-60, 70, 14), (-60, 88, 14), (-66, 90, 82), (-66, 74, 82)], S3) if front else [])    # from behind the haunch would hide the tyre, so it is set a little lower
+            + Q([(-150, 26, 0), (-58, 26, 0), (-24, 47, 5), (-31, 78, 22), (-109, 92, 41), (-152, 92, 41), (-160, 64, 42), (-169, 62, 22)], S1)
+            + Q([(-139.5, 47, -6), (-58.5, 47, 0), (-57, 80, 8), (-155, 88, 28), (-170, 64, 20)], W1) + slot(*at(-122, 60, 0), *at(-138, 71, 12)))
+    bow = (tyre(125, 76, 70) + (Q([(115, 64, 20), (115, 82, 20), (128, 84, 74), (128, 68, 74)], S3) if front else [])
+           + Q([(45, 26, 0), (130, 26, 5), (134, 33, 6), (134, 50, 9), (132, 54, 18), (132, 74, 15), (119, 84, 31), (51, 84, 34), (33.5, 72, 26)], S1)
+           + Q([(49.5, 50, 6), (132, 50, 8), (120, 80, 14), (51, 80, 16), (35, 68, 14)], W1))
+    # hull: end face, deck, sloping nose plate
+    if front: end = sym([(112, 31, 0), (118, 33, 0), (140, 33, 12), (140, 33, 38), (134, 26, 50)], S1)
+    else: end = sym([(-140, 31, 0), (-152, 31, 0), (-162, 22, 0), (-162, 31, 8), (-162, 31, 28), (-150, 24, 48)], S1)
+    deck = sym([(-152, 31, 0), (-162, 22, 0)], W2) + sym([(-152, 31, 0), (118, 31, 0)], W2) + sym([(118, 33, 0), (140, 33, 12)], '#f2f2f2')
+    rail = both(Q([(-87, 29, -5), (87, 29, -5), (87, 53, -5), (-87, 53, -5)], '#cecece'))
+    y = Y0 - 27
+    drum = E(256, y + 23, 56.3, 40.3, K2, False) + D(199.7, y, 312.3, y + 23, K2) + E(256, y, 56.3, 43.7, K1, False) + E(256, y - 1, 46.7, 35.3, K2, False) + E(256, y - 2.5, 41.9, 31, S2) + E(256, y - 9, 31.8, 23.5, W2)
+    x, y = at(140, 0, 26) if front else at(-162, 0, 20)
+    sign = D(x - 23, y - 9, x + 23, y + 9, K3, 5) + both(E(x - 10, y, 6, 6, GLASS, False)) if front else D(x - 15, y - 8, x + 15, y + 8, K2, 4) + E(x, y, 5, 5, RED, False)
+    # stacked from the far end to the near one
+    legs = both(rear) + both(bow) if front else both(bow) + both(rear)
+    return legs + end + deck + rail + drum + sign
+VIEWS['LightDogge'] = {s: [dogge(s)] for s in ('south', 'north')}
 
-# ---------------------------------------------------------------- machinegun walker: a low hull, a gun ring on its back, six legs spread out
+# ---------------------------------------------------------------- machinegun walker: a flat deck with a wedge bow, a gun ring on it, six short legs from wells in its sides
+# The east picture is the author's own: Krita/Mech_MGWalker_east.kra, exported (with west, its mirror image) by walker_east.py. It is not drawn here, so nothing here overwrites it.
+# South and north are that picture turned a quarter. A point is (fwd, lat, down): px from the ring along the machine, + to the bow; px out from the centre line, + on the machine's left; px below the deck.
+# Read off the east picture: x = 256 + fwd, y = 212.5 -/+ lat * FLAT + down; the ring's 104 x 90 gives FLAT.
 DRAW['MGWalker'], LINE['MGWalker'] = 1.75, 9
-def spider(x, y, angle, thigh=74, shin=74):
-    """One leg from (x, y); angle in degrees, 0 to the right, 90 to the viewer. Height is squashed as the camera looks down."""
-    c, s = cos(radians(angle)), sin(radians(angle))
-    q = lambda along, off: (x + along * c - off * s, y + .84 * (along * s + off * c) + (max(0, along - thigh) * .16))
-    end = thigh + shin
-    return (P([q(thigh - 10, -17), q(end - 10, -11), q(end, -4), q(end - 4, 8), q(thigh - 10, 17)], K1, False) + P([q(thigh - 10, 3), q(end - 8, 1), q(end - 4, 8), q(thigh - 10, 17)], K3, False)
-            + P([q(-14, -27), q(thigh - 22, -27), q(thigh + 8, -13), q(thigh + 8, 13), q(thigh - 22, 27), q(-14, 27)], S2) + P([q(-14, -27), q(thigh - 22, -27), q(thigh + 8, -13), q(thigh - 4, 3), q(thigh - 26, 9), q(-14, 9)], W2)
-            + P([q(14, -13), q(thigh - 28, -13), q(thigh - 28, -3), q(14, -3)], S3))
+FLAT = 90 / 104
 def ring(x, y): return E(x, y + 7, 52, 45, S2) + E(x, y, 52, 45, W3) + E(x, y, 35, 30, K2, False) + E(x, y, 20, 17, K1, False)
-hexa_hull = P([(214, 108), (298, 108), (332, 150), (332, 306), (306, 356), (206, 356), (180, 306), (180, 150)], S1) + P([(220, 116), (292, 116), (318, 154), (318, 300), (296, 344), (216, 344), (194, 300), (194, 154)], W2)
-VIEWS['MGWalker'] = {
-    'south': [g for a, y in ((-34, 168), (8, 236), (48, 300)) for g in (spider(322, y, a), flip(spider(322, y, a)))] + [
-              hexa_hull + P([(206, 344), (306, 344), (296, 390), (216, 390)], S2) + D(218, 352, 294, 378, K3, 6) + E(247, 365, 8, 8, GLASS, False) + E(265, 365, 8, 8, GLASS, False)
-              + ring(256, 212) + both(slot(212, 290, 212, 324)) + both(slot(222, 134, 236, 134))],
-    'north': [g for a, y in ((-48, 176), (-8, 240), (34, 304)) for g in (spider(322, y, a), flip(spider(322, y, a)))] + [
-              B(224, 84, 288, 124, S1, c=8) + B(230, 88, 282, 112, W1, c=4) + hexa_hull + P([(206, 344), (306, 344), (296, 382), (216, 382)], S2) + slots(230, 352, 282, 374, 3)
-              + ring(256, 212) + B(214, 276, 298, 332, W1, c=5) + D(236, 296, 276, 308, K1, 3) + both(E(214, 362, 5, 5, RED, False))],
-    'east': [darker(spider(x, 196, a, 60, 66), .84) for x, a in ((164, -128), (252, -88), (338, -50))] + [
-              P([(116, 178), (146, 148), (352, 148), (400, 176), (410, 206), (410, 252), (116, 252)], W2) + P([(116, 252), (410, 252), (398, 292), (366, 304), (146, 304), (116, 282)], S1)
-              + B(396, 196, 432, 236, W1, c=6) + P([(396, 236), (432, 236), (426, 266), (396, 266)], S2) + D(414, 212, 432, 254, K3, 3) + E(425, 225, 5, 7, GLASS, False) + E(425, 241, 5, 7, GLASS, False)
-              + ring(256, 212) + B(132, 176, 186, 236, W1, c=5) + slot(300, 168, 342, 168) + slot(150, 276, 176, 276, 13, K2, False)]
-             + [spider(x, 292, a, 58, 88) for x, a in ((160, 128), (252, 92), (344, 54))],
-}
-
-VIEWS['MGWalker'] = {k: [sum(v, [])] for k, v in VIEWS['MGWalker'].items()}
+def mg_walker(side):
+    front = side == 'south'
+    s = 1 if front else -1
+    at = lambda fwd, lat, down=0: (256 + s * lat, 206 + s * fwd * FLAT + down)
+    def Q(p, fill, paint=True): return P([at(*q) for q in p], fill, paint)
+    def sym(p, fill, paint=True): return Q(p + [(q[0], -q[1]) + tuple(q[2:]) for q in p[::-1]], fill, paint)
+    def bar(f0, l0, f1, l1, fill, paint=True): return slot(*at(f0, l0), *at(f1, l1), 11, fill, paint)
+    def one(fwd, foot, hip):    # leg on the machine's left: hip well at (fwd, 60, 17); foot = (fwd, out) of the toe, hip = the same for the end of the thigh plate
+        def along(end, d0, d1):    # frame on the picture: t = 0 at the well, 1 at the end; w = px across, + on the side toward the viewer
+            (x0, y0), (x1, y1) = at(fwd, 60, d0), at(fwd + end[0], 60 + end[1], d1)
+            n = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** .5
+            nx, ny = -(y1 - y0) / n, (x1 - x0) / n
+            if ny < 0: nx, ny = -nx, -ny
+            return lambda t, w: (x0 + (x1 - x0) * t + nx * w, y0 + (y1 - y0) * t + ny * w)
+        k, q = along(foot, 24, 54), along(hip, 17, 32)
+        return (P([k(.3, -15), k(.93, -10), k(1, -4), k(.98, 7), k(.93, 10), k(.3, 15)], K1, False) + P([k(.3, 3), k(.94, 2), k(.98, 7), k(.93, 10), k(.3, 15)], K3, False)
+                + P([q(-.2, -25), q(.68, -25), q(1.12, -12), q(1.12, 12), q(.68, 25), q(-.2, 25)], S2) + P([q(-.2, -25), q(.68, -25), q(1.12, -12), q(1.08, 4), q(.66, 14), q(-.2, 14)], W2)
+                + P([q(.42, -11), q(.66, -11), q(.66, 2), q(.42, 2)], S3)
+                + Q([(fwd - 27, 50, 6), (fwd + 27, 50, 6), (fwd + 27, 62, 6), (fwd + 21, 68, 6), (fwd - 21, 68, 6), (fwd - 27, 62, 6)], K2, False))    # what shows of the well past the deck edge
+    pair = lambda *a: one(*a) + flip(one(*a))
+    rear, mid, bow = pair(-96, (-50, 76), (-40, 52)), pair(-4, (5, 99), (3, 58)), pair(88, (60, 81), (43, 48))
+    deck = sym([(-140, 60), (111, 60), (151.5, 31)], W2)
+    top = (deck + ring(256, 206) + sym([(-131, 45), (-125, 51), (-83, 51), (-77, 45)], W1) + bar(73, -33, 116, -33, S3))
+    if front:    # bow: the wedge under the deck edge, with the sensor slit let into it
+        face = sym([(100, 60), (111, 60), (111, 60, 34), (139, 40, 25), (145, 31, 25), (145, 0, 25)], S1)
+        x, y = at(151.5, 0, 11)
+        return rear + mid + face + bow + top + D(x - 23, y - 6, x + 23, y + 6, K3, 4) + both(E(x - 8, y, 4.5, 4.5, GLASS, False))
+    # stern: the upright plate, tucked under below; louvres and tail lamps
+    face = sym([(-130, 60), (-140, 60), (-140, 60, 20), (-140, 46, 34)], S1)
+    x, y = at(-140, 0, 17)
+    return bow + mid + face + rear + top + slots(x - 24, y - 9, x + 24, y + 9, 3) + both(E(x - 38, y - 1, 5, 5, RED, False))
+VIEWS['MGWalker'] = {s: [mg_walker(s)] for s in ('south', 'north')}
 
 # ---------------------------------------------------------------- armoured walker: the Type 63A amphibious tank on two legs
 # The east picture is the author's own: Krita/Mech_ArmouredWalker_east.kra, exported by walker_east.py. It is not drawn here, so nothing here overwrites it.
@@ -171,33 +188,40 @@ def tower(at, Q, sym, long, front):    # as in the east picture, the side toward
     return out + E(x + 1, y + 4, 21, 19.5, A6) + E(x, y, 21, 19.5, A2)
 VIEWS['ArmouredWalker'] = {s: list(walker(s)) for s in ('south', 'north')}
 
-# ---------------------------------------------------------------- field command vehicle: after the 8x8 light ECM & recon UGV (flat deck with notched skirts, tall round-cornered shelter, wedge nose)
-# Drawn like the mod's other wheeled chassis: seen from high up, so the roof fills the side view too; a narrow dark side, near-black tyres tucked under it, bare metal underneath.
-DRAW['FieldCommandVehicle'], LINE['FieldCommandVehicle'] = 3.2, 8
-def tyre(x, y, rx=45, ry=36): return D(x - rx, y - 34, x + rx, y, '#1e1e1e') + E(x, y, rx, ry, '#1e1e1e', False) + E(x, y - 1, rx * .93, ry * .8, '#2c2c2c', False) + E(x, y, 21, 11, '#6a6a6a', False) + E(x, y, 14, 7, '#8a8a8a', False) + E(x, y, 5, 3, K2, False)
-def mast(x, y, h, half=50):    # the antenna array on the rear deck: a T with upright rods
-    rod = half - 3.5
-    return D(x - 4, y - h, x + 4, y, K1) + D(x - half, y - h - 4, x + half, y - h + 4, K1) + sum((D(x - half + i * rod, y - h - 32, x - half + 7 + i * rod, y - h, K1) for i in range(3)), []) + D(x - 11, y - 6, x + 11, y + 9, K2, 3)
+# ---------------------------------------------------------------- field command vehicle: after the 8x8 light ECM & recon UGV (tall round-cornered shelter behind, gun ring on the fore deck, two antenna masts at the stern)
+# The east picture is the author's own: Krita/Mech_FieldCommandVehicle_east.kra, exported by walker_east.py. It is not drawn here, so nothing here overwrites it.
+# South and north are that picture turned a quarter: widths and heights as there (its gun ring is a true circle, so it is seen from high up), lengths at LONG, so that hull and masts fit the canvas.
+# at(x, lat, up): x = the point's x in the east picture (stern 23, nose 490), lat = px from the centre line, up = px above the deck.
+DRAW['FieldCommandVehicle'], LINE['FieldCommandVehicle'] = 3.2, 6
+LONG = .8
 def round_box(x0, y0, x1, y1, r, fill): return P([(cx + r * cos(t), cy + r * sin(t)) for cx, cy, a in ((x1 - r, y1 - r, 0), (x0 + r, y1 - r, 1), (x0 + r, y0 + r, 2), (x1 - r, y0 + r, 3)) for t in ((a + i / 8) * pi / 2 for i in range(9))], fill)
-def shelter(x0, y, x1, depth):    # square base, then the tall cover: its roof, with the near face below
-    return (B(x0, y + 34, x1, y + depth + 58, W3) + B(x0, y + depth + 58, x1, y + depth + 74, S3)
-            + round_box(x0 + 7, y - 5, x1 - 7, y + depth + 44, 36, S1) + round_box(x0 + 12, y, x1 - 12, y + depth + 44, 32, S2) + round_box(x0 + 12, y, x1 - 12, y + depth, 32, ((W1, W2))))
-def tail_lamp(x, y): return D(x - 21, y - 12, x + 21, y + 14, '#8a8a8a', 3) + E(x - 10, y, 7, 7, RED, False) + E(x + 10, y, 7, 7, RED, False)
-def tyres(*ys): return [tyre_end(122, y, 166, y + 78) + flip(tyre_end(122, y, 166, y + 78)) for y in ys]
-VIEWS['FieldCommandVehicle'] = {
-    'south': [mast(256, 100, 46)] + tyres(74, 166, 266) + [tyre_end(122, 370, 170, 462) + flip(tyre_end(122, 370, 170, 462)) + D(166, 410, 346, 440, K2) + D(236, 430, 276, 452, K1, 3),
-              P([(138, 56), (374, 56), (374, 352), (346, 420), (166, 420), (138, 352)], S1) + P([(148, 56), (364, 56), (364, 350), (340, 402), (172, 402), (148, 350)], W1) + P([(172, 402), (340, 402), (346, 420), (166, 420)], S3)
-              + B(148, 56, 364, 112, W2) + P([(148, 340), (364, 340), (364, 350), (322, 356), (190, 356), (148, 350)], W3) + P([(200, 364), (312, 364), (306, 392), (206, 392)], W3) + P([(205, 368), (307, 368), (302, 388), (210, 388)], W1)
-              + D(168, 372, 192, 386, '#a8a8a8') + D(320, 372, 344, 386, '#a8a8a8') + both(E(180, 379, 9, 4, '#fbfbf4', False))
-              + shelter(164, 104, 348, 144)],
-    'north': tyres(58, 158, 258) + [tyre_end(122, 366, 170, 458) + flip(tyre_end(122, 366, 170, 458)) + D(166, 410, 346, 438, K2) + D(226, 430, 286, 446, K1, 3),
-              P([(166, 32), (346, 32), (374, 98), (374, 412), (138, 412), (138, 98)], S1) + P([(172, 38), (340, 38), (364, 98), (364, 396), (148, 396), (148, 98)], W1) + B(138, 396, 374, 416, S3)
-              + P([(190, 92), (322, 92), (364, 98), (364, 108), (148, 108), (148, 98)], W3) + P([(206, 50), (306, 50), (312, 80), (200, 80)], W3) + P([(210, 54), (302, 54), (307, 76), (205, 76)], W1) + B(148, 340, 364, 396, W2)
-              + shelter(164, 118, 348, 144), tail_lamp(180, 432) + tail_lamp(332, 432), mast(256, 380, 40)],
-    'east': [sum((tyre(x, 384) for x in (78, 180, 288, 390)), []) + D(50, 352, 430, 372, K2),
-              P([(24, 130), (380, 130), (440, 138), (490, 172), (490, 298), (440, 336), (440, 352), (378, 352), (364, 366), (314, 366), (300, 352), (274, 352), (260, 366), (208, 366), (194, 352), (168, 352), (154, 366), (104, 366), (90, 352), (24, 352)], S3)
-              + P([(24, 130), (380, 130), (440, 138), (490, 172), (490, 298), (440, 330), (380, 334), (24, 334)], W1) + B(24, 130, 138, 334, W2) + P([(372, 130), (380, 130), (386, 166), (386, 298), (380, 334), (372, 334)], W3)
-              + P([(404, 174), (452, 186), (452, 282), (404, 294)], W3) + P([(408, 179), (447, 189), (447, 279), (408, 289)], W1)
-              + D(464, 176, 486, 200, '#a8a8a8') + D(464, 270, 486, 294, '#a8a8a8') + E(475, 188, 5, 9, '#fbfbf4', False) + E(475, 282, 5, 9, '#fbfbf4', False)
-              + shelter(148, 74, 356, 156), mast(86, 262, 70, 42)],
-}
+def command(side):
+    front = side == 'south'
+    at = (lambda x, lat=0, up=0: (256 + lat, 88 + (x - 23) * LONG - up)) if front else (lambda x, lat=0, up=0: (256 + lat, 34 + (490 - x) * LONG - up))
+    def sym(p, fill, paint=True): return P([at(*q) for q in p] + [at(x, -lat, *up) for x, lat, *up in p[::-1]], fill, paint)
+    def rows(x0, x1): return sorted((at(x0)[1], at(x1)[1]))    # top and bottom on the canvas of the stretch x0 to x1
+    out = []
+    for x in (85.5, 187.5, 296, 397.5):
+        y = at(x)[1] + (42 if front else 48)
+        out += both(tyre_end(140, y - 36, 190, y + 36))
+    # nose under the deck edge, or the stern plate with its lamps and hitch; then the deck: rear part, step, fore part
+    if front: out += sym([(439, 97), (490, 64), (490, 64, -9), (484, 56, -23)], S3)
+    else:
+        x, y = at(23, 0, -15)
+        out += sym([(26, 102), (23, 102), (23, 102, -20), (23, 92, -31)], S3) + both(D(x - 84, y - 10, x - 42, y + 11, '#8a8a8a', 3) + E(x - 73, y, 7, 7, RED, False) + E(x - 53, y, 7, 7, RED, False)) + D(x - 22, y - 5, x + 22, y + 9, K1, 3)
+    out += sym([(23, 102), (379, 102), (439, 97), (490, 64)], W1) + sym([(23, 102), (270, 102)], W2) + sym([(269, 102), (277, 102), (283, 66)], W3)
+    # from behind, the shelter would cut into the ring: there the ring stands 5 px further forward and the shelter is 8 px lower
+    out += (E(*at(351.5), 43.5, 43.5, W3) if front else E(*at(358), 42, 42, W3)) + sym([(414, 60), (462, 48)], W3) + sym([(418, 55), (457, 45)], W1)
+    y0, y1 = rows(468, 490)
+    out += both(D(200, y0, 224, y1, '#a8a8a8') + E(212, (y0 + y1) / 2, 9, 4.5, '#fbfbf4', False))
+    masts = both(mast(256 - 57, at(66)[1]))
+    # shelter: square base 13 high, on it the cover, 37 high to the roof
+    h = 50 if front else 42
+    y0, y1 = rows(87.5, 261.5)
+    r0, r1 = rows(97, 251)
+    room = (B(256 - 75, y0 - 13, 256 + 75, y1 - 13, W3) + B(256 - 75, y1 - 13, 256 + 75, y1, S3)
+            + round_box(256 - 69, r0 - h - 4, 256 + 69, r1 - 13, 30, S1) + round_box(256 - 65, r0 - h, 256 + 65, r1 - 13, 27, S2) + round_box(256 - 65, r0 - h, 256 + 65, r1 - h, 27, (W1, W2)))
+    return out + (masts + room if front else room + masts)
+def mast(x, y):    # antenna on the left: pole on its foot, crossbar, upright rod with a brace; the pair always faces the viewer, as from the end it would be a mere stick
+    return D(x - 4, y - 72, x + 4, y, K1) + D(x - 42, y - 76, x + 42, y - 68, K1) + D(x - 3.5, y - 104, x + 3.5, y - 72, K1) + P([(x - 3.5, y - 104), (x + 3.5, y - 104), (x - 26, y - 70), (x - 36, y - 70)], K1, False) + D(x - 11, y - 8, x + 11, y + 7, K2, 3)
+VIEWS['FieldCommandVehicle'] = {s: [command(s)] for s in ('south', 'north')}
