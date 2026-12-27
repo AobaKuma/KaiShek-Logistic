@@ -3,21 +3,22 @@
 	<ScenarioDef>
 		<defName>ROCA_Scenario</defName>
 		<label>Brothers in distress</label>
-		<description>An army unit that has lost contact with its mothership and has to stay on this planet and find a way to rejoin its forces.</description>
+		<description>An army unit left behind on this planet when its mothership withdrew. Now under the Defense Mobilization Command, it fights NORIMCO while waiting for a chance to rejoin its forces.</description>
 		<scenario>
 			<name>brothers in distress</name>
 			<summary>A five-man army squad that went missing, a dog and a lawnmower.</summary>
 			<description>
-Perhaps because we forgot to burn incense today, the army that has been chasing us all along attacked the mothership while it was in orbit waiting for supplies from the ground.
+Perhaps because we forgot to burn incense today, NORIMCO attacked the mothership while it was in orbit waiting for supplies from the ground.
 The attack was so sudden and heavy that, after recovering the crews in orbit, the mothership's command gave the order to start the Johnson-Tanaka drive.
 This meant they would leave the system, abandoning those who were gathering supplies on the ground.
 
-With the mothership gone and all contact lost, there was some conflict between the soldiers and officers left behind.
-In the end the platoon leader decided to set up camp here and wait until the mothership returns...
-But after just one night, half of the platoon had run off.
-All we have now is our gear, a dog from who knows where, the change in our pockets and limited supplies.
-At least the radio still works: the local Defense Mobilization Command has taken us on as a formed unit. We also have one Javelin that nobody got around to firing.
-Our goal is to rebuild the unit and find a way off this planet to rejoin our forces.
+Then NORIMCO began to land. The units on the ground were scattered and lost contact with one another.
+The platoon leader decided to set up camp here and wait until the mothership returned...
+But after just one night, only five of the platoon were left. The platoon leader was not one of them.
+
+All we have now is the gear on our backs, a dog from who knows where, the change in our pockets, limited supplies, and one Javelin missile that nobody got around to firing.
+At least the radio still works. The Defense Mobilization Command is still holding off NORIMCO on this planet, and it has put us on its rolls, all of us starting as privates.
+Our goal is to rebuild the unit, help the command hold the front line, and live long enough to rejoin our forces.
 
 Luckily, we found an abandoned piece of heavy equipment nearby...
 
@@ -138,7 +139,7 @@ It's a lawnmower.
 				</li>
 				<li Class="ScenPart_GameStartDialog">
 					<def>GameStartDialog</def>
-					<text>"Forget about that lawnmower and set up camp, so we don't have to sleep on the ground tonight..."</text>
+					<text>"Forget about that lawnmower and set up camp, or we'll be sleeping on the ground again tonight. Once we're settled in, get on the radio and report to command..."</text>
 					<textKey>GameStartDialog</textKey>
 					<closeSound>GameStartSting</closeSound>
 				</li>

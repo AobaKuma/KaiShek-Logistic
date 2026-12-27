@@ -13,6 +13,7 @@ namespace ROCALogistic
     public class WorldComponent_ROCAFactions : WorldComponent
     {
         private bool settled;
+        private bool norimcoNamed;
 
         public WorldComponent_ROCAFactions(World world) : base(world)
         {
@@ -22,11 +23,17 @@ namespace ROCALogistic
         {
             base.FinalizeInit(fromLoad);
             settled |= !fromLoad;
+            norimcoNamed |= !fromLoad;
         }
 
         // Not while loading: the leader, the bases and the letter need a running game.
         public override void WorldComponentTick()
         {
+            if (!norimcoNamed)
+            {
+                norimcoNamed = true;
+                RenameNorimco();
+            }
             if (!settled)
             {
                 settled = true;
@@ -34,10 +41,21 @@ namespace ROCALogistic
             }
         }
 
+        /// <summary>NORIMCO used to be named like a mechanoid hive. Saves from then get a name of its own once.</summary>
+        public static void RenameNorimco()
+        {
+            Faction norimco = Find.FactionManager.FirstFactionOfDef(ROCA_QuestDefOf.ROCA_PLAN);
+            if (norimco != null)
+            {
+                norimco.Name = NameGenerator.GenerateName(norimco.def.factionNameMaker);
+            }
+        }
+
         public static void AddMissing()
         {
             Faction garrison = Add(ROCA_QuestDefOf.ROCA_GarrisonCommand);
             Faction norimco = Add(ROCA_QuestDefOf.ROCA_PLAN);
+            WorldComponent_DMC.Get?.EnsureNorimcoRelations();
             if (garrison == null && norimco == null)
             {
                 return;
@@ -97,6 +115,7 @@ namespace ROCALogistic
         {
             base.ExposeData();
             Scribe_Values.Look(ref settled, "settled");
+            Scribe_Values.Look(ref norimcoNamed, "norimcoNamed");
         }
     }
 }

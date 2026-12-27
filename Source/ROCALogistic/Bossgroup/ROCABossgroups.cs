@@ -150,6 +150,10 @@ namespace ROCALogistic
             {
                 return "ROCA_Boss_NoEnemy".Translate();
             }
+            if (!WorldComponent_DMC.NorimcoHostile)
+            {
+                return "ROCA_Boss_NotEnlisted".Translate();
+            }
             return def.Worker.CanResolve(null);
         }
 

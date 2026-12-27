@@ -104,5 +104,7 @@
   <!-- 舊存檔補上的陣營 -->
   <ROCA_Factions_AddedLabel>New factions</ROCA_Factions_AddedLabel>
   <ROCA_Factions_AddedGarrison>{0} has {1} bases on this planet. You can trade with them, and their quartermasters may ask you to deliver supplies or look after cargo.</ROCA_Factions_AddedGarrison>
-  <ROCA_Factions_AddedNorimco>{0} is on this planet as well. Its machines are hostile to all humans, and may raid your colony.</ROCA_Factions_AddedNorimco>
+  <ROCA_Factions_AddedNorimco>{0} is on this planet as well. Its machines are at war with the Defense Mobilization Command, and only raid colonies that have joined it.</ROCA_Factions_AddedNorimco>
+  <ROCA_Factions_NorimcoNeutralLabel>{0} no longer hostile</ROCA_Factions_NorimcoNeutralLabel>
+  <ROCA_Factions_NorimcoNeutralText>{0} is at war with the Defense Mobilization Command and has no interest in colonies outside it. As long as we do not join, it will not raid us.</ROCA_Factions_NorimcoNeutralText>
 </LanguageData>

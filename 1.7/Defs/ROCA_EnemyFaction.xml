@@ -3,10 +3,42 @@
 
   <!-- ===================================================================
        聯合勤務的長期敵對機械體勢力：無人軍團 NORIMCO（defName 保留 ROCA_PLAN 以維持存檔相容）.
-       permanentEnemy 自動使其與所有人類陣營（含玩家）敵對，
-       不需另外定義 FactionRelation。
+       只與下方 DefModExtension_ROCAFixedEnemies 列出的陣營敵對，對其他陣營一律中立。
+       玩家加入防禦動員司令部（取得軍籍）後才轉為敵對。
+       關係由 WorldComponent_DMC.EnsureNorimcoRelations 每小時校正（海盜等永久敵對的陣營會自動敵視所有人，所以光靠 Def 不夠）。
+       不要改回 permanentEnemy：那會讓它從開局就襲擊玩家。
        目前重用核心機兵單位以確保襲擊即刻可用，Type59 為招牌單位。
   ==================================================================== -->
+  <!-- 陣營名稱：例如「NORIMCO 7th Expeditionary Group」。開頭固定為陣營簡稱，讓襲擊信件一眼看得出是誰 -->
+  <RulePackDef>
+    <defName>ROCA_PLANFactionNamer</defName>
+    <rulePack>
+      <rulesStrings>
+        <li>r_name->NORIMCO [Ordinal] [Title]</li>
+
+        <li>Ordinal->1st</li>
+        <li>Ordinal->2nd</li>
+        <li>Ordinal->3rd</li>
+        <li>Ordinal->5th</li>
+        <li>Ordinal->7th</li>
+        <li>Ordinal->8th</li>
+        <li>Ordinal->11th</li>
+        <li>Ordinal->12th</li>
+        <li>Ordinal->16th</li>
+        <li>Ordinal->21st</li>
+        <li>Ordinal->38th</li>
+        <li>Ordinal->54th</li>
+
+        <li>Title->Expeditionary Group</li>
+        <li>Title->Assault Group</li>
+        <li>Title->Mechanized Group</li>
+        <li>Title->Vanguard Group</li>
+        <li>Title->Combined Arms Group</li>
+        <li>Title->Offensive Group</li>
+      </rulesStrings>
+    </rulePack>
+  </RulePackDef>
+
   <FactionDef ParentName="FactionBase">
     <defName>ROCA_PLAN</defName>
     <label>NORIMCO</label>
@@ -17,7 +49,7 @@
     <!-- 沒有這項時，「建立世界」頁面不會放入這個陣營（預設 -1），requiredCountAtGameStart 只管快速開局 -->
     <maxConfigurableAtWorldCreation>1</maxConfigurableAtWorldCreation>
     <displayInFactionSelection>false</displayInFactionSelection>
-    <factionNameMaker>NamerFactionMechanoid</factionNameMaker>
+    <factionNameMaker>ROCA_PLANFactionNamer</factionNameMaker>
     <factionIconPath>World/WorldObjects/Expanding/Mechanoids</factionIconPath>
     <settlementTexturePath>World/WorldObjects/DefaultSettlement</settlementTexturePath>
     <canStageAttacks>true</canStageAttacks>
@@ -26,8 +58,6 @@
     <autoFlee>false</autoFlee>
     <canUseAvoidGrid>false</canUseAvoidGrid>
     <techLevel>Ultra</techLevel>
-    <permanentEnemy>true</permanentEnemy>
-    <hostileToFactionlessHumanlikes>true</hostileToFactionlessHumanlikes>
     <earliestRaidDays>20</earliestRaidDays>
     <colorSpectrum>
       <li>(0.62, 0.13, 0.13)</li>
@@ -64,6 +94,19 @@
       </li>
     </pawnGroupMakers>
     <allowedArrivalTemperatureRange>-100~200</allowedArrivalTemperatureRange>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_ROCAFixedEnemies">
+        <factions>
+          <li>ROCA_DefenseMobilization</li>
+          <li>Pirate</li>
+          <li MayRequire="Ludeon.RimWorld.Ideology">CannibalPirate</li>
+          <li MayRequire="Ludeon.RimWorld.Biotech">PirateYttakin</li>
+          <li MayRequire="Ludeon.RimWorld.Biotech">PirateWaster</li>
+          <li>Insect</li>
+          <li>Mechanoid</li>
+        </factions>
+      </li>
+    </modExtensions>
   </FactionDef>
 
   <!-- ===================================================================

@@ -33,6 +33,14 @@ namespace ROCALogistic
         }
     }
 
+    /// <summary>The only factions this one is hostile to, apart from the player. Factions that stand in for a listed one (replacesFaction) count too.</summary>
+    public class DefModExtension_ROCAFixedEnemies : DefModExtension
+    {
+        public List<FactionDef> factions = new List<FactionDef>();
+
+        public bool Includes(FactionDef def) => factions.Contains(def) || (def.replacesFaction != null && factions.Contains(def.replacesFaction));
+    }
+
     /// <summary>
     /// State of the Defense Mobilization Command: first contact, the front-line bar, its daily
     /// attrition and the command's collapse. See DESIGN_DefenseMobilizationCommand.md §3–§4.
@@ -300,6 +308,7 @@ namespace ROCALogistic
                 MigrateExistingSoldiers();
                 initialized = true;
             }
+            EnsureNorimcoRelations();
             if (contacted && level == null)
             {
                 // Contact made before cooperation levels existed, or by the migration above.
@@ -344,6 +353,57 @@ namespace ROCALogistic
             player.RelationWith(dmc).baseGoodwill = 100;
             dmc.SetRelationDirect(player, FactionRelationKind.Ally, canSendHostilityLetter: false);
         }
+
+        /// <summary>Whether NORIMCO fights the player: only once the colony has joined the command.</summary>
+        public static bool NorimcoHostile => ROCABossgroups.EnemyFaction?.HostileTo(Faction.OfPlayer) == true;
+
+        /// <summary>
+        /// NORIMCO fights the factions listed on its Def and nobody else. It leaves the colony alone until it joins the
+        /// command, then fights it for good, also after the collapse.
+        /// Re-applied hourly: vanilla makes pirates, cults and the like everyone's enemy, new factions turn up during the
+        /// game, and in older saves NORIMCO was everyone's permanent enemy.
+        /// </summary>
+        public void EnsureNorimcoRelations()
+        {
+            Faction norimco = ROCABossgroups.EnemyFaction;
+            if (norimco == null || Faction.OfPlayerSilentFail == null)
+            {
+                return;
+            }
+            DefModExtension_ROCAFixedEnemies enemies = norimco.def.GetModExtension<DefModExtension_ROCAFixedEnemies>();
+            List<Faction> all = Find.FactionManager.AllFactionsListForReading;
+            for (int i = 0; i < all.Count; i++)
+            {
+                Faction other = all[i];
+                FactionRelation relation = other == norimco ? null : norimco.RelationWith(other, allowNull: true);
+                if (relation == null)
+                {
+                    continue;
+                }
+                bool hostile = other.IsPlayer ? contacted : enemies?.Includes(other.def) == true;
+                FactionRelationKind wanted = hostile ? FactionRelationKind.Hostile : FactionRelationKind.Neutral;
+                // In an older save it only stands down once the fights with the player already under way are over.
+                if (relation.kind == wanted || (other.IsPlayer && !hostile && NorimcoEngaged(norimco)))
+                {
+                    continue;
+                }
+                relation.baseGoodwill = hostile ? -100 : 0;
+                other.RelationWith(norimco).baseGoodwill = relation.baseGoodwill;
+                // Vanilla's letter would give the generated name of the faction, which tells the player nothing. Joining has its own letter.
+                norimco.SetRelationDirect(other, wanted, canSendHostilityLetter: false);
+                if (other.IsPlayer && !hostile)
+                {
+                    Find.LetterStack.ReceiveLetter("ROCA_Factions_NorimcoNeutralLabel".Translate(norimco.def.LabelCap),
+                        "ROCA_Factions_NorimcoNeutralText".Translate(norimco.def.LabelCap), LetterDefOf.PositiveEvent);
+                }
+            }
+        }
+
+        /// <summary>Its units are on a map, or a quest to fight them is open.</summary>
+        private static bool NorimcoEngaged(Faction norimco) =>
+            Find.Maps.Any(m => m.mapPawns.SpawnedPawnsInFaction(norimco).Count > 0)
+            || Find.QuestManager.QuestsListForReading.Any(q => !q.Historical
+                && (q.root?.root is QuestNode_Root_ROCAPLANOutpost || q.root?.root is QuestNode_Root_ROCABossgroup));
 
         private void MigrateExistingSoldiers()
         {
@@ -541,6 +601,7 @@ namespace ROCALogistic
             }
             contacted = true;
             EnsureAllied();
+            EnsureNorimcoRelations();
             collapsed = false;
             front = S.frontInitial;
             int now = Find.TickManager.TicksGame;

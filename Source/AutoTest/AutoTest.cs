@@ -355,6 +355,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in AvengerModulesSection(map, officer)) { yield return w; }
             }
+            if (Wanted("drone") && ModsConfig.IsActive("aoba.exosuit.framework"))
+            {
+                foreach (int w in UnmannedAvengerSection(map, officer)) { yield return w; }
+            }
             if (Wanted("antiarmor"))
             {
                 foreach (int w in AntiArmorSection(map, officer, dmc)) { yield return w; }
@@ -374,6 +378,10 @@ namespace ROCA_AutoTest
             if (Wanted("factions"))
             {
                 foreach (int w in FactionsSection(map)) { yield return w; }
+            }
+            if (Wanted("norimco"))
+            {
+                foreach (int w in NorimcoRelationsSection(map, dmc)) { yield return w; }
             }
             if (Wanted("warehouse"))
             {
@@ -2186,14 +2194,7 @@ namespace ROCA_AutoTest
                 Check(names.All(n => DefDatabase<ThingDef>.GetNamedSilentFail("ROCA_Module_" + n) == null), "Without the framework there are no modules");
                 yield break;
             }
-            ThingDef bayDef = ThingDef.Named("MF_Building_MaintenanceBay");
-            CellFinder.TryFindRandomCellNear(map.Center, map, 60, c => CellRect.CenteredOn(c, 12).Cells.All(o => o.InBounds(map) && o.Standable(map) && !o.Roofed(map) && !o.Fogged(map))
-                && (c + new IntVec3(0, 0, -24)).InBounds(map) && GenSight.LineOfSight(c + new IntVec3(0, 0, -7), c + new IntVec3(0, 0, -22), map), out IntVec3 post);
-            if (!post.IsValid || !post.InBounds(map)) { post = map.Center; }
-            // a range to fire down, whatever ruins the map put there
-            foreach (Thing wall in new CellRect(post.x - 4, post.z - 24, 9, 34).ClipInsideMap(map).Cells.SelectMany(c => c.GetThingList(map).ToList()).Where(x => x.def.destroyable && (x.def.category == ThingCategory.Building || x.def.category == ThingCategory.Plant && x.def.blockWind)).Distinct().ToList()) { wall.Destroy(); }
-            Building bay = (Building)GenSpawn.Spawn(ThingMaker.MakeThing(bayDef, GenStuff.DefaultStuffFor(bayDef)), post, map, Rot4.South);
-            bay.SetFaction(Faction.OfPlayer);
+            Building bay = PlaceGantry(map, out IntVec3 post);
             object Bay(string name, params object[] args) => AccessTools.Method(bay.GetType(), name).Invoke(bay, args);
             officer.jobs.StopAll();
             officer.equipment.DestroyAllEquipment();
@@ -2285,14 +2286,16 @@ namespace ROCA_AutoTest
                     if (button != null)
                     {
                         officer.jobs.StopAll();
-                        bool began = button.verb.TryStartCastOn(aim);
+                        // ordered like a player does; a cast started without a job is dropped when the pawn picks up something to do
+                        button.verb.OrderForceTarget(aim);
+                        bool began = officer.CurJob?.verbToUse == button.verb;
                         HashSet<string> seen = new HashSet<string>();
                         for (int i = 0; i < 1200 && (sam.RemainingCharges == full || seen.Count == 0); i++)
                         {
                             Find.TickManager.DoSingleTick();
                             seen.AddRange(map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Select(t => t.def.defName));
                         }
-                        Check(began && sam.RemainingCharges == full - 1 && seen.Count > 0, "One missile per shot", sam.LabelRemaining + ", " + "began " + began + ", " + string.Join(", ", seen));
+                        Check(began && sam.RemainingCharges == full - 1 && seen.Count > 0, "One missile per shot", sam.LabelRemaining + ", " + "began " + began + ", job now " + officer.CurJobDef + ", " + string.Join(", ", seen));
                         TickFor(900);
                     }
                     if (air)
@@ -2784,6 +2787,269 @@ namespace ROCA_AutoTest
             officer.drafter.Drafted = false;
         }
 
+        /// <summary>A maintenance bay with a clear range to its south, whatever ruins the map put there.</summary>
+        private static Building PlaceGantry(Map map, out IntVec3 post)
+        {
+            ThingDef bayDef = ThingDef.Named("MF_Building_MaintenanceBay");
+            CellFinder.TryFindRandomCellNear(map.Center, map, 60, c => CellRect.CenteredOn(c, 12).Cells.All(o => o.InBounds(map) && o.Standable(map) && !o.Roofed(map) && !o.Fogged(map))
+                && (c + new IntVec3(0, 0, -24)).InBounds(map) && GenSight.LineOfSight(c + new IntVec3(0, 0, -7), c + new IntVec3(0, 0, -22), map), out post);
+            if (!post.IsValid || !post.InBounds(map)) { post = map.Center; }
+            // a range to fire down, whatever ruins the map put there
+            foreach (Thing wall in new CellRect(post.x - 4, post.z - 24, 9, 34).ClipInsideMap(map).Cells.SelectMany(c => c.GetThingList(map).ToList()).Where(x => x.def.destroyable && (x.def.category == ThingCategory.Building || x.def.category == ThingCategory.Plant && x.def.blockWind)).Distinct().ToList()) { wall.Destroy(); }
+            Building bay = (Building)GenSpawn.Spawn(ThingMaker.MakeThing(bayDef, GenStuff.DefaultStuffFor(bayDef)), post, map, Rot4.South);
+            bay.SetFaction(Faction.OfPlayer);
+            return bay;
+        }
+
+        /// <summary>The Avenger sent out without a pilot. Under Combat Extended also its magazine, buttons, gear tab, hitbox and handing it ammunition.</summary>
+        private static IEnumerable<int> UnmannedAvengerSection(Map map, Pawn officer)
+        {
+            Section("Unmanned Avenger");
+            bool ce = ModsConfig.IsActive("CETeam.CombatExtended");
+            Building bay = PlaceGantry(map, out IntVec3 post);
+            object Get(object o, string name) => AccessTools.Property(o.GetType(), name).GetValue(o);
+            void Set(object o, string name, object value) => AccessTools.Property(o.GetType(), name).SetValue(o, value);
+            ThingComp Comp(ThingWithComps t, string name) => t.AllComps.FirstOrDefault(c => c.GetType().Name == name);
+            void Install(string name) { AccessTools.Method(bay.GetType(), "AddOrReplaceModule").Invoke(bay, new object[] { ThingMaker.MakeThing(ThingDef.Named("ROCA_Module_" + name)) }); TickFor(5); }
+            officer.jobs.StopAll();
+            officer.drafter.Drafted = false;
+
+            Install("Avenger");
+            Install("AvengerAutocannon");
+            Apparel module = ((List<Apparel>)Get(bay, "DummyModules")).First(a => a.def.defName == "ROCA_Apparel_AvengerAutocannon");
+            ThingWithComps gun = (ThingWithComps)Get(Comp(module, "CompModuleWeapon"), "Weapon");
+            ThingComp magazine = Comp(gun, "CompAmmoUser");
+            CompApparelReloadable uranium = module.GetComp<CompApparelReloadable>();
+            int full = ce ? 80 : 20;
+            int Rounds() => ce ? (int)Get(magazine, "CurMagCount") : uranium.RemainingCharges;
+            void Load(int n) { if (ce) { Set(magazine, "CurMagCount", n); } else { AccessTools.Field(typeof(CompApparelVerbOwner_Charged), "remainingCharges").SetValue(uranium, n); } }
+            Load(full);
+
+            AcceptanceReport can = (AcceptanceReport)AccessTools.Method(bay.GetType(), "CanDeployUnmanned").Invoke(bay, null);
+            Check(can.Accepted, "The gantry can send it out unmanned", can.Reason);
+            MethodInfo deploy = AccessTools.Method(bay.GetType(), "Deploy");
+            Pawn drone = (Pawn)deploy.Invoke(bay, new[] { Enum.Parse(deploy.GetParameters()[0].ParameterType, "Standby"), null, false });
+            Check(drone != null && drone.Spawned && drone.equipment.Primary == gun, "It leaves with the autocannon in hand", drone?.equipment?.Primary?.def.defName);
+            if (drone == null) { yield break; }
+            ThingComp task = Comp(drone, "CompExosuitDrone");
+            string Task() => Get(task, "Mode") + " " + Get(task, "ReturnReason");
+            TickFor(200);
+            Check(Task() == "Standby None" && Rounds() == full, "With a full magazine and no spare ammunition it stays out", Task() + ", " + Rounds());
+
+            // a wall to shoot at, out of the officer's way
+            IntVec3 spot = post + new IntVec3(0, 0, -7);
+            drone.drafter.Drafted = true;
+            drone.jobs.StopAll();
+            drone.Position = spot;
+            drone.Notify_Teleported();
+            Thing wall = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, ThingDefOf.Plasteel), spot + new IntVec3(0, 0, -14), map);
+            Select(drone);
+            Find.CameraDriver.SetRootPosAndSize(drone.DrawPos + new Vector3(0f, 0f, -4f), 11f);
+
+            if (ce)
+            {
+                List<string> buttons = drone.GetGizmos().Select(g => g.GetType().Name + ((g as Command)?.tutorTag is string t ? ":" + t : "")).ToList();
+                Check(buttons.Count(b => b == "GizmoAmmoStatus") == 1 && buttons.Count(b => b.StartsWith("Command_Reload")) == 1, "It shows its magazine and a reload button, once", string.Join(", ", buttons));
+                Check(buttons.Any(b => b.EndsWith("CE_AimModeToggle")), "It shows Combat Extended's aim modes");
+                List<string> tabs = drone.GetInspectTabs().Select(t => t.GetType().Name).ToList();
+                Check(tabs.Contains("ITab_Inventory") && !tabs.Contains("ITab_Pawn_Gear"), "Its gear tab is Combat Extended's", string.Join(", ", tabs));
+                Vector2 body = (Vector2)AccessTools.Method(AccessTools.TypeByName("CombatExtended.CE_Utility"), "GetCollisionBodyFactors").Invoke(null, new object[] { drone });
+                Check(body == new Vector2(0.5f, 1f), "It is as big a target as a pilot", body.ToString());
+                InspectPaneUtility.OpenTab(drone.GetInspectTabs().First(t => t.GetType().Name == "ITab_Inventory").GetType());
+                foreach (int w in Shot("78_UnmannedAvenger_Gear", 1)) { yield return w; }
+                (MainButtonDefOf.Inspect.TabWindow as MainTabWindow_Inspect).CloseOpenTab();
+            }
+
+            // firing, under direct orders
+            HashSet<int> shots = new HashSet<int>();
+            bool began = gun.GetComp<CompEquippable>().PrimaryVerb.TryStartCastOn(wall);
+            bool shown = false;
+            for (int i = 0; i < 420; i++)
+            {
+                Find.TickManager.DoSingleTick();
+                foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => !b.def.defName.StartsWith("Fragment"))) { shots.Add(b.thingIDNumber); }
+                if (!shown && shots.Count >= 3) { shown = true; foreach (int w in Shot("78_UnmannedAvenger_Firing", 0.1)) { yield return w; } }
+            }
+            Check(began && shots.Count == (ce ? 10 : 8) && Rounds() == full - (ce ? 10 : 1), "Drafted, it fires a burst from its magazine", shots.Count + " shots, " + Rounds() + " left, began " + began);
+            drone.stances.CancelBusyStanceHard();
+
+            if (ce)
+            {
+                // a colonist hands over ammunition through the float menu, and the drone loads it
+                ThingDef ap = ThingDef.Named("Ammo_20x102mmNATO_AP");
+                Load(0);
+                officer.equipment.DestroyAllEquipment();
+                officer.inventory.innerContainer.ClearAndDestroyContents();
+                officer.Position = spot + new IntVec3(3, 0, 0);
+                officer.Notify_Teleported();
+                Thing rounds = ThingMaker.MakeThing(ap);
+                rounds.stackCount = 100;
+                officer.inventory.innerContainer.TryAdd(rounds);
+                ThingComp pack = Comp(officer, "CompInventory"), hold = Comp(drone, "CompInventory");
+                AccessTools.Method(pack.GetType(), "UpdateInventory").Invoke(pack, null);
+                object[] fit = { rounds, 0, false, false };
+                MethodInfo canFit = AccessTools.Method(hold.GetType(), "CanFitInInventory", new[] { typeof(Thing), typeof(int).MakeByRefType(), typeof(bool), typeof(bool) });
+                canFit.Invoke(hold, fit);
+                Info("The unmanned frame has room for " + fit[1] + " rounds of 100; weight " + Get(hold, "currentWeight") + " / " + Get(hold, "capacityWeight") + ", bulk " + Get(hold, "currentBulk") + " / " + Get(hold, "capacityBulk"));
+                List<FloatMenuOption> menu = FloatMenuMakerMap.GetOptions(new List<Pawn> { officer }, drone.DrawPos, out _);
+                string give = "CE_GiveAmmoToThing".Translate(drone.Name.ToStringShort);
+                FloatMenuOption offer = menu.FirstOrDefault(o => o.Label == give);
+                Check(offer != null && !offer.Disabled, "A colonist carrying its ammunition is offered to hand it over", string.Join(" | ", menu.Select(o => o.Label)));
+                if (offer != null)
+                {
+                    offer.action();
+                    FloatMenu amounts = Find.WindowStack.WindowOfType<FloatMenu>();
+                    List<FloatMenuOption> choices = (List<FloatMenuOption>)AccessTools.Field(typeof(FloatMenu), "options").GetValue(amounts);
+                    string offered = string.Join(" | ", choices.Select(o => o.Label));
+                    choices.First().action?.Invoke();
+                    Find.WindowStack.TryRemove(amounts, false);
+                    for (int i = 0; i < 600 && drone.inventory.innerContainer.TotalStackCountOfDef(ap) == 0; i++) { Find.TickManager.DoSingleTick(); }
+                    Check(drone.inventory.innerContainer.TotalStackCountOfDef(ap) == 100, "All 100 rounds go to the drone", offered + ", has " + drone.inventory.innerContainer.TotalStackCountOfDef(ap));
+                }
+                Set(magazine, "SelectedAmmo", ap);
+                Command_Action reload = drone.GetGizmos().OfType<Command_Action>().FirstOrDefault(g => g.GetType().Name == "Command_Reload");
+                reload?.action();
+                int ticks = 0;
+                for (; ticks < 3000 && Rounds() < full; ticks++) { Find.TickManager.DoSingleTick(); if (ticks % 200 == 0) { yield return 1; } }
+                Check(Rounds() == full && drone.inventory.innerContainer.TotalStackCountOfDef(ap) == 20 && Get(magazine, "CurrentAmmo") == ap, "The reload button loads them", Rounds() + " " + Get(magazine, "CurrentAmmo") + " in " + ticks + " ticks, left " + drone.inventory.innerContainer.TotalStackCountOfDef(ap));
+                Load(0);
+                drone.drafter.Drafted = false;
+                TickFor(130);
+                Check(Task() == "Standby None", "An empty magazine with spare ammunition does not send it home", Task());
+                foreach (Thing t in drone.inventory.innerContainer.ToList()) { t.Destroy(); }
+                AccessTools.Method(hold.GetType(), "UpdateInventory").Invoke(hold, null);
+            }
+            Load(0);
+            drone.drafter.Drafted = false;
+            TickFor(70);
+            Check(Task() == "Return Ammo", "With nothing left to fire it goes home", Task());
+            for (int i = 0; i < 3000 && drone.Spawned; i++) { Find.TickManager.DoSingleTick(); if (i % 200 == 0) { yield return 1; } }
+            Check(!drone.Spawned && ((List<Apparel>)Get(bay, "DummyModules")).Contains(module) && Get(Comp(module, "CompModuleWeapon"), "Weapon") == gun, "Home again, frame and gun are back on the gantry");
+
+            // the modules whose weapon is a button on what it wears: the game only accepts orders for these from colonists
+            foreach (string name in new[] { "AvengerRocketPod", "AvengerJavelin", "AvengerAirDefense" })
+            {
+                Install(name);
+                Load(full);
+                Apparel launcher = ((List<Apparel>)Get(bay, "DummyModules")).First(a => a.def.defName == "ROCA_Apparel_" + name);
+                CompApparelVerbOwner_Charged charged = launcher.AllComps.OfType<CompApparelVerbOwner_Charged>().First();
+                AccessTools.Field(typeof(CompApparelVerbOwner_Charged), "remainingCharges").SetValue(charged, charged.MaxCharges);
+                drone = (Pawn)deploy.Invoke(bay, new[] { Enum.Parse(deploy.GetParameters()[0].ParameterType, "Standby"), null, false });
+                if (drone == null) { Check(false, name + " goes out unmanned"); continue; }
+                task = Comp(drone, "CompExosuitDrone");
+                drone.drafter.Drafted = true;
+                drone.jobs.StopAll();
+                drone.Position = spot;
+                drone.Notify_Teleported();
+                TickFor(5);
+                List<Gizmo> all = drone.GetGizmos().ToList();
+                List<Command_VerbTarget> fire = launcher.GetWornGizmos().OfType<Command_VerbTarget>().ToList();
+                Check(fire.Count > 0 && fire.All(c => !c.Disabled) && all.OfType<Command_VerbTarget>().Any(c => c.verb == fire[0].verb), name + ": the drone can be ordered to fire it", string.Join(" | ", fire.Select(c => c.Disabled + " " + c.disabledReason)));
+                Check(!all.OfType<Command>().Any(c => c.defaultLabel != null && (c.defaultLabel == "WG_GetOff".Translate() || c.defaultLabel == "MF_FieldDismount".Translate())), name + ": no pilot buttons on the drone");
+                if (name == "AvengerAirDefense")
+                {
+                    Command_Ability strafe = all.OfType<Command_Ability>().FirstOrDefault(c => c.Ability.def.defName == "ROCA_Ability_AvengerStrafe");
+                    Check(strafe != null && !strafe.Disabled, "And the machine gun sweep", strafe == null ? "missing" : strafe.disabledReason);
+                    if (strafe != null)
+                    {
+                        HashSet<int> bullets = new HashSet<int>();
+                        IntVec3 at = spot + new IntVec3(0, 0, -14);
+                        strafe.Ability.QueueCastingJob(at, at);
+                        for (int i = 0; i < 400; i++)
+                        {
+                            Find.TickManager.DoSingleTick();
+                            foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => !b.def.defName.StartsWith("Fragment"))) { bullets.Add(b.thingIDNumber); }
+                        }
+                        Check(bullets.Count == 24 && strafe.Ability.OnCooldown, "Which fires 24 rounds", bullets.Count.ToString());
+                    }
+                }
+                Select(drone);
+                foreach (int w in Shot("78_Unmanned" + name, 0.5)) { yield return w; }
+                bool rockets = name == "AvengerRocketPod";
+                // rockets: three volleys at the ground, then one at the wall, which may fall before the last rocket and end the volley
+                for (int volley = 0; fire.Count > 0 && volley < (rockets ? 4 : 1); volley++)
+                {
+                    bool atWall = volley == 3;
+                    if (atWall && !wall.Spawned) { break; }
+                    if (rockets) { AccessTools.Field(typeof(CompApparelVerbOwner_Charged), "remainingCharges").SetValue(charged, charged.MaxCharges); }
+                    shots.Clear();
+                    int before = charged.RemainingCharges, want = rockets ? 7 : 1;
+                    // no shots of its own in the count
+                    drone.drafter.FireAtWill = false;
+                    // Combat Extended refuses to fire while a friend or an animal crosses the line of fire: order again, like a player would
+                    for (int order = 0; order < 3 && shots.Count == 0; order++)
+                    {
+                        fire[0].verb.OrderForceTarget(atWall ? (LocalTargetInfo)wall : spot + new IntVec3(3, 0, -14));
+                        for (int i = 0; i < 700; i++)
+                        {
+                            Find.TickManager.DoSingleTick();
+                            foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => !b.def.defName.StartsWith("Fragment"))) { shots.Add(b.thingIDNumber); }
+                            if (shots.Count >= want || (atWall && !wall.Spawned)) { break; }
+                        }
+                    }
+                    bool whole = shots.Count == want && charged.RemainingCharges == before - want;
+                    Check(whole || (atWall && !wall.Spawned && shots.Count > 0), name + ": and it does" + (atWall ? ", at a wall" : ""), shots.Count + " shots, " + charged.RemainingCharges + " / " + before + ", wall " + (wall.Spawned ? wall.HitPoints.ToString() : "gone") + ", drafted " + drone.Drafted + ", job " + drone.CurJobDef);
+                    TickFor(200);
+                }
+                if (name == "AvengerAirDefense")
+                {
+                    // enemy pods: the button the player presses, the menu behind it, and a pod that never lands
+                    Fortified.CompManPortableSAM sam = launcher.GetComp<Fortified.CompManPortableSAM>();
+                    Fortified.MapComponent_AirDefense air = map.GetComponent<Fortified.MapComponent_AirDefense>();
+                    Check(Fortified.CompManPortableSAM.TerminalDefendersOn(map).Contains(sam), "The drone counts as a last line of defence against missiles");
+                    Thing radar = ThingMaker.MakeThing(ThingDef.Named("ROCA_InfantrySearchRadar"));
+                    radar.SetFaction(Faction.OfPlayer);
+                    GenSpawn.Spawn(radar, spot + new IntVec3(3, 0, 1), map);
+                    Fortified.CompBuiltInBattery battery = radar.TryGetComp<Fortified.CompBuiltInBattery>();
+                    Faction enemy = Find.FactionManager.RandomEnemyFaction(allowNonHumanlike: false);
+                    int fired = 0, downed = 0, landed = 0;
+                    float chance = 0f;
+                    string reason = "never offered";
+                    for (int round = 0; round < 12 && downed == 0; round++)
+                    {
+                        battery.Stored = battery.Props.capacity;
+                        AccessTools.Field(typeof(CompApparelVerbOwner_Charged), "remainingCharges").SetValue(sam, sam.MaxCharges);
+                        for (int i = 0; i < 300 || (i < 900 && sam.OnCooldown); i++) { Find.TickManager.DoSingleTick(); }
+                        Pawn raider = PawnGenerator.GeneratePawn(PawnKindDefOf.Drifter, enemy);
+                        CellFinder.TryFindRandomCellNear(spot, map, 25, c => c.Standable(map) && !c.Roofed(map) && !c.Fogged(map) && c.DistanceTo(spot) > 14f, out IntVec3 dropSpot);
+                        ActiveTransporterInfo info = new ActiveTransporterInfo { openDelay = 30, leaveSlag = false };
+                        info.innerContainer.TryAdd(raider);
+                        DropPodUtility.MakeDropPodAt(dropSpot, map, info);
+                        Fortified.AirDefenseTarget target = sam.EngageableTargets(drone).FirstOrDefault();
+                        Command_Action command = launcher.GetWornGizmos().OfType<Command_Action>().FirstOrDefault(g => g.defaultLabel == "FFF.ManPortableSAM.Fire".Translate());
+                        if (command != null && !command.Disabled && target != null)
+                        {
+                            chance = sam.HitChance(drone, target, air.Waves[0].tickToImpact - Find.TickManager.TicksGame);
+                            command.action();
+                            FloatMenu menu = Find.WindowStack.WindowOfType<FloatMenu>();
+                            ((List<FloatMenuOption>)AccessTools.Field(typeof(FloatMenu), "options").GetValue(menu))[0].action();
+                            menu.Close(false);
+                            int charges = sam.RemainingCharges;
+                            for (int i = 0; i < 300 && sam.RemainingCharges == charges; i++) { Find.TickManager.DoSingleTick(); }
+                            if (sam.RemainingCharges == charges - 1) { fired++; }
+                            if (fired == 1 && round == 0) { TickFor(12); foreach (int w in Shot("79_UnmannedAvenger_Intercept", 0.1)) { yield return w; } }
+                            for (int i = 0; i < 1500 && air.GetTarget(target.id) != null; i++) { Find.TickManager.DoSingleTick(); }
+                        }
+                        else { reason = command == null ? "no button" : command.disabledReason + ", target " + (target != null); }
+                        for (int i = 0; i < 600 && !raider.Spawned; i++) { Find.TickManager.DoSingleTick(); }
+                        if (raider.Spawned) { landed++; } else { downed++; }
+                        if (!raider.Destroyed) { raider.Destroy(); }
+                        yield return 1;
+                    }
+                    Check(fired > 0 && fired == downed + landed, "The drone can be ordered to shoot at enemy pods", fired + " fired" + (fired == 0 ? ", " + reason : ""));
+                    Check(fired > 0 && downed > 0, "And brings one down", downed + " down, " + landed + " landed, hit chance " + chance.ToStringPercent());
+                    radar.Destroy();
+                }
+                TickFor(300);
+                drone.drafter.Drafted = false;
+                AccessTools.Method(task.GetType(), "Recall").Invoke(task, null);
+                for (int i = 0; i < 3000 && drone.Spawned; i++) { Find.TickManager.DoSingleTick(); if (i % 200 == 0) { yield return 1; } }
+                Check(!drone.Spawned, name + ": it comes home when recalled", Task());
+            }
+            if (!wall.Destroyed) { wall.Destroy(); }
+            Find.Selector.ClearSelection();
+        }
+
         /// <summary>The game's own reload job, with the ammunition lying on the ground beside the pilot.</summary>
         private static IEnumerable<int> ReloadByPilot(Map map, Pawn pilot, CompApparelReloadable gear, int charges, IntVec3 spot)
         {
@@ -2875,9 +3141,11 @@ namespace ROCA_AutoTest
                     Check(pod.RemainingCharges == load, "Reloading puts in " + load, pod.LabelRemaining);
                     Back();
                     Command_VerbTarget button = module.GetWornGizmos().OfType<Command_VerbTarget>().First();
-                    bool began = !button.Disabled && button.verb.TryStartCastOn(aim);
+                    if (!button.Disabled) { button.verb.OrderForceTarget(aim); }
+                    bool began = officer.CurJob?.verbToUse == button.verb;
+                    string state = "stance " + officer.stances.curStance + ", job " + officer.CurJobDef + ", drafted " + officer.Drafted + ", downed " + officer.Downed + ", can hit " + button.verb.CanHitTarget(aim);
                     foreach (int w in Watch(700, load == 7 ? "75_AvengerRockets" : null, 4)) { yield return w; }
-                    Check(began && shots.Count == load && pod.RemainingCharges == 0, "One order fires all " + load, Seen() + ", left " + pod.LabelRemaining);
+                    Check(began && shots.Count == load && pod.RemainingCharges == 0, "One order fires all " + load, Seen() + ", left " + pod.LabelRemaining + ", began " + began + ", disabled " + button.Disabled + " " + button.disabledReason + ", " + state);
                 }
             }
             else
@@ -7545,7 +7813,7 @@ namespace ROCA_AutoTest
             Find.TickManager.DoSingleTick();
             Faction garrison = factions.FirstFactionOfDef(garrisonDef), norimco = factions.FirstFactionOfDef(norimcoDef);
             int bases = Find.WorldObjects.Settlements.Count(s => s.Faction == garrison);
-            Check(garrison != null && norimco != null && bases > 0 && garrison.leader != null && !garrison.HostileTo(Faction.OfPlayer) && norimco.HostileTo(Faction.OfPlayer) && norimco.HostileTo(garrison), "An old save gets both factions", garrison?.Name + ", " + bases + " bases, leader " + garrison?.leader?.LabelShort + ", " + garrison?.PlayerRelationKind);
+            Check(garrison != null && norimco != null && bases > 0 && garrison.leader != null && !garrison.HostileTo(Faction.OfPlayer) && norimco.HostileTo(Faction.OfPlayer) && !norimco.HostileTo(garrison), "An old save gets both factions", garrison?.Name + ", " + bases + " bases, leader " + garrison?.leader?.LabelShort + ", " + garrison?.PlayerRelationKind);
             Info("Bases by faction: " + string.Join(", ", Find.WorldObjects.Settlements.GroupBy(s => s.Faction.def.defName).Select(g => g.Key + " " + g.Count())));
             Letter letter = Find.LetterStack.LettersListForReading.LastOrDefault(l => l.Label.RawText == "ROCA_Factions_AddedLabel".Translate().RawText);
             Check(letter != null && letter.lookTargets.IsValid(), "A letter tells of them", (letter as ChoiceLetter)?.Text.RawText.Replace("\n", " / "));
@@ -7562,6 +7830,128 @@ namespace ROCA_AutoTest
             foreach (int w in Shot("93_Factions_Letter")) { yield return w; }
             // The sections after this one start from a colony that has heard nothing of storage orders.
             Traverse.Create(WorldComponent_ROCAStorage.Get).Field("introduced").SetValue(false);
+        }
+
+        /// <summary>NORIMCO fights only the factions on its list, and the player only once the colony has joined the command.</summary>
+        private static IEnumerable<int> NorimcoRelationsSection(Map map, WorldComponent_DMC dmc)
+        {
+            Section("Relations of NORIMCO");
+            int errorsBefore = errors.Count;
+            Faction norimco = Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN), player = Faction.OfPlayer;
+            string[] wanted = { "ROCA_DefenseMobilization", "Pirate", "CannibalPirate", "PirateYttakin", "PirateWaster", "Insect", "Mechanoid" };
+            DefModExtension_ROCAFixedEnemies list = norimco.def.GetModExtension<DefModExtension_ROCAFixedEnemies>();
+            Check(list != null && list.factions.Select(f => f.defName).OrderBy(n => n).SequenceEqual(wanted.Where(n => DefDatabase<FactionDef>.GetNamedSilentFail(n) != null).OrderBy(n => n)), "The list on its Def: the command, pirates, insects, mechanoids", list?.factions.Select(f => f.defName).ToCommaList());
+
+            RulePackDef namer = norimco.def.factionNameMaker;
+            bool OwnName(string n) => n.StartsWith(norimco.def.label) && n.Any(char.IsDigit) && !n.Contains("[") && !n.Contains("ErrorName");
+            Check(namer.defName == "ROCA_PLANFactionNamer" && OwnName(norimco.Name), "It has a name of its own", norimco.Name);
+            string[] names = Enumerable.Range(0, 200).Select(i => NameGenerator.GenerateName(namer)).Distinct().OrderBy(n => n).ToArray();
+            Check(names.All(OwnName) && names.Length > 40, "Every name its rules make is usable", names.Length + " different, such as " + names.Take(8).ToCommaList());
+            // An older save: named like a mechanoid hive, and without the flag.
+            WorldComponent_ROCAFactions factionsComp = Find.World.GetComponent<WorldComponent_ROCAFactions>();
+            norimco.Name = "Omeiri Mechhive";
+            TickFor(1);
+            Check(norimco.Name == "Omeiri Mechhive", "In a new world the name is left alone");
+            Traverse.Create(factionsComp).Field("norimcoNamed").SetValue(false);
+            TickFor(1);
+            string renamed = norimco.Name;
+            Check(OwnName(renamed), "Older save: it gets a new name", renamed);
+            TickFor(1);
+            Check(norimco.Name == renamed, "Only once");
+
+            // One faction of every kind the quick test world lacks, so that each rule is tried.
+            foreach (FactionDef d in DefDatabase<FactionDef>.AllDefs.Where(d => !d.isPlayer && Find.FactionManager.FirstFactionOfDef(d) == null && (d.permanentEnemy || wanted.Contains(d.defName))).ToList())
+            {
+                Find.FactionManager.Add(FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(d, default, true)));
+            }
+            Faction[] others = Find.FactionManager.AllFactionsListForReading.Where(f => f != norimco && !f.IsPlayer).ToArray();
+            string Enemies() => others.Where(f => f.HostileTo(norimco)).Select(f => f.def.defName).Distinct().OrderBy(n => n).ToCommaList();
+            bool Right() => others.All(f => f.HostileTo(norimco) == wanted.Contains(f.def.defName) && norimco.HostileTo(f) == f.HostileTo(norimco));
+            Info("Before the hourly check: " + Enemies());
+            TickFor(GenDate.TicksPerHour + 1);
+            Check(Right(), "Within the hour it is hostile to these and nobody else", Enemies() + " // neutral: " + others.Where(f => !f.HostileTo(norimco)).Select(f => f.def.defName).Distinct().ToCommaList());
+            Check(norimco.HostileTo(player) && player.HostileTo(norimco), "And to a colony that serves the command");
+
+            float front = dmc.front;
+            int merit = dmc.merit;
+            ROCA_CooperationLevelDef level = dmc.level;
+            QuestScriptDef outpost = DefDatabase<QuestScriptDef>.GetNamed("ROCA_PLANOutpostAssault"), storage = DefDatabase<QuestScriptDef>.GetNamed("ROCA_DMC_M7_LongStorage");
+            IncidentWorker_RaidEnemy raid = (IncidentWorker_RaidEnemy)IncidentDefOf.RaidEnemy.Worker;
+            bool CanRaid() => raid.FactionCanBeGroupSource(norimco, new IncidentParms { target = map, points = 3000f }, desperate: true);
+            // CanRun keeps its answer for the rest of the tick.
+            bool OutpostOffered()
+            {
+                TickFor(1);
+                return outpost.CanRun(3000f, map);
+            }
+            int PlannedRaids()
+            {
+                int n = 0;
+                for (int i = 0; i < 12; i++)
+                {
+                    Slate slate = new Slate();
+                    slate.Set("points", 3000f);
+                    slate.Set("map", map);
+                    n += QuestGen.Generate(storage, slate).PartsListForReading.OfType<QuestPart_ROCALongStorage>().Sum(p => p.raids);
+                }
+                return n;
+            }
+            Check(CanRaid() && OutpostOffered() && PlannedRaids() > 0, "In service: raids, outposts and raids on stored cargo", "raid " + CanRaid() + ", outpost " + OutpostOffered());
+
+            // An older save: hostile although the colony has not joined, with a fight going on.
+            dmc.contacted = false;
+            Pawn machine = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_PLANSynthroid_Rifle"), norimco, PawnGenerationContext.NonPlayer, map.Tile));
+            GenSpawn.Spawn(machine, CellFinder.RandomEdgeCell(map), map);
+            dmc.EnsureNorimcoRelations();
+            Check(norimco.HostileTo(player), "Not in service, older save: it does not stand down in the middle of a fight");
+            machine.Destroy();
+            dmc.EnsureNorimcoRelations();
+            Check(!norimco.HostileTo(player) && !player.HostileTo(norimco), "It does once the fight is over");
+            Letter calm = Find.LetterStack.LettersListForReading.LastOrDefault(l => l.Label.RawText == "ROCA_Factions_NorimcoNeutralLabel".Translate(norimco.def.LabelCap).RawText);
+            Check(calm != null, "A letter tells of it", calm?.Label.RawText + " // " + (calm as ChoiceLetter)?.Text.RawText);
+            foreach (int w in Shot("116_Norimco_StandsDown")) { yield return w; }
+
+            Check(!CanRaid(), "Not in service: it cannot raid");
+            Check(!OutpostOffered(), "No outposts to attack");
+            Check(PlannedRaids() == 0, "No raids on stored cargo");
+            foreach (BossgroupDef boss in ROCABossgroups.All)
+            {
+                // Set aside rather than finished: later sections need the research untouched.
+                ResearchProjectDef research = ROCABossgroups.Ext(boss).research;
+                ROCABossgroups.Ext(boss).research = null;
+                AcceptanceReport call = ROCABossgroups.CanCall(boss);
+                ROCABossgroups.Ext(boss).research = research;
+                Check(!call.Accepted && call.Reason == "ROCA_Boss_NotEnlisted".Translate(), "The decoy station cannot draw out " + boss.defName, call.Reason);
+            }
+            Slate old = new Slate();
+            old.Set("points", 3000f);
+            old.Set("map", map);
+            int before = map.mapPawns.AllPawnsSpawnedCount;
+            Traverse.Create(QuestGen.Generate(storage, old).PartsListForReading.OfType<QuestPart_ROCALongStorage>().First()).Method("TryRaid", map).GetValue();
+            Check(map.mapPawns.AllPawnsSpawnedCount == before, "A raid planned in an older save does not come, nor another faction in its place");
+            machine = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_PLANSynthroid_Rifle"), norimco, PawnGenerationContext.NonPlayer, map.Tile));
+            GenSpawn.Spawn(machine, CellFinder.RandomEdgeCell(map), map);
+            machine.TakeDamage(new DamageInfo(DamageDefOf.Bullet, 5f, instigator: map.mapPawns.FreeColonistsSpawned.First()));
+            Check(!norimco.HostileTo(player), "Hurting one of its machines does not start a war");
+            machine.Destroy();
+            Faction fresh = FactionGenerator.NewGeneratedFaction(new FactionGeneratorParms(norimco.def, default, true));
+            Check(fresh.RelationKindWith(player) == FactionRelationKind.Neutral, "In a new world it starts out neutral to the player");
+            fresh.RemoveAllRelations();
+
+            // Joining.
+            dmc.StartContact();
+            Check(norimco.HostileTo(player) && player.HostileTo(norimco) && CanRaid() && OutpostOffered(), "Joining the command makes it an enemy at once");
+            Letter letter = Find.LetterStack.LettersListForReading.LastOrDefault(l => l.Label.RawText == "ROCA_DMC_MobilizedLabel".Translate().RawText);
+            Check(letter != null, "The mobilization letter says so", (letter as ChoiceLetter)?.Text.RawText.Replace("\n", " / "));
+            dmc.collapsed = true;
+            dmc.EnsureNorimcoRelations();
+            Check(norimco.HostileTo(player), "It stays one after the command collapses");
+            dmc.collapsed = false;
+            dmc.front = front;
+            dmc.merit = merit;
+            dmc.level = level;
+            Check(Right(), "The other factions are untouched by all this", Enemies());
+            Check(errors.Count == errorsBefore, "No errors", string.Join(" | ", errors.Skip(errorsBefore)));
         }
 
         private static IEnumerable<int> WarehouseSection(Map map, Pawn officer)

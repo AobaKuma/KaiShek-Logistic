@@ -79,9 +79,16 @@ namespace ROCALogistic
 
         private static float PointsFrom(Slate slate) => slate.Get("points", StorytellerUtility.DefaultSiteThreatPointsNow());
 
-        /// <summary>The base test needs a sitePartDef; borrow the first eligible one. No Rand while testing.</summary>
+        /// <summary>
+        /// Not before the colony has joined the command: NORIMCO is no enemy until then.
+        /// The base test needs a sitePartDef; borrow the first eligible one. No Rand while testing.
+        /// </summary>
         protected override bool TestRunInt(Slate slate)
         {
+            if (!WorldComponent_DMC.NorimcoHostile)
+            {
+                return false;
+            }
             ROCAOutpostOption first = Eligible(PointsFrom(slate)).FirstOrDefault();
             if (first == null)
             {

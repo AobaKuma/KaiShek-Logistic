@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_PLANFactionNamer.rulePack.rulesStrings>
+    <li>r_name-&gt;無人軍團第[Ordinal][Title]</li>
+    <li>Ordinal-&gt;1</li>
+    <li>Ordinal-&gt;2</li>
+    <li>Ordinal-&gt;3</li>
+    <li>Ordinal-&gt;5</li>
+    <li>Ordinal-&gt;7</li>
+    <li>Ordinal-&gt;8</li>
+    <li>Ordinal-&gt;11</li>
+    <li>Ordinal-&gt;12</li>
+    <li>Ordinal-&gt;16</li>
+    <li>Ordinal-&gt;21</li>
+    <li>Ordinal-&gt;38</li>
+    <li>Ordinal-&gt;54</li>
+    <li>Title-&gt;遠征集群</li>
+    <li>Title-&gt;突擊集群</li>
+    <li>Title-&gt;機械化集群</li>
+    <li>Title-&gt;先遣集群</li>
+    <li>Title-&gt;合成集群</li>
+    <li>Title-&gt;攻勢集群</li>
+  </ROCA_PLANFactionNamer.rulePack.rulesStrings>
+</LanguageData>

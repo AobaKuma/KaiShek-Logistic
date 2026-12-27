@@ -193,7 +193,7 @@
 
 - 有 DMSE 時，刺針的研究仍由 DMSE 決定（沿用 `1.7/Patches/ROCA_Stinger.xml` 的判斷，只把研究名稱換掉）。
 - `ROCA_Apparel_HelmetNightVision`（CE）維持 `CE_AdvancedNV`。
-- 除草機（`ROCA_Weeder`）不需要研究。它是開局就有的工具，維持現狀。
+- 割草機（`ROCA_Weeder`）不需要研究。它是開局就有的工具，維持現狀。
 - 床、內務櫃、銅像、地板、裝卸場、貨盤不進研究樹：倉儲任務的教學從前期開始，不能被研究卡住。
 
 ---

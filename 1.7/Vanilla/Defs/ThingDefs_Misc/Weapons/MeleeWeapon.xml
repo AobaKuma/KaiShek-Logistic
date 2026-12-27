@@ -112,8 +112,8 @@
 
  <ThingDef ParentName="BaseMeleeWeapon">
     <defName>ROCA_Weeder</defName>
-    <label>weeder</label>
-    <description>The most commonly used equipment after broom to ROCA soldiers.</description>
+    <label>lawnmower</label>
+    <description>The most frequently used piece of standard equipment in the army after the broom. Now that most of the mowing is contracted out to private companies, the mowers in storage have no steady supplier and few are left.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponMelee/ROCA/Melee_Weeder</texPath>
       <graphicClass>Graphic_Single</graphicClass>

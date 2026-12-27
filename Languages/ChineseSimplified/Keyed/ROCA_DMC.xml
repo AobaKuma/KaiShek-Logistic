@@ -23,7 +23,9 @@
 
 目前战线进度 {0} / {1}。每个作战月（{3} 天）我们大约会损失 {2}。一旦归零，本司令部就完了。
 
-所以我们在招募当地人。只要加入，你的人就会以二等兵身份入伍：有军饷、有训练、有晋升渠道，也会收到作战命令与上级支援。你们替我们执行的任务能把战线推回去，送来的武器装备也一样有帮助。”</ROCA_DMC_Contact2>
+所以我们在招募当地人。只要加入，你的人就会以二等兵身份入伍：有军饷、有训练、有晋升渠道，也会收到作战命令与上级支援。你们替我们执行的任务能把战线推回去，送来的武器装备也一样有帮助。
+
+丑话说在前头：NORIMCO 现在还没把你们当目标。一旦列入我们的名册，它就会视你们为敌。”</ROCA_DMC_Contact2>
   <ROCA_DMC_AcceptMobilization>“我们加入。”（将殖民者编为二等兵）</ROCA_DMC_AcceptMobilization>
 
   <ROCA_DMC_StatusHeader>战况：{0}</ROCA_DMC_StatusHeader>
@@ -47,7 +49,7 @@
 
 使用通电的通讯台（或穿着通讯背包的殖民者）回应广播，可以请他们立刻派招募官过来。殖民地必须先加入，殖民者才能入伍与晋升。</ROCA_DMC_HintText>
   <ROCA_DMC_MobilizedLabel>动员令</ROCA_DMC_MobilizedLabel>
-  <ROCA_DMC_MobilizedText>殖民地现已配属于{0}。\n\n战线进度：{1} / {2}。每个作战月（{4} 天）约损耗 {3}。一旦归零，司令部即告覆灭：不能再晋升、入伍或呼叫支援。\n\n执行作战任务与捐赠武器装备都能推进战线。可随时通过通讯台联络司令部，取得最新的战况报告。</ROCA_DMC_MobilizedText>
+  <ROCA_DMC_MobilizedText>殖民地现已配属于{0}。从现在起，无人军团视我们为敌，可能会袭击殖民地。\n\n战线进度：{1} / {2}。每个作战月（{4} 天）约损耗 {3}。一旦归零，司令部即告覆灭：不能再晋升、入伍或呼叫支援。\n\n执行作战任务与捐赠武器装备都能推进战线。可随时通过通讯台联络司令部，取得最新的战况报告。</ROCA_DMC_MobilizedText>
   <ROCA_DMC_MigratedLabel>指挥链恢复</ROCA_DMC_MigratedLabel>
   <ROCA_DMC_MigratedText>你的军人现已列入{0}的名册。该司令部正在远方战线与 NORIMCO 机械化部队作战。既有军衔全部保留。\n\n从现在起，战线会随时间损耗；一旦归零，司令部即告覆灭，不再授予晋升与支援。可通过通讯台联络司令部，取得战况报告。</ROCA_DMC_MigratedText>
   <ROCA_DMC_BandLabel>战况：{0}</ROCA_DMC_BandLabel>

@@ -104,5 +104,7 @@
   <!-- 舊存檔補上的陣營 -->
   <ROCA_Factions_AddedLabel>新的派系</ROCA_Factions_AddedLabel>
   <ROCA_Factions_AddedGarrison>{0}在這個星球上有 {1} 座基地。你可以與他們貿易，他們的軍需官也會委託你運送補給和保管貨物。</ROCA_Factions_AddedGarrison>
-  <ROCA_Factions_AddedNorimco>{0}也在這個星球上。它們的機械體敵視所有人類，可能會襲擊你的殖民地。</ROCA_Factions_AddedNorimco>
+  <ROCA_Factions_AddedNorimco>{0}也在這個星球上。它們的機械體正與防禦動員司令部作戰，只會襲擊已經加入司令部的殖民地。</ROCA_Factions_AddedNorimco>
+  <ROCA_Factions_NorimcoNeutralLabel>{0}不再與我們為敵</ROCA_Factions_NorimcoNeutralLabel>
+  <ROCA_Factions_NorimcoNeutralText>{0}正與防禦動員司令部作戰，不會理會沒有加入司令部的殖民地。只要我們沒有加入，它就不會襲擊我們。</ROCA_Factions_NorimcoNeutralText>
 </LanguageData>

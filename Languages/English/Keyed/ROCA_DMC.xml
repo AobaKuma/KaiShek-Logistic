@@ -23,7 +23,9 @@
 
 The front stands at {0} out of {1}. Every operational month we lose about {2} of it ({3} days). If it reaches zero, this command is finished.
 
-So we are recruiting locals. Sign up and your people are enrolled as privates: pay grade, training, a path to promotion, orders and support from higher. Missions you run for us push the line back. Weapons and equipment you send us help too."</ROCA_DMC_Contact2>
+So we are recruiting locals. Sign up and your people are enrolled as privates: pay grade, training, a path to promotion, orders and support from higher. Missions you run for us push the line back. Weapons and equipment you send us help too.
+
+Be clear about one thing: NORIMCO has no interest in you yet. Once you are on our rolls, it will treat you as the enemy."</ROCA_DMC_Contact2>
   <ROCA_DMC_AcceptMobilization>"We'll join." (Enlist colonists as privates)</ROCA_DMC_AcceptMobilization>
 
   <ROCA_DMC_StatusHeader>Front status: {0}</ROCA_DMC_StatusHeader>
@@ -47,7 +49,7 @@ So we are recruiting locals. Sign up and your people are enrolled as privates: p
 
 Answer the broadcast from a powered comms console (or a worn radio set) to have a recruiter sent right away. Colonists can only enlist and be promoted after the colony joins.</ROCA_DMC_HintText>
   <ROCA_DMC_MobilizedLabel>Mobilization order</ROCA_DMC_MobilizedLabel>
-  <ROCA_DMC_MobilizedText>The colony is now attached to {0}.\n\nFront line: {1} / {2}. It erodes by about {3} every operational month ({4} days). If it reaches zero the command is destroyed: no more promotions, enlistment or support calls.\n\nOperations and donated weapons and equipment will push the line back. Call the command from a comms console for the latest situation report.</ROCA_DMC_MobilizedText>
+  <ROCA_DMC_MobilizedText>The colony is now attached to {0}. From now on NORIMCO treats us as an enemy and may raid the colony.\n\nFront line: {1} / {2}. It erodes by about {3} every operational month ({4} days). If it reaches zero the command is destroyed: no more promotions, enlistment or support calls.\n\nOperations and donated weapons and equipment will push the line back. Call the command from a comms console for the latest situation report.</ROCA_DMC_MobilizedText>
   <ROCA_DMC_MigratedLabel>Command link restored</ROCA_DMC_MigratedLabel>
   <ROCA_DMC_MigratedText>Your soldiers are now on the books of {0}, which is fighting NORIMCO on a distant front. Existing ranks are kept.\n\nThe front line now erodes over time; if it reaches zero the command is destroyed and stops granting promotions and support. Call the command from a comms console for a situation report.</ROCA_DMC_MigratedText>
   <ROCA_DMC_BandLabel>Front: {0}</ROCA_DMC_BandLabel>

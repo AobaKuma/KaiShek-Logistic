@@ -5,6 +5,7 @@
   <ROCA_Boss_Option>Draw out: {0} ({1})</ROCA_Boss_Option>
   <ROCA_Boss_NeedResearch>needs research: {0}</ROCA_Boss_NeedResearch>
   <ROCA_Boss_NoEnemy>there is no enemy left to answer</ROCA_Boss_NoEnemy>
+  <ROCA_Boss_NotEnlisted>you must join the Defense Mobilization Command first</ROCA_Boss_NotEnlisted>
   <ROCA_Boss_NotHome>only works at a home base</ROCA_Boss_NotHome>
   <ROCA_Boss_Cooldown>the enemy will not take the bait again for {0}</ROCA_Boss_Cooldown>
   <ROCA_Boss_Pending>{0} already on its way</ROCA_Boss_Pending>

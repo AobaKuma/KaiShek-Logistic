@@ -51,6 +51,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `56`～`59_*` | 防空連：編制與補給分頁、刺針瞄準與發射（`-Only airdefense`） |
 | `61`～`63_*` | 裝甲連：編制與補給分頁、駕駛中的復仇者（`-Only armor -Exosuit`） |
 | `72`～`77_Avenger*` | 復仇者五個模塊的四個方向、防空系統的機槍掃射、火箭連射、機炮持在手上與開火（`-Only modules -Exosuit`，可再加 `-CombatExtended` 或 `-Dmse`） |
+| `78_UnmannedAvenger*`、`79_UnmannedAvenger_Intercept` | 無人駕駛的復仇者：裝備分頁、開火與攔截敵方空投艙；另測出擊、返航，以及 CE 下的彈匣、換彈按鈕、交付彈藥與命中體積（`-Only drone -Exosuit`，可再加 `-CombatExtended`） |
 | `81`～`83_*` | 兵籍年齡：人事分頁、入伍視窗、軍籍頁（`-Only age`） |
 | `60_Stinger_Worn`、`71_Javelin_Worn` | 背負的刺針與標槍發射具：五種體型（欄）、四個方向（列）（`-Only stinger`） |
 | `84_Coverall_Worn` | 保修員連身工作服：五種體型（欄）、四個方向（列），右側為地面圖示（`-Only coverall`） |
@@ -70,6 +71,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `101_DecoyStation`～`105_CommandVehicle_*` | 誘敵電台、確認框、首領抵達信件、首領群、野戰指揮車三個方向；另檢查三個首領群的召喚、戰敗重來、擊敗、解析與波次（`-Only bossgroup`，可加 `-NoBiotech`） |
 | `110_Credit_ServiceTab`～`112_Refresher_Quest` | 停年抵免的服役分頁、晉升選單裡的在職進修、進修任務；另檢查抵免的上限、來源與歸零（`-Only credit`） |
 | `113_Campaign_Situation` / `114_Campaign_Cooperation` / `115_Campaign_Orders` | 戰況分頁的階段與下一步、合作分頁、命令分頁；另檢查逾期命令離開清單、合作等級的情報條件、M10 直接下達、舊存檔的情報遷移（`-Only campaign`，可加 `-NoBiotech`） |
+| `116_Norimco_StandsDown` | 無人軍團的專屬名稱（含舊存檔改名）、敵對名單、入伍前中立（不襲擊、無前哨、倉儲無襲擊、誘敵電台停用）、加入司令部後立即敵對（`-Only norimco`） |
 | `93_Pallets` | 三種貨盤（空的與放上貨箱），以及四個方向的油壓拖板車 |
 | `93b_Pallets_Plastic` | 三種塑膠貨盤：正面、側面、放上貨箱（`-Only crates`） |
 | `94_Containers` | 兩種配色的 2×3 補給貨櫃，各四個方向 |

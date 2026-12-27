@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <ROCA_Hediff_Charge.label>衝鋒中</ROCA_Hediff_Charge.label>
+  <ROCA_Hediff_Charge.label>衝刺</ROCA_Hediff_Charge.label>
   <ROCA_Hediff_Charge.description>以跑步速度向前推進。</ROCA_Hediff_Charge.description>
   <ROCA_Hediff_FireSupport.label>火力支援</ROCA_Hediff_FireSupport.label>
   <ROCA_Hediff_FireSupport.description>向固定區域傾瀉火力。射速提升，但必須原地不動。</ROCA_Hediff_FireSupport.description>

@@ -295,6 +295,8 @@ namespace ROCALogistic
             ThingDef containerDef = offer.crate;
             int count = offer.count;
             float days = terms.storageDays.RandomInRange;
+            // NORIMCO has no quarrel with a colony outside the command.
+            bool mayRaid = terms.raidCount.max > 0 && WorldComponent_DMC.NorimcoHostile;
 
             QuestPart_ROCALongStorage part = new QuestPart_ROCALongStorage
             {
@@ -307,7 +309,7 @@ namespace ROCALogistic
                 lossPerHour = integrityLossPerHour,
                 minIntegrity = minIntegrity,
                 graceTicks = Mathf.RoundToInt(terms.graceHours * GenDate.TicksPerHour),
-                raids = terms.raidCount.RandomInRange,
+                raids = mayRaid ? terms.raidCount.RandomInRange : 0,
                 raidPoints = points * raidPointsFactor,
                 cargoRaidChance = terms.cargoRaidChance,
                 cargoRaidDamageFraction = cargoRaidDamageFraction,
@@ -384,7 +386,7 @@ namespace ROCALogistic
                 { "stage", terms.stage.ToString() },
                 { "dangerous", (CompROCACargoHazards.For(containerDef) != null).ToString() },
                 { "needsJack", ROCACrates.NeedsJack(containerDef).ToString() },
-                { "raids", (terms.raidCount.max > 0).ToString() },
+                { "raids", mayRaid.ToString() },
                 { "inspection", inspectorKind == null || terms.inspectionChance <= 0f ? "none" : terms.inspectionChance >= 1f ? "certain" : "possible" },
                 { "fromContract", slate.Get(FromContractVar, false).ToString() },
             };
@@ -750,7 +752,8 @@ namespace ROCALogistic
         private void TryRaid(Map map)
         {
             Faction plan = Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN);
-            if (plan == null || plan.defeated)
+            // Orders from older saves may have raids planned. With a neutral faction the incident would pick another one.
+            if (plan == null || plan.defeated || !WorldComponent_DMC.NorimcoHostile)
             {
                 return;
             }

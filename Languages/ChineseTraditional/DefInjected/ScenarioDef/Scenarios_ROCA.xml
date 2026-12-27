@@ -2,25 +2,26 @@
 <LanguageData>
   
   <ROCA_Scenario.label>落難弟兄</ROCA_Scenario.label>
-  <ROCA_Scenario.description>一支陸軍部隊由於母艦的失聯不得不停留在星球上想辦法歸隊。</ROCA_Scenario.description>
+  <ROCA_Scenario.description>母艦撤離後被留在這顆星球上的一支陸軍部隊。他們現在歸防禦動員司令部指揮，一邊對抗無人軍團，一邊等待歸隊的機會。</ROCA_Scenario.description>
   <ROCA_Scenario.scenario.description>
-可能是由於今天沒燒香，一直以來沿途追擊著我們的軍隊襲擊了在軌道上等待地面補給的母艦
-由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令
+可能是由於今天沒燒香，無人軍團襲擊了在軌道上等待地面補給的母艦。
+由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令。
 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。
 
-在失去母艦的蹤跡和聯繫後被留下的士兵和軍官之間發生了一些衝突。
-但最終排長還是決定在這裡紮營等待，直到母艦回來……
-不過僅僅過了一個晚上，整個排就跑了一半。
-我們現在擁有的只是我們的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給。
-好在電台還能用，當地的防禦動員司令部把我們當成建制部隊收編了。另外還有一枚沒人來得及打掉的標槍。
-我們的目標是重新組建部隊並找到方法離開這顆星球歸隊。
+緊接著，無人軍團開始登陸，地面上的部隊被打散，彼此失去了聯繫。
+排長決定在這裡紮營等待，直到母艦回來……
+不過僅僅過了一個晚上，整個排就跑得只剩下五個人，排長也不在其中。
 
-幸運的是，我們在附近發現了一台被遺棄的重設備...
+我們現在擁有的只是身上的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給，以及一枚沒人來得及打掉的標槍飛彈。
+好在無線電還能用。防禦動員司令部仍在這顆星球上抵擋無人軍團，他們把我們編入了名冊，所有人都從二兵做起。
+我們的目標是重新組建部隊，協助司令部守住戰線，並活到能夠歸隊的那一天。
 
-是個割草機
+幸運的是，我們在附近發現了一台被遺棄的重裝備……
+
+是台割草機。
 </ROCA_Scenario.scenario.description>
   <ROCA_Scenario.scenario.name>落難弟兄</ROCA_Scenario.scenario.name>
-  <ROCA_Scenario.scenario.parts.GameStartDialog.text>「別管那台割草機了，就地紮營好讓我們今晚不用睡在地上...」</ROCA_Scenario.scenario.parts.GameStartDialog.text>
+  <ROCA_Scenario.scenario.parts.GameStartDialog.text>「別管那台割草機了，先紮營，免得今晚又要睡在地上。安頓好之後，再用無線電向司令部回報……」</ROCA_Scenario.scenario.parts.GameStartDialog.text>
   <ROCA_Scenario.scenario.summary>一支被失蹤的陸軍五人小隊、一條狗和一台割草機</ROCA_Scenario.scenario.summary>
   
 </LanguageData>

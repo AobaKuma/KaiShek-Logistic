@@ -5,6 +5,7 @@
   <ROCA_Boss_Option>誘出{0}（{1}）</ROCA_Boss_Option>
   <ROCA_Boss_NeedResearch>需要研究：{0}</ROCA_Boss_NeedResearch>
   <ROCA_Boss_NoEnemy>已經沒有會回應的敵軍</ROCA_Boss_NoEnemy>
+  <ROCA_Boss_NotEnlisted>需要先加入防禦動員司令部</ROCA_Boss_NotEnlisted>
   <ROCA_Boss_NotHome>只能在自己的基地使用</ROCA_Boss_NotHome>
   <ROCA_Boss_Cooldown>敵軍在 {0} 內不會再上當</ROCA_Boss_Cooldown>
   <ROCA_Boss_Pending>{0}已在途中</ROCA_Boss_Pending>
