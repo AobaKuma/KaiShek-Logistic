@@ -256,7 +256,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 實作要點：
 
-- 刺針貼圖在 FFF 的 `1.7/Missiles/Textures/Things/Weapon/FFF_Stinger`，雷達貼圖在本模組的 `Textures/Things/Building/Security/ROCA/Radar_*`；發射具的背負貼圖以 Krita 重畫（`Source/Art/krita_stinger.py`、`Source/Art/Krita/Stinger_Worn_*.kra`），發射特效改用 FFF 的，點火音效改用原版 `Shot_IncendiaryLauncher`。
+- 刺針貼圖在 FFF 的 `1.7/Missiles/Textures/Things/Weapon/FFF_Stinger`，雷達貼圖在本模組的 `Textures/Things/Building/Security/ROCA/Radar_*`（頭部、三腳架、收起的背包與選單圖示，仿國軍刺針小組使用的 PSTAR，由 `Source/Art/krita_radar.py` 產生）；發射具的背負貼圖以 Krita 重畫（`Source/Art/krita_stinger.py`、`Source/Art/Krita/Stinger_Worn_*.kra`），發射特效改用 FFF 的，點火音效改用原版 `Shot_IncendiaryLauncher`。
 - 三項都在 `TableMachining` 製作，需 `ROCA_Research_B`（啟用 DMSE 時刺針改依 DMSE 的研究）；都不可交易，也不能捐贈。
 - 實測預警時間 640 ticks。射手瞄準 90 ticks、每次發射後冷卻 300 ticks，所以一名射手對同一批空投最多射兩枚。射擊 14 級時每枚命中率約 50%。
 - CE 的射擊精度尺度不同（約 2～2.8），FFF 直接相乘會讓命中率變成 100%，所以 FFF 的 CE 補丁把 `maxHitChance` 降為 0.24，DMSE 也一併套用。

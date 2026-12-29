@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `44`～`46_DMC_Supply_*` | 「補給申請」分頁：等級 1 鎖定、選取中、運送中 |
 | `47` / `48_SupplyCrate_*` | 補給貨櫃：未安裝、已安裝 |
 | `50`～`53_*Mortar*` | 迫砲連：編制與補給分頁、收起與架設的 81mm 迫砲（`-Only mortar`） |
-| `56`～`59_*` | 防空連：編制與補給分頁、刺針瞄準與發射（`-Only airdefense`） |
+| `56`～`59_*` | 防空連：編制與補給分頁、刺針瞄準與發射，`58b_Radar` 為架設與收起的步兵搜索雷達（`-Only airdefense`） |
 | `61`～`63_*` | 裝甲連：編制與補給分頁、駕駛中的復仇者（`-Only armor -Exosuit`） |
 | `72`～`77_Avenger*` | 復仇者五個模塊的四個方向、防空系統的機槍掃射、火箭連射、機炮持在手上與開火（`-Only modules -Exosuit`，可再加 `-CombatExtended` 或 `-Dmse`） |
 | `78_UnmannedAvenger*`、`79_UnmannedAvenger_Intercept` | 無人駕駛的復仇者：裝備分頁、開火與攔截敵方空投艙；另測出擊、返航，以及 CE 下的彈匣、換彈按鈕、交付彈藥與命中體積（`-Only drone -Exosuit`，可再加 `-CombatExtended`） |

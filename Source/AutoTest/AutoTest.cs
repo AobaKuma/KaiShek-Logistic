@@ -1604,6 +1604,16 @@ namespace ROCA_AutoTest
             Fortified.CompBuiltInBattery battery = radar.GetComp<Fortified.CompBuiltInBattery>();
             for (int i = 0; i < 300; i++) { Find.TickManager.DoSingleTick(); }
             Check(search.Active && battery.Stored < battery.Props.capacity, "It runs on its own battery", radar.GetInspectString().Replace("\n", " | "));
+            // another one set up in the open and a folded one, seen from close by
+            Thing second = GenSpawn.Spawn(ThingMaker.MakeThing(radarDef), post + new IntVec3(-1, 0, 2), map);
+            second.SetFaction(Faction.OfPlayer);
+            Thing spare = ThingMaker.MakeThing(radarDef).MakeMinified();
+            GenSpawn.Spawn(spare, post + new IntVec3(1, 0, 1), map);
+            Find.Selector.ClearSelection();
+            Find.CameraDriver.SetRootPosAndSize((post + IntVec3.North).ToVector3Shifted(), 4f);
+            foreach (int w in Shot("58b_Radar")) { yield return w; }
+            spare.Destroy();
+            second.Destroy();
 
             // friendly supplies pass
             Thing steel = ThingMaker.MakeThing(ThingDefOf.Steel);
