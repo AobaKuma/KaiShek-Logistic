@@ -131,7 +131,7 @@
     <stages>
       <li>
         <label>my subordinate {0} died</label>
-        <description>I promoted them myself. I should have kept them alive.</description>
+        <description>I promoted them myself. I should have been able to keep them alive.</description>
         <baseMoodEffect>-6</baseMoodEffect>
       </li>
     </stages>

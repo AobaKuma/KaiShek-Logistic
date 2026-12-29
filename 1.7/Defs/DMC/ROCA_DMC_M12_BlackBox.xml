@@ -42,7 +42,7 @@
     <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
     <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
     <approachOrderString>Search the crash site at {0}</approachOrderString>
-    <approachingReportString>Travelling to the crash site at {0}.</approachingReportString>
+    <approachingReportString>Traveling to the crash site at {0}.</approachingReportString>
     <arrivedLetter>We have reached the crash site. A NORIMCO search team stands around the wreck.\n\nThe flight recorder is still inside. Select a colonist and right-click the wreck to remove it. As soon as its beacon goes silent, NORIMCO will send another search team: hold out until our transport arrives.</arrivedLetter>
     <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
     <wantsThreatPoints>true</wantsThreatPoints>

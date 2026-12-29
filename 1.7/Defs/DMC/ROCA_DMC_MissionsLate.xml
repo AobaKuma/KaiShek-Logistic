@@ -49,7 +49,7 @@
   <HediffDef>
     <defName>ROCA_Hediff_PLANCommandCore</defName>
     <label>command core</label>
-    <description>A hardened command-and-control core bolted into the hull. It directs the whole theater offensive, and the armor around it halves incoming damage.</description>
+    <description>A hardened command-and-control core bolted into the hull. It directs the whole theater offensive, and the units around it halve the damage it takes.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <defaultLabelColor>(0.9, 0.6, 0.3)</defaultLabelColor>
     <isBad>false</isBad>

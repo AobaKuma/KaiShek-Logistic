@@ -180,7 +180,7 @@
   <ThingDef ParentName="ROCAHelmetBase">
     <defName>ROCA_Apparel_FlightHelmet</defName>
     <label>flight helmet</label>
-    <description>A light aircrew helmet with a tinted visor and built-in earphones. It is made to protect the head from knocks in the cockpit and during ejection, not from bullets.</description>
+    <description>A light aircrew helmet with a tinted visor and built-in earphones. It is not designed to stop bullets, but to protect the head from knocks in the cockpit and during emergency ejection.</description>
     <graphicData>
       <texPath>Things/Pawn/Humanlike/Apparel/ROCA/FlightHelmet/FlightHelmet</texPath>
       <shaderType>CutoutComplex</shaderType>

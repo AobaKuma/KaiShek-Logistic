@@ -19,7 +19,7 @@
   <ROCALogistic.ROCA_CooperationLevelDef>
     <defName>ROCA_Coop_1</defName>
     <label>mobilized</label>
-    <description>Freshly enrolled. The command trusts you with little more than holding your own ground.</description>
+    <description>A bunch of greenhorns. The command trusts you to hold your own ground and nothing more.</description>
     <level>1</level>
     <meritRequired>0</meritRequired>
     <monthlyDecay>40</monthlyDecay>
@@ -59,7 +59,7 @@
   <ROCALogistic.ROCA_CooperationLevelDef>
     <defName>ROCA_Coop_3</defName>
     <label>joint operations</label>
-    <description>Your unit operates alongside line formations. Officers may now be commissioned.</description>
+    <description>Your unit operates alongside line formations. The command now authorizes your members to serve as officers.</description>
     <level>3</level>
     <meritRequired>300</meritRequired>
     <minFrontToRequest>400</minFrontToRequest>
@@ -82,7 +82,7 @@
   <ROCALogistic.ROCA_CooperationLevelDef>
     <defName>ROCA_Coop_4</defName>
     <label>attached unit</label>
-    <description>Formally attached to a front-line command, with a sector of your own to answer for.</description>
+    <description>Formally attached to a front-line command, with a sector of your own in which to stop NORIMCO's offensive.</description>
     <level>4</level>
     <meritRequired>700</meritRequired>
     <minFrontToRequest>400</minFrontToRequest>
@@ -127,7 +127,7 @@
   <ROCALogistic.ROCA_CooperationLevelDef>
     <defName>ROCA_Coop_6</defName>
     <label>joint command</label>
-    <description>You are part of the command itself. Every rank is open, and the whole front leans on you.</description>
+    <description>You are now recognized as an indispensable part of the command. Every rank is open, and this war depends on what you give to it.</description>
     <level>6</level>
     <meritRequired>2500</meritRequired>
     <minFrontToRequest>400</minFrontToRequest>

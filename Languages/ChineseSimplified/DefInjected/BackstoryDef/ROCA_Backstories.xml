@@ -87,11 +87,11 @@
 
   <ROCA_BS_VillageKid.title>眷村孩子</ROCA_BS_VillageKid.title>
   <ROCA_BS_VillageKid.titleShort>眷村童</ROCA_BS_VillageKid.titleShort>
-  <ROCA_BS_VillageKid.description>在拥挤的眷村里长大，从小听着老兵讲述沙场往事，吃着大锅饭。[PAWN_pronoun]学会了用一张嘴化解麻烦，也懂得把一份配给变出一桌菜。</ROCA_BS_VillageKid.description>
+  <ROCA_BS_VillageKid.description>[PAWN_nameDef]在拥挤的眷村里长大，从小听着老兵讲述沙场往事，吃着大锅饭。[PAWN_pronoun]学会了用一张嘴化解麻烦，也懂得把一份配给变出一桌菜。</ROCA_BS_VillageKid.description>
 
   <ROCA_BS_ScoutTroop.title>童子军团员</ROCA_BS_ScoutTroop.title>
   <ROCA_BS_ScoutTroop.titleShort>童子军</ROCA_BS_ScoutTroop.titleShort>
-  <ROCA_BS_ScoutTroop.description>童年的每个周末都奉献给了童子军团——绳结、野营、生火与急救样样都来。[PAWN_pronoun]总是那个知道哪边是北方、哪种野果不能吃的人。</ROCA_BS_ScoutTroop.description>
+  <ROCA_BS_ScoutTroop.description>[PAWN_nameDef]童年的每个周末都奉献给了童子军团。绳结、野营、生火与急救样样都来。[PAWN_pronoun]总是那个知道哪边是北方、哪种野果不能吃的人。</ROCA_BS_ScoutTroop.description>
 
   <ROCA_BS_PrepSchool.title>国防幼校生</ROCA_BS_PrepSchool.title>
   <ROCA_BS_PrepSchool.titleShort>幼校生</ROCA_BS_PrepSchool.titleShort>
@@ -111,37 +111,37 @@
 
   <ROCA_BS_PoliticalOfficer.title>政战官</ROCA_BS_PoliticalOfficer.title>
   <ROCA_BS_PoliticalOfficer.titleShort>政战官</ROCA_BS_PoliticalOfficer.titleShort>
-  <ROCA_BS_PoliticalOfficer.description>士气、宣传，以及盯着那些盯梢的人——这就是[PAWN_possessive]本行。[PAWN_pronoun]能用一席话激励动摇的部队，也能在谣言扩散前将其埋葬，只是枪握在[PAWN_possessive]手里总显得有些别扭。</ROCA_BS_PoliticalOfficer.description>
+  <ROCA_BS_PoliticalOfficer.description>[PAWN_nameDef]的工作就是保障士气、做好宣传，以及盯着那些盯梢的人。[PAWN_pronoun]能用一席话激励动摇的部队，也能在谣言扩散前将其埋葬，只是枪握在[PAWN_possessive]手里总显得有些别扭。</ROCA_BS_PoliticalOfficer.description>
 
   <ROCA_BS_Quartermaster.title>后勤补保士</ROCA_BS_Quartermaster.title>
   <ROCA_BS_Quartermaster.titleShort>补保士</ROCA_BS_Quartermaster.titleShort>
-  <ROCA_BS_Quartermaster.description>每一颗子弹、每一双靴子、每一份口粮，都在[PAWN_possessive]清册底下。[PAWN_pronoun]是补给链的脊梁——不起眼、严谨，也是前线从不断粮的原因。惹恼了[PAWN_objective]的人，往往得等上好一阵子才领得到新袜子。</ROCA_BS_Quartermaster.description>
+  <ROCA_BS_Quartermaster.description>[PAWN_nameDef]是部队补给链的脊梁。虽然不起眼，但十分严谨，也是前线从不断粮的原因。惹恼了[PAWN_objective]的人，往往得等上好一阵子才领得到新袜子。</ROCA_BS_Quartermaster.description>
 
   <ROCA_BS_Airborne.title>伞兵突击员</ROCA_BS_Airborne.title>
   <ROCA_BS_Airborne.titleShort>伞兵</ROCA_BS_Airborne.titleShort>
-  <ROCA_BS_Airborne.description>[PAWN_pronoun]靠着从完好的飞机上往下跳维生。受过积极近战突击的训练，抢占阵地的动作俐落，打得狠又移动得快——总是踏上最险恶地形的第一双靴子。</ROCA_BS_Airborne.description>
+  <ROCA_BS_Airborne.description>[PAWN_nameDef]受过积极的CQB训练，抢占阵地的动作利落，打得狠又移动得快。是踏上最险恶战场的第一双靴子。</ROCA_BS_Airborne.description>
 
   <ROCA_BS_GrizzledVeteran.title>退役老兵</ROCA_BS_GrizzledVeteran.title>
   <ROCA_BS_GrizzledVeteran.titleShort>老兵</ROCA_BS_GrizzledVeteran.titleShort>
-  <ROCA_BS_GrizzledVeteran.description>在军中待了数十年，什么样的战争[PAWN_pronoun]都见过。如今行动慢了，脾气也更慢，却稳如磐石——在炮弹开始落下时，安抚年轻人的那道沉稳嗓音。</ROCA_BS_GrizzledVeteran.description>
+  <ROCA_BS_GrizzledVeteran.description>[PAWN_nameDef]在军中待了数十年，什么样的战争[PAWN_pronoun]都见过。如今行动慢了，脾气也更慢。</ROCA_BS_GrizzledVeteran.description>
 
   <!-- ===== 飞官专用 5 个 ===== -->
 
   <ROCA_BS_AlertPilot.title>战备飞官</ROCA_BS_AlertPilot.title>
   <ROCA_BS_AlertPilot.titleShort>战备飞官</ROCA_BS_AlertPilot.titleShort>
-  <ROCA_BS_AlertPilot.description>[PAWN_nameDef]在警戒室里穿着飞行服睡了好几年，警铃一响，几分钟内就得让战机离开跑道。拦截过多少目标[PAWN_pronoun]早就懒得数，倒是清楚记得值班时吃完过几碗泡面：一碗也没有。</ROCA_BS_AlertPilot.description>
+  <ROCA_BS_AlertPilot.description>[PAWN_nameDef]在警戒室里穿着飞行服睡了好几年，警铃一响，几分钟内就得让战机离开跑道。拦截过多少目标[PAWN_pronoun]早就懒得数，倒是清楚记得值班时一碗泡面都没吃上过。</ROCA_BS_AlertPilot.description>
 
   <ROCA_BS_FlightInstructor.title>飞行教官</ROCA_BS_FlightInstructor.title>
   <ROCA_BS_FlightInstructor.titleShort>飞行教官</ROCA_BS_FlightInstructor.titleShort>
-  <ROCA_BS_FlightInstructor.description>[PAWN_nameDef]坐在教练机后座，把一批又一批学生教到能自己降落。进场再怎么歪，[PAWN_pronoun]在机内通话里的语气也从不起伏，只是有只手始终搁在操纵杆旁——[PAWN_pronoun]相信学生，但更相信自己的手。</ROCA_BS_FlightInstructor.description>
+  <ROCA_BS_FlightInstructor.description>[PAWN_nameDef]是飞行训练中心的教官，把一批又一批学生教到能自己降落。进场再怎么歪，[PAWN_pronoun]在机内通话里的语气也从不起伏。[PAWN_pronoun]相信学生，但还是更相信自己的手。</ROCA_BS_FlightInstructor.description>
 
   <ROCA_BS_EjectionSurvivor.title>弹射生还者</ROCA_BS_EjectionSurvivor.title>
   <ROCA_BS_EjectionSurvivor.titleShort>弹射生还</ROCA_BS_EjectionSurvivor.titleShort>
-  <ROCA_BS_EjectionSurvivor.description>弹射座椅救了[PAWN_nameDef]一命，也让[PAWN_pronoun]矮了一厘米。[PAWN_pronoun]在海上漂了两天，搜救队才看见那件橙色飞行服。体检通过复飞之后，[PAWN_pronoun]检查救生背心比谁都仔细，只是那份座机损失报告到现在还没写完。</ROCA_BS_EjectionSurvivor.description>
+  <ROCA_BS_EjectionSurvivor.description>弹射座椅救了[PAWN_nameDef]一命，也让[PAWN_pronoun]矮了一厘米。[PAWN_pronoun]在海上漂了两天，直到被搜救队救起。体检通过复飞之后，[PAWN_pronoun]检查救生背心比谁都仔细。</ROCA_BS_EjectionSurvivor.description>
 
   <ROCA_BS_ReconPilot.title>侦照飞官</ROCA_BS_ReconPilot.title>
   <ROCA_BS_ReconPilot.titleShort>侦照飞官</ROCA_BS_ReconPilot.titleShort>
-  <ROCA_BS_ReconPilot.description>[PAWN_nameDef]的座机上只有相机，没有一发炮弹。[PAWN_possessive]工作是独自飞到敌人防空最密集的地方，保持平飞直到照片拍完，然后尽快离开。照片每次都很清晰，[PAWN_possessive]手总是落地之后才开始抖。</ROCA_BS_ReconPilot.description>
+  <ROCA_BS_ReconPilot.description>[PAWN_nameDef]的座机上只有相机，没有一发炮弹。[PAWN_possessive]工作是独自飞到敌人防空最密集的地方，保持平飞直到照片拍完，然后尽快离开。</ROCA_BS_ReconPilot.description>
 
   <ROCA_BS_TransportPilot.title>运输机飞官</ROCA_BS_TransportPilot.title>
   <ROCA_BS_TransportPilot.titleShort>运输飞官</ROCA_BS_TransportPilot.titleShort>

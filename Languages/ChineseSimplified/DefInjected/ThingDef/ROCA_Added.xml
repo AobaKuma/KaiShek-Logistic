@@ -9,7 +9,7 @@
   <ROCA_Apparel_FlightSuit.label>飞行服</ROCA_Apparel_FlightSuit.label>
   <ROCA_Apparel_FlightSuit.description>空勤人员穿的阻燃连体服，外罩抗荷裤、救生背心与伞具背带。训练用的是鲜艳的橙色，好让搜救队找得到跳伞的飞行员；作战任务则涂成橄榄绿，理由正好相反。</ROCA_Apparel_FlightSuit.description>
   <ROCA_Apparel_FlightHelmet.label>飞行头盔</ROCA_Apparel_FlightHelmet.label>
-  <ROCA_Apparel_FlightHelmet.description>附深色遮阳镜与内置耳机的轻量空勤头盔。设计用来在座舱内与弹射时保护头部免受碰撞，不是用来挡子弹的。</ROCA_Apparel_FlightHelmet.description>
+  <ROCA_Apparel_FlightHelmet.description>附深色遮阳镜与内置耳机的轻量空勤头盔。设计上并不防弹，而是在座舱内与紧急弹射时保护头部免受碰撞。</ROCA_Apparel_FlightHelmet.description>
   <ROCA_Apparel_FlightHelmetOxygen.label>飞行头盔（氧气面罩）</ROCA_Apparel_FlightHelmetOxygen.label>
   <ROCA_Apparel_FlightHelmetOxygen.description>附深色遮阳镜的轻量空勤头盔，并扣上了氧气面罩。在地面上多少也能隔绝一些脏空气。</ROCA_Apparel_FlightHelmetOxygen.description>
   <ROCA_Apparel_HelmetPASGT.label>PASGT头盔</ROCA_Apparel_HelmetPASGT.label>

@@ -236,7 +236,7 @@
     <defName>ROCA_MissileBody_Javelin</defName>
     <label>Javelin missile body</label>
     <designWord>ATGM</designWord>
-    <description>A fire-and-forget anti-tank missile that dives on its target from above.</description>
+    <description>A fire-and-forget anti-tank missile that climbs after launch and dives on its target from above.</description>
     <sizeClass>Light</sizeClass>
     <launchMode>Both</launchMode>
     <customizeLocation>None</customizeLocation>
@@ -268,7 +268,7 @@
     <defName>ROCA_Javelin_Warhead</defName>
     <label>Javelin tandem warhead</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>Two shaped charges in line: the first sets off reactive armor, the second goes through the armor behind it.</description>
+    <description>A tandem shaped-charge warhead that sets off reactive armor and then immediately goes through the main armor beneath it.</description>
     <category>Warhead</category>
     <compatibleBodies><li>ROCA_MissileBody_Javelin</li></compatibleBodies>
     <warheadEffect Class="ROCALogistic.WarheadEffect_ShapedCharge">
@@ -282,7 +282,7 @@
     <defName>ROCA_Javelin_Guidance</defName>
     <label>Javelin imaging seeker</label>
     <omitFromDesignName>true</omitFromDesignName>
-    <description>An imaging infrared seeker. It locks onto the most dangerous enemy creature in the open, then the largest, and follows it as it moves. It cannot see anyone under a roof.</description>
+    <description>An imaging infrared seeker. It locks onto the most dangerous enemy, then the largest. It can only lock onto targets in the open.</description>
     <category>Guidance</category>
     <compatibleBodies><li>ROCA_MissileBody_Javelin</li></compatibleBodies>
     <guidanceType Class="Fortified.GuidanceType_Imaging" />

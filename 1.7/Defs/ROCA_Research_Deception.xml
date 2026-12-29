@@ -6,7 +6,7 @@
   <ResearchProjectDef>
     <defName>ROCA_SignalDeception</defName>
     <label>Electronic deception</label>
-    <description>Imitate the radio traffic of a larger unit, convincingly enough that NORIMCO comes looking for it.</description>
+    <description>Imitate the radio frequencies and radar signature of a larger unit, a disguise convincing enough to draw NORIMCO into attacking.</description>
     <prerequisites>
       <li>ROCA_FieldComms</li>
       <li>ROCA_Research_B</li>

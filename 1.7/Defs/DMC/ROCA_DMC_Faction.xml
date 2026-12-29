@@ -11,7 +11,7 @@
   <FactionDef ParentName="FactionBase">
     <defName>ROCA_DefenseMobilization</defName>
     <label>defense mobilization command</label>
-    <description>The higher headquarters still fighting beyond the horizon. The Defense Mobilization Command is holding off the assault of NORIMCO's mechanized forces head-on, and grants ranks to the soldiers who answer its call.</description>
+    <description>The higher headquarters of an army. The Defense Mobilization Command directs land, sea and air forces that are holding off NORIMCO's offensive on this planet, and grants ranks to the soldiers who answer its call.</description>
     <pawnSingular>soldier</pawnSingular>
     <pawnsPlural>soldiers</pawnsPlural>
     <fixedName>Defense Mobilization Command</fixedName>

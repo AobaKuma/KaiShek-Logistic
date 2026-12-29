@@ -125,7 +125,7 @@
   <ROCA_DMC_Col_Enlisted>士官兵上限</ROCA_DMC_Col_Enlisted>
   <ROCA_DMC_Col_Officer>军官上限</ROCA_DMC_Col_Officer>
   <ROCA_DMC_NotEnlisted>尚未入伍</ROCA_DMC_NotEnlisted>
-  <ROCA_DMC_JumpTo>点击以关闭窗口并选取此殖民者。</ROCA_DMC_JumpTo>
+  <ROCA_DMC_JumpTo>点击以关闭窗口并选中此殖民者。</ROCA_DMC_JumpTo>
 
   <ROCA_DMC_AlertLabel>战线危急</ROCA_DMC_AlertLabel>
   <ROCA_DMC_AlertText>防御动员司令部的战线进度只剩 {0} / {1}。依目前损耗，防线约在 {2} 天后崩溃。\n\n一旦归零，司令部即告覆灭：不能再晋升、入伍或呼叫支援。请以作战任务或捐赠推进战线。</ROCA_DMC_AlertText>
@@ -145,8 +145,8 @@
   <ROCA_DMC_BroadcastBanned>“发生了上次那种事，招募中心不会再派人过去。{0} 天后再联系吧。”</ROCA_DMC_BroadcastBanned>
   <ROCA_DMC_BroadcastOnTheWay>“招募官已经在路上了，大约 {0} 天后抵达。”</ROCA_DMC_BroadcastOnTheWay>
   <ROCA_DMC_RecruiterArrivedLabel>招募官到访</ROCA_DMC_RecruiterArrivedLabel>
-  <ROCA_DMC_RecruiterArrived>{1}人才招募中心的招募官{RECRUITER_labelShort}带着少数护卫来到你的殖民地，预计停留约一天半。\n\n选取一名殖民者，对招募官按右键即可交谈。加入后，殖民者才能取得军衔、接受命令并呼叫支援。{2}</ROCA_DMC_RecruiterArrived>
-  <ROCA_DMC_RecruiterArrivedRequested>你向{1}请求的招募官{RECRUITER_labelShort}已带着少数护卫抵达，预计停留约一天半。\n\n选取一名殖民者，对招募官按右键即可交谈。加入后，殖民者才能取得军衔、接受命令并呼叫支援。{2}</ROCA_DMC_RecruiterArrivedRequested>
+  <ROCA_DMC_RecruiterArrived>{1}人才招募中心的招募官{RECRUITER_labelShort}带着少数护卫来到你的殖民地，预计停留约一天半。\n\n选中一名殖民者，对招募官按右键即可交谈。加入后，殖民者才能取得军衔、接受命令并呼叫支援。{2}</ROCA_DMC_RecruiterArrived>
+  <ROCA_DMC_RecruiterArrivedRequested>你向{1}请求的招募官{RECRUITER_labelShort}已带着少数护卫抵达，预计停留约一天半。\n\n选中一名殖民者，对招募官按右键即可交谈。加入后，殖民者才能取得军衔、接受命令并呼叫支援。{2}</ROCA_DMC_RecruiterArrivedRequested>
   <ROCA_DMC_RecruiterArrivedScreening>\n\n由于先前发生过攻击招募小组的事件，这次会多一道安全审查。</ROCA_DMC_RecruiterArrivedScreening>
   <ROCA_DMC_TalkToRecruiter>与招募官{0}交谈</ROCA_DMC_TalkToRecruiter>
   <ROCA_DMC_RecruiterIntro>{RECRUITER_labelShort}向{PAWN_labelShort}利落地回了个礼，手上拿着一叠表格。

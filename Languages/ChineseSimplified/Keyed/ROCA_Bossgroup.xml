@@ -19,7 +19,7 @@
   <ROCA_Boss_AlertText>诱敌广播引来了{0}与护卫部队，一天内抵达。\n\n预期编成：\n\n{1}</ROCA_Boss_AlertText>
   <ROCA_Boss_DefeatedLabel>击毁{0}</ROCA_Boss_DefeatedLabel>
   <ROCA_Boss_DefeatedText>这一批的最后一辆{0}已被击毁，残骸里留下了有价值的东西：{1}。</ROCA_Boss_DefeatedText>
-  <ROCA_Boss_DefeatedStudy>选取殖民者后右键点击{0}，即可带到研究台解析。解析后会开放新的研究。</ROCA_Boss_DefeatedStudy>
+  <ROCA_Boss_DefeatedStudy>选中殖民者后右键点击{0}，即可带到研究台解析。解析后会开放新的研究。</ROCA_Boss_DefeatedStudy>
   <ROCA_Boss_DefeatedReward>防御动员司令部已记下这次战果。战线推进：{0}　战功 +{1}</ROCA_Boss_DefeatedReward>
   <ROCA_Boss_LogReason>击毁{0}</ROCA_Boss_LogReason>
   <ROCA_Boss_EscapedLabel>{0}已脱离</ROCA_Boss_EscapedLabel>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_MissileBody_Javelin.label>标枪导弹弹体</ROCA_MissileBody_Javelin.label>
-  <ROCA_MissileBody_Javelin.description>发射后不管、从上方俯冲目标的反坦克导弹。</ROCA_MissileBody_Javelin.description>
+  <ROCA_MissileBody_Javelin.description>一种发射后不管的反坦克导弹，发射后会先爬升，再从高处俯冲目标。</ROCA_MissileBody_Javelin.description>
 </LanguageData>

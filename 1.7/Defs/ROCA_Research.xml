@@ -16,7 +16,7 @@
   <ResearchProjectDef>
     <defName>ROCA_Research_A</defName>
     <label>Combined Logistics Command</label>
-    <description>Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools once used by its front-line units.</description>
+    <description>Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools used by its front-line units since before the year 2000.</description>
     <prerequisites>
       <li>Gunsmithing</li>
     </prerequisites>
@@ -45,7 +45,7 @@
   <ResearchProjectDef>
     <defName>ROCA_FieldComms</defName>
     <label>Field communications</label>
-    <description>Build and maintain man-portable military radios, so that a unit in the field can still reach its headquarters.</description>
+    <description>Build and maintain man-portable military radios, so that a unit far from its positions can still reach its headquarters.</description>
     <prerequisites>
       <li>ROCA_Research_A</li>
       <li>MicroelectronicsBasics</li>

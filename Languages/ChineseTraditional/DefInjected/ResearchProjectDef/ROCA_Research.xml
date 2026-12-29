@@ -3,7 +3,7 @@
 
   <!-- EN: Combined Logistics Command -->
   <ROCA_Research_A.label>聯合後勤司令部</ROCA_Research_A.label>
-  <!-- EN: Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools once used by its front-line units. -->
+  <!-- EN: Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools used by its front-line units since before the year 2000. -->
   <ROCA_Research_A.description>聯合後勤司令部留下的庫房檔案。圖紙涵蓋自2000年前開始一線部隊使用的步槍、手槍、衝鋒槍與隨身工具。</ROCA_Research_A.description>
 
   <!-- EN: Squad support weapons -->
@@ -13,7 +13,7 @@
 
   <!-- EN: Field communications -->
   <ROCA_FieldComms.label>野戰通信</ROCA_FieldComms.label>
-  <!-- EN: Build and maintain man-portable military radios, so that a unit in the field can still reach its headquarters. -->
+  <!-- EN: Build and maintain man-portable military radios, so that a unit far from its positions can still reach its headquarters. -->
   <ROCA_FieldComms.description>製作與維護單兵攜行的軍用無線電台，讓遠離陣地的部隊仍能與上級保持聯絡。</ROCA_FieldComms.description>
 
   <!-- EN: Battle Dress Uniform -->
@@ -68,7 +68,7 @@
 
   <!-- EN: Electronic deception -->
   <ROCA_SignalDeception.label>電子欺敵</ROCA_SignalDeception.label>
-  <!-- EN: Imitate the radio traffic of a larger unit, convincingly enough that NORIMCO comes looking for it. -->
+  <!-- EN: Imitate the radio frequencies and radar signature of a larger unit, a disguise convincing enough to draw NORIMCO into attacking. -->
   <ROCA_SignalDeception.description>模仿大部隊的無線電通聯頻率與雷達特徵，透過逼真的偽裝來吸引無人軍團主動發起攻擊。</ROCA_SignalDeception.description>
 
   <!-- EN: Strategic deception -->

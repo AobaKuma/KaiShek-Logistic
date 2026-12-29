@@ -30,7 +30,7 @@
         <li>questExplain->[asker_nameDef] will send a liaison transport to take [trainee_nameDef] to the training camp for [trainingDays] days of the [courseName].</li>
         <li>questExplain->[trainee_nameDef] will spend [trainingDays] days at the training camp on the [courseName]. The command covers board and lodging.</li>
 
-        <li>questEndExplain->On graduation [trainee_pronoun] will be dropped back to us, quite possibly with a bad habit drilled out of [trainee_objective].</li>
+        <li>questEndExplain->On graduation [trainee_pronoun] will come back by transport, quite possibly with a bad habit drilled out of [trainee_objective].</li>
         <li>questEndExplain->Once the course is passed, [trainee_nameDef] will be returned to [playerFactionName] by transport.</li>
 
         <li>questBoarding->Once we accept, [trainee_nameDef] must board the transport within two days, or the course seat goes to someone else.</li>

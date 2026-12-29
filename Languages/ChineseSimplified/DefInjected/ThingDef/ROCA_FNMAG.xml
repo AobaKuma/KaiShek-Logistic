@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Turret_FNMAG.label>FN MAG机枪</ROCA_Turret_FNMAG.label>
-  <ROCA_Turret_FNMAG.description>以两脚架架设的弹链供弹通用机枪，坚固耐用。比起拿在手上，射程更远、瞄准更快也更稳。\n\n士兵可以把它拾起，继续带着走。</ROCA_Turret_FNMAG.description>
+  <ROCA_Turret_FNMAG.description>一种以两脚架固定架设的弹链供弹通用机枪，维护简单且十分耐用。\n\n较为强壮的士兵可以把它抬起来使用，但大部分时候还是需要先进行架设。</ROCA_Turret_FNMAG.description>
   <ROCA_Turret_FNMAG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_FNMAG.comps.CompUsable.useLabel>
   <ROCA_FNMAG.comps.CompUsable.useLabel>拾起{0_label}</ROCA_FNMAG.comps.CompUsable.useLabel>
   <ROCA_Gun_FNMAG.label>FN MAG机枪</ROCA_Gun_FNMAG.label>

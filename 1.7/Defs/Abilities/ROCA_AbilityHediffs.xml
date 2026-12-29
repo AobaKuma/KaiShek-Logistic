@@ -56,7 +56,7 @@
   <!-- 衝鋒前進 buff：移動加速 -->
   <HediffDef>
     <defName>ROCA_Hediff_Charge</defName>
-    <label>charging</label>
+    <label>sprinting</label>
     <description>Driving forward at the double.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>

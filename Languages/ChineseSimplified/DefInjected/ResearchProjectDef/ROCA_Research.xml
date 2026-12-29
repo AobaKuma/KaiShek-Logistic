@@ -3,8 +3,8 @@
 
   <!-- EN: Combined Logistics Command -->
   <ROCA_Research_A.label>联合后勤司令部</ROCA_Research_A.label>
-  <!-- EN: Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools once used by its front-line units. -->
-  <ROCA_Research_A.description>联合后勤司令部留下的库房档案。图纸涵盖当年一线部队使用的步枪、手枪、冲锋枪与随身工具。</ROCA_Research_A.description>
+  <!-- EN: Depot files left behind by the Combined Logistics Command. The drawings cover the rifles, pistols, submachine guns and personal tools used by its front-line units since before the year 2000. -->
+  <ROCA_Research_A.description>联合后勤司令部留下的库房档案。图纸涵盖自2000年前开始一线部队使用的步枪、手枪、冲锋枪与随身工具。</ROCA_Research_A.description>
 
   <!-- EN: Squad support weapons -->
   <ROCA_SquadSupport.label>班组支援武器</ROCA_SquadSupport.label>
@@ -13,8 +13,8 @@
 
   <!-- EN: Field communications -->
   <ROCA_FieldComms.label>野战通信</ROCA_FieldComms.label>
-  <!-- EN: Build and maintain man-portable military radios, so that a unit in the field can still reach its headquarters. -->
-  <ROCA_FieldComms.description>制作与维护单兵携行的军用无线电台，让离开阵地的部队仍能与上级保持联络。</ROCA_FieldComms.description>
+  <!-- EN: Build and maintain man-portable military radios, so that a unit far from its positions can still reach its headquarters. -->
+  <ROCA_FieldComms.description>制作与维护单兵携行的军用无线电台，让远离阵地的部队仍能与上级保持联络。</ROCA_FieldComms.description>
 
   <!-- EN: Battle Dress Uniform -->
   <ROCA_BDU.label>作战制服</ROCA_BDU.label>
@@ -68,8 +68,8 @@
 
   <!-- EN: Electronic deception -->
   <ROCA_SignalDeception.label>电子欺骗</ROCA_SignalDeception.label>
-  <!-- EN: Imitate the radio traffic of a larger unit, convincingly enough that NORIMCO comes looking for it. -->
-  <ROCA_SignalDeception.description>模仿大部队的无线电通联，逼真到足以让无人军团主动找上门。</ROCA_SignalDeception.description>
+  <!-- EN: Imitate the radio frequencies and radar signature of a larger unit, a disguise convincing enough to draw NORIMCO into attacking. -->
+  <ROCA_SignalDeception.description>模仿大部队的无线电通联频率与雷达特征，以逼真的伪装吸引无人军团主动发起攻击。</ROCA_SignalDeception.description>
 
   <!-- EN: Strategic deception -->
   <ROCA_StrategicDeception.label>战略欺骗</ROCA_StrategicDeception.label>

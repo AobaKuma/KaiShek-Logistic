@@ -36,7 +36,7 @@
 
   <BossgroupDef>
     <defName>ROCA_Bossgroup_Command</defName>
-    <label>forward command group</label>
+    <label>forward command vehicle</label>
     <boss>ROCA_Boss_FieldCommandVehicle</boss>
     <workerClass>ROCALogistic.BossgroupWorker_ROCA</workerClass>
     <quest>ROCA_Bossgroup</quest>

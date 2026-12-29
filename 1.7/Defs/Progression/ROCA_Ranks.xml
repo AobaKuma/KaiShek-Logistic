@@ -23,7 +23,7 @@
   <HediffDef>
     <defName>ROCA_Hediff_SoldierRank</defName>
     <label>enlisted</label>
-    <description>This colonist is a soldier of the Combined Logistics Command. Their rank and branch are recorded here.</description>
+    <description>This colonist is a serving soldier. Their rank and branch are recorded here.</description>
     <hediffClass>ROCALogistic.Hediff_ROCARank</hediffClass>
     <isBad>false</isBad>
     <initialSeverity>1</initialSeverity>

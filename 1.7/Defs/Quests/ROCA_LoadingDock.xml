@@ -10,7 +10,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_LoadingDock</defName>
     <label>loading dock</label>
-    <description>A loading platform nine cells square, marked out on the ground with landing lights set flush in it: a landing pad marked H on one side, and six bays for staging cargo. It can be walked over, and goods and pallets can be set down on it. Liaison transports sent to collect goods land on the pad when it is clear and open to the sky. While one stands on the pad, the dock crew loads whatever it is waiting for from the bays: bring the goods to the platform and they will be put aboard without anyone carrying them in.</description>
+    <description>A loading platform nine cells square, marked out on the ground with landing lights set flush in it: a landing pad marked H on one side, and a staging apron of six bays. It can be walked over, and goods and pallets can be set down on it. Liaison transports sent to collect goods land on the pad when it is clear and open to the sky. While one stands on the pad, the dock crew loads whatever it is waiting for from the apron: bring the goods to the apron and they will be put aboard without anyone carrying them in.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
