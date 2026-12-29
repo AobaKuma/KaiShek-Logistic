@@ -1,34 +1,17 @@
-"""The decoy station and the three pieces of intelligence (DESIGN_ProgressionFlow.md §5), drawn with Pillow from the shapes of norimco_mechs.py.
+"""The three pieces of intelligence (DESIGN_ProgressionFlow.md §5), drawn with Pillow from the shapes of norimco_mechs.py. The decoy station
+itself is krita_decoy_station.py.
     python decoy_station.py            writes the final pictures into Textures
     python decoy_station.py <folder>   writes them there instead, for a look
 """
 import os
 import sys
 from PIL import Image
-from norimco_mechs import B, D, E, P, both, limb, slots
+from norimco_mechs import B, D, E, P, limb
 from norimco_preview import draw
 
 G1, G2, G3, G4 = '#8d9672', '#737d5b', '#5b6447', '#454d37'    # army green: lit, plain, side, dark
 M1, M2, M3 = '#b9bdbb', '#8b908e', '#5f6462'                    # metal
 SCREEN, LIT, AMBER = '#1f3a33', '#7fd6a4', '#e0a53c'
-
-
-def station():
-    mast = D(248, 40, 264, 300, (M1, M2, 'h')) + D(242, 188, 270, 200, M3) + D(242, 268, 270, 280, M3)
-    dipoles = []
-    for y, half in ((52, 96), (92, 78), (132, 60)):
-        dipoles += D(256 - half, y, 256 + half, y + 11, (M1, M3)) + both(D(256 - half - 5, y - 12, 256 - half + 7, y + 23, M2))
-    wires = both(limb(250, 196, 92, 372, 5, 5, M3, False))
-    feet = both(D(70, 362, 112, 384, G4, 4))
-    case = (B(96, 296, 416, 372, (G1, G2), False, 10) + B(96, 372, 416, 460, (G3, G4), False) + D(104, 300, 408, 306, '#a4ad88')
-            + D(250, 372, 254, 460, G4))
-    panel = (D(118, 384, 236, 448, '#2c2f2c', 5) + D(128, 393, 196, 439, SCREEN, 3)
-             + P([(132, 420), (142, 420), (148, 402), (156, 434), (164, 410), (170, 420), (192, 420), (192, 425), (167, 425), (164, 419), (157, 440), (148, 414), (145, 425), (132, 425)], LIT, False)
-             + sum((E(214, y, 9, 9, c, False) for y, c in ((402, M1), (428, M1))), []))
-    grille = slots(276, 386, 392, 446, 6, '#2c2f2c')
-    top = (B(300, 318, 392, 356, (G2, G3), False, 5) + E(322, 337, 8, 8, AMBER, False) + D(342, 328, 382, 346, '#2c2f2c', 3)
-           + B(120, 318, 212, 356, (G2, G3), False, 5) + D(128, 332, 204, 342, G4))
-    return [wires, mast + dipoles, feet, case + panel + grille + top]
 
 
 def order_of_battle():    # a folder of captured documents: a map with unit symbols on it
@@ -64,7 +47,7 @@ def cipher_key():    # a crypto fill device with its key plugged in
     return [plug, body + screen + keys]
 
 
-PICTURES = {'Building/Misc/ROCA/DecoyStation': (station, 8, 256), 'Item/Special/ROCA/Intel_OrderOfBattle': (order_of_battle, 12, 128),
+PICTURES = {'Item/Special/ROCA/Intel_OrderOfBattle': (order_of_battle, 12, 128),
             'Item/Special/ROCA/Intel_FireControl': (fire_control, 12, 128), 'Item/Special/ROCA/Intel_CipherKey': (cipher_key, 12, 128)}
 
 if __name__ == '__main__':

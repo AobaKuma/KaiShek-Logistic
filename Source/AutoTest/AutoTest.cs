@@ -5673,6 +5673,12 @@ namespace ROCA_AutoTest
             Dictionary<ResearchProjectDef, float> progress = Field<Dictionary<ResearchProjectDef, float>>(Find.ResearchManager, "progress");
             Dictionary<ResearchProjectDef, float> kept = new Dictionary<ResearchProjectDef, float>(progress);
             float keptFront = dmc.front;
+            // The officer's skills are random. Below level 4 the longer analyses take more than the day this section waits for them.
+            SkillRecord intellectual = officer.skills.GetSkill(SkillDefOf.Intellectual);
+            int keptIntellectual = intellectual.Level;
+            float unskilled = officer.GetStatValue(StatDefOf.ResearchSpeed);
+            intellectual.Level = 10;
+            Info("Research speed of the officer at Intellectual " + keptIntellectual + ": " + unskilled.ToStringPercent() + ", raised to " + officer.GetStatValue(StatDefOf.ResearchSpeed).ToStringPercent() + " for this section");
 
             foreach (BossgroupDef g in groups)
             {
@@ -5878,6 +5884,7 @@ namespace ROCA_AutoTest
             progress.Clear();
             foreach (KeyValuePair<ResearchProjectDef, float> p in kept) { progress[p.Key] = p.Value; }
             dmc.front = keptFront;
+            intellectual.Level = keptIntellectual;
             manager.lastBossgroupCalled = -9999999;
         }
 

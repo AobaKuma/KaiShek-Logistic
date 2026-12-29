@@ -217,11 +217,10 @@
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/DecoyStation</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(2.6,2.6)</drawSize>
-      <drawOffset>(0,0,0.35)</drawOffset>
+      <drawSize>(2.5,2.5)</drawSize>
       <shadowData>
-        <volume>(1.7, 0.6, 0.8)</volume>
-        <offset>(0, 0, -0.3)</offset>
+        <volume>(1.1, 0.6, 0.5)</volume>
+        <offset>(0, 0, -0.6)</offset>
       </shadowData>
     </graphicData>
     <size>(2,2)</size>

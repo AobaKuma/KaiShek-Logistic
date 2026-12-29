@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ROCA_AutoTest")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4deb2f6466a49c066da87ae7a3d3e9faa23a596d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+db22862a537cc78cf4126928e525fc8ca5e12294")]
 [assembly: System.Reflection.AssemblyProductAttribute("ROCA_AutoTest")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ROCA_AutoTest")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
