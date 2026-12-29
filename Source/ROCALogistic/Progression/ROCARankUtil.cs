@@ -216,6 +216,11 @@ namespace ROCALogistic
             {
                 reasons.Add(timeInRank);
             }
+            string serviceLimit = h != null ? DMCServiceAge.PromotionBlocker(h, target) : null;
+            if (serviceLimit != null)
+            {
+                reasons.Add(serviceLimit);
+            }
             IEnumerable<ROCA_SkillReq> skills = target.skillRequirements ?? Enumerable.Empty<ROCA_SkillReq>();
             if (target.track == ROCARankTrack.Officer && branch?.skillRequirements != null)
             {
@@ -411,6 +416,7 @@ namespace ROCALogistic
             h.tickRankAchieved = Find.TickManager.TicksGame;
             h.creditTicks = 0;
             h.refresherTaken = false;
+            h.serviceAgeWarned = false; // another rank, another age limit
             h.Notify_RankChanged();
             SyncAbilities(pawn);
         }
@@ -599,9 +605,16 @@ namespace ROCALogistic
                 // Called from TargeterUpdate, so mesh drawing works here (not in OnGUI).
                 if (target.IsValid)
                 {
-                    GenDraw.DrawRadiusRing(target.Cell, s.targetingRadius);
+                    s.Worker.DrawTarget(map, target.Cell);
                 }
-            }, targetValidator: target => target.IsValid && s.Worker.ValidTarget(map, target.Cell).Accepted, caster: pawn);
+            }, targetValidator: target => target.IsValid && s.Worker.ValidTarget(map, target.Cell).Accepted, caster: pawn, onGuiAction: target =>
+            {
+                // A click on such a cell does nothing, so say why beforehand.
+                if (target.IsValid && s.Worker.ValidTarget(map, target.Cell) is { Accepted: false } no && !no.Reason.NullOrEmpty())
+                {
+                    Widgets.MouseAttachedLabel(no.Reason);
+                }
+            });
         }
 
         // ================================================================== UI

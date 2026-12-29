@@ -11,6 +11,7 @@
     - ammo：彈藥欄位，在獨立的彈藥申請單上申請。
     - symbol：編制圖上的北約兵牌（由 Source/Art/nato_symbols.py 產生）；formations 內的 symbol 從該層級起取代它。
     - brigadeTag：旅名中的部隊類型。formations：作為虛編單位（排、連、營）時的名稱與提供的支援；沒有 formations 的類型只能當本隊。
+    - supportOnly：反過來，只能當虛編單位，不會出現在本隊的改編清單，也不需要 brigadeTag 與 supplySlots。
     order 越小越靠前；order 60 是裝甲連，在 1.7/Exosuit/Defs/ROCA_DMC_UnitType_Armor.xml。
   -->
 
@@ -1179,6 +1180,46 @@
         </items>
       </li>
     </supplySlots>
+  </ROCALogistic.ROCA_UnitTypeDef>
+
+  <!-- ===== 航空中隊：只能掛在連級的虛編單位 ===== -->
+
+  <ROCALogistic.ROCA_UnitTypeDef>
+    <defName>ROCA_Unit_AirborneService</defName>
+    <label>airborne special service squadron</label>
+    <description>The parent unit of the Liangshan special forces, inserted by transport wherever they are needed.</description>
+    <supportOnly>true</supportOnly>
+    <symbol>UI/ROCA_UnitSymbols/AirborneService</symbol>
+    <order>80</order>
+    <minEchelon>ROCA_Echelon_Battalion</minEchelon>
+    <formations>
+      <li>
+        <size>ROCA_Echelon_Company</size>
+        <label>airborne special service squadron</label>
+        <supports>
+          <li>ROCA_Support_LiangshanTeam</li>
+        </supports>
+      </li>
+    </formations>
+  </ROCALogistic.ROCA_UnitTypeDef>
+
+  <ROCALogistic.ROCA_UnitTypeDef>
+    <defName>ROCA_Unit_Airlift</defName>
+    <label>airlift support squadron</label>
+    <description>Keeps transports and crews on standby to move people and supplies for the units of its sector.</description>
+    <supportOnly>true</supportOnly>
+    <symbol>UI/ROCA_UnitSymbols/Airlift</symbol>
+    <order>85</order>
+    <minEchelon>ROCA_Echelon_Battalion</minEchelon>
+    <formations>
+      <li>
+        <size>ROCA_Echelon_Company</size>
+        <label>airlift support squadron</label>
+        <supports>
+          <li>ROCA_Support_StandbyTransport</li>
+        </supports>
+      </li>
+    </formations>
   </ROCALogistic.ROCA_UnitTypeDef>
 
 </Defs>

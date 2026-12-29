@@ -91,10 +91,12 @@ def placed(transform):
     return q
 
 
+def wide_high(size): return size if isinstance(size, tuple) else (size, size)
 def carve(d, node, size, cuts, transform):
     """Gives a layer a transparency mask that keeps only what `cuts` draws: (polygon, 0-255) in order, so a 0 cuts a hollow into a
     plane kept before it. What is cut away shows the darker layer below, which is how a flat part gets edges, ribs and pockets."""
-    canvas = QImage(size, size, QImage.Format_ARGB32)
+    w, h = wide_high(size)
+    canvas = QImage(w, h, QImage.Format_ARGB32)
     canvas.fill(Qt.black)
     p = QPainter(canvas)
     p.setRenderHint(QPainter.Antialiasing)
@@ -106,8 +108,8 @@ def carve(d, node, size, cuts, transform):
     p.end()
     bits = canvas.constBits(); bits.setsize(canvas.byteCount())
     s = Selection()
-    s.select(0, 0, size, size, 255)
-    s.setPixelData(bytes(bits)[::4], 0, 0, size, size)
+    s.select(0, 0, w, h, 255)
+    s.setPixelData(bytes(bits)[::4], 0, 0, w, h)
     m = d.createTransparencyMask(node.name() + ' mask')
     node.addChildNode(m, None)
     m.setSelection(s)
@@ -127,12 +129,14 @@ def stroke_px(draw, size=512): return round(VANILLA_OUTLINE * size / draw) + 1  
 
 
 def document(name, size, layers):
-    """layers: (name, svg body, svg transform) for vectors or (name, image path, QTransform) for pictures, bottom first.
+    """size: pixels, one number for a square picture or (width, height).
+    layers: (name, svg body, svg transform) for vectors or (name, image path, QTransform) for pictures, bottom first.
     A fourth item, a list of (polygon, 0-255), gives the layer a transparency mask placed like the layer itself, see carve().
     (name, [layers], stroke_px(...)) makes a group whose black outline is Krita's stroke style: the way to draw outlines.
     A width of 0 gives a plain group; a fourth item trims the whole group, in canvas coordinates: one edge for all its layers, so none
     shines through under another."""
-    d = app.createDocument(size, size, name, 'RGBA', 'U8', '', 72.0)
+    w, h = wide_high(size)
+    d = app.createDocument(w, h, name, 'RGBA', 'U8', '', 72.0)
     d.setBatchmode(True)
     root = d.rootNode()
     for c in root.childNodes(): c.remove()
@@ -153,7 +157,7 @@ def document(name, size, layers):
             continue
         body, transform, *mask = rest
         if isinstance(transform, QTransform):
-            canvas = QImage(size, size, QImage.Format_ARGB32)
+            canvas = QImage(w, h, QImage.Format_ARGB32)
             canvas.fill(Qt.transparent)
             p = QPainter(canvas)
             p.setRenderHints(QPainter.SmoothPixmapTransform | QPainter.Antialiasing)
@@ -163,11 +167,11 @@ def document(name, size, layers):
             n = d.createNode(ln, 'paintlayer')
             home.addChildNode(n, None)
             bits = canvas.constBits(); bits.setsize(canvas.byteCount())
-            n.setPixelData(bytes(bits), 0, 0, size, size)
+            n.setPixelData(bytes(bits), 0, 0, w, h)
         else:
             n = d.createVectorLayer(ln)
             home.addChildNode(n, None)
-            n.addShapesFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><g transform="%s">%s</g></svg>' % (size, size, size, size, transform, body))
+            n.addShapesFromSvg('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><g transform="%s">%s</g></svg>' % (w, h, w, h, transform, body))
         if mask: carve(d, n, size, mask[0], transform if isinstance(transform, QTransform) else placed(transform))
         nodes[ln] = n
     for g, cuts in trims: carve(d, g, size, cuts, QTransform())   # last: a mask added to a group before its layers has no effect

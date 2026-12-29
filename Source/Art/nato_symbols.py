@@ -78,9 +78,18 @@ def maintenance(p):               # a double-ended spanner
     for x, a in ((CX - 92, -90), (CX + 92, 90)):
         p.d.arc([(x - 34) * SS, (CY - 34) * SS, (x + 34) * SS, (CY + 34) * SS], a, a + 180, fill=255, width=PEN * SS)
 
+def wings(p, y):                  # airborne: two arcs like spread wings
+    for s in (-1, 1):
+        p.d.arc([(CX + s * 40 - 40) * SS, (y - 24) * SS, (CX + s * 40 + 40) * SS, (y + 56) * SS], 180, 360, fill=255, width=12 * SS)
+def airborne_service(p):          # special forces, airborne
+    p.d.text((CX * SS, (CY - 26) * SS), 'SF', fill=255, anchor='mm', font=ImageFont.truetype('arialbd.ttf', 104 * SS)); wings(p, B - 58)
+def rotary(p):                    # rotary wing aviation: a solid bow tie
+    p.poly((L + 62, T + 50), (CX, CY), (L + 62, B - 50)); p.poly((R - 62, T + 50), (CX, CY), (R - 62, B - 50)); p.dot(CX, CY, 10)
+
 TYPES = dict(Infantry=infantry, Recon=recon, Weapons=weapons, Mortar=mortar, Artillery=artillery, AntiArmor=antiarmor,
              AirDefense=airdefense, MilitaryPolice=lambda p: p.text('MP'), SpecialForces=lambda p: p.text('SF'), Armor=armor,
-             Guard=lambda p: p.text('SEC'), Medical=medical, Chemical=chemical, Maintenance=maintenance)
+             Guard=lambda p: p.text('SEC'), Medical=medical, Chemical=chemical, Maintenance=maintenance,
+             AirborneService=airborne_service, Airlift=rotary)
 
 
 def bars(p, n):
@@ -101,7 +110,7 @@ for name, draw in SIZES.items():
     p = Pad(); draw(p); made['Size_' + name] = p.save('Size_' + name)
 
 if len(sys.argv) > 1:             # every type at every size it can be shown in, and small
-    sheet = Image.new('RGB', (5 * 200, 3 * 210), (42, 43, 44))
+    sheet = Image.new('RGB', (5 * 200, (len(TYPES) + 4) // 5 * 210), (42, 43, 44))
     marks = ['Platoon', 'Company', 'Battalion', 'Brigade']
     for i, name in enumerate(TYPES):
         im = Image.alpha_composite(made[name], made['Size_' + marks[i % 4]])

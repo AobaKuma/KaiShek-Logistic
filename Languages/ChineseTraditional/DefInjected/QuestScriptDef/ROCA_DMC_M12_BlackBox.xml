@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_DMC_M12_BlackBox.questNameRules.rulesStrings>
+    <li>questName->黑盒子</li>
+    <li>questName->最後航班</li>
+    <li>questName->運輸機失事</li>
+  </ROCA_DMC_M12_BlackBox.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M12_BlackBox.questDescriptionRules.rulesStrings>
+    <li>questDescription->防禦動員司令部作戰命令：我方一架聯絡運輸機在[map_definite]附近被擊落，機上無人生還。司令部要取回黑盒子，趕在下一架出事之前查明墜機原因。\n\n接受後，墜機地點會標示在世界地圖上，無人軍團的搜索隊已經守在殘骸旁。把黑盒子從殘骸拆下後，信標就會中斷，另一支搜索隊會前來查看。司令部會派出運輸機，在約[transportTime]後降落：守到那時，把黑盒子送上機。運輸機也能順便載我們的人回殖民地。\n\n若黑盒子毀損或被留在現場，命令即失敗，戰線後退：[frontLoss]。若沒有及時趕到，黑盒子會被無人軍團取走。</li>
+  </ROCA_DMC_M12_BlackBox.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.label.slateRef>任務過期：[resolvedQuestName]</ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.label.slateRef>
+  <ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.text.slateRef>無人軍團已取走黑盒子並清空墜機地點。任務「[resolvedQuestName]」已過期。</ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.text.slateRef>
+
+  <ROCA_DMC_M12_BlackBox.modExtensions.0.label>回收黑盒子</ROCA_DMC_M12_BlackBox.modExtensions.0.label>
+</LanguageData>

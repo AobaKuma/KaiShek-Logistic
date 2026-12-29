@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- ===================================================================
+       M12 回收黑盒子：我方聯絡運輸機被擊落，共軍搜索隊已守在殘骸旁。
+       地圖 = GenStep_DMCTransportCrash（ROCA_CrashedTransport_A／B 之一，裡面有黑盒子＋依威脅點數的搜索隊）。
+       殖民者對殘骸按右鍵拆下黑盒子（或炸毀殘骸，黑盒子會彈出來），之後第二支搜索隊來襲。
+       守到運輸機降落，把黑盒子送上機起飛即完成；運輸機會順便載我們的人回殖民地。自行帶回任一玩家據點也算完成。
+       黑盒子毀損、或離開地點時沒帶走即失敗；地圖生成前逾時也算失敗。
+  ==================================================================== -->
+
+  <ThingDef ParentName="ResourceBase">
+    <defName>ROCA_DMC_FlightRecorder</defName>
+    <label>flight recorder</label>
+    <description>The flight recorder of a liaison transport, commonly called the black box although it is painted orange. It has survived the crash and holds the flight data and cockpit voices of the last hours. The Defense Mobilization Command wants to know what brought the transport down; load it onto the transport they send for it.</description>
+    <graphicData>
+      <texPath>Things/Item/Special/ROCA/FlightRecorder</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>true</useHitPoints>
+    <techLevel>Spacer</techLevel>
+    <tradeability>None</tradeability>
+    <statBases>
+      <MaxHitPoints>300</MaxHitPoints>
+      <MarketValue>200</MarketValue>
+      <Mass>6</Mass>
+      <Flammability>0</Flammability>
+      <DeteriorationRate>0</DeteriorationRate>
+    </statBases>
+    <thingCategories>
+      <li>ItemsMisc</li>
+    </thingCategories>
+    <resourceReadoutPriority>Middle</resourceReadoutPriority>
+  </ThingDef>
+
+  <SitePartDef>
+    <defName>ROCA_DMC_TransportCrash</defName>
+    <label>crashed transport</label>
+    <description>The crash site of a liaison transport, held by a NORIMCO search team.</description>
+    <workerClass>SitePartWorker</workerClass>
+    <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
+    <expandingIconTexture>World/WorldObjects/Expanding/Sites/ItemStash</expandingIconTexture>
+    <approachOrderString>Search the crash site at {0}</approachOrderString>
+    <approachingReportString>Travelling to the crash site at {0}.</approachingReportString>
+    <arrivedLetter>We have reached the crash site. A NORIMCO search team stands around the wreck.\n\nThe flight recorder is still inside. Select a colonist and right-click the wreck to remove it. As soon as its beacon goes silent, NORIMCO will send another search team: hold out until our transport arrives.</arrivedLetter>
+    <arrivedLetterDef>ThreatSmall</arrivedLetterDef>
+    <wantsThreatPoints>true</wantsThreatPoints>
+    <tags>
+      <li>ROCA_DMC_TransportCrash</li>
+    </tags>
+  </SitePartDef>
+
+  <GenStepDef>
+    <defName>ROCA_DMC_TransportCrash</defName>
+    <linkWithSite>ROCA_DMC_TransportCrash</linkWithSite>
+    <order>450</order>
+    <genStep Class="ROCALogistic.GenStep_DMCTransportCrash" />
+  </GenStepDef>
+
+  <QuestScriptDef>
+    <defName>ROCA_DMC_M12_BlackBox</defName>
+    <rootSelectionWeight>0</rootSelectionWeight>
+    <isRootSpecial>true</isRootSpecial>
+    <defaultChallengeRating>2</defaultChallengeRating>
+    <expireDaysRange>3~5</expireDaysRange>
+    <questNameRules>
+      <rulesStrings>
+        <li>questName->Black box</li>
+        <li>questName->The last flight</li>
+        <li>questName->Transport down</li>
+      </rulesStrings>
+    </questNameRules>
+    <questDescriptionRules>
+      <rulesStrings>
+        <li>questDescription->Operational order from the Defense Mobilization Command: one of our liaison transports has been shot down near [map_definite]. Nobody on board survived. Command wants the flight recorder, to find out what brought the aircraft down before another one is lost.\n\nIf we accept, the crash site will be marked on the world map. A NORIMCO search team is already at the wreck. Remove the flight recorder from the wreck. Its beacon falls silent when it is removed, and a second search team will come to see why. Command will send a transport, which lands about [transportTime] later: hold the position until then and load the recorder. The transport can take our people home as well.\n\nIf the recorder is destroyed or left behind, the order fails and the front suffers a [frontLoss] setback. If we do not get there in time, NORIMCO will take the recorder.</li>
+      </rulesStrings>
+    </questDescriptionRules>
+    <root Class="QuestNode_Sequence">
+      <nodes>
+        <li Class="QuestNode_SubScript">
+          <def>Util_AdjustPointsForDistantFight</def>
+        </li>
+        <li Class="QuestNode_GetMap" />
+        <li Class="QuestNode_GetSiteTile">
+          <storeAs>siteTile</storeAs>
+          <preferCloserTiles>true</preferCloserTiles>
+        </li>
+        <li Class="ROCALogistic.QuestNode_DMCBlackBoxSetup">
+          <sitePart>ROCA_DMC_TransportCrash</sitePart>
+        </li>
+        <li Class="QuestNode_GetDefaultSitePartsParams">
+          <tile>$siteTile</tile>
+          <faction>$siteFaction</faction>
+          <sitePartDefs>$sitePartDefs</sitePartDefs>
+          <storeSitePartsParamsAs>sitePartsParams</storeSitePartsParamsAs>
+        </li>
+        <li Class="QuestNode_SubScript">
+          <def>Util_GenerateSite</def>
+          <parms>
+            <hiddenSitePartsPossible>false</hiddenSitePartsPossible>
+          </parms>
+        </li>
+        <li Class="QuestNode_SpawnWorldObjects">
+          <worldObjects>$site</worldObjects>
+        </li>
+        <li Class="QuestNode_WorldObjectTimeout">
+          <worldObject>$site</worldObject>
+          <isQuestTimeout>true</isQuestTimeout>
+          <delayTicks>$(randInt(8,15)*60000)</delayTicks>
+          <inSignalDisable>site.MapGenerated</inSignalDisable>
+          <node Class="QuestNode_Sequence">
+            <nodes>
+              <li Class="QuestNode_Letter">
+                <label>Quest expired: [resolvedQuestName]</label>
+                <text>NORIMCO has removed the flight recorder and cleared the crash site. The quest [resolvedQuestName] has expired.</text>
+              </li>
+              <li Class="QuestNode_End">
+                <outcome>Fail</outcome>
+              </li>
+            </nodes>
+          </node>
+        </li>
+        <li Class="ROCALogistic.QuestNode_DMCBlackBox">
+          <!-- 拆下黑盒子後來襲的第二支搜索隊：威脅點數的倍率、延遲（2500 = 遊戲內 1 小時） -->
+          <secondTeamPointsFactor>0.5</secondTeamPointsFactor>
+          <secondTeamDelayTicks>2500</secondTeamDelayTicks>
+          <!-- 拆下黑盒子後多久運輸機降落；被摧毀時也隔這麼久再派一架 -->
+          <transportDelayTicks>5000</transportDelayTicks>
+        </li>
+      </nodes>
+    </root>
+    <modExtensions>
+      <li Class="ROCALogistic.DefModExtension_DMCMission">
+        <label>Black box recovery</label>
+        <tier>1</tier>
+        <frontReward>35</frontReward>
+        <meritReward>20</meritReward>
+        <frontPenaltyOnFail>10</frontPenaltyOnFail>
+        <commonality>0.9</commonality>
+      </li>
+    </modExtensions>
+  </QuestScriptDef>
+
+</Defs>

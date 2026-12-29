@@ -58,7 +58,7 @@ namespace ROCALogistic
             }
             foreach (Pawn p in PawnsFinder.AllMaps_FreeColonists)
             {
-                if (p.RaceProps.Humanlike && !ROCARankUtil.IsSoldier(p) && !DMCComms.CannotFight(p) && (rank.track == ROCARankTrack.Officer || !DMCServiceAge.TooOld(p)))
+                if (p.RaceProps.Humanlike && !ROCARankUtil.IsSoldier(p) && !DMCComms.CannotFight(p) && !DMCServiceAge.TooOldFor(p, rank))
                 {
                     ROCARankUtil.SetRank(p, rank, null);
                 }

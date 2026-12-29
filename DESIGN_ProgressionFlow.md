@@ -59,7 +59,7 @@
 | 玩家在學什麼 | 入伍、戰線、第一份任務、先打指揮節點 | 編制、遠征、反裝甲 | 聯合火力、步行框架、反應裝甲 |
 | 合作等級 | 1～2 | 3～4 | 4～5 |
 | 編制 | 排級 | 連級 | 營級 |
-| 司令部任務 | M1、M2、M3、M4、M5、M7（每級一份）、M11 | 加上 M6、M8 | 加上 M9；最終研究完成後下達 M10 |
+| 司令部任務 | M1、M2、M3、M4、M5、M7（每級一份）、M11、M12 | 加上 M6、M8 | 加上 M9；最終研究完成後下達 M10 |
 | 倉儲任務 | 試存單、正規單 | 認證單、危險品單 | 常態任務 |
 | 主要敵人 | 機器狗、人形機兵、機槍步行者、機槍運載車 | 加上野戰指揮車 | 加上裝甲步行者；首領三之後加上 59 式 |
 | 過關條件 | 解析作戰序列 | 解析火控模組 | 解析加密金鑰 |
@@ -186,12 +186,12 @@
 | `ROCA_WalkerFrame` ※ | `ROCA_Apparel_Avenger`、武器架、裝載臂、火箭炮；防空系統另需 `ROCA_FieldAirDefense` ※ | 5 |
 | `ROCA_SignalDeception` ※ | 誘敵電台可召喚首領二 | — |
 | `ROCA_Research_C` | `ROCA_XT68AR`、`ROCA_XT107SMG`、`ROCA_XT98SR` | 5～6 |
-| `ROCA_PrecisionGuided` ※ | `ROCA_Apparel_JavelinLauncher`、`ROCA_Missile_Javelin`、`ROCA_KestrelII`、`ROCA_GuidedMissile` | 5 |
+| `ROCA_PrecisionGuided` ※ | `ROCA_Apparel_JavelinLauncher`、`ROCA_Missile_Javelin`、`ROCA_KestrelII`、`ROCA_GuidedMissile`、`FFF_Missile_LightLoiter` | 5 |
 | `ROCA_WalkerArmament` ※ | 標槍發射器、機炮；預留尚未製作的 30mm 鏈砲 | 5 |
 | `ROCA_StrategicDeception` ※ | 誘敵電台可召喚首領三 | — |
 | `ROCA_CommandNetwork` ※ | 開放 M10 斬首作戰 | — |
 
-- 有 DMSE 時，刺針的研究仍由 DMSE 決定（沿用 `1.7/Patches/ROCA_Stinger.xml` 的判斷，只把研究名稱換掉）。
+- 有 DMSE 時，刺針與輕型巡飛彈的研究仍由 DMSE 決定（沿用 `1.7/Patches/ROCA_Stinger.xml` 的判斷，只把研究名稱換掉；輕型巡飛彈在 `ROCA_LightLoiter.xml`）。
 - `ROCA_Apparel_HelmetNightVision`（CE）維持 `CE_AdvancedNV`。
 - 割草機（`ROCA_Weeder`）不需要研究。它是開局就有的工具，維持現狀。
 - 床、內務櫃、銅像、地板、裝卸場、貨盤不進研究樹：倉儲任務的教學從前期開始，不能被研究卡住。

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_DMC_TransportCrash.label>运输机坠毁地点</ROCA_DMC_TransportCrash.label>
+  <ROCA_DMC_TransportCrash.description>一架联络运输机的坠毁地点，由无人军团搜索队看守。</ROCA_DMC_TransportCrash.description>
+  <ROCA_DMC_TransportCrash.approachOrderString>前往{0}搜索坠机地点</ROCA_DMC_TransportCrash.approachOrderString>
+  <ROCA_DMC_TransportCrash.approachingReportString>正在前往{0}的坠机地点。</ROCA_DMC_TransportCrash.approachingReportString>
+  <ROCA_DMC_TransportCrash.arrivedLetter>我们已抵达坠机地点，无人军团的搜索队守在残骸旁。\n\n黑匣子还在机内。选中一名殖民者，右键点击残骸把它拆下。信标一中断，无人军团就会再派一支搜索队过来：守到我方运输机抵达。</ROCA_DMC_TransportCrash.arrivedLetter>
+</LanguageData>

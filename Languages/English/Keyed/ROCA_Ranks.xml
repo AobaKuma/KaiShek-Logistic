@@ -54,5 +54,6 @@
   <ROCA_Assembly_NoSoldiers>There are no soldiers on this map.</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}: {1}</ROCA_Assembly_RosterEntry>
   <ROCA_Tab_ServiceAge>Service until {0}</ROCA_Tab_ServiceAge>
-  <ROCA_Tab_ServiceAgeTip>Discharged at the age of {0} unless promoted to second lieutenant. Years left: {1}.</ROCA_Tab_ServiceAgeTip>
+  <ROCA_Block_ServiceAge>too old for that rank (service until age {0})</ROCA_Block_ServiceAge>
+  <ROCA_Tab_ServiceAgeTip>Holders of this rank are discharged at the age of {0}. Promotion brings the age limit of the new rank. Years left: {1}.</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

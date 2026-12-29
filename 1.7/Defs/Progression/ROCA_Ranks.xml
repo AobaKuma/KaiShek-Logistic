@@ -11,6 +11,9 @@
       billetMin 預設 2：每一階在更高階者之外都保有兩個名額，持有人升不上去時，仍有第二人能遞補到目前開放的最高軍銜。
     - abilities / supports：曾任此階即永久保有（依實際經歷）；statOffsets/statFactors 只在現任此階時生效。
     - 兵／士／官之間的晉升（上兵→下士、士官→少尉）與少校須先受訓：在軍階掛 ROCA_TrainingExtension。
+    - maxServiceAge：現役最大年齡（生理年齡），屆滿退伍；0 或不寫＝不限。數值依現行法規：
+      《陸海空軍軍官士官服役條例》第 5、6 條（上士以下與尉官 50 歲；士官長與校官 58 歲；少將 57、中將 60、二級上將 64 歲；一級上將不受限）
+      與《志願士兵服役條例》第 5 條（士兵 45 歲）。法規另訂的最大年限（例如少中尉 12 年）不採用。
     - 理論上地圖上只會有一個班；排以上的編制以「呼叫支援」的形式存在（見 ROCA_Supports.xml）。
     - insignia：軍銜章。可用 texPath 指定貼圖；否則依 stars/blossoms/chevrons/rockers/bars 程序繪製。
     - 保留舊 defName（Trooper/Corporal/Sergeant/Lieutenant）以相容舊存檔。
@@ -55,6 +58,7 @@
     <insignia>
       <bars>1</bars>
     </insignia>
+    <maxServiceAge>45</maxServiceAge>
   </ROCALogistic.ROCA_RankDef>
 
   <ROCALogistic.ROCA_RankDef>
@@ -67,6 +71,7 @@
     <insignia>
       <bars>2</bars>
     </insignia>
+    <maxServiceAge>45</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Trooper</li>
     </promoteFrom>
@@ -87,6 +92,7 @@
     <insignia>
       <bars>3</bars>
     </insignia>
+    <maxServiceAge>45</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Private</li>
     </promoteFrom>
@@ -110,6 +116,7 @@
     <insignia>
       <chevrons>1</chevrons>
     </insignia>
+    <maxServiceAge>50</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_PFC</li>
     </promoteFrom>
@@ -152,6 +159,7 @@
     <insignia>
       <chevrons>2</chevrons>
     </insignia>
+    <maxServiceAge>50</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Corporal</li>
     </promoteFrom>
@@ -180,6 +188,7 @@
     <insignia>
       <chevrons>3</chevrons>
     </insignia>
+    <maxServiceAge>50</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Sergeant</li>
     </promoteFrom>
@@ -206,6 +215,7 @@
       <chevrons>3</chevrons>
       <rockers>1</rockers>
     </insignia>
+    <maxServiceAge>58</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_StaffSergeant</li>
     </promoteFrom>
@@ -233,6 +243,7 @@
       <chevrons>3</chevrons>
       <rockers>2</rockers>
     </insignia>
+    <maxServiceAge>58</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_SFC</li>
     </promoteFrom>
@@ -260,6 +271,7 @@
       <chevrons>3</chevrons>
       <rockers>3</rockers>
     </insignia>
+    <maxServiceAge>58</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_MasterSergeant</li>
     </promoteFrom>
@@ -290,6 +302,7 @@
       <blossoms>1</blossoms>
       <bars>1</bars>
     </insignia>
+    <maxServiceAge>50</maxServiceAge>
     <requiresBranch>true</requiresBranch>
     <promoteFrom>
       <li>ROCA_Rank_StaffSergeant</li>
@@ -343,6 +356,7 @@
       <blossoms>2</blossoms>
       <bars>1</bars>
     </insignia>
+    <maxServiceAge>50</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Lieutenant</li>
     </promoteFrom>
@@ -370,6 +384,7 @@
       <blossoms>3</blossoms>
       <bars>1</bars>
     </insignia>
+    <maxServiceAge>50</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_FirstLieutenant</li>
     </promoteFrom>
@@ -397,6 +412,7 @@
       <blossoms>1</blossoms>
       <bars>2</bars>
     </insignia>
+    <maxServiceAge>58</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Captain</li>
     </promoteFrom>
@@ -438,6 +454,7 @@
       <blossoms>2</blossoms>
       <bars>2</bars>
     </insignia>
+    <maxServiceAge>58</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Major</li>
     </promoteFrom>
@@ -468,6 +485,7 @@
       <blossoms>3</blossoms>
       <bars>2</bars>
     </insignia>
+    <maxServiceAge>58</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_LtColonel</li>
     </promoteFrom>
@@ -497,6 +515,7 @@
       <stars>1</stars>
       <boardColor>(0.38, 0.12, 0.10)</boardColor>
     </insignia>
+    <maxServiceAge>57</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_Colonel</li>
     </promoteFrom>
@@ -528,6 +547,7 @@
       <stars>2</stars>
       <boardColor>(0.38, 0.12, 0.10)</boardColor>
     </insignia>
+    <maxServiceAge>60</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_MajorGeneral</li>
     </promoteFrom>
@@ -556,6 +576,7 @@
       <stars>3</stars>
       <boardColor>(0.38, 0.12, 0.10)</boardColor>
     </insignia>
+    <maxServiceAge>64</maxServiceAge>
     <promoteFrom>
       <li>ROCA_Rank_LtGeneral</li>
     </promoteFrom>

@@ -25,6 +25,23 @@ namespace ROCALogistic
             return true;
         }
 
+        /// <summary>Shows what the support would do at the cell under the mouse.</summary>
+        public virtual void DrawTarget(Map map, IntVec3 cell) => GenDraw.DrawRadiusRing(cell, def.targetingRadius);
+
+        /// <summary>Where the soldiers of a support come from, or null while that faction does not help us.</summary>
+        protected Faction SourceFaction()
+        {
+            if (def.factionDef == null)
+            {
+                return null;
+            }
+            return Find.FactionManager.AllFactions.FirstOrDefault(f =>
+                f.def == def.factionDef && !f.defeated && !f.temporary && !f.HostileTo(Faction.OfPlayer));
+        }
+
+        protected AcceptanceReport SourceFactionHelps() =>
+            SourceFaction() != null ? true : (AcceptanceReport)"ROCA_Support_NoFriendlyFaction".Translate(def.factionDef?.label ?? "?");
+
         /// <summary>Carry out the support. Return false if nothing happened (cooldown is not consumed).</summary>
         public abstract bool Execute(Pawn caller, IntVec3 cell);
     }
@@ -126,24 +143,7 @@ namespace ROCALogistic
     /// <summary>Reinforcements from the (non-hostile) garrison faction, dropped in to assist the colony.</summary>
     public class SupportWorker_Reinforcement : SupportWorker
     {
-        private Faction SourceFaction()
-        {
-            if (def.factionDef == null)
-            {
-                return null;
-            }
-            return Find.FactionManager.AllFactions.FirstOrDefault(f =>
-                f.def == def.factionDef && !f.defeated && !f.temporary && !f.HostileTo(Faction.OfPlayer));
-        }
-
-        public override AcceptanceReport CanUseNow(Pawn caller)
-        {
-            if (SourceFaction() == null)
-            {
-                return "ROCA_Support_NoFriendlyFaction".Translate(def.factionDef?.label ?? "?");
-            }
-            return true;
-        }
+        public override AcceptanceReport CanUseNow(Pawn caller) => SourceFactionHelps();
 
         public override AcceptanceReport ValidTarget(Map map, IntVec3 cell)
         {

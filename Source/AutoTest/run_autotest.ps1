@@ -8,7 +8,8 @@
   Report:      Source\AutoTest\bin\run\ROCA_AutoTest_Report.txt
   Screenshots: Source\AutoTest\bin\run\Screenshots\*.png
   Usage:  powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1 [-Seed abc] [-TimeoutMinutes 20] [-Width 1600 -Height 900] [-CombatExtended] [-NoIdeology] [-NoBiotech] [-Dmse] [-Exosuit] [-Only storage,outpost]
-  -Only picks test groups: core (all UI sections and quests), card (rank on the character card), unit, supply, mortar, airdefense, antiarmor, age (service age limit), services (garrison, medical, chemical and maintenance companies), armor (needs -Exosuit for the full test), modules (Avenger modules, needs -Exosuit), drone (the Avenger without a pilot, needs -Exosuit), attach, warehouse (storage terms and the warehouse room), storagelevels (the storage order of each cooperation level), storage, outpost, rewards, training (also part of core), synthroid, mechs, walkerguns (main guns of the armoured walker), pawnkinds, uniform, pouch, guns, radio, coverall, flight, helmets (M1, PASGT, NVG pouch), crates (storage crates), hazards (danger labels and liquid cargo), signs (fire division sign), floors (PU floor), progression (research tree and carrying over old saves), bossgroup (decoy station, boss groups and intelligence), credit (time in rank credit and the in-service course), campaign (cooperation levels, situation line, M10, older saves), factions (the mod's factions in new worlds and older saves), norimco (who NORIMCO is hostile to, before and after joining the command), pilot (M11 pilot rescue), stinger, mask, nvg, ce (needs -CombatExtended), locker, statues (statue and bust), bronze (living bronze, Anomaly), casualties, firstaid (combat first aid), translations. Default: all.
+  A second run beside the first: start the first one, and once its game is up, -NoBuild -Run run2 (own folder bin\run2).
+  -Only picks test groups: core (all UI sections and quests), card (rank on the character card), unit, supply, mortar, airdefense, antiarmor, age (service age limit), blackbox (M12 and the crashed transports), services (garrison, medical, chemical and maintenance companies), aviation (airborne special service and airlift support squadrons), armor (needs -Exosuit for the full test), modules (Avenger modules, needs -Exosuit), drone (the Avenger without a pilot, needs -Exosuit), attach, warehouse (storage terms and the warehouse room), storagelevels (the storage order of each cooperation level), storage, outpost, rewards, training (also part of core), synthroid, mechs, carrier (loitering munitions of the machine gun carrier), walkerguns (main guns of the armoured walker), pawnkinds, uniform, pouch, guns, transport (liaison transport beside the imperial shuttle), radio, coverall, flight, helmets (M1, PASGT, NVG pouch), crates (storage crates), hazards (danger labels and liquid cargo), signs (fire division sign), floors (PU floor), progression (research tree and carrying over old saves), bossgroup (decoy station, boss groups and intelligence), credit (time in rank credit and the in-service course), campaign (cooperation levels, situation line, M10, older saves), factions (the mod's factions in new worlds and older saves), norimco (who NORIMCO is hostile to, before and after joining the command), pilot (M11 pilot rescue), stinger, mask, nvg, ce (needs -CombatExtended), locker, statues (statue and bust), bronze (living bronze, Anomaly), casualties, firstaid (combat first aid), translations. Default: all.
 #>
 param(
     [string]$Seed = "rocaautotest",
@@ -21,17 +22,20 @@ param(
     [switch]$Dmse,
     [switch]$Exosuit,
     [string]$Only = "",
-    [string]$Language = ""
+    [string]$Language = "",
+    [string]$Run = "run",
+    [switch]$NoBuild
 )
 
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $game = (Resolve-Path (Join-Path $here '..\..\..\..')).Path
 $exe = Join-Path $game 'RimWorld.exe'
-$data = Join-Path $here 'bin\run'
+$data = Join-Path $here "bin\$Run"
 $report = Join-Path $data 'ROCA_AutoTest_Report.txt'
 $userConfig = Join-Path ([Environment]::GetFolderPath('UserProfile')) 'AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios\Config'
 
+if (-not $NoBuild) {
 if (Get-Process -Name RimWorld -ErrorAction SilentlyContinue) {
     throw 'RimWorld is running. Close it first: the game locks the mod assemblies.'
 }
@@ -42,6 +46,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Mod build failed.' }
 Write-Host 'Building the harness...'
 dotnet build (Join-Path $here 'ROCA_AutoTest.csproj') -c Release -nologo -v q
 if ($LASTEXITCODE -ne 0) { throw 'Harness build failed.' }
+}
 
 # A fresh profile each run, keeping only the shader and texture caches between runs.
 New-Item -ItemType Directory -Force (Join-Path $data 'Config') | Out-Null

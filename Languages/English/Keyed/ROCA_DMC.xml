@@ -218,13 +218,23 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_MissionCredited>Defense Mobilization Command credits "{0}". Front advance: {1}, merit +{2}.</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>"{0}" failed. Front setback: {1}.</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>Wounded arriving</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>Drop pods carrying {0} wounded Defense Mobilization Command soldiers are coming down near the colony.\n\nThey join the colony temporarily. Rescue them to beds and treat them. They return to their units and leave on foot after {2} days. At least {1} must still be alive then.</ROCA_DMC_M3_ArrivedText>
-  <ROCA_DMC_M3_Leaving>The stay is over: {0} soldiers have returned to the Defense Mobilization Command and are leaving the colony. Anyone still down stays until they have recovered.</ROCA_DMC_M3_Leaving>
+  <ROCA_DMC_M3_ArrivedText>A transport with {0} wounded Defense Mobilization Command soldiers is landing near the colony.\n\nThey join the colony temporarily. Rescue them to beds and treat them. After {2} days a transport comes back for them. At least {1} must still be alive then.</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_PickupLabel>Wounded going home</ROCA_DMC_M3_PickupLabel>
+  <ROCA_DMC_M3_PickupText>The stay is over: {0} soldiers return to the Defense Mobilization Command. A transport is landing nearby, and those who can walk will board it on their own.</ROCA_DMC_M3_PickupText>
+  <ROCA_DMC_M3_PickupDown>Unable to walk: {0}. Select a colonist and right-click them or the transport to load them. The transport waits for {1} at most; anyone left behind leaves on foot once recovered.</ROCA_DMC_M3_PickupDown>
   <ROCA_DMC_M3_JoinLabel>Transfer request: {PAWN_nameDef}</ROCA_DMC_M3_JoinLabel>
   <ROCA_DMC_M3_JoinTitle>{PAWN_nameDef} wishes to join the colony</ROCA_DMC_M3_JoinTitle>
   <ROCA_DMC_M3_JoinText>{PAWN_nameDef} has been well looked after here, does not want to return to the front when the stay is over, and requests a permanent transfer to the colony.\n\nIf you accept, {PAWN_nameDef} will keep the same rank, become a full colonist and count as a survivor for the casualty reception order. You can answer any time before the stay is over.</ROCA_DMC_M3_JoinText>
   <ROCA_DMC_M3_JoinedLabel>New recruit: {PAWN_nameDef}</ROCA_DMC_M3_JoinedLabel>
   <ROCA_DMC_M3_JoinedText>{PAWN_nameDef} has been transferred to the colony and is now a full colonist.</ROCA_DMC_M3_JoinedText>
+
+  <!-- Any liaison transport: carrying somebody who cannot walk aboard -->
+  <ROCA_LoadPassenger>Load {PAWN_nameDef} onto {TRANSPORT_label}</ROCA_LoadPassenger>
+  <ROCA_LoadCargo>Load {0} onto {1}</ROCA_LoadCargo>
+  <ROCA_RideHome_Send>Take off</ROCA_RideHome_Send>
+  <ROCA_RideHome_SendDesc>Send the transport off. Our people, animals and goods aboard are set down at our colony on the way back. Anyone still on the ground has to go home on their own.</ROCA_RideHome_SendDesc>
+  <ROCA_RideHome_Missing>Not aboard yet:\n{0}</ROCA_RideHome_Missing>
+  <ROCA_RideHome_To>Set our people down at {0}</ROCA_RideHome_To>
 
   <!-- M5 -->
   <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>intelligence recovery</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
@@ -233,18 +243,29 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <!-- M11 -->
   <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>pilot rescue</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
   <ROCA_DMC_M11_PursuitLabel>Pursuers inbound</ROCA_DMC_M11_PursuitLabel>
-  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now. Command has sent a transport that will land near the pilot in {TIME}: hold the ground until then and get the pilot aboard. Do not pull out before that. Leaving the pilot behind fails the order.</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now. Command has sent a transport that will land near the pilot in {TIME}: hold the ground until then and get the pilot aboard. It can take us home as well. Do not pull out before that. Leaving the pilot behind fails the order.</ROCA_DMC_M11_PursuitText>
   <ROCA_DMC_M11_GroupArrived>NORIMCO pursuers have arrived. Direction: {EDGE}.</ROCA_DMC_M11_GroupArrived>
   <ROCA_DMC_M11_TransportLabel>Transport arriving</ROCA_DMC_M11_TransportLabel>
-  <ROCA_DMC_M11_TransportText>The transport for {PAWN_nameDef} is here.\n\nSelect a colonist and right-click {PAWN_nameDef} or the transport to load the pilot. It takes off as soon as {PAWN_nameDef} is aboard, and the order is complete.\n\n{PAWN_nameDef} cannot join a caravan. Leaving before the transport takes off means leaving the pilot behind.</ROCA_DMC_M11_TransportText>
+  <ROCA_DMC_M11_TransportText>The transport for {PAWN_nameDef} is here.\n\nSelect a colonist and right-click {PAWN_nameDef} or the transport to load the pilot. Our own people and goods can come along: select them and right-click the transport to board, or use its loading button.\n\nOnce {PAWN_nameDef} is aboard, order the transport to take off. That completes the order, and the transport sets our people down at our colony. It leaves by itself when none of us are left on the ground.\n\n{PAWN_nameDef} cannot join a caravan. Leaving before the transport takes off means leaving the pilot behind.</ROCA_DMC_M11_TransportText>
   <ROCA_DMC_M11_TransportAlert>Transport waiting for pilot</ROCA_DMC_M11_TransportAlert>
   <ROCA_DMC_M11_TransportETA>Transport arrives in {TIME}</ROCA_DMC_M11_TransportETA>
-  <ROCA_DMC_M11_TransportSent>Command has sent a transport for the pilot. It arrives in {TIME}.</ROCA_DMC_M11_TransportSent>
+  <ROCA_DMC_M11_TransportSent>Command has sent a transport. It arrives in {TIME}.</ROCA_DMC_M11_TransportSent>
   <ROCA_DMC_M11_TransportLost>The transport has been destroyed. Command is sending another; it arrives in {TIME}.</ROCA_DMC_M11_TransportLost>
-  <ROCA_DMC_M11_LoadPilot>Load {PAWN_nameDef} onto {TRANSPORT_label}</ROCA_DMC_M11_LoadPilot>
   <ROCA_DMC_M11_Delivered>A medevac has taken over {PAWN_nameDef}.</ROCA_DMC_M11_Delivered>
   <ROCA_DMC_M11_PilotDied>{PAWN_nameDef} is dead. The rescue has failed.</ROCA_DMC_M11_PilotDied>
   <ROCA_DMC_M11_PilotLost>{PAWN_nameDef} is no longer with us. The rescue has failed.</ROCA_DMC_M11_PilotLost>
+
+  <!-- M12 -->
+  <ROCA_DMC_Mission_ROCA_DMC_M12_BlackBox>black box recovery</ROCA_DMC_Mission_ROCA_DMC_M12_BlackBox>
+  <ROCA_FlightRecorder_Inside>The flight recorder is still inside.</ROCA_FlightRecorder_Inside>
+  <ROCA_FlightRecorder_Remove>Remove flight recorder</ROCA_FlightRecorder_Remove>
+  <ROCA_DMC_M12_RemovedLabel>Beacon silent</ROCA_DMC_M12_RemovedLabel>
+  <ROCA_DMC_M12_RemovedText>The flight recorder is out of the wreck and its beacon has gone silent. NORIMCO has noticed: another search team will be here in about {0}.\n\nCommand has sent a transport that will land near the recorder in {1}: hold the ground until then and load it. The transport can take us home as well. If the recorder is destroyed or left behind, the order fails.</ROCA_DMC_M12_RemovedText>
+  <ROCA_DMC_M12_TransportLabel>Transport arriving</ROCA_DMC_M12_TransportLabel>
+  <ROCA_DMC_M12_TransportText>The transport for the flight recorder is here.\n\nSelect a colonist and right-click the recorder or the transport to load it. Our own people and goods can come along: select them and right-click the transport to board, or use its loading button.\n\nOnce the recorder is aboard, order the transport to take off. That completes the order, and the transport sets our people down at our colony. It leaves by itself when none of us are left on the ground.</ROCA_DMC_M12_TransportText>
+  <ROCA_DMC_M12_TransportAlert>Transport waiting for black box</ROCA_DMC_M12_TransportAlert>
+  <ROCA_DMC_M12_Delivered>The flight recorder is on its way to the Defense Mobilization Command.</ROCA_DMC_M12_Delivered>
+  <ROCA_DMC_M12_Lost>The flight recorder is lost. The order has failed.</ROCA_DMC_M12_Lost>
 
   <!-- Phase F: front events and missions -->
   <ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>emergency relief</ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>
@@ -265,11 +286,17 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_EventSupplyText>NORIMCO raiders have cut the Defense Mobilization Command's supply lines. For this operational month the front erodes faster (attrition ×{0}), and donated weapons and equipment are worth more (×{1}, with a higher monthly limit).</ROCA_DMC_EventSupplyText>
   <ROCA_DMC_M9_Progress>Hold for another {0}. Attacks beaten off so far: {1}.</ROCA_DMC_M9_Progress>
   <ROCA_DMC_M6_Unavailable>The requested soldiers are not available. The order is withdrawn.</ROCA_DMC_M6_Unavailable>
+  <ROCA_DMC_M6_BoardLabel>Transport for detached duty</ROCA_DMC_M6_BoardLabel>
+  <ROCA_DMC_M6_BoardText>A Defense Mobilization Command transport is here for: {0}.\n\nSelect them and right-click the transport to board. Anyone who cannot walk can be loaded by another colonist. The transport takes off once everyone is aboard.\n\nThey have {1} to board. After that the transport leaves and the order fails.</ROCA_DMC_M6_BoardText>
+  <ROCA_DMC_M6_BoardAlert>Transport waiting for soldiers</ROCA_DMC_M6_BoardAlert>
+  <ROCA_DMC_M6_BoardProgress>The transport waits for another {0}.</ROCA_DMC_M6_BoardProgress>
+  <ROCA_DMC_M6_Missed>Not everyone boarded in time ({0}). The order has failed.</ROCA_DMC_M6_Missed>
+  <ROCA_DMC_M6_TransportLost>The transport has been destroyed. Command is sending another.</ROCA_DMC_M6_TransportLost>
   <ROCA_DMC_M6_LeftLabel>Soldiers on detached duty</ROCA_DMC_M6_LeftLabel>
-  <ROCA_DMC_M6_LeftText>A Defense Mobilization Command shuttle has collected {0} for about {1} days of detached duty at the front.</ROCA_DMC_M6_LeftText>
+  <ROCA_DMC_M6_LeftText>A Defense Mobilization Command transport has collected {0} for about {1} days of detached duty at the front.</ROCA_DMC_M6_LeftText>
   <ROCA_DMC_M6_Progress>Back in about {0}.</ROCA_DMC_M6_Progress>
   <ROCA_DMC_M6_BackLabel>Detached duty over</ROCA_DMC_M6_BackLabel>
-  <ROCA_DMC_M6_BackText>The tour is over. Drop pods are bringing back: {0}.</ROCA_DMC_M6_BackText>
+  <ROCA_DMC_M6_BackText>The tour is over. A transport is bringing back: {0}.</ROCA_DMC_M6_BackText>
   <ROCA_DMC_M6_LostText>Killed on duty: {0}.</ROCA_DMC_M6_LostText>
 
   <!-- Phase G: mod settings, collapse aftermath, casualties -->
@@ -429,13 +456,14 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_EnlistIssueDesc>First-time recruits are issued: {0}.</ROCA_DMC_EnlistIssueDesc>
   <ROCA_DMC_EnlistIssued>Uniforms for {0} recruits are being dropped.</ROCA_DMC_EnlistIssued>
 
-  <ROCA_DMC_EnlistAge>; under {0} years old</ROCA_DMC_EnlistAge>
-  <ROCA_DMC_EnlistTooOld>{0} or older: cannot enlist</ROCA_DMC_EnlistTooOld>
+  <ROCA_DMC_EnlistAge>; age {0} or under</ROCA_DMC_EnlistAge>
+  <ROCA_DMC_EnlistTooOld>Over {0}: cannot enlist</ROCA_DMC_EnlistTooOld>
   <ROCA_DMC_EnlistNoneFit>No colonist is eligible to enlist.</ROCA_DMC_EnlistNoneFit>
   <ROCA_DMC_EnlistNonviolent>Incapable of violence: cannot enlist</ROCA_DMC_EnlistNonviolent>
   <ROCA_DMC_AgeDischargeLabel>Discharged by age</ROCA_DMC_AgeDischargeLabel>
-  <ROCA_DMC_AgeDischargeText>These soldiers reached the age of {0} without being commissioned as second lieutenants, and the Defense Mobilization Command has discharged them:\n{1}\n\nThey stay in the colony as civilians and cannot enlist again.</ROCA_DMC_AgeDischargeText>
+  <ROCA_DMC_AgeDischargeText>These soldiers reached the maximum service age of their rank, and the Defense Mobilization Command has discharged them:\n{0}\n\nThey stay in the colony as civilians and cannot enlist again.</ROCA_DMC_AgeDischargeText>
+  <ROCA_DMC_AgeDischargeRow>{0} ({1}): age {2}</ROCA_DMC_AgeDischargeRow>
   <ROCA_DMC_AgeWarnLabel>Service age limit</ROCA_DMC_AgeWarnLabel>
-  <ROCA_DMC_AgeWarnText>These soldiers must become second lieutenants before they turn {0}, or they will be discharged:\n{1}</ROCA_DMC_AgeWarnText>
-  <ROCA_DMC_AgeWarnRow>{0}: {1} days left</ROCA_DMC_AgeWarnRow>
+  <ROCA_DMC_AgeWarnText>These soldiers are close to the maximum service age of their rank. They will be discharged unless promoted in time to a rank that may serve longer:\n{0}</ROCA_DMC_AgeWarnText>
+  <ROCA_DMC_AgeWarnRow>{0} ({1}): until age {2}, {3} days left</ROCA_DMC_AgeWarnRow>
 </LanguageData>

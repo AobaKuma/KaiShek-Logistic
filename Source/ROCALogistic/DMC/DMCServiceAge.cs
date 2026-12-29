@@ -8,57 +8,88 @@ using Verse;
 namespace ROCALogistic
 {
     /// <summary>
-    /// Service age (兵籍年齡): only colonists below the limit may enlist, and a soldier who reaches it without
-    /// being an officer is discharged. Biological age counts. Limit 0 in ROCA_DMC_Settings turns the rule off.
+    /// Service age (服役年齡), after the ROC service acts: an age ceiling for enlisting, and for each rank the age at which
+    /// its holder is discharged (<see cref="ROCA_RankDef.maxServiceAge"/>). Biological age counts.
+    /// serviceLimits in ROCA_DMC_Settings turns the rule off.
     /// </summary>
     public static class DMCServiceAge
     {
-        public static int Limit => ROCA_DMCSettingsDef.Settings.serviceAgeLimit;
+        private static ROCA_DMCSettingsDef S => ROCA_DMCSettingsDef.Settings;
 
-        public static bool TooOld(Pawn p) => Limit > 0 && p.ageTracker.AgeBiologicalYears >= Limit;
+        public static bool Enabled => S.serviceLimits;
 
-        public static float YearsLeft(Pawn p) => Limit - p.ageTracker.AgeBiologicalYearsFloat;
+        public static bool TooOldToEnlist(Pawn p) => Enabled && p.ageTracker.AgeBiologicalYears > S.enlistAgeMax;
 
-        /// <summary>Whether the pawn has to become an officer in time.</summary>
-        public static bool Bound(Hediff_ROCARank h) => Limit > 0 && h?.rank != null && h.rank.track != ROCARankTrack.Officer && !h.serviceAgeExempt;
+        /// <summary>Whether the pawn is past the age at which this rank must leave.</summary>
+        public static bool TooOldFor(Pawn p, ROCA_RankDef rank) => Enabled && YearsLeft(p, rank) <= 0f;
 
-        /// <summary>On a course, or in the middle of a ceremony: the outcome is awaited first.</summary>
-        private static bool PromotionUnderWay(Pawn p) =>
-            ROCAOfficerTrainingUtil.GetActiveTraining(p)?.State == QuestState.Ongoing
-            || p.MapHeld?.GetComponent<MapComponent_ROCACeremony>()?.ForPawn(p)?.candidate == p;
+        /// <summary>Whether this soldier will be discharged at an age.</summary>
+        public static bool Bound(Hediff_ROCARank h) => Enabled && h?.rank != null && !h.serviceAgeExempt && h.rank.maxServiceAge > 0;
+
+        /// <summary>Years left in this rank, the present one or one to be promoted to. Infinite without a limit.</summary>
+        public static float YearsLeft(Pawn p, ROCA_RankDef rank) =>
+            rank.maxServiceAge > 0 ? rank.maxServiceAge - p.ageTracker.AgeBiologicalYearsFloat : float.PositiveInfinity;
+
+        /// <summary>Why the soldier would be past the limit of this rank by the time it is granted; null when not.</summary>
+        public static string PromotionBlocker(Hediff_ROCARank h, ROCA_RankDef target)
+        {
+            if (!Enabled || h.serviceAgeExempt)
+            {
+                return null;
+            }
+            float course = (target.GetModExtension<ROCA_TrainingExtension>()?.trainingDaysRange.max ?? 0f) / GenDate.DaysPerYear;
+            return YearsLeft(h.pawn, target) <= course ? "ROCA_Block_ServiceAge".Translate(target.maxServiceAge).ToString() : null;
+        }
+
+        /// <summary>On a course, or presiding over or promoted at a ceremony: the outcome is awaited first.</summary>
+        private static bool Awaited(Pawn p)
+        {
+            if (ROCAOfficerTrainingUtil.GetActiveTraining(p)?.State == QuestState.Ongoing)
+            {
+                return true;
+            }
+            PromotionCeremony c = p.MapHeld?.GetComponent<MapComponent_ROCACeremony>()?.ForPawn(p);
+            return c != null && (c.candidate == p || c.presider == p);
+        }
 
         /// <summary>Discharges everyone past the limit and gives notice to those close to it.</summary>
         public static void Check()
         {
-            if (Limit <= 0)
+            if (!Enabled)
             {
                 return;
             }
             List<Pawn> bound = ROCARankUtil.AllSoldiers().Where(p => Bound(ROCARankUtil.RankHediff(p))).ToList();
-            List<Pawn> over = bound.Where(p => TooOld(p) && !PromotionUnderWay(p)).ToList();
-            List<Pawn> soon = bound.Where(p => !TooOld(p) && !ROCARankUtil.RankHediff(p).serviceAgeWarned && YearsLeft(p) <= ROCA_DMCSettingsDef.Settings.serviceAgeWarnYears).ToList();
+            List<Pawn> over = bound.Where(p => TooOldFor(p, ROCARankUtil.GetRank(p)) && !Awaited(p)).ToList();
+            List<Pawn> soon = bound.Where(p =>
+            {
+                Hediff_ROCARank h = ROCARankUtil.RankHediff(p);
+                return !h.serviceAgeWarned && !TooOldFor(p, h.rank) && YearsLeft(p, h.rank) <= S.serviceAgeWarnYears;
+            }).ToList();
             if (over.Count > 0)
             {
-                string names = Names(over, p => p.LabelShortCap + " (" + ROCARankUtil.RankHediff(p).Label + ")");
+                string rows = Rows(over, h => "ROCA_DMC_AgeDischargeRow".Translate(h.pawn.LabelShortCap, h.Label, h.rank.maxServiceAge));
                 foreach (Pawn p in over)
                 {
                     ROCARankUtil.Discharge(p);
                 }
-                Find.LetterStack.ReceiveLetter("ROCA_DMC_AgeDischargeLabel".Translate(), "ROCA_DMC_AgeDischargeText".Translate(Limit, names),
+                Find.LetterStack.ReceiveLetter("ROCA_DMC_AgeDischargeLabel".Translate(), "ROCA_DMC_AgeDischargeText".Translate(rows),
                     LetterDefOf.NegativeEvent, new LookTargets(over));
             }
             if (soon.Count > 0)
             {
+                string rows = Rows(soon, h => "ROCA_DMC_AgeWarnRow".Translate(h.pawn.LabelShortCap, h.Label, h.rank.maxServiceAge,
+                    Mathf.Max(1, Mathf.CeilToInt(YearsLeft(h.pawn, h.rank) * GenDate.DaysPerYear))));
                 foreach (Pawn p in soon)
                 {
                     ROCARankUtil.RankHediff(p).serviceAgeWarned = true;
                 }
-                Find.LetterStack.ReceiveLetter("ROCA_DMC_AgeWarnLabel".Translate(), "ROCA_DMC_AgeWarnText".Translate(Limit,
-                        Names(soon, p => "ROCA_DMC_AgeWarnRow".Translate(p.LabelShortCap, Mathf.Max(1, Mathf.CeilToInt(YearsLeft(p) * GenDate.DaysPerYear))))),
+                Find.LetterStack.ReceiveLetter("ROCA_DMC_AgeWarnLabel".Translate(), "ROCA_DMC_AgeWarnText".Translate(rows),
                     LetterDefOf.NeutralEvent, new LookTargets(soon));
             }
         }
 
-        private static string Names(IEnumerable<Pawn> pawns, System.Func<Pawn, string> row) => string.Join("\n", pawns.Select(p => "  - " + row(p)));
+        private static string Rows(IEnumerable<Pawn> pawns, System.Func<Hediff_ROCARank, string> row) =>
+            string.Join("\n", pawns.Select(p => "  - " + row(ROCARankUtil.RankHediff(p))));
     }
 }

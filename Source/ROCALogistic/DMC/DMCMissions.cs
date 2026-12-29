@@ -6,6 +6,7 @@ using RimWorld.Planet;
 using RimWorld.QuestGen;
 using UnityEngine;
 using Verse;
+using Verse.AI.Group;
 
 namespace ROCALogistic
 {
@@ -107,7 +108,7 @@ namespace ROCALogistic
 
     /// <summary>
     /// Issues DMC missions (DESIGN §6.1): passive orders sent as quest letters every few days, and a
-    /// standby board of 2–3 missions on the comms console refreshed every 10 days. Settles each issued
+    /// standby board of missions (6 by default) on the comms console refreshed every 10 days. Settles each issued
     /// quest's outcome on the front and merit.
     /// </summary>
     public class WorldComponent_DMCMissions : WorldComponent
@@ -378,9 +379,14 @@ namespace ROCALogistic
             board.Clear();
             Map map = TargetMap();
             List<QuestScriptDef> pool = Eligible(c, map).Where(d => !d.GetModExtension<DefModExtension_DMCMission>().emergency).ToList();
-            int count = Rand.RangeInclusive(2, 3);
-            for (int i = 0; i < count && pool.Count > 0; i++)
+            List<QuestScriptDef> all = pool.ToList();
+            int count = ROCA_DMCSettingsDef.Settings.boardMissionCount;
+            for (int i = 0; i < count && all.Count > 0; i++)
             {
+                if (pool.Count == 0)
+                {
+                    pool.AddRange(all); // fewer kinds than places, as at the first levels: some are offered twice
+                }
                 QuestScriptDef pick = pool.RandomElementByWeight(d => Weight(d, c));
                 pool.Remove(pick);
                 board.Add(new DMCBoardOffer { def = pick, expiresTick = nextBoardTick });
@@ -936,6 +942,40 @@ namespace ROCALogistic
             }
         }
 
+        /// <summary>
+        /// Back to the DMC by transport. Those on their feet board by themselves; whoever is down can be carried aboard while it waits, and
+        /// otherwise stays behind as after <see cref="WalkOff"/>. Only from the colony: from anywhere else they leave on foot.
+        /// </summary>
+        protected void FlyOff(List<Pawn> leaving, int waitTicks)
+        {
+            foreach (IGrouping<Map, Pawn> group in leaving.GroupBy(p => p.MapHeld).ToList())
+            {
+                Map map = group.Key;
+                List<Pawn> passengers = group.ToList();
+                if (map == null || !map.IsPlayerHome || map.IsPocketMap)
+                {
+                    WalkOff(passengers);
+                    continue;
+                }
+                passengers.ForEach(SetDown);
+                passengers.ForEach(ReturnColonyWeapons);
+                List<Pawn> walking = passengers.Where(p => p.Spawned && !p.Downed).ToList();
+                Thing transport = ROCATransports.Collect(map, passengers, (walking.FirstOrDefault() ?? passengers[0]).PositionHeld, waitTicks: waitTicks);
+                foreach (Pawn p in passengers)
+                {
+                    LeaveQuestPartUtility.MakePawnLeave(p, quest);
+                }
+                if (walking.Count > 0)
+                {
+                    LordMaker.MakeNewLord(walking[0].Faction, new LordJob_ROCABoardTransport(transport), map, walking);
+                }
+                foreach (Pawn p in walking.Where(p => !p.Awake()))
+                {
+                    RestUtility.WakeUp(p);
+                }
+            }
+        }
+
         /// <summary>Out of whoever carries them, or the casket or pod they are in on the map.</summary>
         private static void SetDown(Pawn p)
         {
@@ -956,12 +996,15 @@ namespace ROCALogistic
     }
 
     /// <summary>
-    /// M3: the wounded are dropped at the colony and stay for some days, then return to the DMC. Like vanilla's refugees, each of them may ask
+    /// M3: a transport brings the wounded to the colony; they stay for some days, then a transport takes them back to the DMC. Like vanilla's refugees, each of them may ask
     /// once to stay for good while in a good mood; whoever is taken on counts as a survivor.
     /// </summary>
     public class QuestPart_DMCCasualties : QuestPart_DMCLodgers
     {
         private const int CheckInterval = 250;
+
+        /// <summary>How long the transport waits for those who have to be carried.</summary>
+        public const int PickupWaitTicks = GenDate.TicksPerHour * 12;
 
         public MapParent mapParent;
         public int count;
@@ -1013,12 +1056,11 @@ namespace ROCALogistic
                 Join(p, dmc);
             }
             joined = true;
-            IntVec3 spot = DropCellFinder.TradeDropSpot(map);
-            DropPodUtility.DropThingsNear(spot, map, pawns.Cast<Thing>(), 110, false, false, true, false, true, dmc);
+            TargetInfo spot = ROCATransports.Deliver(map, pawns);
             arrivalTick = Find.TickManager.TicksGame;
             Find.LetterStack.ReceiveLetter("ROCA_DMC_M3_ArrivedLabel".Translate(),
                 "ROCA_DMC_M3_ArrivedText".Translate(count, required, (stayTicks / (float)GenDate.TicksPerDay).ToString("0.#")),
-                LetterDefOf.NeutralEvent, new LookTargets(new TargetInfo(spot, map)), null, quest);
+                LetterDefOf.NeutralEvent, spot, null, quest);
         }
 
         /// <summary>Orders accepted before the wounded joined the colony: turn the armed guests into lodgers.</summary>
@@ -1069,8 +1111,14 @@ namespace ROCALogistic
                 return;
             }
             List<Pawn> leaving = pawns.Where(InOurCare).ToList();
-            WalkOff(leaving);
-            Messages.Message("ROCA_DMC_M3_Leaving".Translate(leaving.Count), new LookTargets(leaving), MessageTypeDefOf.PositiveEvent);
+            string text = "ROCA_DMC_M3_PickupText".Translate(leaving.Count);
+            List<Pawn> down = leaving.Where(p => p.Downed).ToList();
+            if (down.Count > 0)
+            {
+                text += "\n\n" + "ROCA_DMC_M3_PickupDown".Translate(down.Select(p => p.LabelShort).ToCommaList(true), PickupWaitTicks.ToStringTicksToPeriod());
+            }
+            FlyOff(leaving, PickupWaitTicks);
+            Find.LetterStack.ReceiveLetter("ROCA_DMC_M3_PickupLabel".Translate(), text, LetterDefOf.PositiveEvent, new LookTargets(leaving), null, quest);
             quest.End(QuestEndOutcome.Success);
         }
 
@@ -1127,10 +1175,10 @@ namespace ROCALogistic
             pawns.Remove(p);
             recruited++;
             RecruitUtility.Recruit(p, Faction.OfPlayer);
-            // Already serving past the enlistment age: do not discharge them the moment they transfer.
+            // Already serving past the age limit of the rank: do not discharge them the moment they transfer.
             if (ROCARankUtil.RankHediff(p) is Hediff_ROCARank record)
             {
-                record.serviceAgeExempt = DMCServiceAge.TooOld(p);
+                record.serviceAgeExempt = DMCServiceAge.TooOldFor(p, record.rank);
             }
             Find.LetterStack.ReceiveLetter("ROCA_DMC_M3_JoinedLabel".Translate(p.Named("PAWN")), "ROCA_DMC_M3_JoinedText".Translate(p.Named("PAWN")),
                 LetterDefOf.PositiveEvent, p);

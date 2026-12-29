@@ -52,6 +52,8 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 | `Progression/ROCA_RankDef.cs` | 官階 Def（國軍完整官階，二兵～一級上將）：`promoteFrom` 晉升圖、殖民地軍人數門檻、停年、技能門檻、編制員額、技能/支援/被動屬性。 |
 | `Progression/ROCA_BranchDef.cs` | 軍官兵科 Def（步兵連/火力連/迫砲連），任官少尉時選擇，依官階累積授予支援與屬性。 |
 | `Progression/ROCA_SupportDef.cs`、`SupportWorkers.cs` | 呼叫支援 Def 與 worker：砲擊（含煙幕）、補給空投、駐防司令部增援。需電台或通訊台。 |
+| `Progression/SupportWorkers_Air.cs` | 搭聯絡運輸機的支援：`SupportWorker_AirAssault` 放下 `pawns` 指定的人員協同作戰，`SupportWorker_Airlift` 讓運輸機待命供玩家飛一趟（`ROCATransports.StandBy`）。 |
+| `Quests/Common/LiaisonTransportArrival.cs` | 聯絡運輸機抵達遠行隊時只放下人貨、自己離開；原版自選落點時改朝東，符合原版檢查的範圍。 |
 | `Progression/SupportBarrageUtility.cs` | 砲擊支援：從地圖邊緣（呼叫者背後方向）發射 `projectileDef` 指定的砲彈，排入 FFF `GameComponent_CAS`；依飛行時間提前發射，CE 砲彈以 60° 高角射換算初速。 |
 | `Progression/MapComponent_ROCASupport.cs` | 舊存檔相容殼：把舊存檔中尚未落下的砲彈轉交 `GameComponent_CAS`，之後閒置。 |
 | `Progression/Hediff_ROCARank.cs` | 兵籍資料：軍階、兵科、經歷、停年、支援冷卻；屬性由軍階+兵科動態組成。 |

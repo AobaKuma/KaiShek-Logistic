@@ -56,4 +56,10 @@
   <ROCA_Unit_Maintenance.formations.0.label>保修排</ROCA_Unit_Maintenance.formations.0.label>
   <ROCA_Unit_Maintenance.formations.1.label>保修連</ROCA_Unit_Maintenance.formations.1.label>
   <ROCA_Unit_Maintenance.description>維持機械與步行框架運作的機修保障部隊。配發零件、鋼材與機工連身服。</ROCA_Unit_Maintenance.description>
+  <ROCA_Unit_AirborneService.label>高空勤務中隊</ROCA_Unit_AirborneService.label>
+  <ROCA_Unit_AirborneService.formations.0.label>高空勤務中隊</ROCA_Unit_AirborneService.formations.0.label>
+  <ROCA_Unit_AirborneService.description>涼山特勤隊的母隊，以運輸機將人員投送到需要的地方。</ROCA_Unit_AirborneService.description>
+  <ROCA_Unit_Airlift.label>空運支援中隊</ROCA_Unit_Airlift.label>
+  <ROCA_Unit_Airlift.formations.0.label>空運支援中隊</ROCA_Unit_Airlift.formations.0.label>
+  <ROCA_Unit_Airlift.description>維持運輸機與機組待命，為戰區內各部隊運送人員與物資。</ROCA_Unit_Airlift.description>
 </LanguageData>

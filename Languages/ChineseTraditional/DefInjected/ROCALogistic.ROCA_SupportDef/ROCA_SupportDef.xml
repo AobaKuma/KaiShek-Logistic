@@ -36,4 +36,8 @@
   <ROCA_Support_PartsDrop.description>空投五個零件與一百單位鋼鐵。</ROCA_Support_PartsDrop.description>
   <ROCA_Support_PartsDropLarge.label>維修物資</ROCA_Support_PartsDropLarge.label>
   <ROCA_Support_PartsDropLarge.description>空投十個零件、兩百單位鋼鐵與三十單位塑鋼。</ROCA_Support_PartsDropLarge.description>
+  <ROCA_Support_LiangshanTeam.label>涼山特勤隊</ROCA_Support_LiangshanTeam.label>
+  <ROCA_Support_LiangshanTeam.description>一架聯絡運輸機降落在指定地點，放下六名涼山特勤隊員協同殖民地作戰。</ROCA_Support_LiangshanTeam.description>
+  <ROCA_Support_StandbyTransport.label>待命運輸機</ROCA_Support_StandbyTransport.label>
+  <ROCA_Support_StandbyTransport.description>一架聯絡運輸機降落在指定地點，待命到你下令起飛為止。它會把人員與物資載往你指定的目的地，卸載後返回基地。</ROCA_Support_StandbyTransport.description>
 </LanguageData>

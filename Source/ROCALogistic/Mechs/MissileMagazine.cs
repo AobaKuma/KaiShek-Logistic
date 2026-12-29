@@ -11,6 +11,7 @@ namespace ROCALogistic
     //    原版 Ability.StartCooldown 會把 charges 補滿，有冷卻就等於免費裝填。
     //  - 新生成的機體彈艙全滿（原版 Ability.Initialize），之後只能靠裝填補充。
     //  - 殖民者右鍵點選自家機體 →「裝填飛彈」：拿飛彈物品、走到機體旁、補進 charges。
+    //  - 一臺機體可以有多個彈艙（每個技能一個），以 ammoDef 區分；同一臺機體的 ammoDef 不可重複。
     // ======================================================================
 
     public class CompProperties_AbilityMissileAmmo : CompProperties_AbilityEffect
@@ -58,7 +59,7 @@ namespace ROCALogistic
         {
             if (Loaded <= 0)
             {
-                reason = "ROCA_MissileMagazine_Empty".Translate();
+                reason = "ROCA_MissileMagazine_Empty".Translate(Props.ammoDef.label);
                 return true;
             }
             reason = null;
@@ -83,50 +84,65 @@ namespace ROCALogistic
             return "ROCA_MissileMagazine_LoadHint".Translate(Props.ammoDef.label);
         }
 
-        public static CompAbilityEffect_MissileAmmo FindOn(Pawn pawn)
+        /// <summary>機體上裝這種飛彈的彈艙；沒有為 null。</summary>
+        public static CompAbilityEffect_MissileAmmo FindOn(Pawn pawn, ThingDef ammoDef)
         {
-            List<Ability> abilities = pawn?.abilities?.AllAbilitiesForReading;
-            if (abilities == null)
+            foreach (CompAbilityEffect_MissileAmmo comp in AllOn(pawn))
             {
-                return null;
-            }
-            for (int i = 0; i < abilities.Count; i++)
-            {
-                CompAbilityEffect_MissileAmmo comp = abilities[i].CompOfType<CompAbilityEffect_MissileAmmo>();
-                if (comp != null)
+                if (comp.Props.ammoDef == ammoDef)
                 {
                     return comp;
                 }
             }
             return null;
         }
+
+        public static IEnumerable<CompAbilityEffect_MissileAmmo> AllOn(Pawn pawn)
+        {
+            List<Ability> abilities = pawn?.abilities?.AllAbilitiesForReading;
+            if (abilities == null)
+            {
+                yield break;
+            }
+            for (int i = 0; i < abilities.Count; i++)
+            {
+                CompAbilityEffect_MissileAmmo comp = abilities[i].CompOfType<CompAbilityEffect_MissileAmmo>();
+                if (comp != null)
+                {
+                    yield return comp;
+                }
+            }
+        }
     }
 
     // ====================================================================== load order
 
-    /// <summary>選取殖民者右鍵自家有飛彈技能的機體：「裝填飛彈」。</summary>
+    /// <summary>選取殖民者右鍵自家有飛彈技能的機體：每個彈艙一個「裝填飛彈」選項。</summary>
     public class FloatMenuOptionProvider_LoadMissileMagazine : FloatMenuOptionProvider
     {
         protected override bool Drafted => true;
         protected override bool Undrafted => true;
         protected override bool Multiselect => false;
 
-        protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context)
+        public override IEnumerable<FloatMenuOption> GetOptionsFor(Pawn clickedPawn, FloatMenuContext context)
         {
             if (clickedPawn.Faction != Faction.OfPlayer || clickedPawn.Dead)
             {
-                return null;
-            }
-            CompAbilityEffect_MissileAmmo mag = CompAbilityEffect_MissileAmmo.FindOn(clickedPawn);
-            if (mag == null)
-            {
-                return null;
+                yield break;
             }
             Pawn loader = context.FirstSelectedPawn;
             if (loader == null || loader == clickedPawn || !loader.IsColonistPlayerControlled || !loader.RaceProps.Humanlike)
             {
-                return null;
+                yield break;
             }
+            foreach (CompAbilityEffect_MissileAmmo mag in CompAbilityEffect_MissileAmmo.AllOn(clickedPawn))
+            {
+                yield return OptionFor(mag, clickedPawn, loader);
+            }
+        }
+
+        private static FloatMenuOption OptionFor(CompAbilityEffect_MissileAmmo mag, Pawn clickedPawn, Pawn loader)
+        {
             ThingDef ammoDef = mag.Props.ammoDef;
             string label = "ROCA_MissileMagazine_Load".Translate(ammoDef.label, mag.Loaded, mag.Capacity);
             if (mag.Missing <= 0)
@@ -161,7 +177,7 @@ namespace ROCALogistic
 
         private Pawn Mech => (Pawn)job.GetTarget(MechInd).Thing;
 
-        private CompAbilityEffect_MissileAmmo Magazine => CompAbilityEffect_MissileAmmo.FindOn(Mech);
+        private CompAbilityEffect_MissileAmmo Magazine => CompAbilityEffect_MissileAmmo.FindOn(Mech, job.GetTarget(AmmoInd).Thing?.def);
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
         {

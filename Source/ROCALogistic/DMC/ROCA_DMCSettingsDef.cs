@@ -52,9 +52,10 @@ namespace ROCALogistic
         public List<ThingDefCountClass> enlistmentIssue = new List<ThingDefCountClass>();
         public FFF_FactionPaintDef enlistmentPaint;
 
-        /// <summary>Biological age at which nobody may enlist any more and soldiers who are not officers are discharged (0 = no limit),
-        /// and how many years ahead the player is told.</summary>
-        public int serviceAgeLimit = 30;
+        /// <summary>Whether service ends at the age limit of each rank (<see cref="ROCA_RankDef.maxServiceAge"/>), the highest age at which
+        /// a colonist may enlist, and how many years ahead the player is told of a discharge.</summary>
+        public bool serviceLimits = true;
+        public int enlistAgeMax = 32;
         public float serviceAgeWarnYears = 1f;
 
         /// <summary>Base front loss per operational month. Replaced by cooperation levels in phase B.</summary>
@@ -80,6 +81,9 @@ namespace ROCALogistic
         public float eventSupplyChance = 0.1f;
         public float eventSupplyDecayFactor = 1.3f;
         public float eventSupplyDonationFactor = 1.5f;
+
+        /// <summary>Missions on offer each time the comms console's order board is renewed. With fewer kinds available some are offered twice.</summary>
+        public int boardMissionCount = 6;
 
         /// <summary>Mission reward multipliers when the front is in disadvantage / critical (DESIGN §4.2).</summary>
         public float missionRewardDisadvantage = 1.25f;

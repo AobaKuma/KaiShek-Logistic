@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <ROCA_DMC_M12_BlackBox.questNameRules.rulesStrings>
+    <li>questName->黑匣子</li>
+    <li>questName->最后航班</li>
+    <li>questName->运输机失事</li>
+  </ROCA_DMC_M12_BlackBox.questNameRules.rulesStrings>
+
+  <ROCA_DMC_M12_BlackBox.questDescriptionRules.rulesStrings>
+    <li>questDescription->防御动员司令部作战命令：我方一架联络运输机在[map_definite]附近被击落，机上无人生还。司令部要取回黑匣子，赶在下一架出事之前查明坠机原因。\n\n接受后，坠机地点会标示在世界地图上，无人军团的搜索队已经守在残骸旁。把黑匣子从残骸拆下后，信标就会中断，另一支搜索队会前来查看。司令部会派出运输机，在约[transportTime]后降落：守到那时，把黑匣子送上机。运输机也能顺便载我们的人回殖民地。\n\n若黑匣子损毁或被留在现场，命令即失败，战线后退：[frontLoss]。若没有及时赶到，黑匣子会被无人军团取走。</li>
+  </ROCA_DMC_M12_BlackBox.questDescriptionRules.rulesStrings>
+
+  <ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.label.slateRef>任务过期：[resolvedQuestName]</ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.label.slateRef>
+  <ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.text.slateRef>无人军团已取走黑匣子并清空坠机地点。任务“[resolvedQuestName]”已过期。</ROCA_DMC_M12_BlackBox.root.nodes.7.node.nodes.0.text.slateRef>
+
+  <ROCA_DMC_M12_BlackBox.modExtensions.0.label>回收黑匣子</ROCA_DMC_M12_BlackBox.modExtensions.0.label>
+</LanguageData>

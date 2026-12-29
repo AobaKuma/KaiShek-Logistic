@@ -88,7 +88,7 @@ namespace ROCA_AutoTest
         }
     }
 
-    public static class AutoTest
+    public static partial class AutoTest
     {
         private const string ScenarioDefName = "ROCA_Scenario";
         private const int DefaultTimeoutMinutes = 20;
@@ -271,8 +271,8 @@ namespace ROCA_AutoTest
             Check(colonists.All(ROCARankUtil.IsSoldier), "Every starting colonist holds a rank (ScenPart_DMCContacted)");
             Check(colonists.All(p => p.ageTracker.AgeBiologicalYears >= 16 && p.ageTracker.AgeBiologicalYears <= 25), "The squad starts between 16 and 25 years old", string.Join(", ", colonists.Select(p => p.ageTracker.AgeBiologicalYears)));
             Check(colonists.All(p => !DMCComms.CannotFight(p)), "Nobody in the starting squad is incapable of violence");
-            // Test pawns are of any age: the service age limit is only in force in its own section.
-            ROCA_DMCSettingsDef.Settings.serviceAgeLimit = 0;
+            // Test pawns are of any age: the service limits are only in force in their own section.
+            ROCA_DMCSettingsDef.Settings.serviceLimits = false;
             WorldComponent_DMC dmc = WorldComponent_DMC.Get;
             Check(dmc != null && dmc.Active, "In contact with the Defense Mobilization Command from the start");
             Check(dmc?.Faction != null, "The DMC faction exists", dmc?.Faction?.Name);
@@ -375,6 +375,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in FormationSection(map, officer, dmc)) { yield return w; }
             }
+            if (Wanted("aviation"))
+            {
+                foreach (int w in AviationSection(map, officer, dmc)) { yield return w; }
+            }
             if (Wanted("factions"))
             {
                 foreach (int w in FactionsSection(map)) { yield return w; }
@@ -421,6 +425,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in NORIMCOMechs(map, officer)) { yield return w; }
             }
+            if (Wanted("carrier"))
+            {
+                foreach (int w in CarrierLoiter(map)) { yield return w; }
+            }
             if (Wanted("walkerguns"))
             {
                 foreach (int w in WalkerGuns(map, Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN))) { yield return w; }
@@ -440,6 +448,10 @@ namespace ROCA_AutoTest
             if (Wanted("guns"))
             {
                 foreach (int w in GunArtSection(map)) { yield return w; }
+            }
+            if (Wanted("transport"))
+            {
+                foreach (int w in TransportArtSection(map)) { yield return w; }
             }
             if (Wanted("radio"))
             {
@@ -506,6 +518,10 @@ namespace ROCA_AutoTest
             if (Wanted("pilot"))
             {
                 foreach (int w in PilotRescueSection(map, dmc)) { yield return w; }
+            }
+            if (Wanted("blackbox"))
+            {
+                foreach (int w in BlackBoxSection(map, dmc)) { yield return w; }
             }
             if (Wanted("coverall"))
             {
@@ -1154,11 +1170,11 @@ namespace ROCA_AutoTest
 
         // ---------------------------------------------------------------- service age
 
-        /// <summary>Enlisting only below 30; notice a year ahead; discharge at 30 unless an officer.</summary>
+        /// <summary>Enlisting up to 32; notice a year ahead; discharge at the age limit of each rank, officers included.</summary>
         private static IEnumerable<int> ServiceAgeSection(Map map, Pawn officer, WorldComponent_DMC dmc)
         {
-            Section("Service age limit");
-            ROCA_DMCSettingsDef.Settings.serviceAgeLimit = 30;
+            Section("Service limits");
+            ROCA_DMCSettingsDef.Settings.serviceLimits = true;
             Dictionary<Pawn, long> ages = ROCARankUtil.AllSoldiers().ToDictionary(p => p, p => p.ageTracker.AgeBiologicalTicks);
             void Age(Pawn p, float years) => p.ageTracker.AgeBiologicalTicks = (long)(years * GenDate.TicksPerYear);
             foreach (Pawn p in ages.Keys) { Age(p, 22f); }
@@ -1175,8 +1191,8 @@ namespace ROCA_AutoTest
             string Text(string label) => (Find.LetterStack.LettersListForReading.LastOrDefault(l => l.Label == label.Translate()) as ChoiceLetter)?.Text.ToString();
             void Hour() { for (int i = 0; i < 2500; i++) { Find.TickManager.DoSingleTick(); } }
 
-            Pawn young = Make(29.9f, null), old = Make(30.01f, null);
-            Check(DMCComms.EnlistCandidates().Contains(young) && !DMCComms.EnlistCandidates().Contains(old), "29 may enlist, 30 may not");
+            Pawn young = Make(32.9f, null), old = Make(33.01f, null);
+            Check(DMCComms.EnlistCandidates().Contains(young) && !DMCComms.EnlistCandidates().Contains(old), "32 may enlist, 33 may not");
             Pawn pacifist = null;
             for (int i = 0; i < 400 && pacifist == null; i++)
             {
@@ -1198,40 +1214,49 @@ namespace ROCA_AutoTest
             foreach (int w in Shot("82_DMC_Enlist_Age")) { yield return w; }
             CloseAll<Dialog_DMCEnlist>();
             DMCComms.Enlist(new[] { young, old });
-            Check(ROCARankUtil.IsSoldier(young) && !ROCARankUtil.IsSoldier(old), "Nor can one of 30 be enlisted along with others");
+            Check(ROCARankUtil.IsSoldier(young) && !ROCARankUtil.IsSoldier(old), "Nor can one of 33 be enlisted along with others");
 
-            Pawn sergeant = Make(28.5f, "StaffSergeant"), lieutenant = Make(35f, "Lieutenant"), exempt = Make(40f, "Sergeant");
+            // past the old limit of 30, and within the limits of their ranks
+            Pawn sergeant = Make(48.5f, "StaffSergeant"), chief = Make(52f, "SFC"), lieutenant = Make(35f, "Lieutenant"), exempt = Make(55f, "Sergeant");
+            Pawn captain = Make(49.5f, "Captain"), general = Make(80f, "GeneralFirstClass");
             ROCARankUtil.RankHediff(exempt).serviceAgeExempt = true;
+            Age(young, 44.5f);
+            Check(DMCServiceAge.PromotionBlocker(ROCARankUtil.RankHediff(chief), RankOf("Lieutenant")) != null
+                && DMCServiceAge.PromotionBlocker(ROCARankUtil.RankHediff(chief), RankOf("MasterSergeant")) == null
+                && DMCServiceAge.PromotionBlocker(ROCARankUtil.RankHediff(sergeant), RankOf("Lieutenant")) == null,
+                "A sergeant first class of 52 is too old for a commission, not for master sergeant", DMCServiceAge.PromotionBlocker(ROCARankUtil.RankHediff(chief), RankOf("Lieutenant")));
             Hour();
             string notice = Text("ROCA_DMC_AgeWarnLabel");
-            Check(notice != null && notice.Contains(young.LabelShortCap) && !notice.Contains(sergeant.LabelShortCap + "："), "Notice is given within a year of the limit, not earlier", notice);
+            Check(notice != null && notice.Contains(young.LabelShortCap) && notice.Contains(captain.LabelShortCap) && notice.Split('\n').Count(l => l.StartsWith("  - ")) == 2, "Notice is given within a year of the limit, not earlier", notice);
             int letters = Find.LetterStack.LettersListForReading.Count(l => l.Label == "ROCA_DMC_AgeWarnLabel".Translate());
             Hour();
             Check(Find.LetterStack.LettersListForReading.Count(l => l.Label == "ROCA_DMC_AgeWarnLabel".Translate()) == letters, "Only once");
             foreach (int w in OpenServiceTab(young)) { yield return w; }
             foreach (int w in Shot("83_ITab_ServiceAge")) { yield return w; }
             CloseInspectTab();
-            Age(young, 29.9999f);
-            Age(sergeant, 30.01f);
+            Age(young, 44.9999f);
+            Age(sergeant, 50.01f);
+            Age(captain, 50.01f);
             // the first hourly check may fall just before the birthday
             Hour();
             Hour();
             string gone = Text("ROCA_DMC_AgeDischargeLabel");
-            Check(!ROCARankUtil.IsSoldier(young) && !ROCARankUtil.IsSoldier(sergeant) && young.IsFreeColonist, "A private and a staff sergeant are discharged on turning 30 and stay as colonists", gone);
+            Check(!ROCARankUtil.IsSoldier(young) && !ROCARankUtil.IsSoldier(sergeant) && young.IsFreeColonist, "A private of 45 and a staff sergeant of 50 are discharged and stay as colonists", gone);
+            Check(!ROCARankUtil.IsSoldier(captain), "So is a captain of 50");
             Check(gone != null && gone.Contains(sergeant.LabelShortCap), "A letter names them");
-            Check(ROCARankUtil.IsSoldier(lieutenant) && ROCARankUtil.IsSoldier(exempt) && ages.Keys.All(ROCARankUtil.IsSoldier), "Officers, exempt veterans and the young stay in service");
+            Check(ROCARankUtil.IsSoldier(lieutenant) && ROCARankUtil.IsSoldier(chief) && ROCARankUtil.IsSoldier(general) && ROCARankUtil.IsSoldier(exempt) && ages.Keys.All(ROCARankUtil.IsSoldier), "Those within the limits of their rank, a general first class of 80, exempt veterans and the young stay in service");
             Check(!DMCComms.EnlistCandidates().Contains(young), "The discharged cannot enlist again");
 
             // a rank record from a save older than the rule
             string path = Path.Combine(GenFilePaths.SaveDataFolderPath, "age_roundtrip.xml");
-            Pawn veteran = Make(45f, "Sergeant");
+            Pawn veteran = Make(55f, "Sergeant");
             Hediff_ROCARank Reload(bool strip)
             {
                 Hediff_ROCARank h = ROCARankUtil.RankHediff(veteran), copy = null;
                 Scribe.saver.InitSaving(path, "test");
                 Scribe_Deep.Look(ref h, "h");
                 Scribe.saver.FinalizeSaving();
-                if (strip) { File.WriteAllText(path, System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(path), "<rocaServiceAge[^\n]*\n", "\n")); }
+                if (strip) { File.WriteAllText(path, System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(path), "<rocaService(Age|Limit)[^\n]*\n", "\n")); }
                 Scribe.loader.InitLoading(path);
                 Scribe_Deep.Look(ref copy, "h");
                 copy.pawn = veteran;
@@ -1240,12 +1265,12 @@ namespace ROCA_AutoTest
             }
             Hediff_ROCARank before = Reload(true), after = Reload(false);
             yield return 5;
-            Check(before.serviceAgeExempt && !after.serviceAgeExempt, "Soldiers already past 30 in a save older than the rule are exempt, others are not", before.serviceAgeExempt + " / " + after.serviceAgeExempt);
+            Check(before.serviceAgeExempt && !after.serviceAgeExempt, "Soldiers already past the limit of their rank in a save older than the rule are exempt, others are not", before.serviceAgeExempt + " / " + after.serviceAgeExempt);
             File.Delete(path);
 
             foreach (Pawn p in made) { p.Destroy(); }
             foreach (KeyValuePair<Pawn, long> p in ages) { p.Key.ageTracker.AgeBiologicalTicks = p.Value; }
-            ROCA_DMCSettingsDef.Settings.serviceAgeLimit = 0;
+            ROCA_DMCSettingsDef.Settings.serviceLimits = false;
         }
 
         // ---------------------------------------------------------------- garrison, medical, chemical and maintenance companies
@@ -3324,8 +3349,8 @@ namespace ROCA_AutoTest
 
             // the name follows the main unit's type
             string template = WorldComponent_DMC.NewBrigadeTemplate();
-            HashSet<string> tags = new HashSet<string>(ROCA_UnitTypeDef.Ordered.Select(u => u.brigadeTag));
-            Check(tags.Count == ROCA_UnitTypeDef.Ordered.Count, "Every type has its own name in a brigade", string.Join(", ", tags));
+            HashSet<string> tags = new HashSet<string>(ROCA_UnitTypeDef.Ordered.Where(u => !u.supportOnly).Select(u => u.brigadeTag));
+            Check(tags.Count == ROCA_UnitTypeDef.Ordered.Count(u => !u.supportOnly), "Every type has its own name in a brigade", string.Join(", ", tags));
             dmc.NameBrigade(dmc.BrigadeName(template, dmc.UnitType), template);
             string asInfantry = Faction.OfPlayer.Name;
             Check(asInfantry.Contains(UnitOf("Infantry").brigadeTag) && !asInfantry.Contains("@"), "The brigade is named after its type", asInfantry);
@@ -3404,7 +3429,7 @@ namespace ROCA_AutoTest
 
         // ---------------------------------------------------------------- M3 wounded soldiers
 
-        /// <summary>The wounded join as unarmed, ranked lodgers outside the colony's establishment, and walk off as DMC soldiers when the stay is over; whoever is down stays until recovered.</summary>
+        /// <summary>The wounded join as unarmed, ranked lodgers outside the colony's establishment, and are flown out as DMC soldiers when the stay is over; whoever is down has to be carried aboard.</summary>
         private static IEnumerable<int> CasualtiesSection(Map map, WorldComponent_DMC dmc)
         {
             Section("M3 casualties");
@@ -3455,25 +3480,41 @@ namespace ROCA_AutoTest
                     while (!quest.Historical && Find.TickManager.TicksGame - start < 600) { Find.TickManager.DoSingleTick(); }
                     Check(quest.State == QuestState.EndedSuccess, run + "the order succeeds", quest.State.ToString());
                     Check(pawns.All(p => p.Spawned && p.Faction == dmc.Faction && !p.IsColonist && !p.IsQuestLodger()), run + "everyone is back with the DMC and still on the map");
-                    Check(pawns.Where(p => p != down).All(p => p.GetLord()?.LordJob is LordJob_ExitMapBest), run + "those on their feet are leaving");
+                    LordJob_ROCABoardTransport boarding = pawns.First(p => p != down).GetLord()?.LordJob as LordJob_ROCABoardTransport;
+                    Check(boarding != null && pawns.Where(p => p != down).All(p => p.GetLord()?.LordJob == boarding), run + "those on their feet wait for the transport");
                     Check(gun.Spawned, run + "the colony's weapon stays behind");
-                    bool Gone(Pawn p) => !p.Spawned && !p.Dead && p.Faction == dmc.Faction;
+                    ChoiceLetter pickup = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().LastOrDefault(l => l.Label.ToString() == "ROCA_DMC_M3_PickupLabel".Translate().ToString());
+                    Check(pickup != null && pickup.Text.ToString().Contains(down.LabelShort) && !pickup.Text.ToString().Contains("{") && !pickup.Text.ToString().Contains("ROCA_"), run + "a letter says who has to be carried", pickup?.Text.ToString().Replace("\n", " / "));
+                    if (boarding == null) { yield break; }
+                    Thing transport = boarding.Transport;
+                    bool Gone(Pawn p) => p.MapHeld == null && !p.Dead && p.Faction == dmc.Faction;
+                    ThingOwner aboard = transport.TryGetComp<CompTransporter>().innerContainer;
                     start = Find.TickManager.TicksGame;
-                    while (!pawns.Where(p => p != down).All(Gone) && Find.TickManager.TicksGame - start < 15000)
+                    while (pawns.Any(p => p != down && !aboard.Contains(p)) && Find.TickManager.TicksGame - start < 6000)
                     {
                         Find.TickManager.DoSingleTick();
                         if (Find.TickManager.TicksGame % 50 == 0) { yield return 1; }
                     }
-                    Check(pawns.Where(p => p != down).All(Gone), run + "they walk off the map", (Find.TickManager.TicksGame - start) + " ticks");
-                    Check(down.Spawned && down.Downed, run + "whoever is down stays");
-                    HealthUtility.HealNonPermanentInjuriesAndRestoreLegs(down);
+                    Check(transport.Spawned && pawns.Where(p => p != down).All(aboard.Contains), run + "they board the transport, which waits for the one who is down", (Find.TickManager.TicksGame - start) + " ticks, " + aboard.Count + " aboard");
+                    Check(down.Spawned && down.Downed, run + "whoever is down cannot board alone");
+                    Find.Selector.ClearSelection();
+                    Find.CameraDriver.SetRootPosAndSize(transport.DrawPos, 14f);
+                    foreach (int w in Shot("19_Casualties_Transport")) { yield return w; }
+                    Pawn carrier = map.mapPawns.FreeColonistsSpawned.First(p => !p.Downed && !p.IsQuestLodger() && p.health.capacities.CapableOf(PawnCapacityDefOf.Manipulation) && p.CanReach(down, PathEndMode.Touch, Danger.Deadly));
+                    bool drafted = carrier.Drafted;
+                    carrier.drafter.Drafted = true;
+                    FloatMenuOption load = FloatMenuOptionProvider_LoadTransportPassenger.Option(down, transport, carrier);
+                    Check(load != null && !load.Disabled, run + "a colonist can carry them aboard", load?.Label);
+                    load?.action?.Invoke();
                     start = Find.TickManager.TicksGame;
-                    while (!Gone(down) && Find.TickManager.TicksGame - start < 15000)
+                    while (!(pawns.All(Gone) && transport.Destroyed) && Find.TickManager.TicksGame - start < 8000)
                     {
                         Find.TickManager.DoSingleTick();
                         if (Find.TickManager.TicksGame % 50 == 0) { yield return 1; }
                     }
-                    Check(Gone(down), run + "and walks off once recovered", (Find.TickManager.TicksGame - start) + " ticks");
+                    Check(pawns.All(Gone) && transport.Destroyed, run + "then it takes everyone away", (Find.TickManager.TicksGame - start) + " ticks, " + pawns.Count(Gone) + "/" + pawns.Count + " gone");
+                    carrier.drafter.Drafted = drafted;
+                    foreach (int w in LateForTransport(map, dmc, part)) { yield return w; }
                 }
                 else
                 {
@@ -3515,6 +3556,35 @@ namespace ROCA_AutoTest
                 Check(errors.Count == errorsBefore, run + "no errors", string.Join(" | ", errors.Skip(errorsBefore)));
                 yield return 5;
             }
+        }
+
+        /// <summary>A transport that has waited long enough leaves with whoever is aboard; the one left behind walks off once recovered.</summary>
+        private static IEnumerable<int> LateForTransport(Map map, WorldComponent_DMC dmc, QuestPart_DMCLodgers part)
+        {
+            const string run = "Too late: ";
+            List<Pawn> pawns = Enumerable.Range(0, 2).Select(_ => (Pawn)GenSpawn.Spawn(PawnGenerator.GeneratePawn(PawnKindDef.Named("ROCA_Gar_Reservist"), dmc.Faction, map.Tile),
+                CellFinder.RandomClosewalkCellNear(map.mapPawns.FreeColonistsSpawned.First().Position, map, 6), map)).ToList();
+            HealthUtility.DamageLegsUntilIncapableOfMoving(pawns[1], allowBleedingWounds: false);
+            AccessTools.Method(typeof(QuestPart_DMCLodgers), "FlyOff").Invoke(part, new object[] { pawns, 3000 });
+            Thing transport = (pawns[0].GetLord()?.LordJob as LordJob_ROCABoardTransport)?.Transport;
+            Check(transport != null, run + "a transport is on its way");
+            if (transport == null) { yield break; }
+            int start = Find.TickManager.TicksGame;
+            while (!(pawns[0].MapHeld == null && transport.Destroyed) && Find.TickManager.TicksGame - start < 6000)
+            {
+                Find.TickManager.DoSingleTick();
+                if (Find.TickManager.TicksGame % 50 == 0) { yield return 1; }
+            }
+            Check(pawns[0].MapHeld == null && !pawns[0].Dead && transport.Destroyed, run + "it leaves with whoever is aboard", (Find.TickManager.TicksGame - start) + " ticks");
+            Check(pawns[1].Spawned && pawns[1].Downed, run + "whoever is down is left behind");
+            HealthUtility.HealNonPermanentInjuriesAndRestoreLegs(pawns[1]);
+            start = Find.TickManager.TicksGame;
+            while (pawns[1].Spawned && Find.TickManager.TicksGame - start < 15000)
+            {
+                Find.TickManager.DoSingleTick();
+                if (Find.TickManager.TicksGame % 50 == 0) { yield return 1; }
+            }
+            Check(!pawns[1].Spawned && !pawns[1].Dead, run + "and walks off once recovered", (Find.TickManager.TicksGame - start) + " ticks");
         }
 
         /// <summary>The wounded ask to stay like vanilla's refugees: once each, only in a good mood; refused = lodger as before, accepted = a colony soldier who counts as a survivor.</summary>
@@ -3738,7 +3808,9 @@ namespace ROCA_AutoTest
                 Pawn pilot = part.Pilot;
                 Check(pilot != null && pilot.Spawned && pilot.Map == site && pilot.Downed && !pilot.Dead && pilot.health.hediffSet.BleedRateTotal <= 0f, run + ": the pilot lies on the site, downed and not bleeding", pilot?.Position.ToString());
                 if (pilot == null) { yield break; }
-                Check(pilot.Faction == dmc.Faction && pilot.equipment.Primary == null && pilot.apparel.WornApparel.Select(a => a.def.defName).OrderBy(n => n).SequenceEqual(new[] { "ROCA_Apparel_FlightHelmetOxygen", "ROCA_Apparel_FlightSuit" }),
+                Thing wreck = site.listerThings.ThingsOfDef(ROCA_Crash_DefOf.ROCA_CrashedTransport_A).Concat(site.listerThings.ThingsOfDef(ROCA_Crash_DefOf.ROCA_CrashedTransport_B)).SingleOrDefault();
+                Check(wreck != null && wreck.Position.InHorDistOf(pilot.Position, 23f) && !wreck.TryGetComp<CompFlightRecorder>().hasRecorder, run + ": the crashed aircraft lies nearby", wreck?.def.defName + ", " + wreck?.Position.DistanceTo(pilot.Position).ToString("0") + " cells off");
+                Check(pilot.Faction == dmc.Faction && pilot.equipment.Primary == null && pilot.apparel.WornApparel.Select(a => a.def.defName).Where(n => n != "Apparel_ClothMask").OrderBy(n => n).SequenceEqual(new[] { "ROCA_Apparel_FlightHelmetOxygen", "ROCA_Apparel_FlightSuit" }),
                     run + ": a DMC pilot in flight gear, unarmed", string.Join(", ", pilot.apparel.WornApparel.Select(a => a.def.defName)));
                 TickFor(600);
                 Check(!part.Triggered && site.mapPawns.SpawnedPawnsInFaction(plan).Count == 0, run + ": nobody comes while we stay away", "scout " + scout.Position.DistanceTo(pilot.Position).ToString("0") + " cells off");
@@ -3801,13 +3873,12 @@ namespace ROCA_AutoTest
                     Check(!CaravanFormingUtility.AllSendablePawns(site, true, true, true, true).Contains(pilot), run + ": vanilla leaves the pilot out of a reformed caravan", "exit grid " + site.exitMapGrid.MapUsesExitGrid);
 
                     // An order from a save made before transports: nothing scheduled yet.
-                    System.Reflection.FieldInfo due = AccessTools.Field(typeof(QuestPart_DMCPilotRescue), "transportTick");
-                    int planned = (int)due.GetValue(part);
+                    int planned = part.pickup.landTick;
                     Check(planned > Find.TickManager.TicksGame && part.Transport == null && !part.ExpiryInfoPart.NullOrEmpty(), run + ": a transport is on its way", part.ExpiryInfoPart);
-                    due.SetValue(part, -1);
+                    part.pickup.landTick = -1;
                     TickFor(35);
-                    Check((int)due.GetValue(part) > Find.TickManager.TicksGame, run + ": an order from an older save gets a transport too");
-                    due.SetValue(part, planned);
+                    Check(part.pickup.landTick > Find.TickManager.TicksGame, run + ": an order from an older save gets a transport too");
+                    part.pickup.landTick = planned;
 
                     for (int flight = 0; flight < 2; flight++)
                     {
@@ -3821,7 +3892,7 @@ namespace ROCA_AutoTest
                         {
                             ship.Destroy(DestroyMode.KillFinalize);
                             TickFor(35);
-                            Check(quest.State == QuestState.Ongoing && (int)due.GetValue(part) > Find.TickManager.TicksGame, run + ": losing the transport brings another");
+                            Check(quest.State == QuestState.Ongoing && part.pickup.landTick > Find.TickManager.TicksGame, run + ": losing the transport brings another");
                         }
                     }
                     Thing transport = part.Transport;
@@ -3832,20 +3903,45 @@ namespace ROCA_AutoTest
                     waiting.LoadXml(Scribe.saver.DebugOutputFor(part));
                     Check(waiting.InnerXml.Contains("<transport>" + transport.GetUniqueLoadID() + "</transport>"), run + ": the waiting transport is saved");
                     scout.drafter.Drafted = true;
-                    string load = "ROCA_DMC_M11_LoadPilot".Translate(pilot.Named("PAWN"), transport.Named("TRANSPORT"));
+                    string load = "ROCA_LoadPassenger".Translate(pilot.Named("PAWN"), transport.Named("TRANSPORT"));
                     FloatMenuOption OptionOn(Thing t) => FloatMenuMakerMap.GetOptions(new List<Pawn> { scout }, t.DrawPos, out _).FirstOrDefault(o => o.Label.StartsWith(load) && !o.Disabled);
                     FloatMenuOption onPilot = OptionOn(pilot);
                     Check(onPilot != null && OptionOn(transport) != null, run + ": right-clicking the pilot or the transport offers to load the pilot", load);
                     Find.CameraDriver.SetRootPosAndSize(transport.DrawPos, 14f);
                     foreach (int w in Shot("87_Pilot_Transport")) { yield return w; }
                     if (onPilot == null) { yield break; }
+                    Check(TakeOffButton(transport)?.Disabled == true, run + ": it cannot take off without the pilot", TakeOffButton(transport)?.disabledReason?.Replace("\n", " / "));
+                    // One of ours who cannot walk either.
+                    Pawn buddy = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
+                    GenSpawn.Spawn(buddy, CellFinder.RandomClosewalkCellNear(scout.Position, site, 4), site);
+                    QuestPart_DMCPilotRescue.BreakLegs(buddy);
                     onPilot.action();
-                    for (int t = 0; t < 300 && quest.State == QuestState.Ongoing; t++) { TickFor(10); }
-                    Check(quest.State == QuestState.EndedSuccess, run + ": taking off with the pilot aboard succeeds", quest.State + ", scout " + scout.CurJobDef?.defName);
+                    CompTransporter hold = transport.TryGetComp<CompTransporter>();
+                    for (int t = 0; t < 300 && !hold.innerContainer.Contains(pilot); t++) { TickFor(10); }
+                    string loadBuddy = "ROCA_LoadPassenger".Translate(buddy.Named("PAWN"), transport.Named("TRANSPORT"));
+                    FloatMenuOption onBuddy = FloatMenuMakerMap.GetOptions(new List<Pawn> { scout }, transport.DrawPos, out _).FirstOrDefault(o => o.Label.StartsWith(loadBuddy) && !o.Disabled);
+                    Check(buddy.Downed && onBuddy != null, run + ": a downed colonist can be carried aboard too", loadBuddy);
+                    onBuddy?.action();
+                    for (int t = 0; t < 300 && !hold.innerContainer.Contains(buddy); t++) { TickFor(10); }
+                    TickFor(300);
+                    Check(quest.State == QuestState.Ongoing && transport.Spawned && hold.innerContainer.Contains(pilot) && hold.innerContainer.Contains(buddy), run + ": both are aboard, and it waits for the order to take off", string.Join(", ", hold.innerContainer.Select(t => t.LabelShort)));
+                    Check(TakeOffButton(transport)?.Disabled == false, run + ": now it can");
+                    Find.Selector.ClearSelection();
+                    Find.Selector.Select(transport, false, false);
+                    foreach (int w in Shot("87_Pilot_Aboard")) { yield return w; }
+                    Find.Selector.ClearSelection();
+                    TakeOffButton(transport)?.action();
+                    for (int t = 0; t < 30 && quest.State == QuestState.Ongoing; t++) { TickFor(10); }
+                    Check(quest.State == QuestState.EndedSuccess, run + ": taking off with the pilot aboard succeeds", quest.State.ToString());
                     TickFor(20);
                     foreach (int w in Shot("87_Pilot_Takeoff")) { yield return w; }
-                    TickFor(600);
-                    Check(!pilot.Dead && pilot.MapHeld == null && pilot.Faction == dmc.Faction && transport.Destroyed, run + ": the pilot is back with the DMC, the transport gone", pilot.Faction?.Name);
+                    int took = Find.TickManager.TicksGame;
+                    bool pilotSeen = false;
+                    for (int t = 0; t < 1500 && !transport.Destroyed; t++) { TickFor(20); pilotSeen |= pilot.Spawned; if (t % 5 == 0) { yield return 1; } }
+                    Check(buddy.Spawned && buddy.Map == home, run + ": the colonist is set down at home", (Find.TickManager.TicksGame - took) + " ticks, " + buddy.MapHeld);
+                    for (int t = 0; t < 30; t++) { TickFor(20); pilotSeen |= pilot.Spawned; } // while it climbs away
+                    Check(!pilotSeen && !pilot.Dead && pilot.MapHeld == null && pilot.Faction == dmc.Faction && transport.Destroyed, run + ": the pilot is back with the DMC, the transport gone", "set down " + pilotSeen + ", dead " + pilot.Dead + ", on " + pilot.MapHeld + ", " + pilot.Faction?.Name + ", transport gone " + transport.Destroyed);
+                    if (!buddy.Destroyed) { buddy.Destroy(); }
                     Check(Find.Maps.Contains(site) && scout.Spawned && scout.Map == site, run + ": our people are still on the site");
                     Check(dmc.front > front && dmc.merit > merit, run + ": front and merit are credited", (dmc.front - front) + " / " + (dmc.merit - merit));
                 }
@@ -3868,6 +3964,232 @@ namespace ROCA_AutoTest
                     pilot.Kill(null);
                     TickFor(35);
                     Check(quest.State == QuestState.EndedFailed, run + ": the pilot's death fails the order", quest.State.ToString());
+                }
+                Check(errors.Count == errorsBefore, run + ": no errors", string.Join(" | ", errors.Skip(errorsBefore)));
+                Current.Game.CurrentMap = home;
+                if (Find.Maps.Contains(site)) { Current.Game.DeinitAndRemoveMap(site, false); }
+                yield return 5;
+            }
+        }
+
+        // ---------------------------------------------------------------- M12 black box
+
+        private static Command_Action TakeOffButton(Thing transport) =>
+            transport.GetGizmos().OfType<Command_Action>().SingleOrDefault(g => g.defaultLabel == "ROCA_RideHome_Send".Translate().ToString());
+
+        /// <summary>M12: the wreck with its recorder and a search team, taking the recorder out brings the second one and then the transport; aboard it, or home with a caravan = success; destroyed or left behind = failure.</summary>
+        private static IEnumerable<int> BlackBoxSection(Map home, WorldComponent_DMC dmc)
+        {
+            Section("M12 black box");
+            QuestScriptDef def = DefDatabase<QuestScriptDef>.GetNamed("ROCA_DMC_M12_BlackBox");
+            Faction plan = Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN);
+            ThingDef[] kinds = { ROCA_Crash_DefOf.ROCA_CrashedTransport_A, ROCA_Crash_DefOf.ROCA_CrashedTransport_B };
+            ThingDef whole = ROCATransports.Def.shipThing;
+            Check(kinds.All(k => new[] { "_north", "_south", "_east" }.All(s => ContentFinder<Texture2D>.Get(k.graphicData.texPath + s, false) != null)) && kinds[0].graphicData.texPath != kinds[1].graphicData.texPath, "Wrecks: all six pictures load");
+            Check(kinds.All(k => k.size == whole.size && k.graphicData.drawSize == whole.graphicData.drawSize && !k.building.claimable && k.preventSkyfallersLandingOn), "Wrecks: as large as the transport, cannot be claimed");
+            Check(ROCA_Crash_DefOf.ROCA_DMC_FlightRecorder.graphic != BaseContent.BadGraphic, "Flight recorder: the picture loads");
+
+            if (CellFinder.TryFindRandomCellNear(home.Center, home, 100, c => CellRect.CenteredOn(c, 31, 17).Cells.All(x => x.InBounds(home) && !x.Fogged(home) && !x.GetTerrain(home).IsWater), out IntVec3 center))
+            {
+                foreach (IntVec3 c in CellRect.CenteredOn(center, 31, 17).Cells)
+                {
+                    foreach (Thing t in c.GetThingList(home).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+                    home.roofGrid.SetRoof(c, null);
+                }
+                Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 12f - GenLocalDate.HourFloat(home)) % 24f * GenDate.TicksPerHour));
+                List<Thing> row = new List<Thing>();
+                for (int k = 0; k < 2; k++)
+                {
+                    for (int r = 0; r < 4; r++) { row.Add(GenSpawn.Spawn(kinds[k], center + new IntVec3(-11 + r * 7, 0, k == 0 ? 4 : -4), home, new Rot4(r))); }
+                }
+                Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 11f);
+                foreach (int w in Shot("88_BlackBox_Wrecks")) { yield return w; }
+                Check(row.All(t => t.TryGetComp<CompFlightRecorder>().CompInspectStringExtra() == null), "Wrecks: an ordinary one has no recorder");
+                row.ForEach(t => t.Destroy());
+            }
+
+            foreach (string run in new[] { "Recovered", "In a pack", "Blown up", "Left behind", "Destroyed" })
+            {
+                int errorsBefore = errors.Count;
+                Quest quest = WorldComponent_DMCMissions.Get.IssueEvent(def, 5f);
+                Check(quest != null, run + ": the order is issued");
+                if (quest == null) { yield break; }
+                string text = quest.name + "\n" + quest.description.Resolve();
+                Check(!text.Contains("[") && !text.Contains("ERR"), run + ": the text resolves", text.Replace("\n", " / "));
+                ChooseReward(quest, 0);
+                quest.Accept(null);
+                QuestPart_DMCBlackBox part = quest.PartsListForReading.OfType<QuestPart_DMCBlackBox>().Single();
+                if (run == "Recovered")
+                {
+                    Find.MainTabsRoot.SetCurrentTab(MainButtonDefOf.Quests, playSound: false);
+                    ((MainTabWindow_Quests)MainButtonDefOf.Quests.TabWindow).Select(quest);
+                    foreach (int w in Shot("88_BlackBox_Quest")) { yield return w; }
+                    Find.MainTabsRoot.EscapeCurrentTab(false);
+                }
+                Check(part.site != null && Find.WorldObjects.Contains(part.site), run + ": the site is on the world map");
+                Map site = GetOrGenerateMapUtility.GetOrGenerateMap(part.site.Tile, new IntVec3(120, 1, 120), null);
+                Pawn scout = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+                CellFinder.TryFindRandomEdgeCellWith(c => c.Standable(site) && !c.Fogged(site), site, CellFinder.EdgeRoadChance_Ignore, out IntVec3 entry);
+                GenSpawn.Spawn(scout, entry, site);
+                scout.drafter.Drafted = true;
+                List<Pawn> guards = site.mapPawns.SpawnedPawnsInFaction(plan).ToList();
+                TickFor(120);
+                yield return 1;
+                Thing wreck = part.Wreck;
+                Check(wreck != null && wreck.Spawned && kinds.Contains(wreck.def) && wreck.TryGetComp<CompFlightRecorder>().hasRecorder, run + ": the wreck holds the recorder", wreck?.def.defName + " " + wreck?.Rotation.ToStringHuman() + " " + wreck?.Position);
+                Check(guards.Count > 0, run + ": a search team is there", guards.Count + " machines, nearest " + guards.Select(g => g.Position.DistanceTo(site.Center)).DefaultIfEmpty(-1f).Min().ToString("0") + " cells from the middle");
+                if (wreck == null) { yield break; }
+                Current.Game.CurrentMap = site;
+                if (run == "Recovered")
+                {
+                    Find.CameraDriver.SetRootPosAndSize(wreck.DrawPos, 16f);
+                    foreach (int w in Shot("88_BlackBox_Site")) { yield return w; }
+                }
+                foreach (Pawn g in site.mapPawns.SpawnedPawnsInFaction(plan).ToList()) { g.Destroy(); }
+
+                if (run == "Left behind")
+                {
+                    scout.DeSpawn();
+                    Current.Game.CurrentMap = home;
+                    Current.Game.DeinitAndRemoveMap(site, false);
+                    if (!part.site.Destroyed) { part.site.Destroy(); }
+                    TickFor(90);
+                    Check(quest.State == QuestState.EndedFailed, run + ": leaving without the recorder fails", quest.State.ToString());
+                    Check(errors.Count == errorsBefore, run + ": no errors", string.Join(" | ", errors.Skip(errorsBefore)));
+                    continue;
+                }
+
+                if (run == "Recovered")
+                {
+                    string label = "ROCA_FlightRecorder_Remove".Translate();
+                    FloatMenuOption option = wreck.TryGetComp<CompFlightRecorder>().CompFloatMenuOptions(scout).SingleOrDefault();
+                    Check(option != null && !option.Disabled && option.Label.StartsWith(label), run + ": right-clicking the wreck offers to remove it", option?.Label);
+                    Check(FloatMenuMakerMap.GetOptions(new List<Pawn> { scout }, wreck.DrawPos, out _).Any(o => o.Label.StartsWith(label)), run + ": also for someone drafted");
+                    if (option?.action == null) { yield break; }
+                    option.action();
+                    int from = Find.TickManager.TicksGame;
+                    while (scout.CurJobDef == ROCA_Crash_DefOf.ROCA_RemoveFlightRecorder && !(scout.jobs.curDriver.CurToilIndex > 0) && Find.TickManager.TicksGame - from < 6000) { Find.TickManager.DoSingleTick(); }
+                    TickFor(200);
+                    Find.CameraDriver.SetRootPosAndSize(wreck.DrawPos, 12f);
+                    foreach (int w in Shot("88_BlackBox_Removing")) { yield return w; }
+                    from = Find.TickManager.TicksGame;
+                    while (part.Recorder == null && Find.TickManager.TicksGame - from < 9000)
+                    {
+                        Find.TickManager.DoSingleTick();
+                        if (Find.TickManager.TicksGame % 50 == 0) { yield return 1; }
+                    }
+                    Check(wreck.Spawned && !wreck.TryGetComp<CompFlightRecorder>().CompFloatMenuOptions(scout).Any(), run + ": it can only be taken once", (Find.TickManager.TicksGame - from) + " ticks");
+                }
+                else
+                {
+                    wreck.Destroy(DestroyMode.KillFinalize);
+                }
+                Thing recorder = part.Recorder;
+                Check(recorder != null && recorder.Spawned && recorder.def == ROCA_Crash_DefOf.ROCA_DMC_FlightRecorder, run + ": the recorder lies on the ground", recorder?.Position.ToString());
+                if (recorder == null) { yield break; }
+                ChoiceLetter letter = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().LastOrDefault(l => l.Label.ToString() == "ROCA_DMC_M12_RemovedLabel".Translate().ToString());
+                Check(letter != null && !letter.Text.ToString().Contains("{") && !letter.Text.ToString().Contains("ROCA_"), run + ": a letter warns of the second team and announces the transport", letter?.Text.ToString().Replace("\n", " / "));
+
+                if (run == "Destroyed")
+                {
+                    recorder.Destroy(DestroyMode.KillFinalize);
+                    TickFor(90);
+                    Check(quest.State == QuestState.EndedFailed, run + ": losing the recorder fails the order", quest.State.ToString());
+                }
+                else
+                {
+                    Check(site.mapPawns.SpawnedPawnsInFaction(plan).Count == 0, run + ": the second team is not there yet");
+                    for (int i = 0; i < 40 && site.mapPawns.SpawnedPawnsInFaction(plan).Count == 0; i++) { TickFor(100); yield return 1; }
+                    Check(site.mapPawns.SpawnedPawnsInFaction(plan).Count > 0, run + ": the second search team arrives", site.mapPawns.SpawnedPawnsInFaction(plan).Count + " machines");
+                    if (run == "Recovered" || run == "In a pack")
+                    {
+                        foreach (Pawn g in site.mapPawns.SpawnedPawnsInFaction(plan).ToList()) { g.Destroy(); }
+                        Check(part.Transport == null && !part.ExpiryInfoPart.NullOrEmpty(), run + ": the transport is still on its way when they come", part.ExpiryInfoPart);
+                        for (int t = 0; t < 70 && part.Transport?.Spawned != true; t++) { TickFor(100); yield return 1; }
+                        Thing ship = part.Transport;
+                        Check(ship != null && ship.Spawned && ship.Map == site && ship.Position.InHorDistOf(recorder.Position, 45f), run + ": the transport lands near the recorder", ship?.Position.DistanceTo(recorder.Position).ToString("0") + " cells off");
+                        if (ship == null || !ship.Spawned) { yield break; }
+                        ChoiceLetter arrived = Find.LetterStack.LettersListForReading.OfType<ChoiceLetter>().LastOrDefault(l => l.Label.ToString() == "ROCA_DMC_M12_TransportLabel".Translate().ToString());
+                        Check(arrived != null && !arrived.Text.ToString().Contains("{") && !arrived.Text.ToString().Contains("ROCA_"), run + ": a letter says so", arrived?.Text.ToString().Replace("\n", " / "));
+                        TickFor(60);
+                        Check(part.AlertReport.active && !part.AlertLabel.Contains("ROCA_"), run + ": so does an alert", part.AlertLabel);
+                        Check(TakeOffButton(ship)?.Disabled == true, run + ": it cannot take off without the recorder", TakeOffButton(ship)?.disabledReason?.Replace("\n", " / "));
+                        CompTransporter hold = ship.TryGetComp<CompTransporter>();
+                        Thing steel = null;
+                        if (run == "Recovered")
+                        {
+                            scout.drafter.Drafted = true;
+                            string loadIt = "ROCA_LoadCargo".Translate(recorder.LabelNoCount, ship.Label);
+                            FloatMenuOption OnThing(Thing t) => FloatMenuMakerMap.GetOptions(new List<Pawn> { scout }, t.DrawPos, out _).FirstOrDefault(o => o.Label.StartsWith(loadIt) && !o.Disabled);
+                            FloatMenuOption onRecorder = OnThing(recorder);
+                            Check(onRecorder != null && OnThing(ship) != null, run + ": right-clicking the recorder or the transport offers to load it", loadIt);
+                            if (onRecorder == null) { yield break; }
+                            onRecorder.action();
+                            for (int t = 0; t < 500 && !hold.innerContainer.Contains(recorder); t++) { TickFor(10); }
+                            steel = ThingMaker.MakeThing(ThingDefOf.Steel);
+                            steel.stackCount = 40;
+                            Check(ship.TryGetComp<CompShuttle>().IsAllowed(steel), run + ": goods may come along");
+                            hold.innerContainer.TryAdd(steel);
+                            TickFor(300);
+                            Check(quest.State == QuestState.Ongoing && ship.Spawned && hold.innerContainer.Contains(recorder) && TakeOffButton(ship)?.Disabled == false, run + ": with the recorder aboard it waits for the rest of us", scout.CurJobDef?.defName);
+                            Find.Selector.ClearSelection();
+                            Find.Selector.Select(ship, false, false);
+                            Find.CameraDriver.SetRootPosAndSize(ship.DrawPos, 14f);
+                            foreach (int w in Shot("88_BlackBox_Transport")) { yield return w; }
+                            Find.Selector.ClearSelection();
+                        }
+                        else
+                        {
+                            recorder.DeSpawn();
+                            scout.inventory.innerContainer.TryAdd(recorder);
+                        }
+                        GameDataSaveLoader.SaveGame("ROCA_AutoTest_BlackBox");
+                        string saved = System.IO.File.ReadAllText(GenFilePaths.FilePathForSavedGame("ROCA_AutoTest_BlackBox"));
+                        Check(saved.Contains("<recorder>" + recorder.GetUniqueLoadID() + "</recorder>") && (wreck.Destroyed || saved.Contains("<wreck>" + wreck.GetUniqueLoadID() + "</wreck>")), run + ": the order is saved with its wreck and recorder");
+                        Check(saved.Contains("<transport>" + ship.GetUniqueLoadID() + "</transport>") && saved.Contains("<def>ROCA_WaitForRideHome</def>"), run + ": and its waiting transport");
+                        float frontBefore = dmc.front;
+                        int meritBefore = dmc.merit;
+                        FloatMenuOption board = ship.TryGetComp<CompShuttle>().CompFloatMenuOptions(scout).SingleOrDefault();
+                        Check(board?.action != null, run + ": colonists may board", board?.Label);
+                        if (board?.action == null) { yield break; }
+                        board.action();
+                        for (int t = 0; t < 500 && quest.State == QuestState.Ongoing; t++) { TickFor(10); }
+                        Check(quest.State == QuestState.EndedSuccess && recorder.Destroyed, run + ": it takes off by itself with the last of us aboard, and the order is complete", quest.State.ToString());
+                        Check(dmc.front > frontBefore && dmc.merit > meritBefore, run + ": front and merit are credited", (dmc.front - frontBefore) + " / " + (dmc.merit - meritBefore));
+                        int took = Find.TickManager.TicksGame;
+                        Current.Game.CurrentMap = home;
+                        for (int t = 0; t < 1500 && !(scout.Spawned && scout.Map == home); t++) { TickFor(20); if (t % 5 == 0) { yield return 1; } }
+                        Check(scout.Spawned && scout.Map == home, run + ": the colonist is set down at home", (Find.TickManager.TicksGame - took) + " ticks, " + scout.MapHeld);
+                        if (run == "Recovered")
+                        {
+                            Find.CameraDriver.SetRootPosAndSize(ship.DrawPos, 14f);
+                            foreach (int w in Shot("88_BlackBox_Home")) { yield return w; }
+                        }
+                        for (int t = 0; t < 100 && !ship.Destroyed; t++) { TickFor(20); }
+                        Check(ship.Destroyed && !scout.Dead, run + ": the transport leaves again");
+                        if (steel != null) { Check(steel.Destroyed || steel.MapHeld == home, run + ": the steel came along", steel.MapHeld?.ToString()); }
+                        TickFor(120);
+                        Check(!Find.Maps.Contains(site) && !Find.WorldObjects.Contains(part.site), run + ": the empty site is closed");
+                        Check(errors.Count == errorsBefore, run + ": no errors", string.Join(" | ", errors.Skip(errorsBefore)));
+                        if (Find.Maps.Contains(site)) { Current.Game.DeinitAndRemoveMap(site, false); }
+                        yield return 5;
+                        continue;
+                    }
+                    foreach (Pawn g in site.mapPawns.SpawnedPawnsInFaction(plan).ToList()) { g.Destroy(); }
+                    float front = dmc.front;
+                    int merit = dmc.merit;
+                    recorder.DeSpawn();
+                    scout.inventory.innerContainer.TryAdd(recorder);
+                    Caravan caravan = CaravanExitMapUtility.ExitMapAndCreateCaravan(new[] { scout }, Faction.OfPlayer, site.Tile, site.Tile, PlanetTile.Invalid, false);
+                    Current.Game.CurrentMap = home;
+                    Current.Game.DeinitAndRemoveMap(site, false);
+                    if (!part.site.Destroyed) { part.site.Destroy(); }
+                    TickFor(180);
+                    Check(quest.State == QuestState.Ongoing, run + ": the order goes on while the recorder travels with a caravan", quest.State.ToString());
+                    CaravanEnterMapUtility.Enter(caravan, home, CaravanEnterMode.Edge, CaravanDropInventoryMode.DoNotDrop);
+                    TickFor(90);
+                    Check(quest.State == QuestState.EndedSuccess && recorder.Destroyed, run + ": bringing it home succeeds and the courier takes it", quest.State.ToString());
+                    Check(dmc.front > front && dmc.merit > merit, run + ": front and merit are credited", (dmc.front - front) + " / " + (dmc.merit - merit));
                 }
                 Check(errors.Count == errorsBefore, run + ": no errors", string.Join(" | ", errors.Skip(errorsBefore)));
                 Current.Game.CurrentMap = home;
@@ -4493,6 +4815,126 @@ namespace ROCA_AutoTest
             foreach (Thing t in placed.Where(t => !t.Destroyed)) { t.Destroy(); }
         }
 
+        /// <summary>The liaison transport beside the vanilla imperial shuttle, then landing and taking off with its fans turning.</summary>
+        private static IEnumerable<int> TransportArtSection(Map map)
+        {
+            Section("Liaison transport art");
+            TransportShipDef shipDef = DefDatabase<TransportShipDef>.GetNamed("ROCA_Ship_LiaisonTransport");
+            string parked = shipDef.shipThing.graphicData.texPath, flying = shipDef.arrivingSkyfaller.graphicData.texPath;
+            Check(new[] { parked, flying }.All(t => new[] { "_north", "_south", "_east" }.All(s => ContentFinder<Texture2D>.Get(t + s, false) != null)) && parked != flying && shipDef.leavingSkyfaller.graphicData.texPath == flying,
+                "Transport: standing and flying pictures load", parked + ", " + flying);
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 27, 17).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out IntVec3 center))
+            {
+                Check(false, "Transport: found room");
+                yield break;
+            }
+            foreach (IntVec3 c in CellRect.CenteredOn(center, 27, 17).Cells)
+            {
+                foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+                map.roofGrid.SetRoof(c, null);
+            }
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 12f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+            Find.Selector.ClearSelection();
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 9f);
+            List<Thing> placed = new List<Thing>();
+            ThingDef imperial = DefDatabase<ThingDef>.GetNamedSilentFail("Shuttle");
+            if (imperial != null) { placed.Add(GenSpawn.Spawn(ThingMaker.MakeThing(imperial), center + new IntVec3(6, 0, 0), map)); }
+            Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer));
+            GenSpawn.Spawn(p, center + new IntVec3(0, 0, -2), map);
+            p.drafter.Drafted = true;
+            placed.Add(p);
+
+            TransportShip ship = TransportShipMaker.MakeTransportShip(shipDef, null, null);
+            ship.shipThing.Rotation = Rot4.East;
+            ship.AddJob(ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitForever));
+            ship.ArriveAt(center + new IntVec3(-6, 0, 0), map.Parent);
+            ship.Start();
+            Skyfaller Falling(ThingDef def) => map.listerThings.ThingsOfDef(def).OfType<Skyfaller>().FirstOrDefault();
+            Skyfaller arriving = Falling(shipDef.arrivingSkyfaller);
+            Check(arriving != null, "Transport: it flies in");
+            for (int i = 0; i < 600 && arriving != null && arriving.Spawned && arriving.ticksToImpact > 25; i++) { TickFor(1); }
+            foreach (int w in Shot("26a_Transport_Landing")) { yield return w; }
+            for (int i = 0; i < 600 && !ship.shipThing.Spawned; i++) { TickFor(1); }
+            TickFor(60);
+            Check(ship.shipThing.Spawned, "Transport: it stands on the ground");
+            foreach (int w in Shot("26b_Transport_Parked")) { yield return w; }
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 24f);
+            foreach (int w in Shot("26c_Transport_Far")) { yield return w; }
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 9f);
+            Find.Selector.Select(ship.shipThing);
+            foreach (int w in Shot("26d_Transport_Selected")) { yield return w; }
+            Find.Selector.ClearSelection();
+            ship.ForceJob(ShipJobDefOf.FlyAway);
+            for (int i = 0; i < 300 && Falling(shipDef.leavingSkyfaller) == null; i++) { TickFor(1); }
+            Check(Falling(shipDef.leavingSkyfaller) != null, "Transport: it takes off");
+            TickFor(18);
+            foreach (int w in Shot("26e_Transport_Takeoff")) { yield return w; }
+            TickFor(600);
+            Check(ship.shipThing.Destroyed || !ship.shipThing.Spawned, "Transport: it is gone");
+            foreach (Thing t in placed.Where(t => !t.Destroyed)) { t.Destroy(); }
+            placed.Clear();
+
+            // One transport from each side, all at once: each flies in and out the way it faces.
+            Rot4[] sides = { Rot4.North, Rot4.South, Rot4.East, Rot4.West };
+            int[] at = { -11, -5, 2, 10 };
+            List<TransportShip> ships = new List<TransportShip>();
+            for (int i = 0; i < sides.Length; i++)
+            {
+                TransportShip turned = TransportShipMaker.MakeTransportShip(shipDef, null, null);
+                turned.shipThing.Rotation = sides[i];
+                turned.AddJob(ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitForever));
+                turned.ArriveAt(center + new IntVec3(at[i], 0, 0), map.Parent);
+                ships.Add(turned);
+            }
+            // How far the ship is ahead of (+) or behind (-) its landing spot, and how far off to the side.
+            (float ahead, float aside) Away(Skyfaller s)
+            {
+                Vector3 d = s.DrawPos - s.Position.ToVector3Shifted(), f = s.Rotation.FacingCell.ToVector3();
+                return (d.x * f.x + d.z * f.z, Mathf.Abs(d.x * f.z - d.z * f.x));
+            }
+            string Where(List<Skyfaller> all) => string.Join(" ", all.Select(s => s.Rotation.ToStringHuman() + Away(s)));
+            List<Skyfaller> All(ThingDef def) => map.listerThings.ThingsOfDef(def).OfType<Skyfaller>().ToList();
+            List<Skyfaller> down = All(shipDef.arrivingSkyfaller);
+            Check(down.Count == 4 && down.Select(s => s.Rotation).ToHashSet().SetEquals(sides) && down.All(s => Away(s).ahead < -5f && (s.Rotation.IsHorizontal || Away(s).aside < 0.1f)), "Transport: each flies in from behind", Where(down));
+            // They would land after 200 to 250 ticks: side by side for the picture.
+            int together = down.Min(s => s.ticksToImpact);
+            foreach (Skyfaller s in down) { s.ticksToImpact = together; }
+            for (int i = 0; i < 600 && down.Any(s => s.Spawned && s.ticksToImpact > 25); i++) { TickFor(1); }
+            foreach (int w in Shot("26f_Transport_RotationsLanding")) { yield return w; }
+            for (int i = 0; i < 600 && ships.Any(s => !s.shipThing.Spawned); i++) { TickFor(1); }
+            TickFor(60);
+            for (int i = 0; i < sides.Length; i++)
+            {
+                Thing t = ships[i].shipThing;
+                CellRect rect = t.Spawned ? t.OccupiedRect() : CellRect.Empty;
+                Check(t.Spawned && t.Rotation == sides[i] && t.Position == center + new IntVec3(at[i], 0, 0) && rect.Width == (sides[i].IsHorizontal ? 5 : 3) && rect.Height == (sides[i].IsHorizontal ? 3 : 5),
+                    "Transport: stands facing " + sides[i].ToStringHuman(), t.Rotation.ToStringHuman() + " " + rect);
+            }
+            foreach (int w in Shot("26g_Transport_Rotations")) { yield return w; }
+            foreach (TransportShip s in ships) { s.ForceJob(ShipJobDefOf.FlyAway); }
+            for (int i = 0; i < 300 && All(shipDef.leavingSkyfaller).Count < 4; i++) { TickFor(1); }
+            List<Skyfaller> up = All(shipDef.leavingSkyfaller);
+            // It lifts off slowly: give it time to get clear, but not to leave the map.
+            for (int i = 0; i < 200 && up.Any(s => s.Spawned && Away(s).ahead < 3f); i++) { TickFor(1); yield return 1; }
+            foreach (int w in Shot("26h_Transport_RotationsTakeoff")) { yield return w; }
+            Check(up.Count == 4 && up.Select(s => s.Rotation).ToHashSet().SetEquals(sides) && up.All(s => Away(s).ahead > 3f && Away(s).aside < Away(s).ahead), "Transport: each leaves the way it faces", Where(up));
+            TickFor(600);
+            Check(ships.All(s => s.shipThing.Destroyed || !s.shipThing.Spawned), "Transport: all four are gone");
+
+            // The landing spots the quests ask for: free ground under the turned ship, and every direction gets used.
+            HashSet<Rot4> used = new HashSet<Rot4>();
+            List<string> blocked = new List<string>();
+            for (int i = 0; i < 24; i++)
+            {
+                IntVec3 cell = ROCALandingSpots.Find(map, shipDef.shipThing.Size, IntVec3.Invalid, out Rot4 facing);
+                used.Add(facing);
+                CellRect rect = GenAdj.OccupiedRect(cell, facing, shipDef.shipThing.Size);
+                if (!rect.InBounds(map) || rect.Cells.Any(c => c.GetEdifice(map) != null || c.Roofed(map) || c.GetThingList(map).Any(t => t.def.category == ThingCategory.Item))) { blocked.Add(cell + " " + facing.ToStringHuman()); }
+            }
+            Check(blocked.Count == 0, "Transport: landing spots are free under the turned ship", string.Join("; ", blocked));
+            Check(used.Count == 4, "Transport: it may land facing any side", string.Join(", ", used.Select(u => u.ToStringHuman())));
+        }
+
         /// <summary>Gear worn on the back: five body types (columns) in four rotations (rows), over the BDU and the vest.</summary>
         /// <summary>The danger labels on storage cargo do what they say, and the liquid cargo in all directions.</summary>
         private static IEnumerable<int> HazardSection(Map map)
@@ -4817,11 +5259,37 @@ namespace ROCA_AutoTest
                 part.pawns = new List<Pawn> { soldier };
                 ChooseReward(loan, 0);
                 loan.Accept(officer);
-                Check(!soldier.Spawned, "The loaned soldier leaves");
+                Check(soldier.Spawned && part.Transport != null && loan.State == QuestState.Ongoing, "A transport comes for the loaned soldier");
+                for (int i = 0; i < 40 && part.Transport?.Spawned != true; i++) { TickFor(50); yield return 1; }
+                Thing pickup = part.Transport;
+                Check(pickup?.Spawned == true && part.AlertReport.active && !part.AlertExplanation.Contains("{") && !part.DescriptionPart.Contains("ROCA_"), "It lands and an alert says who has to board", part.AlertLabel + ": " + part.AlertExplanation.Replace("\n", " / ") + " | " + part.DescriptionPart);
+                pickup?.Destroy(DestroyMode.KillFinalize);
+                TickFor(260);
+                Check(loan.State == QuestState.Ongoing && part.Transport != null && part.Transport != pickup, "Losing it brings another", loan.State.ToString());
+                for (int i = 0; i < 40 && part.Transport?.Spawned != true; i++) { TickFor(50); yield return 1; }
+                pickup = part.Transport;
+                for (int i = 0; i < 80 && soldier.MapHeld != null; i++)
+                {
+                    if (soldier.Spawned && pickup.Spawned && soldier.CurJobDef != JobDefOf.EnterTransporter)
+                    {
+                        ROCATransports.OpenForBoarding(pickup);
+                        soldier.jobs.StartJob(JobMaker.MakeJob(JobDefOf.EnterTransporter, pickup), Verse.AI.JobCondition.InterruptForced);
+                    }
+                    TickFor(100);
+                    yield return 1;
+                }
+                Check(soldier.MapHeld == null && !soldier.Dead && loan.State == QuestState.Ongoing, "The loaned soldier boards and leaves", loan.State.ToString());
                 officerRecord.creditTicks = 0;
                 part.loanTicks = Day / 4;
-                for (int i = 0; i < 80 && !soldier.Spawned; i++) { TickFor(250); yield return 1; }
+                bool flownBack = false;
+                for (int i = 0; i < 400 && !soldier.Spawned; i++)
+                {
+                    TickFor(50);
+                    flownBack |= map.listerThings.ThingsOfDef(ROCATransports.Def.shipThing).Any(t => t.TryGetComp<CompTransporter>().innerContainer.Contains(soldier) || soldier.Spawned && t.Position.InHorDistOf(soldier.Position, 8f));
+                    yield return 1;
+                }
                 float expected = part.loanTicks / (float)Day + 7f;
+                Check(soldier.Spawned && flownBack, "A transport brings the soldier back");
                 Check(loan.State == QuestState.EndedSuccess && Mathf.Abs(Credit() - expected) < 0.01f && officerRecord.creditTicks == 0, "A soldier on loan is credited with the days away and with the mission", Credit() + "/" + expected + ", " + loan.State);
             }
             (loanRoot.deathChance, loanRoot.injuryChance, loanRoot.count) = loanSaved;
@@ -5053,6 +5521,22 @@ namespace ROCA_AutoTest
             Find.WindowStack.Add(window);
             DmcTabField.SetValue(window, Enum.Parse(DmcTabField.FieldType, "Orders"));
             foreach (int w in Shot("115_Campaign_Orders")) { yield return w; }
+            CloseAll<Dialog_DMC>();
+            ROCA_CooperationLevelDef boardLevel = dmc.level;
+            foreach (int n in new[] { 1, 6 })
+            {
+                dmc.level = Level(n);
+                missions.RefreshBoard(dmc);
+                int different = board.Select(o => o.def).Distinct().Count();
+                Check(board.Count == 6 && different >= 4, "Level " + n + ": six missions on the board", different + " kinds: " + string.Join(", ", board.Select(o => o.def.defName)));
+            }
+            dmc.level = Level(1);
+            missions.RefreshBoard(dmc);
+            window = new Dialog_DMC(officer);
+            Find.WindowStack.Add(window);
+            DmcTabField.SetValue(window, Enum.Parse(DmcTabField.FieldType, "Orders"));
+            foreach (int w in Shot("115b_Campaign_FirstBoard")) { yield return w; }
+            dmc.level = boardLevel;
             CloseAll<Dialog_DMC>();
             board.Clear();
             board.AddRange(savedBoard);
@@ -6813,7 +7297,7 @@ namespace ROCA_AutoTest
 
             // ATGM magazine: empty it, load guided missiles, check the charges come back.
             Pawn carrier = spawned.FirstOrDefault(p => p.def.defName == "ROCA_Mech_MGCarrier");
-            CompAbilityEffect_MissileAmmo magazine = carrier == null ? null : CompAbilityEffect_MissileAmmo.FindOn(carrier);
+            CompAbilityEffect_MissileAmmo magazine = carrier == null ? null : CompAbilityEffect_MissileAmmo.FindOn(carrier, ThingDef.Named("ROCA_GuidedMissile"));
             Check(magazine != null, "The carrier's ATGM has a missile magazine");
             if (magazine != null)
             {
@@ -6879,6 +7363,278 @@ namespace ROCA_AutoTest
                 if (!dogge.Destroyed) dogge.Destroy();
                 if (!wall.Destroyed) wall.Destroy();
             }
+        }
+
+        /// <summary>The player's machine gun carrier launches its two loitering munitions, runs dry, is reloaded by a colonist, and still fires its gun and keeps its guided missiles.</summary>
+        private static IEnumerable<int> CarrierLoiter(Map map)
+        {
+            Section("Carrier loitering munitions");
+            int errorsBefore = errors.Count;
+            AbilityDef loiterDef = DefDatabase<AbilityDef>.GetNamed("ROCA_Ability_MechLoiter"), atgmDef = DefDatabase<AbilityDef>.GetNamed("ROCA_Ability_MechATGM");
+            ThingDef round = ThingDef.Named("FFF_Missile_LightLoiter");
+            bool dmse = DefDatabase<ResearchProjectDef>.GetNamedSilentFail("DMSE_FireControlNetwork") != null;
+            RecipeDef recipe = ThingDef.Named("TableMachining").AllRecipes.FirstOrDefault(x => x.ProducedThingDef == round);
+            Check(recipe != null && recipe.researchPrerequisite?.defName == (dmse ? "DMSE_FireControlNetwork" : "ROCA_PrecisionGuided"), "The munition can be made at the machining table", recipe?.researchPrerequisite?.defName ?? "no recipe");
+            if (!FiringRange(map, out IntVec3 middle)) { yield break; }
+            IntVec3 post = middle + new IntVec3(-10, 0, 0), field = middle + new IntVec3(10, 0, 0);
+            Faction enemy = Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN);
+
+            // The player's own carrier, under a mechanitor: that is how it takes orders.
+            Pawn carrier = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_MGCarrier"), Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
+            GenSpawn.Spawn(carrier, post, map, Rot4.East);
+            // Everyone else is off the map meanwhile: they would shoot at the targets, and earlier sections may have left them wounded.
+            List<(Pawn pawn, IntVec3 cell)> away = map.mapPawns.SpawnedPawnsInFaction(Faction.OfPlayer).Where(p => p != carrier).Select(p => (p, p.Position)).ToList();
+            Pawn mechanitor = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true, mustBeCapableOfViolence: true));
+            mechanitor.equipment.DestroyAllEquipment();
+            GenSpawn.Spawn(mechanitor, post + new IntVec3(-2, 0, -3), map);
+            foreach ((Pawn p, _) in away) { p.DeSpawn(); }
+            mechanitor.health.AddHediff(HediffDefOf.MechlinkImplant, mechanitor.health.hediffSet.GetBrain());
+            if (carrier.GetOverseer() != mechanitor) { mechanitor.relations.AddDirectRelation(PawnRelationDefOf.Overseer, carrier); }
+            carrier.drafter.Drafted = true;
+            carrier.drafter.FireAtWill = false;
+            Select(carrier);
+            Command_Ability Button(AbilityDef d) => carrier.GetGizmos().OfType<Command_Ability>().FirstOrDefault(c => c.Ability.def == d);
+            Check(carrier.Drafted && carrier.IsColonyMechPlayerControlled, "The player drafts the carrier");
+            Command_Ability button = Button(loiterDef);
+            Check(button is { Disabled: false }, "It has a button for the loitering munitions", button == null ? "no button" : button.Label + ", " + button.TopRightLabel + ", " + button.disabledReason);
+            if (button == null) { foreach ((Pawn p, IntVec3 cell) in away) { GenSpawn.Spawn(p, cell, map); } yield break; }
+            Ability loiter = button.Ability, atgm = Button(atgmDef).Ability;
+            Check(loiter.RemainingCharges == 2 && loiter.maxCharges == 2 && button.icon != null && button.icon != BaseContent.BadTex, "Two are loaded, and the button has its picture", loiter.RemainingCharges + "/" + loiter.maxCharges);
+            Find.CameraDriver.SetRootPosAndSize(carrier.DrawPos + new Vector3(4f, 0f, 0f), 9f);
+            foreach (int w in Shot("41a_Carrier_LoiterButton", 0.5)) { yield return w; }
+
+            // under a mountain
+            map.roofGrid.SetRoof(post, RoofDefOf.RoofRockThick);
+            Check(Button(loiterDef).Disabled && !loiter.verb.ValidateTarget(field, showMessages: false), "Under a mountain the button is off", Button(loiterDef).disabledReason);
+            map.roofGrid.SetRoof(post, null);
+            Check(!loiter.verb.ValidateTarget(post + new IntVec3(4, 0, 0), showMessages: false), "Too close is refused");
+
+            Pawn Target(IntVec3 at)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_ArmouredWalker"), enemy, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
+                GenSpawn.Spawn(p, at, map, Rot4.West);
+                p.stances.stunner.StunFor(20000, null, addBattleLog: false);
+                return p;
+            }
+            float Hurt(Pawn p) => p.Dead || p.Destroyed ? 999f : p.health.hediffSet.hediffs.OfType<Hediff_Injury>().Sum(h => h.Severity) + (p.health.hediffSet.hediffs.Any(h => h is Hediff_MissingPart) ? 1f : 0f);
+            // With Combat Extended a wrecked vehicle drops its shells, which burn for a while and then go off under whatever stands there next.
+            void Remove(Pawn p)
+            {
+                p.Corpse?.Destroy();
+                if (!p.Destroyed) { p.Destroy(); }
+                foreach (Thing t in GenRadial.RadialDistinctThingsAround(field, map, 9f, true).Where(t => t.def.category == ThingCategory.Item || t is Fire).ToList()) { t.Destroy(); }
+            }
+            List<Thing> Flying(string def) => map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(t => t.def.defName == def).ToList();
+
+            // Who else is about, and what a vehicle died of: for reading a failure.
+            string Fate(Pawn p) => (p.Dead ? "dead" : p.Destroyed ? "destroyed" : p.Spawned ? "at " + (p.Position - middle) + " doing " + p.CurJobDef?.defName + (p.Downed ? " downed" : "") : "off the map")
+                + ", wounds: " + string.Join("; ", p.health.hediffSet.hediffs.Select(h => h.def.defName + " " + h.Severity.ToString("0") + " by " + (h.sourceDef?.defName ?? "?")).Distinct().Take(6))
+                + ", around: " + string.Join("; ", map.mapPawns.AllPawnsSpawned.Where(q => q != p && !q.IsAnimal && q.Position.DistanceTo(middle) < 60f).Select(q => q.kindDef.defName + "/" + q.Faction?.def.defName + " " + (q.Position - middle)))
+                + ", turrets: " + map.listerThings.ThingsInGroup(ThingRequestGroup.AttackTarget).Count(t => t is Building) + ", fires: " + map.listerThings.ThingsOfDef(ThingDefOf.Fire).Count;
+
+            for (int n = 1; n <= 2; n++)
+            {
+                TickFor(60); // the last blast on this spot must be over
+                Pawn target = Target(field);
+                Check(loiter.verb.ValidateTarget(target, showMessages: false), "Shot " + n + ": the target is accepted");
+                loiter.verb.OrderForceTarget(target);
+                int began = Find.TickManager.TicksGame;
+                bool up = false, down = false, gone = false;
+                float before = 0f;
+                for (int i = 0; i < 2500 && !gone; i++)
+                {
+                    Find.TickManager.DoSingleTick();
+                    if (!up && Flying("FFF_Launch_LightLoiter").Count > 0)
+                    {
+                        up = true;
+                        Check(Flying("FFF_Launch_LightLoiter")[0].Rotation == Rot4.East, "Shot " + n + ": it leaves towards the target, whichever way the hull points", "missile " + Flying("FFF_Launch_LightLoiter")[0].Rotation.ToStringHuman() + ", hull " + carrier.Rotation.ToStringHuman());
+                        if (n == 1)
+                        {
+                            TickFor(25);
+                            // Its tail is 0.35 cells from the middle of the picture; the screenshot shows the flame itself.
+                            float nozzle = -(Flying("FFF_Launch_LightLoiter").FirstOrDefault() as ThingWithComps)?.GetComp<CompEffecterColdLaunch>()?.Props.offsetY ?? 99f;
+                            Check(nozzle > 0.25f && nozzle < 0.4f, "The flame is set at the tail of the missile", nozzle.ToString("0.00") + " cells from its middle");
+                            foreach (int w in Shot("41b_Carrier_LoiterLaunch", 0.1)) { yield return w; }
+                        }
+                    }
+                    // Only what the missile does counts: the damage is taken from the last tick it is still in the air.
+                    bool diving = Flying("FFF_Incoming_LightLoiter").Count > 0;
+                    gone = down && !diving;
+                    if (!gone) { before = Hurt(target); }
+                    if (!down && diving)
+                    {
+                        down = true;
+                        if (n == 1)
+                        {
+                            Find.CameraDriver.SetRootPosAndSize(field.ToVector3Shifted() + new Vector3(0f, 0f, 3f), 9f);
+                            for (int k = 0; k < 30 && Flying("FFF_Incoming_LightLoiter").Count > 0; k++) { before = Hurt(target); Find.TickManager.DoSingleTick(); }
+                            foreach (int w in Shot("41c_Carrier_LoiterDive", 0.1)) { yield return w; }
+                        }
+                    }
+                    if (i % 60 == 0) { yield return 1; }
+                }
+                TickFor(30);
+                Check(up && gone && Hurt(target) > before, "Shot " + n + ": it climbs off the map, comes back down and hits", "up " + up + ", down " + down + ", damage " + before.ToString("0") + " -> " + (target.Dead ? "dead" : Hurt(target).ToString("0")) + ", " + (Find.TickManager.TicksGame - began) + " ticks after the order");
+                if (!up) { Info("Target: " + Fate(target)); Info("Carrier: " + Fate(carrier)); }
+                Check(loiter.RemainingCharges == 2 - n, "Shot " + n + ": uses one munition", loiter.RemainingCharges.ToString());
+                Remove(target);
+            }
+
+            // empty
+            Pawn next = Target(field);
+            Check(Button(loiterDef).Disabled, "After two shots the button is off", Button(loiterDef).disabledReason);
+            loiter.verb.OrderForceTarget(next);
+            bool any = false;
+            for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); any |= Flying("FFF_Launch_LightLoiter").Count > 0; }
+            Check(!any && loiter.RemainingCharges == 0, "An order all the same launches nothing");
+            Check(atgm.RemainingCharges == 2 && Button(atgmDef) is { Disabled: false }, "The guided missiles are untouched", atgm.RemainingCharges + "/" + atgm.maxCharges);
+
+            // the heavy machine gun
+            carrier.jobs.StopAll();
+            carrier.drafter.Drafted = true;
+            Verb gun = carrier.equipment.PrimaryEq.PrimaryVerb;
+            HashSet<int> shots = new HashSet<int>();
+            for (int order = 0; order < 3 && shots.Count == 0; order++)
+            {
+                gun.OrderForceTarget(next);
+                for (int i = 0; i < 700 && shots.Count < 10; i++)
+                {
+                    Find.TickManager.DoSingleTick();
+                    foreach (Thing b in map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile).Where(b => !b.def.defName.StartsWith("Fragment"))) { shots.Add(b.thingIDNumber); }
+                }
+            }
+            Check(shots.Count >= 10, "The machine gun fires as before", shots.Count + " rounds, " + carrier.equipment.Primary.def.defName);
+            carrier.jobs.StopAll();
+            Remove(next);
+            TickFor(200);
+
+            // A mental break of the mechanitor would cut the carrier off, and has nothing to do with this.
+            void Steady()
+            {
+                mechanitor.mindState.mentalStateHandler.Reset();
+                foreach (Need need in mechanitor.needs.AllNeeds) { need.CurLevelPercentage = 1f; }
+                carrier.needs.energy.CurLevelPercentage = 1f;
+                carrier.drafter.Drafted = true;
+            }
+
+            // reloading, one munition per order
+            Steady();
+            List<Thing> laid = LayAmmo(map, round, 2, post + new IntVec3(-4, 0, -2));
+            string load = "ROCA_MissileMagazine_Load".Translate(round.label, "#", "#").RawText.Split('#')[0];
+            int ticks = 0;
+            for (int n = 1; n <= 2; n++)
+            {
+                List<FloatMenuOption> menu = FloatMenuMakerMap.GetOptions(new List<Pawn> { mechanitor }, carrier.DrawPos, out _);
+                FloatMenuOption option = menu.FirstOrDefault(o => o.Label.StartsWith(load));
+                if (n == 1) { Check(menu.Count(o => o.Label.Contains(ThingDef.Named("ROCA_GuidedMissile").label)) == 1, "Each magazine has its own entry in the menu", string.Join(" | ", menu.Select(o => o.Label))); }
+                Check(option is { Disabled: false }, "Load " + n + ": a colonist is offered to load it", option?.Label ?? string.Join(" | ", menu.Select(o => o.Label)));
+                if (option == null) { break; }
+                option.action();
+                string report = mechanitor.jobs.curDriver?.GetReport();
+                for (int i = 0; i < 3000 && loiter.RemainingCharges < n; i++, ticks++) { Find.TickManager.DoSingleTick(); if (i % 200 == 0) { yield return 1; } }
+                Check(loiter.RemainingCharges == n && atgm.RemainingCharges == 2, "Load " + n + ": it goes into the right magazine", loiter.RemainingCharges + "/2 in " + ticks + " ticks, \"" + report + "\"");
+                mechanitor.jobs.StopAll();
+            }
+            Check(laid.All(t => t.Destroyed), "Both munitions are used up");
+            FloatMenuOption full = FloatMenuMakerMap.GetOptions(new List<Pawn> { mechanitor }, carrier.DrawPos, out _).FirstOrDefault(o => o.Label.StartsWith(load));
+            Check(full is { Disabled: true }, "A full magazine takes no more", full?.Label);
+            Steady();
+            Check(Button(loiterDef) is { Disabled: false }, "Reloaded, the button works again");
+
+            // at empty ground: it circles, then falls on the spot
+            loiter.verb.OrderForceTarget(field);
+            bool came = false, over = false;
+            IntVec3 last = IntVec3.Invalid;
+            for (int i = 0; i < 6000 && !over; i++)
+            {
+                Find.TickManager.DoSingleTick();
+                Thing missile = Flying("FFF_Incoming_LightLoiter").FirstOrDefault();
+                if (missile != null) { came = true; last = missile.Position; }
+                over = came && missile == null;
+                if (i % 100 == 0) { yield return 1; }
+            }
+            Check(came && over && last.DistanceTo(field) < 6f, "Aimed at empty ground, it waits and then lands near the spot", "landed " + (last - field));
+
+            // a carrier from an older save
+            Steady();
+            carrier.abilities.RemoveAbility(loiterDef);
+            atgm.RemainingCharges = 1;
+            Check(Button(loiterDef) == null, "An older carrier has no such button");
+            WorldComponent_ROCAProgression.GiveMissingMechAbilities();
+            Check(carrier.abilities.GetAbility(loiterDef) is { RemainingCharges: 2 } && Button(loiterDef) is { Disabled: false } && carrier.abilities.abilities.Count == 2 && atgm.RemainingCharges == 1, "Bringing the save up to date gives it one, and leaves the rest alone");
+
+            // the enemy's: what it may choose for itself
+            Remove(carrier);
+            TickFor(60); // the munition aimed at empty ground has only just gone off where the raider will stand
+            Pawn Carrier(Faction f, IntVec3 at)
+            {
+                Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_MGCarrier"), f, PawnGenerationContext.NonPlayer, forceGenerateNewPawn: true));
+                GenSpawn.Spawn(p, at, map, Rot4.West);
+                return p;
+            }
+            Pawn raider = Carrier(enemy, field), prey = Carrier(Faction.OfPlayer, post);
+            prey.stances.stunner.StunFor(20000, null, addBattleLog: false);
+            Ability theirs = raider.abilities.GetAbility(loiterDef);
+            AbilityDef Choice(Pawn who, Thing at) => JobGiver_AIFightEnemy.GetAbilityJob(who, at)?.ability?.def;
+            Check(Choice(raider, prey) == atgmDef, "In plain sight an enemy carrier spends its guided missiles first", Choice(raider, prey)?.defName ?? "nothing");
+            raider.abilities.GetAbility(atgmDef).RemainingCharges = 0;
+            Check(Choice(raider, prey) == loiterDef, "Then it chooses the loitering munition", Choice(raider, prey)?.defName ?? "nothing");
+            map.roofGrid.SetRoof(prey.Position, RoofDefOf.RoofConstructed);
+            Check(Choice(raider, prey) == null, "Not at anyone under a roof, whom the seeker cannot see", Choice(raider, prey)?.defName);
+            map.roofGrid.SetRoof(prey.Position, null);
+            map.roofGrid.SetRoof(raider.Position, RoofDefOf.RoofRockThick);
+            Check(Choice(raider, prey) == null, "Not from under a mountain", Choice(raider, prey)?.defName);
+            map.roofGrid.SetRoof(raider.Position, null);
+            Thing block = GenSpawn.Spawn(ThingMaker.MakeThing(ThingDefOf.Wall, ThingDefOf.Steel), post + new IntVec3(0, 0, 3), map);
+            Check(Choice(raider, block) == null, "Not at a building", Choice(raider, block)?.defName);
+            block.Destroy();
+            prey.abilities.GetAbility(atgmDef).RemainingCharges = 0;
+            Check(Choice(prey, raider) == null && prey.abilities.GetAbility(loiterDef).RemainingCharges == 2, "The player's own carrier never launches without an order", Choice(prey, raider)?.defName);
+
+            // and in a real attack, left to its own thinking. A vehicle nobody controls is no threat to it, but the mechanitor in the open is;
+            // the seeker then takes the strongest it finds near by, which is the vehicle beside.
+            mechanitor.jobs.StopAll();
+            mechanitor.Position = post + new IntVec3(0, 0, -2);
+            mechanitor.Notify_Teleported();
+            mechanitor.stances.stunner.StunFor(3000, null, addBattleLog: false);
+            Verse.AI.Group.LordMaker.MakeNewLord(enemy, new LordJob_AssaultColony(enemy, canKidnap: false, canTimeoutOrFlee: false, canSteal: false), map, new List<Pawn> { raider });
+            HashSet<int> sent = new HashSet<int>();
+            // Only the missiles count, not the raider's machine gun, whose wounds name the gun: more damage within half a second of one coming down.
+            float Blasted() => prey.Dead || prey.Destroyed ? 999f : prey.health.hediffSet.hediffs.OfType<Hediff_Injury>().Where(h => h.sourceDef != raider.equipment.Primary?.def).Sum(h => h.Severity);
+            HashSet<int> inbound = new HashSet<int>();
+            bool struck = false, seen = false;
+            float blasted = 0f;
+            int waited = 0, landed = -1000;
+            for (; waited < 5000 && raider.Spawned && !(sent.Count == 2 && struck); waited++)
+            {
+                Find.TickManager.DoSingleTick();
+                foreach (Thing m in Flying("FFF_Launch_LightLoiter")) { if (sent.Add(m.thingIDNumber)) { Info("Launched at " + raider.mindState.enemyTarget); } }
+                if (sent.Count == 1 && !seen)
+                {
+                    seen = true;
+                    TickFor(15);
+                    Find.CameraDriver.SetRootPosAndSize(raider.DrawPos + new Vector3(-3f, 0f, 1f), 7f);
+                    foreach (int w in Shot("41d_Carrier_EnemyLoiter", 0.1)) { yield return w; }
+                }
+                HashSet<int> now = Flying("FFF_Incoming_LightLoiter").Select(m => m.thingIDNumber).ToHashSet();
+                if (inbound.Any(id => !now.Contains(id))) { landed = waited; }
+                struck |= waited - landed <= 30 && Blasted() > blasted;
+                if (waited - landed > 30) { blasted = Blasted(); }
+                inbound = now;
+                if (waited % 60 == 0) { yield return 1; }
+            }
+            Check(sent.Count == 2 && theirs.RemainingCharges == 0, "In an attack the enemy carrier launches both by itself", sent.Count + " launched, " + theirs.RemainingCharges + " left, " + waited + " ticks");
+            Check(struck, "And hits the player's vehicle", prey.Dead ? "destroyed" : "damage " + Hurt(prey).ToString("0"));
+            if (sent.Count < 2 || !struck) { Info("Raider: " + Fate(raider)); Info("Prey: " + Fate(prey)); }
+            Check(!raider.Spawned || Choice(raider, prey) == null, "With both gone it chooses neither missile", Choice(raider, prey)?.defName);
+            for (int i = 0; i < 3000 && (Flying("FFF_Launch_LightLoiter").Count > 0 || Flying("FFF_Incoming_LightLoiter").Count > 0 || i < 200); i++) { Find.TickManager.DoSingleTick(); if (i % 100 == 0) { yield return 1; } }
+            Remove(raider);
+            Remove(prey);
+            Check(errors.Count == errorsBefore, "No errors with the carrier", string.Join(" | ", errors.Skip(errorsBefore)));
+
+            Remove(mechanitor);
+            foreach ((Pawn p, IntVec3 cell) in away) { GenSpawn.Spawn(p, cell, map); }
+            Find.Selector.ClearSelection();
         }
 
         /// <summary>The armoured walker's three main guns: how often each is issued, how it sits on the hull from four sides, and a live shot with each at a wall.</summary>
@@ -9250,12 +10006,12 @@ namespace ROCA_AutoTest
                     // Reaching the age limit during the course: the result is awaited.
                     long age = trainee.ageTracker.AgeBiologicalTicks;
                     int serving = ROCARankUtil.ColonySoldierCount();
-                    trainee.ageTracker.AgeBiologicalTicks = 31L * GenDate.TicksPerYear;
-                    ROCA_DMCSettingsDef.Settings.serviceAgeLimit = 30;
+                    trainee.ageTracker.AgeBiologicalTicks = 59L * GenDate.TicksPerYear;
+                    ROCA_DMCSettingsDef.Settings.serviceLimits = true;
                     DMCServiceAge.Check();
                     Check(ROCARankUtil.IsSoldier(trainee), run + "a trainee past the age limit is not discharged during the course");
                     Check(ROCARankUtil.ColonySoldierCount() == serving, run + "nor is anyone else in the squad", ROCARankUtil.ColonySoldierCount() + "/" + serving);
-                    ROCA_DMCSettingsDef.Settings.serviceAgeLimit = 0;
+                    ROCA_DMCSettingsDef.Settings.serviceLimits = false;
                     trainee.ageTracker.AgeBiologicalTicks = age;
                     Thing shuttle = quest.PartsListForReading.OfType<QuestPart_ROCATrainingShuttle>().First().shuttle;
                     for (int i = 0; i < 40 && !shuttle.Spawned; i++) { TickFor(100); yield return 1; }
@@ -9281,7 +10037,22 @@ namespace ROCA_AutoTest
 
                     // Skip the days of the course itself.
                     course.delayTicks = 300;
-                    for (int i = 0; i < 40 && !(quest.State != QuestState.Ongoing && trainee.Spawned); i++) { TickFor(100); yield return 1; }
+                    // Watched tick by tick: the transport takes off 60 ticks after letting the trainee out.
+                    bool Home() => quest.State != QuestState.Ongoing && trainee.Spawned;
+                    List<Thing> Ships() => map.listerThings.ThingsOfDef(ROCATransports.Def.shipThing);
+                    bool flownBack = false;
+                    for (int i = 0; i < 40 && !Home(); i++)
+                    {
+                        for (int k = 0; k < 100 && !Home(); k++)
+                        {
+                            TickFor(1);
+                            flownBack |= Ships().Any(t => t.TryGetComp<CompTransporter>().innerContainer.Contains(trainee));
+                        }
+                        yield return 1;
+                    }
+                    Check(flownBack && Ships().Count == 1, run + "a transport brings the trainee back", "aboard " + flownBack + ", " + Ships().Count + " on the map");
+                    TickFor(130);
+                    Check(Ships().Count == 0, run + "and leaves again", Ships().Count + " on the map");
                     Check(ROCARankUtil.GetRank(trainee) == target, run + "graduation confers the rank", ROCARankUtil.GetRank(trainee)?.defName);
                     Check(quest.State == QuestState.EndedSuccess && trainee.Spawned, run + "the trainee is returned and the quest succeeds", quest.State + ", spawned " + trainee.Spawned);
                     Letter letter = Find.LetterStack.LettersListForReading.LastOrDefault(l => l.def == LetterDefOf.PositiveEvent);

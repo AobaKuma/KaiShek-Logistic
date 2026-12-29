@@ -177,14 +177,15 @@ namespace ROCALogistic
 
     /// <summary>
     /// M6 人員派遣: the DMC borrows 1–3 soldiers of at least a given rank for some days. They are picked
-    /// when the order is issued and named in it. On acceptance a shuttle takes them; they come back by
-    /// drop pod, often wounded. Anyone killed on loan fails the order.
+    /// when the order is issued and named in it. On acceptance a transport lands and waits for them to board; another one
+    /// brings them back, often wounded. Not boarding in time, or anyone killed on loan, fails the order.
     /// </summary>
     public class QuestNode_Root_DMCPersonnelLoan : QuestNode
     {
         public IntRange count = new IntRange(1, 3);
         public int minEnlistedRankOrder = 3;
         public FloatRange loanDays = new FloatRange(6f, 10f);
+        public float boardingDays = 1f;
         public float deathChance = 0.08f;
         public float injuryChance = 0.45f;
 
@@ -221,6 +222,7 @@ namespace ROCALogistic
                 mapParent = map.Parent,
                 pawns = picked,
                 loanTicks = Mathf.RoundToInt(days * GenDate.TicksPerDay),
+                boardingTicks = Mathf.RoundToInt(boardingDays * GenDate.TicksPerDay),
                 deathChance = deathChance,
                 injuryChance = injuryChance,
             });
@@ -229,6 +231,7 @@ namespace ROCALogistic
             {
                 new Verse.Grammar.Rule_String("loanedPawns", picked.Select(p => p.LabelShort).ToCommaList(true)),
                 new Verse.Grammar.Rule_String("loanDays", days.ToString("0.#")),
+                new Verse.Grammar.Rule_String("boardingTime", Mathf.RoundToInt(boardingDays * GenDate.TicksPerDay).ToStringTicksToPeriod()),
             });
         }
     }
@@ -240,10 +243,17 @@ namespace ROCALogistic
         public MapParent mapParent;
         public List<Pawn> pawns = new List<Pawn>();
         public int loanTicks;
+        public int boardingTicks = GenDate.TicksPerDay;
         public float deathChance;
         public float injuryChance;
         private int leftTick = -1;
         private List<Pawn> away = new List<Pawn>();
+        private Thing transport;
+        private int boardByTick = -1;
+
+        public Thing Transport => transport;
+        private string TransportTag => "Quest" + quest.id + ".ROCA_LoanTransport";
+        private string Names => pawns.Select(p => p.LabelShort).ToCommaList(true);
 
         public override bool QuestPartReserves(Pawn p) => pawns.Contains(p);
 
@@ -265,29 +275,72 @@ namespace ROCALogistic
         {
             base.Enable(receivedArgs);
             Map map = mapParent?.Map;
-            if (map == null || pawns.Any(p => p == null || p.Dead || !p.Spawned || p.Downed || p.Map != map || p.Faction != Faction.OfPlayer))
+            if (map == null || pawns.Any(p => !Available(p) || !p.Spawned || p.Downed || p.Map != map))
             {
                 Messages.Message("ROCA_DMC_M6_Unavailable".Translate(), MessageTypeDefOf.RejectInput, false);
                 quest.End(QuestEndOutcome.Unknown);
                 return;
             }
-            foreach (Pawn p in pawns)
+            SendTransport(map);
+            Find.LetterStack.ReceiveLetter("ROCA_DMC_M6_BoardLabel".Translate(), "ROCA_DMC_M6_BoardText".Translate(Names, boardingTicks.ToStringTicksToPeriod()),
+                LetterDefOf.NeutralEvent, new LookTargets(pawns), null, quest);
+        }
+
+        private static bool Available(Pawn p) => p != null && !p.Dead && !p.Destroyed && p.Faction == Faction.OfPlayer;
+
+        private void SendTransport(Map map)
+        {
+            transport = ROCATransports.Collect(map, pawns, pawns[0].PositionHeld, TransportTag);
+            boardByTick = Find.TickManager.TicksGame + boardingTicks;
+        }
+
+        private void BoardingTick(int now)
+        {
+            if (now >= boardByTick || pawns.Any(p => !Available(p)))
             {
-                p.jobs?.StopAll();
-                p.DeSpawn();
-                Find.WorldPawns.PassToWorld(p, PawnDiscardDecideMode.KeepForever);
-                away.Add(p);
+                Messages.Message("ROCA_DMC_M6_Missed".Translate(Names), MessageTypeDefOf.NegativeEvent);
+                quest.End(QuestEndOutcome.Fail);
             }
+            else if ((transport == null || transport.Destroyed) && mapParent?.Map is { } map)
+            {
+                SendTransport(map);
+                Messages.Message("ROCA_DMC_M6_TransportLost".Translate(), new LookTargets(pawns), MessageTypeDefOf.NegativeEvent);
+            }
+        }
+
+        /// <summary>Taking off with everyone aboard.</summary>
+        protected override void ProcessQuestSignal(Signal signal)
+        {
+            base.ProcessQuestSignal(signal);
+            if (signal.tag != TransportTag + ".SentSatisfied" || leftTick >= 0)
+            {
+                return;
+            }
+            transport = null;
+            away.AddRange(pawns.Where(Available));
             leftTick = Find.TickManager.TicksGame;
             Find.LetterStack.ReceiveLetter("ROCA_DMC_M6_LeftLabel".Translate(),
-                "ROCA_DMC_M6_LeftText".Translate(pawns.Select(p => p.LabelShort).ToCommaList(true), (loanTicks / (float)GenDate.TicksPerDay).ToString("0.#")),
+                "ROCA_DMC_M6_LeftText".Translate(Names, (loanTicks / (float)GenDate.TicksPerDay).ToString("0.#")),
                 LetterDefOf.NeutralEvent, null, null, quest);
         }
+
+        private bool Boarding => State == QuestPartState.Enabled && leftTick < 0 && boardByTick >= 0;
+        private string BoardingTimeLeft => Mathf.Max(0, boardByTick - Find.TickManager.TicksGame).ToStringTicksToPeriod();
+
+        public override AlertReport AlertReport => Boarding && transport != null && transport.Spawned ? AlertReport.CulpritIs(transport) : AlertReport.Inactive;
+
+        public override string AlertLabel => "ROCA_DMC_M6_BoardAlert".Translate();
+
+        public override string AlertExplanation => "ROCA_DMC_M6_BoardText".Translate(Names, BoardingTimeLeft);
 
         public override string DescriptionPart
         {
             get
             {
+                if (Boarding)
+                {
+                    return "ROCA_DMC_M6_BoardProgress".Translate(BoardingTimeLeft);
+                }
                 if (State != QuestPartState.Enabled || leftTick < 0)
                 {
                     return null;
@@ -301,7 +354,16 @@ namespace ROCALogistic
         {
             base.QuestPartTick();
             int now = Find.TickManager.TicksGame;
-            if (now % CheckInterval != 0 || leftTick < 0 || now - leftTick < loanTicks)
+            if (now % CheckInterval != 0)
+            {
+                return;
+            }
+            if (leftTick < 0)
+            {
+                BoardingTick(now);
+                return;
+            }
+            if (now - leftTick < loanTicks)
             {
                 return;
             }
@@ -349,14 +411,7 @@ namespace ROCALogistic
             away.Clear();
             if (map != null && back.Count > 0)
             {
-                foreach (Pawn p in back)
-                {
-                    if (Find.WorldPawns.Contains(p))
-                    {
-                        Find.WorldPawns.RemovePawn(p);
-                    }
-                }
-                DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, back.Cast<Thing>(), 110, false, false, true, false, true, null);
+                ROCATransports.Deliver(map, back);
             }
             if (sendLetter)
             {
@@ -377,22 +432,19 @@ namespace ROCALogistic
         public override void Cleanup()
         {
             base.Cleanup();
+            if (transport != null && !transport.Destroyed)
+            {
+                SendShuttleAwayQuestPartUtility.SendAway(transport, dropEverything: true);
+            }
             // Quest cancelled or the DMC gone while they were away: send everyone home unharmed.
             if (away.Count > 0)
             {
                 Map map = mapParent?.Map ?? Find.AnyPlayerHomeMap;
                 List<Pawn> back = away.Where(p => p != null && !p.Dead && !p.Discarded).ToList();
                 away.Clear();
-                foreach (Pawn p in back)
-                {
-                    if (Find.WorldPawns.Contains(p))
-                    {
-                        Find.WorldPawns.RemovePawn(p);
-                    }
-                }
                 if (map != null && back.Count > 0)
                 {
-                    DropPodUtility.DropThingsNear(DropCellFinder.TradeDropSpot(map), map, back.Cast<Thing>(), 110, false, false, true, false, true, null);
+                    ROCATransports.Deliver(map, back);
                 }
             }
         }
@@ -407,6 +459,9 @@ namespace ROCALogistic
             Scribe_Values.Look(ref deathChance, "deathChance");
             Scribe_Values.Look(ref injuryChance, "injuryChance");
             Scribe_Values.Look(ref leftTick, "leftTick", -1);
+            Scribe_Values.Look(ref boardingTicks, "boardingTicks", GenDate.TicksPerDay);
+            Scribe_Values.Look(ref boardByTick, "boardByTick", -1);
+            Scribe_References.Look(ref transport, "transport");
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 pawns ??= new List<Pawn>();

@@ -10,11 +10,11 @@
 
     <li>graduateLetterLabel->[traineeName]結訓</li>
     <li>graduateLetterLabel->[traineeName]晉升[newRank]</li>
-    <li>graduateLetterText->[traineeName]已通過[courseName]，奉[issuerFactionName]命令由[oldRank]晉升為[newRank]，正搭空投艙返回。\n\n結訓報告記載其[skillName]進步顯著，教官們也把[traineeName]「[traitName]」的毛病給操掉了。</li>
+    <li>graduateLetterText->[traineeName]已通過[courseName]，奉[issuerFactionName]命令由[oldRank]晉升為[newRank]，正搭運輸機返回。\n\n結訓報告記載其[skillName]進步顯著，教官們也把[traineeName]「[traitName]」的毛病給操掉了。</li>
 
     <li>graduateNoTraitLetterLabel->[traineeName]結訓</li>
     <li>graduateNoTraitLetterLabel->[traineeName]晉升[newRank]</li>
-    <li>graduateNoTraitLetterText->[traineeName]已通過[courseName]，奉[issuerFactionName]命令由[oldRank]晉升為[newRank]，正搭空投艙返回。\n\n教官們在[traineeName]身上挑不出需要矯正的地方，便把多出來的時數全用在課程上。結訓報告評定[traineeName]的[skillName]遠高於同階標準。</li>
+    <li>graduateNoTraitLetterText->[traineeName]已通過[courseName]，奉[issuerFactionName]命令由[oldRank]晉升為[newRank]，正搭運輸機返回。\n\n教官們在[traineeName]身上挑不出需要矯正的地方，便把多出來的時數全用在課程上。結訓報告評定[traineeName]的[skillName]遠高於同階標準。</li>
 
     <li>capturedLetterLabel->學員遭扣押：[traineeName]</li>
     <li>capturedLetterLabel->[traineeName]遭[issuerFactionName]扣押</li>
@@ -28,7 +28,7 @@
     <li>refresherMissedLetterText->[askerName]派來的聯絡運輸機沒等到[traineeName]就起飛了。[issuerFactionName]已把[courseName]的名額讓給其他人選。之後可以再申請一次。</li>
 
     <li>refresherLetterLabel->[traineeName]完成進修</li>
-    <li>refresherLetterText->[traineeName]已在[issuerFactionName]訓練營完成 [courseDays] 天的[courseName]，正搭空投艙返回。</li>
+    <li>refresherLetterText->[traineeName]已在[issuerFactionName]訓練營完成 [courseDays] 天的[courseName]，正搭運輸機返回。</li>
   </ROCA_OfficerTrainingLetters.rulePack.rulesStrings>
 
   <!-- ===================== 供應鏈信件 ===================== -->

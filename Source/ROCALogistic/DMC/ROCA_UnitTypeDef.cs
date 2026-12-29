@@ -65,6 +65,9 @@ namespace ROCALogistic
     {
         public int order = 0;
 
+        /// <summary>Only ever a support unit: the colony itself cannot become one, so it needs no brigade tag and no equipment.</summary>
+        public bool supportOnly = false;
+
         /// <summary>The type as it appears in the brigade's name.</summary>
         [MustTranslate]
         public string brigadeTag;
@@ -97,7 +100,7 @@ namespace ROCALogistic
             ordered ??= DefDatabase<ROCA_UnitTypeDef>.AllDefsListForReading.OrderBy(d => d.order).ToList();
 
         /// <summary>What every colony starts as (infantry).</summary>
-        public static ROCA_UnitTypeDef Default => Ordered.FirstOrDefault();
+        public static ROCA_UnitTypeDef Default => Ordered.FirstOrDefault(u => !u.supportOnly);
 
         /// <summary>Whether any unit type can request this item, at any cooperation level.</summary>
         public static bool IssuesAnywhere(ThingDef def) =>
@@ -170,9 +173,13 @@ namespace ROCALogistic
             {
                 yield return "requiredOfficerBranch needs requiredOfficerRank.";
             }
-            if (brigadeTag.NullOrEmpty())
+            if (brigadeTag.NullOrEmpty() && !supportOnly)
             {
                 yield return "brigadeTag is required.";
+            }
+            if (supportOnly && formations.NullOrEmpty())
+            {
+                yield return "supportOnly needs formations.";
             }
             if (formations.Any(f => f.size == null || f.label.NullOrEmpty() || f.supports.NullOrEmpty()))
             {

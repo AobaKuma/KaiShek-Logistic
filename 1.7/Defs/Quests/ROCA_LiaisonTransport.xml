@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ======================= 聯絡運輸機（軍官受訓接送用） =======================
-       移植自 DMS 的軌道運輸機。只用 Core 定義（ShuttleIncoming/Leaving 的 thingClass、
-       ShuttleWorldObjectBase），不需 Royalty。
-       貼圖為佔位：Things/Building/Misc/ROCA/TransportShuttle（暫用 DMS HeavyTransportLifter）。 -->
+  <!-- ======================= 聯絡運輸機（受訓接送、任務接應、空中支援） =======================
+       移植自 DMS 的軌道運輸機。只用 Core 定義（ShuttleWorldObjectBase），不需 Royalty。
+       外形：CH-47SD 機身＋ Bell X-22A 式的四具傾轉涵道風扇，由 Source/Art/krita_liaison_transport.py 產生。
+       停在地上用 TransportShuttle（看得到槳葉），起降途中用 TransportShuttle_Flying（風扇轉動）。
+       可朝四個方向降落：size、drawSize、陰影都以朝北為準。朝向由 ROCALandingSpots 找落點時一併決定，
+       起降途中由 LiaisonTransportIncoming/Leaving 依朝向轉換；angleCurve、rotationCurve 以朝東為準。 -->
 
   <TransportShipDef>
     <defName>ROCA_Ship_LiaisonTransport</defName>
@@ -16,6 +18,12 @@
     <maxLaunchDistance>85</maxLaunchDistance>
   </TransportShipDef>
 
+  <!-- 任務地點的接應（M11、M12）：等玩家下令起飛，順便載我們的人回殖民地 -->
+  <ShipJobDef>
+    <defName>ROCA_WaitForRideHome</defName>
+    <jobClass>ROCALogistic.ShipJob_ROCAWaitForRideHome</jobClass>
+  </ShipJobDef>
+
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_LiaisonTransport</defName>
     <label>liaison transport</label>
@@ -26,15 +34,15 @@
     <blockWind>true</blockWind>
     <passability>Impassable</passability>
     <fillPercent>1.0</fillPercent>
-    <size>(5,3)</size>
+    <size>(3,5)</size>
     <drawHighlight>true</drawHighlight>
     <highlightColor>(0.56, 0.62, 0.9)</highlightColor>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/TransportShuttle</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(7,5)</drawSize>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,7)</drawSize>
       <shadowData>
-        <volume>(4.1, 1.0, 1.8)</volume>
+        <volume>(1.8, 1.0, 4.1)</volume>
         <offset>(0, 0, -0.1)</offset>
       </shadowData>
     </graphicData>
@@ -49,7 +57,8 @@
       <ChunkSlagSteel>4</ChunkSlagSteel>
       <ComponentIndustrial>4</ComponentIndustrial>
     </killedLeavings>
-    <rotatable>false</rotatable>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>East</defaultPlacingRot>
     <selectable>true</selectable>
     <uiIconScale>1.3</uiIconScale>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
@@ -65,7 +74,10 @@
       <li>ITab_ContentsTransporter</li>
     </inspectorTabs>
     <comps>
-      <li Class="CompProperties_Shuttle" />
+      <li Class="CompProperties_Shuttle">
+        <!-- 玩家派它飛往別的地圖時，原版靠這個決定降落的機型；不填就會用皇權的穿梭機 -->
+        <shipDef>ROCA_Ship_LiaisonTransport</shipDef>
+      </li>
       <li Class="CompProperties_Transporter">
         <massCapacity>2000</massCapacity>
         <max1PerGroup>true</max1PerGroup>
@@ -81,16 +93,17 @@
   </ThingDef>
 
   <ThingDef Name="ROCA_LiaisonTransportSkyfallerBase" ParentName="SkyfallerBase" Abstract="True">
+    <rotatable>true</rotatable>
     <graphicData>
-      <texPath>Things/Building/Misc/ROCA/TransportShuttle</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttle_Flying</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>CutoutFlying</shaderType>
-      <drawSize>(7,5)</drawSize>
+      <drawSize>(5,7)</drawSize>
     </graphicData>
     <skyfaller>
       <movementType>Decelerate</movementType>
       <shadow>Things/Skyfaller/SkyfallerShadowRectangle</shadow>
-      <shadowSize>(5.5,3.5)</shadowSize>
+      <shadowSize>(3.5,5.5)</shadowSize>
       <motesPerCell>1</motesPerCell>
     </skyfaller>
   </ThingDef>
@@ -98,7 +111,7 @@
   <ThingDef ParentName="ROCA_LiaisonTransportSkyfallerBase">
     <defName>ROCA_LiaisonTransportIncoming</defName>
     <label>liaison transport (incoming)</label>
-    <thingClass>ShuttleIncoming</thingClass>
+    <thingClass>ROCALogistic.LiaisonTransportIncoming</thingClass>
     <skyfaller>
       <anticipationSound>Shuttle_Landing</anticipationSound>
       <anticipationSoundTicks>250</anticipationSoundTicks>
@@ -135,7 +148,7 @@
   <ThingDef ParentName="ROCA_LiaisonTransportSkyfallerBase">
     <defName>ROCA_LiaisonTransportLeaving</defName>
     <label>liaison transport (leaving)</label>
-    <thingClass>FlyShipLeaving</thingClass>
+    <thingClass>ROCALogistic.LiaisonTransportLeaving</thingClass>
     <skyfaller>
       <reversed>true</reversed>
       <anticipationSound>Shuttle_Leaving</anticipationSound>
@@ -174,7 +187,7 @@
     <defName>ROCA_TravelingLiaisonTransport</defName>
     <label>liaison transport</label>
     <description>A garrison-command liaison transport in flight.</description>
-    <expandingIconTexture>Things/Building/Misc/ROCA/TransportShuttle</expandingIconTexture>
+    <expandingIconTexture>Things/Building/Misc/ROCA/TransportShuttle_east</expandingIconTexture>
     <expandingIconDrawSize>1.6</expandingIconDrawSize>
   </WorldObjectDef>
 

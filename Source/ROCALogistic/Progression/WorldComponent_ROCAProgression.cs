@@ -15,7 +15,7 @@ namespace ROCALogistic
     /// </summary>
     public class WorldComponent_ROCAProgression : WorldComponent
     {
-        public const int CurrentVersion = 2;
+        public const int CurrentVersion = 3;
 
         private const string PackageId = "aoba.roca.armory";
 
@@ -40,7 +40,7 @@ namespace ROCALogistic
         private static readonly AccessTools.FieldRef<ResearchManager, Dictionary<ResearchProjectDef, float>> Progress =
             AccessTools.FieldRefAccess<ResearchManager, Dictionary<ResearchProjectDef, float>>("progress");
 
-        /// <summary>Research tree version this save was last brought up to. 0 = made before this component existed.</summary>
+        /// <summary>Version of the research tree and of the carrier's weapons this save was last brought up to. 0 = made before this component existed.</summary>
         private int version;
 
         private List<BossgroupDef> beaten = new List<BossgroupDef>();
@@ -106,8 +106,28 @@ namespace ROCALogistic
                     {
                         MigrateFirstTree(ModsConfig.IsActive("CETeam.CombatExtended"));
                     }
-                    MigrateIntelligence();
+                    if (from < 2)
+                    {
+                        MigrateIntelligence();
+                    }
+                    GiveMissingMechAbilities();
                 });
+            }
+        }
+
+        /// <summary>
+        /// Before version 3 the machine gun carrier had no loitering munitions. A pawn only gets the abilities of its kind when it is
+        /// generated, so carriers already in the save are given theirs here, loaded like a new one.
+        /// </summary>
+        public static void GiveMissingMechAbilities()
+        {
+            PawnKindDef carrier = DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_MGCarrier");
+            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive.Where(p => p.kindDef == carrier && p.abilities != null).ToList())
+            {
+                foreach (AbilityDef def in carrier.abilities.Where(a => pawn.abilities.GetAbility(a) == null))
+                {
+                    pawn.abilities.GainAbility(def);
+                }
             }
         }
 

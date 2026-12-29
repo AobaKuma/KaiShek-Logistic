@@ -117,7 +117,8 @@ namespace ROCALogistic
             wait.sendAwayIfAnyDespawnedDownedOrDead = new List<Thing> { officer };
             ship.AddJob(wait);
 
-            IntVec3 cell = ROCALandingSpots.Find(map, shuttle.def.Size, ground.Position);
+            IntVec3 cell = ROCALandingSpots.Find(map, shuttle.def.Size, ground.Position, out Rot4 facing);
+            shuttle.Rotation = facing;
             ship.ArriveAt(cell, map.Parent);
             sent = true;
             Find.LetterStack.ReceiveLetter("ROCA_Conferral_ArrivingLabel".Translate(),

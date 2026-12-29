@@ -7,7 +7,7 @@
   </ROCA_DMC_M11_PilotRescue.questNameRules.rulesStrings>
 
   <ROCA_DMC_M11_PilotRescue.questDescriptionRules.rulesStrings>
-    <li>questDescription->防御动员司令部作战命令：一名我军飞行员在飞行器严重受损后，于[map_definite]附近跳伞。飞行员身上的求救信标仍在工作，读数显示其位置在很长一段时间内没有任何移动。\n\n接受后，飞行员的位置会标示在世界地图上。同样接收到求救信标的无人军团正在从[edges]逼近。与飞行员接触并确认存活后，司令部将会派出运输机，在约[transportTime]后降落并撤离飞行员，在此之前请坚守位置。\n\n若飞行员死亡或被留下则任务失败，对我方的战线产生[frontLoss]影响。信标撑不了太久，若没有及时赶到，飞行员将落入无人军团手中。</li>
+    <li>questDescription->防御动员司令部作战命令：一名我军飞行员在飞行器严重受损后，于[map_definite]附近跳伞。飞行员身上的求救信标仍在工作，读数显示其位置在很长一段时间内没有任何移动。\n\n接受后，飞行员的位置会标示在世界地图上。同样接收到求救信标的无人军团正在从[edges]逼近。与飞行员接触并确认存活后，司令部将会派出运输机，在约[transportTime]后降落并撤离飞行员，在此之前请坚守位置。运输机也能顺便载我们的人回殖民地。\n\n若飞行员死亡或被留下则任务失败，对我方的战线产生[frontLoss]影响。信标撑不了太久，若没有及时赶到，飞行员将落入无人军团手中。</li>
     <li>edges(directions==1)->单一方向</li>
     <li>edges(directions==2)->最多两个方向</li>
     <li>edges(directions==3)->最多三个方向</li>

@@ -407,6 +407,47 @@
     </comps>
   </AbilityDef>
 
+  <!-- ============ 輕型巡飛彈（技能） ============ -->
+  <!--
+    飛彈與飛行、導引、盤旋都是 FFF 的 FFF_Missile_LightLoiter（製作條件見 ../Patches/ROCA_LightLoiter.xml，CE 數值在 FFF）。
+    射程、瞄準時間、搜尋半徑與再入延遲同 FFF 飛彈由單兵發射具發射時的數值（DMSE 的 Patch_FFF_Stinger.xml）；彈艙與裝填同上面的導引飛彈。
+    敵方運載車也會自己發射（條件見 CompAbilityEffect_LaunchLoiter.AICanTargetNow）；玩家的車只聽命令，不會自行消耗彈藥。
+  -->
+  <AbilityDef>
+    <defName>ROCA_Ability_MechLoiter</defName>
+    <label>launch loitering munition</label>
+    <description>Launch a light loitering munition from the vehicle's magazine. It climbs off the map and comes back down over the chosen spot, where its seeker dives on the most dangerous enemy it can see nearby. If it sees none, it loiters for a while, then falls on the chosen spot. It needs no line of sight, but cannot be launched from under a mountain or see anyone under a roof.\n\nEach launch uses one light loitering munition from the magazine; load more by selecting a colonist and right-clicking the vehicle.</description>
+    <iconPath>Things/Weapon/FFF_LightLoiter/Folded</iconPath>
+    <aiCanUse>true</aiCanUse>
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <!-- 彈艙 = 技能 charges。不可加 cooldownTicksRange：原版冷卻結束會把 charges 補滿。 -->
+    <charges>2</charges>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>55.9</range>
+      <minRange>6.9</minRange>
+      <warmupTime>3.5</warmupTime>
+      <requireLineOfSight>false</requireLineOfSight>
+      <soundCast>Shot_IncendiaryLauncher</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <targetParams>
+        <canTargetPawns>true</canTargetPawns>
+        <canTargetBuildings>true</canTargetBuildings>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilityMissileAmmo">
+        <ammoDef>FFF_Missile_LightLoiter</ammoDef>
+        <loadTicks>240</loadTicks>
+      </li>
+      <li Class="ROCALogistic.CompProperties_AbilityLaunchLoiter">
+        <seekRadius>12</seekRadius>
+        <reentryDelayTicks>90</reentryDelayTicks>
+      </li>
+    </comps>
+  </AbilityDef>
+
   <!-- ============ 反人員榴彈發射具（技能） ============ -->
   <ThingDef ParentName="BaseBullet">
     <defName>ROCA_Bullet_MechAPGrenade</defName>
@@ -456,7 +497,7 @@
   <JobDef>
     <defName>ROCA_LoadMissileMagazine</defName>
     <driverClass>ROCALogistic.JobDriver_LoadMissileMagazine</driverClass>
-    <reportString>loading guided missiles into TargetA.</reportString>
+    <reportString>loading missiles into TargetA.</reportString>
     <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
   </JobDef>
 

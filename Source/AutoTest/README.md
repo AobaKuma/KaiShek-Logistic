@@ -52,7 +52,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `61`～`63_*` | 裝甲連：編制與補給分頁、駕駛中的復仇者（`-Only armor -Exosuit`） |
 | `72`～`77_Avenger*` | 復仇者五個模塊的四個方向、防空系統的機槍掃射、火箭連射、機炮持在手上與開火（`-Only modules -Exosuit`，可再加 `-CombatExtended` 或 `-Dmse`） |
 | `78_UnmannedAvenger*`、`79_UnmannedAvenger_Intercept` | 無人駕駛的復仇者：裝備分頁、開火與攔截敵方空投艙；另測出擊、返航，以及 CE 下的彈匣、換彈按鈕、交付彈藥與命中體積（`-Only drone -Exosuit`，可再加 `-CombatExtended`） |
-| `81`～`83_*` | 兵籍年齡：人事分頁、入伍視窗、軍籍頁（`-Only age`） |
+| `81`～`83_*` | 服役年齡：人事分頁、入伍視窗、軍籍頁（`-Only age`） |
 | `60_Stinger_Worn`、`71_Javelin_Worn` | 背負的刺針與標槍發射具：五種體型（欄）、四個方向（列）（`-Only stinger`） |
 | `84_Coverall_Worn` | 保修員連身工作服：五種體型（欄）、四個方向（列），右側為地面圖示（`-Only coverall`） |
 | `85_FlightSuit_Worn` / `86_FlightSuit_Oxygen`（倒地：`_Downed`） | 飛行服與飛行頭盔：橘色配遮陽鏡、橄欖綠配氧氣面罩（`-Only flight`） |
@@ -76,6 +76,8 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `93b_Pallets_Plastic` | 三種塑膠貨盤：正面、側面、放上貨箱（`-Only crates`） |
 | `94_Containers` | 兩種配色的 2×3 補給貨櫃，各四個方向 |
 | `95_SupplyDepot` / `96_CommandNode` | 無人軍團前哨裡的補給貨櫃 |
+| `26a_Transport_Landing`～`26e_Transport_Takeoff` | 聯絡運輸機與原版帝國穿梭機並排：降落、停放、遠景、選取、起飛；`26f`～`26h_Transport_Rotations*` 為北、南、東、西四向同時降落、停放、起飛（`-Only transport`） |
+| `88_BlackBox_Wrecks`～`88_BlackBox_Home` | M12 回收黑盒子：兩套墜毀運輸機各四向、任務頁、墜機地點、拆黑盒子、等候中的運輸機、載人回到殖民地（`-Only blackbox`） |
 | `87_Pilot_Quest` / `87_Pilot_Found` / `87_Pilot_Pursuers` / `87_Pilot_Transport` / `87_Pilot_Takeoff` | M11 飛行員搜救：任務說明、倒地的飛行員、四個方向的追兵、等候中的運輸機、載著飛行員起飛（`-Only pilot`） |
 | `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、`67a`、`99_TOW_Worn`、`99b` 背負的拖式（後兩張在 `-Only stinger`）、標槍瞄準、升空與俯衝（`-Only antiarmor`） |
 | `96a`～`96d_WeaponBalance_*` | 武器平衡表：靶場量測中、量測後的表格（只在 `-Only balance1`～`balance4` 時執行，僅原版規則） |
@@ -84,6 +86,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `98_T91GMG_Worn`、`98a`～`98c` | T91 榴彈機槍：背負（五種體型、四個方向）、背著、架設射擊、朝北與朝西（`-Only t91`，可加 `-CombatExtended`） |
 | `72`～`80_*` | 守備、衛生、化學兵、保修連：編制與補給分頁、大面積煙幕（`-Only services`） |
 | `54` / `55_*Attached` | 配屬排：編制分頁與合併後的補給清單（`-Only formation`） |
+| `120_Aviation_*`～`123_Aviation_Standby` | 高空勤務中隊與空運支援中隊：編制分頁、選點時的機身虛影（可降落與不可降落）、六名涼山特勤隊員下機、待命的運輸機；另測起飛後組成遠行隊、降落到另一張地圖、遣返與冷卻天數（`-Only aviation`，程式在 `AutoTest.Aviation.cs`） |
 | `10_DMC_Enlist` | 入伍名單視窗 |
 | `11_DMC_Broadcast` / `12_DMC_DeadChannel` | 接觸前的招募廣播、崩潰後的死頻道 |
 | `13_Alert_FrontCritical` | 戰線危急警示 |
@@ -98,6 +101,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `22_MaskPouch_Paint` | 面具攜行袋的穿戴外觀與塗裝：五種體型（欄）、四個方向（列，西側應看不到），右側為迷彩、黑色、未塗裝的地面圖示。`22b_MaskPouch_BeltLine` 脫掉背心並把 BDU 改成淺灰，背帶末端應對齊 BDU 的腰帶線 |
 | `26_Guns` | 有自己貼圖的槍：左側徵召持槍、右側放在地上（`-Only guns`） |
 | `40_ArmouredWalker_Guns` | 裝甲步行者的三種主武器（列）與四個方向（欄）；`41_ArmouredWalker_Fires_*` 為各砲射擊瞬間。報告另列 80 臺的配發比例與實射結果（`-Only walkerguns`） |
+| `41a_Carrier_LoiterButton`～`41d_Carrier_EnemyLoiter` | 玩家的機槍運載車發射輕型巡飛彈：按鈕、升空、俯衝；另檢查兩發命中、打完停用、殖民者裝填、對空地盤旋後落下、機槍與導引飛彈不受影響、舊存檔的車補上技能、尾焰貼著彈尾、敵方的車自行發射兩發（不打屋頂下的人與建築，玩家的車不自動發射）（`-Only carrier`，可加 `-CombatExtended`） |
 | `25_RadioBackpack` | 背負式無線電（KY-38）的穿戴外觀：五種體型（欄）、四個方向（列）（`-Only radio`） |
 | `21a`／`21b_GasMask_*` | T3-75 面具收起／戴上：應在臉、鬍子、頭髮之上，頭盔之下；上排戴頭盔、下排未戴，各四個方向。`23a`／`23b` 為 T3-102（僅 CE） |
 | `24_AutoMask_NPC` | 毒氣中的 NPC（上排）自動戴上面具，殖民者（下排）不會；報告另列攜行袋每 tick 的耗時 |

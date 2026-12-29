@@ -77,7 +77,8 @@ namespace ROCALogistic
             wait.showGizmos = false;
             ship.AddJob(wait);
 
-            IntVec3 cell = FindLandingSpot(map);
+            IntVec3 cell = FindLandingSpot(map, out Rot4 facing);
+            shuttle.Rotation = facing;
             ship.ArriveAt(cell, map.Parent);
             ship.Start();
 
@@ -89,8 +90,8 @@ namespace ROCALogistic
         }
 
         /// <summary>Somewhere the passenger can walk to: one who can't board fails the quest.</summary>
-        protected virtual IntVec3 FindLandingSpot(Map map) =>
-            ROCALandingSpots.Find(map, shuttle.def.Size, passenger != null && passenger.Spawned && passenger.Map == map ? passenger.Position : IntVec3.Invalid);
+        protected virtual IntVec3 FindLandingSpot(Map map, out Rot4 facing) =>
+            ROCALandingSpots.Find(map, shuttle.def.Size, passenger != null && passenger.Spawned && passenger.Map == map ? passenger.Position : IntVec3.Invalid, out facing);
 
         public override void ExposeData()
         {
@@ -120,23 +121,31 @@ namespace ROCALogistic
         /// Where a transport lands, each tier requiring that people can walk between there and <paramref name="reachFrom"/>
         /// (if valid): safe landing-beacon zone, safe spot near the colony, safe random spot, relaxed safe spot,
         /// unsafe beacon zone, then vanilla's pick. Sized by the actual ship.
+        /// Every tier tries the ship in all four directions, starting with a random one; give it <paramref name="facing"/> before it lands.
         /// </summary>
-        public static IntVec3 Find(Map map, IntVec2 size, IntVec3 reachFrom)
+        /// <param name="size">Of the ship when facing north, as in its def.</param>
+        public static IntVec3 Find(Map map, IntVec2 size, IntVec3 reachFrom, out Rot4 facing)
         {
-            const int Attempts = 4;
+            const int Attempts = 4; // one for each direction
             Faction player = Faction.OfPlayer;
-            IntVec2 paddedSize = size + new IntVec2(2, 2);
+            IntVec2 border = new IntVec2(2, 2);
+            int first = Rand.Range(0, 4);
             bool Reachable(IntVec3 cell) => !reachFrom.IsValid || map.reachability.CanReach(reachFrom, cell, PathEndMode.Touch,
                 TraverseParms.For(TraverseMode.PassDoors, Danger.Deadly));
 
             bool hasBeacon = DropCellFinder.TryFindShipLandingArea(map, out IntVec3 beacon, out _);
-            if (hasBeacon && DropCellFinder.SkyfallerCanLandAt(beacon, map, size, player) && Reachable(beacon))
+            for (int i = 0; i < Attempts && hasBeacon; i++)
             {
-                return beacon;
+                facing = Facing(first + i);
+                if (DropCellFinder.SkyfallerCanLandAt(beacon, map, SizeFacing(size, facing), player) && Reachable(beacon))
+                {
+                    return beacon;
+                }
             }
             for (int i = 0; i < Attempts; i++)
             {
-                IntVec3 cell = DropCellFinder.TryFindSafeLandingSpotCloseToColony(map, size, player);
+                facing = Facing(first + i);
+                IntVec3 cell = DropCellFinder.TryFindSafeLandingSpotCloseToColony(map, SizeFacing(size, facing), player);
                 if (cell.IsValid && Reachable(cell))
                 {
                     return cell;
@@ -144,18 +153,21 @@ namespace ROCALogistic
             }
             for (int i = 0; i < Attempts; i++)
             {
-                if (DropCellFinder.FindSafeLandingSpot(out IntVec3 cell, player, map, 35, 15, 25, paddedSize) && Reachable(cell))
+                facing = Facing(first + i);
+                if (DropCellFinder.FindSafeLandingSpot(out IntVec3 cell, player, map, 35, 15, 25, SizeFacing(size, facing) + border) && Reachable(cell))
                 {
                     return cell;
                 }
             }
             for (int i = 0; i < Attempts; i++)
             {
-                if (DropCellFinder.FindSafeLandingSpot(out IntVec3 cell, player, map, 15, 8, 10, paddedSize) && Reachable(cell))
+                facing = Facing(first + i);
+                if (DropCellFinder.FindSafeLandingSpot(out IntVec3 cell, player, map, 15, 8, 10, SizeFacing(size, facing) + border) && Reachable(cell))
                 {
                     return cell;
                 }
             }
+            facing = Rot4.East; // the way vanilla's own shuttle stands
             if (hasBeacon)
             {
                 return beacon;
@@ -163,5 +175,10 @@ namespace ROCALogistic
             Log.Warning($"[ROCA] No safe and reachable landing spot on {map}; using vanilla's pick.");
             return DropCellFinder.GetBestShuttleLandingSpot(map, player);
         }
+
+        public static Rot4 Facing(int index) => new Rot4(index % 4);
+
+        /// <summary>The ground a ship of this size covers when turned; vanilla's landing checks know no rotation.</summary>
+        public static IntVec2 SizeFacing(IntVec2 size, Rot4 facing) => facing.IsHorizontal ? size.Rotated() : size;
     }
 }

@@ -56,4 +56,10 @@
   <ROCA_Unit_Maintenance.formations.0.label>维修排</ROCA_Unit_Maintenance.formations.0.label>
   <ROCA_Unit_Maintenance.formations.1.label>维修连</ROCA_Unit_Maintenance.formations.1.label>
   <ROCA_Unit_Maintenance.description>维持机械与步行框架运作的机修保障部队。配发零部件、钢材与机工连体服。</ROCA_Unit_Maintenance.description>
+  <ROCA_Unit_AirborneService.label>高空勤务中队</ROCA_Unit_AirborneService.label>
+  <ROCA_Unit_AirborneService.formations.0.label>高空勤务中队</ROCA_Unit_AirborneService.formations.0.label>
+  <ROCA_Unit_AirborneService.description>凉山特勤队的上级单位，用运输机把人员投送到需要的地方。</ROCA_Unit_AirborneService.description>
+  <ROCA_Unit_Airlift.label>空运支援中队</ROCA_Unit_Airlift.label>
+  <ROCA_Unit_Airlift.formations.0.label>空运支援中队</ROCA_Unit_Airlift.formations.0.label>
+  <ROCA_Unit_Airlift.description>保持运输机与机组待命，为战区内各部队运送人员与物资。</ROCA_Unit_Airlift.description>
 </LanguageData>

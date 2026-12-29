@@ -119,9 +119,9 @@ namespace ROCALogistic
         /// <summary>Why this colonist can never report for duty as things stand, or null. Soldiers already serving are not judged by it.</summary>
         public static string EnlistBlocker(Pawn p)
         {
-            if (DMCServiceAge.TooOld(p))
+            if (DMCServiceAge.TooOldToEnlist(p))
             {
-                return "ROCA_DMC_EnlistTooOld".Translate(DMCServiceAge.Limit);
+                return "ROCA_DMC_EnlistTooOld".Translate(ROCA_DMCSettingsDef.Settings.enlistAgeMax);
             }
             return CannotFight(p) ? "ROCA_DMC_EnlistNonviolent".Translate().ToString() : null;
         }
@@ -195,7 +195,7 @@ namespace ROCALogistic
             Text.Font = GameFont.Small;
             Rect desc = new Rect(inRect.x, inRect.y + 40f, inRect.width, 24f);
             float y = desc.y;
-            Dialog_DMC.Line(desc, ref y, "ROCA_DMC_EnlistDesc".Translate(ROCARankUtil.LowestRank?.LabelCap ?? "") + (DMCServiceAge.Limit > 0 ? "ROCA_DMC_EnlistAge".Translate(DMCServiceAge.Limit).ToString() : ""), Color.white,
+            Dialog_DMC.Line(desc, ref y, "ROCA_DMC_EnlistDesc".Translate(ROCARankUtil.LowestRank?.LabelCap ?? "") + (DMCServiceAge.Enabled ? "ROCA_DMC_EnlistAge".Translate(ROCA_DMCSettingsDef.Settings.enlistAgeMax).ToString() : ""), Color.white,
                 ROCA_DMCSettingsDef.Settings.enlistmentIssue.NullOrEmpty() ? null : "ROCA_DMC_EnlistIssueDesc".Translate(DMCIssue.EnlistmentIssueText()).ToString());
 
             Rect outRect = new Rect(inRect.x, desc.yMax + 6f, inRect.width, inRect.height - desc.yMax - 50f);

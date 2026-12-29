@@ -8,6 +8,9 @@
       SupportWorker_Barrage       砲擊（projectileDef/shells/scatterRadius/initialDelayTicks/intervalTicks）
       SupportWorker_SupplyDrop    補給空投（things）
       SupportWorker_Reinforcement 增援（factionDef 須非敵對 / points）
+      SupportWorker_AirAssault    運輸機載來固定人員（factionDef 須非敵對 / pawns）
+      SupportWorker_Airlift       運輸機降落待命，供玩家飛一趟
+    透過虛編單位呼叫時，實際冷卻是 cooldownDays × unitSupportCooldownFactor（2，在 ROCA_DMC_Settings.xml）。
   -->
 
   <!-- ===== 一般軍官 ===== -->
@@ -261,6 +264,32 @@
       <Steel>200</Steel>
       <Plasteel>30</Plasteel>
     </things>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 高空勤務中隊 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_LiangshanTeam</defName>
+    <label>Liangshan special forces</label>
+    <description>A liaison transport lands on the chosen spot and sets down six Liangshan special forces soldiers, who fight alongside the colony.</description>
+    <workerClass>ROCALogistic.SupportWorker_AirAssault</workerClass>
+    <cooldownDays>15</cooldownDays>
+    <factionDef>ROCA_DefenseMobilization</factionDef>
+    <pawns>
+      <ROCA_LiangshanTrooper>4</ROCA_LiangshanTrooper>
+      <ROCA_LiangshanSniper>1</ROCA_LiangshanSniper>
+      <ROCA_LiangshanSapper>1</ROCA_LiangshanSapper>
+    </pawns>
+  </ROCALogistic.ROCA_SupportDef>
+
+  <!-- ===== 空運支援中隊 ===== -->
+
+  <ROCALogistic.ROCA_SupportDef>
+    <defName>ROCA_Support_StandbyTransport</defName>
+    <label>standby transport</label>
+    <description>A liaison transport lands on the chosen spot and waits there until it is sent off. It flies people and cargo to a destination of your choice, unloads them there and returns to base.</description>
+    <workerClass>ROCALogistic.SupportWorker_Airlift</workerClass>
+    <cooldownDays>1.5</cooldownDays> <!-- 虛編單位 ×2 = 三天 -->
   </ROCALogistic.ROCA_SupportDef>
 
 </Defs>

@@ -1,89 +1,106 @@
 ROCA auto test - UI screenshots
-Written 2026-12-28 06:25:11, 45 s after mod load, world seed "rocaautotest"
-FINISHED - 60 passed, 0 failed, 0 errors and 1 warnings logged
+Written 2026-12-29 23:59:02, 127 s after mod load, world seed "rocaautotest"
+FINISHED - 68 passed, 0 failed, 0 errors and 2 warnings logged
 
 == Arrival
 PASS  The scenario's start dialog is shown
       Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Pittman (ROCA_Rank_Trooper), Lyra (ROCA_Rank_Trooper), Stench (ROCA_Rank_Trooper), Sora (ROCA_Rank_Trooper), Daniels (ROCA_Rank_Trooper)
+      Colonists: Taco (ROCA_Rank_Trooper), Henri (ROCA_Rank_Trooper), SJ (ROCA_Rank_Trooper), Lowell (ROCA_Rank_Trooper), Puppy (ROCA_Rank_Trooper)
 PASS  At least two colonists on the map   [5]
 PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
-PASS  The squad starts between 16 and 25 years old   [22, 25, 18, 17, 16]
+PASS  The squad starts between 16 and 25 years old   [21, 23, 24, 19, 16]
 PASS  Nobody in the starting squad is incapable of violence
 PASS  In contact with the Defense Mobilization Command from the start
 PASS  The DMC faction exists   [防禦動員司令部]
 PASS  Starts at cooperation level 2 with its merit   [ROCA_Coop_2, merit 100]
 PASS  Supplies can be requested from the start
-PASS  Starting kit: ROCA_T65K2AR   [3 / 2]
+PASS  Starting kit: ROCA_T65K2AR   [2 / 2]
 PASS  Starting kit: ROCA_M249SAW   [1 / 1]
 PASS  Starting kit: ROCA_Apparel_M1Helmet   [5 / 5]
-PASS  Starting kit: ROCA_Apparel_MaskPouch   [7 / 3]
+PASS  Starting kit: ROCA_Apparel_MaskPouch   [5 / 3]
 PASS  Starting kit: ROCA_Apparel_RadioBackpack   [1 / 1]
 PASS  Starting kit: ROCA_Apparel_JavelinLauncher   [1 / 1]
 PASS  Starting kit: ROCA_Weeder   [1 / 1]
+PASS  Starting kit: Ammo_556x45mmNATO_FMJ   [1500 / 1500]
+PASS  Starting kit: Ammo_9x19mmPara_FMJ   [150 / 150]
 PASS  Exactly one Javelin missile, already in its launcher   [1]
-      Weapons in hand: ROCA_T65AR, ROCA_T65AR, ROCA_T65K2AR, ROCA_T65AR_Bayonet, ROCA_T86AR
-      Scenario summary:  / 可能是由於今天沒燒香，無人軍團襲擊了在軌道上等待地面補給的母艦。 / 由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令。 / 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。 /  / 緊接著，無人軍團開始登陸，地面上的部隊被打散，彼此失去了聯繫。 / 排長決定在這裡紮營等待，直到母艦回來…… / 不過僅僅過了一個晚上，整個排就跑得只剩下五個人，排長也不在其中。 /  / 我們現在擁有的只是身上的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給，以及一枚沒人來得及打掉的標槍飛彈。 / 好在無線電還能用。防禦動員司令部仍在這顆星球上抵擋無人軍團，他們把我們編入了名冊，所有人都從二兵做起。 / 我們的目標是重新組建部隊，協助司令部守住戰線，並活到能夠歸隊的那一天。 /  / 幸運的是，我們在附近發現了一台被遺棄的重裝備…… /  / 是台割草機。 /  /  / 你將以失聯部隊派系開始遊戲。 / 5人開局。 / 你的殖民者年齡將介於16至25歲之間。 / 殖民者開局即以「二兵」身分在防禦動員司令部服役（合作等級 2，不需招募官）。 /  / 起始資源: /    -白銀 x1450 /    -生存食品包 x30 /    -醫療包 x10 /    -零件 x5 /    -割草機 /    -鐵製工兵鏟 /    -增強型戰術背心 /    -T65K2突擊步槍 x2 /    -M249班用自動武器 /    -M1鋼盔 x5 /    -T3-75面具袋 x3 /    -背負式無線電 /    -標槍飛彈發射具 /    -哈士奇 x1 /    -棉布 x300
+      Weapons in hand: ROCA_T91AR, ROCA_T91AR, ROCA_T91AR_Bayonet, ROCA_T86AR, ROCA_T91AR_Bayonet
+      Scenario summary:  / 可能是由於今天沒燒香，無人軍團襲擊了在軌道上等待地面補給的母艦。 / 由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令。 / 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。 /  / 緊接著，無人軍團開始登陸，地面上的部隊被打散，彼此失去了聯繫。 / 排長決定在這裡紮營等待，直到母艦回來…… / 不過僅僅過了一個晚上，整個排就跑得只剩下五個人，排長也不在其中。 /  / 我們現在擁有的只是身上的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給，以及一枚沒人來得及打掉的標槍飛彈。 / 好在無線電還能用。防禦動員司令部仍在這顆星球上抵擋無人軍團，他們把我們編入了名冊，所有人都從二兵做起。 / 我們的目標是重新組建部隊，協助司令部守住戰線，並活到能夠歸隊的那一天。 /  / 幸運的是，我們在附近發現了一台被遺棄的重裝備…… /  / 是台割草機。 /  /  / 你將以失聯部隊派系開始遊戲。 / 5人開局。 / 你的殖民者年齡將介於16至25歲之間。 / 殖民者開局即以「二兵」身分在防禦動員司令部服役（合作等級 2，不需招募官）。 /  / 起始資源: /    -白銀 x1450 /    -生存食品包 x30 /    -醫療包 x10 /    -零件 x5 /    -割草機 /    -鐵製工兵鏟 /    -增強型戰術背心 /    -T65K2突擊步槍 x2 /    -M249班用自動武器 /    -M1鋼盔 x5 /    -T3-75面具袋 x3 /    -背負式無線電 /    -標槍飛彈發射具 /    -哈士奇 x1 /    -棉布 x300 /    -5.56x45mm北約標準彈 (全金屬被甲彈) x1500 /    -9×19mm 魯格彈 (全金屬被甲彈) x150
 
 == Officer and NCO setup
-PASS  Pittman is an infantry lieutenant
-PASS  Lyra is a sergeant
-PASS  Pittman wears ROCA_Apparel_MaskPouch
-PASS  Lyra wears ROCA_Apparel_RadioBackpack
+PASS  Taco is an infantry lieutenant
+PASS  Henri is a sergeant
+PASS  Taco wears ROCA_Apparel_MaskPouch
+PASS  Henri wears ROCA_Apparel_RadioBackpack
 
-== Factions of the mod
-PASS  The Create world page includes each faction once   [ROCA_PLAN ROCA_GarrisonCommand ROCA_DefenseMobilization OutlanderCivil OutlanderRoughPig TribeCivil TribeRoughNeanderthal TribeSavageImpid PirateYttakin PirateWaster Empire TradersGuild Mechanoid Insect Entities Salvagers Ancients AncientsHostile HoraxCult]
-PASS  A new world needs nothing added
-PASS  Without the garrison there are neither contracts nor storage orders
-PASS  A garrison missing from a new world is left out
-PASS  An old save gets both factions   [第7地區衛戍部隊, 10 bases, leader Shady, Neutral]
-      Bases by faction: OutlanderCivil 6, TribeCivil 8, Empire 12, TribeRoughNeanderthal 9, PirateYttakin 10, TribeSavageImpid 8, OutlanderRoughPig 14, PirateWaster 14, TradersGuild 5, ROCA_PlayerColony 1, ROCA_GarrisonCommand 10
-PASS  A letter tells of them   [<color=#00BFFFFF>第7地區衛戍部隊</color>在這個星球上有 10 座基地。你可以與他們貿易，他們的軍需官也會委託你運送補給和保管貨物。 /  / 無人軍團也在這個星球上。它們的機械體正與防禦動員司令部作戰，只會襲擊已經加入司令部的殖民地。]
-PASS  Only once
-PASS  Contracts and storage orders can come
-PASS  The storyteller can draw them from 100 points on
-PASS  The garrison will send its first order in 3 to 5 days   [3.3]
-PASS  The garrison's first storage order   [暫時寄放 // 第7地區衛戍部隊的軍需官<color=#D09B61FF>Marin Vittet</color>想把 1 個封存步槍箱寄放在<color=#13BDD7FF>殖民地</color>，為期 7 天。補給庫的屋頂上個月塌了。所有人都說自己沒有動過那根柱子。 /  / 貨箱必須放在貨盤上，而且上方要有屋頂。如果露天的地方有空貨盤，貨箱會直接落在上面。 /  / 貨箱抵達後，你有 48 小時可以安置它。之後如果仍然放在外面，裡面的貨物就會逐漸損壞。 /  / 7 天後會有貨運艙前來取貨，並停留 3 天。完整度低於 50% 的貨物會被拒收。 /  / 如果你弄丟或弄壞了貨箱，與第7地區衛戍部隊的友好度會下降 5。]
-      Screenshot 93_Factions_Letter.png (PrintWindow)
+== Aviation squadrons
+PASS  Both squadrons exist at company size only
+PASS  Neither is what a colony starts as
+PASS  The colony itself cannot become one
+PASS  A company has no room for them yet
+PASS  Nor can a platoon slot take one
+PASS  A battalion forms both beside its company   [第2連（高空勤務中隊）; 第3連（空運支援中隊）]
+PASS  The command screen opens for 120_Aviation_Airborne
+      Screenshot 120_Aviation_Airborne.png (PrintWindow)
+PASS  The command screen opens for 120b_Aviation_Airlift
+      Screenshot 120b_Aviation_Airlift.png (PrintWindow)
+PASS  The command screen opens for 120c_Aviation_NotOwn
+      Screenshot 120c_Aviation_NotOwn.png (PrintWindow)
+PASS  The battalion commander can call both
+PASS  It does not land on a wall, and says why   [太空梭無法在此降落: 區域必須可以行走。]
+PASS  In a narrow gap it turns to fit   [北方]
+      Screenshot 121_Aviation_LandingGhost.png (PrintWindow)
+PASS  The Liangshan team is called and the cooldown runs   [30 days]
+PASS  It is ready again after 30 days; the other squadron is unaffected
+PASS  The transport lands on the chosen cell   [(106, 0, 31), (106, 0, 31)]
+      Screenshot 122_Aviation_Liangshan.png (PrintWindow)
+PASS  Six get out   [涼山部隊突擊兵, 涼山部隊突擊兵, 涼山部隊突擊兵, 涼山部隊突擊兵, 涼山部隊狙擊手, 涼山部隊工兵]
+PASS  They are armed DMC soldiers on our side   [ROCA_T91AR_UBGL, ROCA_XT68AR, ROCA_T91SAR, ROCA_T91AR, ROCA_XT98SR, ROCA_XT107SMG]
+PASS  They fight as one group for the colony
+PASS  The transport has left and is forgotten   [0 ships, before 0]
+PASS  They deal with two attackers   [6 of six still standing]
+PASS  After ten hours they march off   [LordToil_Travel]
+PASS  The standby transport is called   [3 days]
+PASS  It can be called again after three days   [3]
+PASS  It lands and is still waiting half a day later
+PASS  Empty, it can be sent home but not launched   [遣散, 指定裝載]
+PASS  It takes our people and goods
+PASS  With someone aboard it can be launched   [發射, 遣散, 卸下所有, 指定裝載]
+      Screenshot 123_Aviation_Standby.png (PrintWindow)
+PASS  An empty tile offers to form a caravan   [在此組織旅隊]
+PASS  The passenger arrives and forms a caravan
+PASS  with the cargo
+PASS  but not with the transport   [鋼鐵 x75]
+      Caravan commands: 
+PASS  That transport is gone for good   [0 ships]
+PASS  Chosen cell: the same transport lands on the other map   [(56, 0, 57) 南方]
+PASS  Chosen cell: the passenger gets out
+PASS  Chosen cell: the cargo is unloaded
+PASS  Chosen cell: and the transport flies home   [0 ships]
+PASS  Vanilla's pick: the same transport lands on the other map   [(86, 0, 24) 東方]
+PASS  Vanilla's pick: the passenger gets out
+PASS  Vanilla's pick: the cargo is unloaded
+PASS  Vanilla's pick: and the transport flies home   [0 ships]
+PASS  Dismissed, it puts everything back and leaves
+PASS  No errors along the way
 
-== Relations of NORIMCO
-PASS  The list on its Def: the command, pirates, insects, mechanoids   [ROCA_DefenseMobilization, Pirate, CannibalPirate, PirateYttakin, PirateWaster, Insect, Mechanoid]
-PASS  It has a name of its own   [無人軍團第11遠征集群]
-PASS  Every name its rules make is usable   [65 different, such as 無人軍團第11先遣集群, 無人軍團第11合成集群, 無人軍團第11攻勢集群, 無人軍團第11機械化集群, 無人軍團第11突擊集群, 無人軍團第11遠征集群, 無人軍團第12先遣集群, 無人軍團第12合成集群]
-PASS  In a new world the name is left alone
-PASS  Older save: it gets a new name   [無人軍團第8攻勢集群]
-PASS  Only once
-      Before the hourly check: CannibalPirate, Insect, Mechanoid, Pirate, PirateWaster, PirateYttakin, ROCA_DefenseMobilization, TribeCannibal, TribeSavage
-PASS  Within the hour it is hostile to these and nobody else   [CannibalPirate, Insect, Mechanoid, Pirate, PirateWaster, PirateYttakin, ROCA_DefenseMobilization // neutral: OutlanderCivil, TribeCivil, Empire, TribeRoughNeanderthal, TribeSavageImpid, OutlanderRoughPig, Ancients, AncientsHostile, HoraxCult, Entities, TradersGuild, Salvagers, ROCA_GarrisonCommand, TribeSavage, TribeCannibal]
-PASS  And to a colony that serves the command
-PASS  In service: raids, outposts and raids on stored cargo   [raid True, outpost True]
-PASS  Not in service, older save: it does not stand down in the middle of a fight
-PASS  It does once the fight is over
-PASS  A letter tells of it   [無人軍團不再與我們為敵 // 無人軍團正與防禦動員司令部作戰，不會理會沒有加入司令部的殖民地。只要我們沒有加入，它就不會襲擊我們。]
-      Screenshot 116_Norimco_StandsDown.png (PrintWindow)
-PASS  Not in service: it cannot raid
-PASS  No outposts to attack
-PASS  No raids on stored cargo
-PASS  The decoy station cannot draw out ROCA_Bossgroup_Command   [需要先加入防禦動員司令部]
-PASS  The decoy station cannot draw out ROCA_Bossgroup_Armor   [需要先加入防禦動員司令部]
-PASS  The decoy station cannot draw out ROCA_Bossgroup_Assault   [需要先加入防禦動員司令部]
-PASS  A raid planned in an older save does not come, nor another faction in its place
-PASS  Hurting one of its machines does not start a war
-PASS  In a new world it starts out neutral to the player
-PASS  Joining the command makes it an enemy at once
-PASS  The mobilization letter says so   [殖民地現已配屬於防禦動員司令部。從現在起，無人軍團視我們為敵，可能會襲擊殖民地。 /  / 戰線進度：500 / 1000。每個作戰月（15 天）約損耗 40。一旦歸零，司令部即告覆滅：不能再晉升、入伍或呼叫支援。 /  / 執行作戰任務與捐贈武器裝備都能推進戰線。可隨時透過通訊台聯絡司令部，取得最新的戰況報告。]
-PASS  It stays one after the command collapses
-PASS  The other factions are untouched by all this   [CannibalPirate, Insect, Mechanoid, Pirate, PirateWaster, PirateYttakin, ROCA_DefenseMobilization]
-PASS  No errors
-PASS  Every screenshot was written   [3 taken]
+== Translation load errors (Traditional Chinese)
+PASS  No translation load errors from this mod   [lines mentioning ROCA: 0 (see TranslationErrors.txt)]
+      Missing translations from this mod: 90 (see MissingTranslations.txt)
+PASS  Every screenshot was written   [7 taken]
 PASS  No errors from this mod   [0]
 
-== Screenshots (3) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+== Screenshots (7) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
       01_StartDialog.png
-      93_Factions_Letter.png
-      116_Norimco_StandsDown.png
+      120_Aviation_Airborne.png
+      120b_Aviation_Airlift.png
+      120c_Aviation_NotOwn.png
+      121_Aviation_LandingGhost.png
+      122_Aviation_Liangshan.png
+      123_Aviation_Standby.png
 
 == Errors logged (0)
 
-== Warnings logged (1)
-      [loading mods] Translation data for language Traditional Chinese has 360 errors. Generate translation report for more info.
+== Warnings logged (2)
+      [loading mods] Translation data for language Traditional Chinese has 723 errors. Generate translation report for more info.
+      [Aviation squadrons] Changed rotation of a spawned non-single-cell thing which affects regions. This is not supported.

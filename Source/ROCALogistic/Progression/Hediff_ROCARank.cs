@@ -27,10 +27,10 @@ namespace ROCALogistic
         public List<ROCA_RankDef> history = new List<ROCA_RankDef>();
         private Dictionary<ROCA_SupportDef, int> supportLastUsed = new Dictionary<ROCA_SupportDef, int>();
 
-        /// <summary>Notice of the service age limit was given. / Was already over it when the rule was introduced to this save.</summary>
+        /// <summary>Notice of the service age limit was given. / Was already past it when the limits by rank were introduced to this save.</summary>
         public bool serviceAgeWarned;
         public bool serviceAgeExempt;
-        private bool serviceAgeKnown = true;
+        private bool serviceLimitKnown = true;
 
         private HediffStage cachedStage;
 
@@ -173,7 +173,7 @@ namespace ROCALogistic
             Scribe_Defs.Look(ref branch, "rocaBranch");
             Scribe_Values.Look(ref serviceAgeWarned, "rocaServiceAgeWarned");
             Scribe_Values.Look(ref serviceAgeExempt, "rocaServiceAgeExempt");
-            Scribe_Values.Look(ref serviceAgeKnown, "rocaServiceAgeKnown");
+            Scribe_Values.Look(ref serviceLimitKnown, "rocaServiceLimitKnown");
             Scribe_Values.Look(ref tickRankAchieved, "rocaTickRankAchieved", -1);
             Scribe_Values.Look(ref creditTicks, "rocaCreditTicks");
             Scribe_Values.Look(ref refresherTaken, "rocaRefresherTaken");
@@ -193,10 +193,11 @@ namespace ROCALogistic
                 {
                     if (pawn != null && !pawn.Destroyed)
                     {
-                        if (!serviceAgeKnown)
+                        if (!serviceLimitKnown)
                         {
-                            serviceAgeKnown = true;
-                            serviceAgeExempt = DMCServiceAge.TooOld(pawn);
+                            serviceLimitKnown = true;
+                            serviceAgeWarned = false;
+                            serviceAgeExempt = rank != null && DMCServiceAge.TooOldFor(pawn, rank);
                         }
                         ROCARankUtil.SyncAbilities(pawn);
                     }

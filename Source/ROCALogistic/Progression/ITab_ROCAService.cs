@@ -187,9 +187,9 @@ namespace ROCALogistic
             chips.Add(new Chip(h.TimeInRankText, "ROCA_Tab_TimeInRankTip".Translate(ROCA_DMCSettingsDef.Settings.creditCapFraction.ToStringPercent("0"))));
             if (DMCServiceAge.Bound(h))
             {
-                float left = DMCServiceAge.YearsLeft(h.pawn);
-                chips.Add(new Chip("ROCA_Tab_ServiceAge".Translate(DMCServiceAge.Limit),
-                    "ROCA_Tab_ServiceAgeTip".Translate(DMCServiceAge.Limit, ROCARankUtil.YearsText(Mathf.Max(0f, left))))
+                float left = DMCServiceAge.YearsLeft(h.pawn, h.rank);
+                chips.Add(new Chip("ROCA_Tab_ServiceAge".Translate(h.rank.maxServiceAge),
+                    "ROCA_Tab_ServiceAgeTip".Translate(h.rank.maxServiceAge, ROCARankUtil.YearsText(Mathf.Max(0f, left))))
                 {
                     color = left <= ROCA_DMCSettingsDef.Settings.serviceAgeWarnYears ? ColorLibrary.Orange : Color.white,
                 });

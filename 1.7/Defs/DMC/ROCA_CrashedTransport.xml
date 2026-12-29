@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ===================================================================
+       墜毀的聯絡運輸機（兩套，各有 _east、_north、_south，由 Source/Art/liaison_transport_wreck.py 產生）：
+       A：機鼻觸地，機鼻壓爛、右前涵道風扇脫落。B：機尾斷裂，左後風扇不見。
+       用在任務地圖：M11 飛行員搜救（座機殘骸）、M12 回收黑盒子（CrashedTransports.TrySpawnNear 隨機挑一套與朝向）。
+       CompProperties_FlightRecorder 只有在 M12 的那一架才有黑盒子，其他情況沒有作用。
+  ==================================================================== -->
+
+  <ThingDef Name="ROCA_CrashedTransportBase" ParentName="BuildingBase" Abstract="True">
+    <label>crashed liaison transport</label>
+    <description>A liaison transport that was shot down. The airframe is beyond repair, but there is plenty of scrap steel in it.</description>
+    <altitudeLayer>Building</altitudeLayer>
+    <tickerType>Never</tickerType>
+    <size>(3,5)</size>
+    <rotatable>true</rotatable>
+    <defaultPlacingRot>East</defaultPlacingRot>
+    <passability>Impassable</passability>
+    <fillPercent>0.8</fillPercent>
+    <pathCost>50</pathCost>
+    <blockWind>true</blockWind>
+    <canOverlapZones>false</canOverlapZones>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <preventSkyfallersLandingOn>true</preventSkyfallersLandingOn>
+    <soundImpactDefault>BulletImpact_Metal</soundImpactDefault>
+    <repairEffect>ConstructMetal</repairEffect>
+    <statBases>
+      <MaxHitPoints>600</MaxHitPoints>
+      <Flammability>0.3</Flammability>
+      <WorkToBuild>2400</WorkToBuild>
+    </statBases>
+    <graphicData>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(5,7)</drawSize>
+      <shadowData>
+        <volume>(1.4, 0.4, 2.2)</volume>
+      </shadowData>
+    </graphicData>
+    <killedLeavings>
+      <ChunkSlagSteel>4</ChunkSlagSteel>
+      <Steel>40</Steel>
+    </killedLeavings>
+    <building>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
+      <isEdifice>true</isEdifice>
+      <destroySound>BuildingDestroyed_Metal_Big</destroySound>
+    </building>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_FlightRecorder">
+        <!-- 拆下黑盒子的時間（60 = 1 秒，以一般勞動速度 100% 計） -->
+        <removeTicks>1500</removeTicks>
+      </li>
+    </comps>
+    <designationCategory>FFF_DevCategory</designationCategory>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_CrashedTransportBase">
+    <defName>ROCA_CrashedTransport_A</defName>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttleCrashed_A</texPath>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_CrashedTransportBase">
+    <defName>ROCA_CrashedTransport_B</defName>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttleCrashed_B</texPath>
+    </graphicData>
+  </ThingDef>
+
+  <JobDef>
+    <defName>ROCA_RemoveFlightRecorder</defName>
+    <driverClass>ROCALogistic.JobDriver_RemoveFlightRecorder</driverClass>
+    <reportString>removing the flight recorder from TargetA.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+
+</Defs>

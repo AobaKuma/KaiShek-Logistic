@@ -98,7 +98,9 @@ namespace ROCALogistic
             }
         }
 
-        private bool InCaravan => Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && CaravanInventoryUtility.AllInventoryItems(c).Contains(core));
+        /// <summary>Neither on a map nor being carried anywhere.</summary>
+        internal static bool LeftBehind(Thing item) => item.MapHeld == null && (item.ParentHolder == null || item.ParentHolder is Map)
+            && !Find.WorldObjects.Caravans.Any(c => c.IsPlayerControlled && CaravanInventoryUtility.AllInventoryItems(c).Contains(item));
 
         public override void QuestPartTick()
         {
@@ -121,9 +123,8 @@ namespace ROCALogistic
                 quest.End(QuestEndOutcome.Success);
                 return;
             }
-            // Lost: the site is gone and the core is neither on a map nor being carried anywhere.
             bool siteGone = site == null || site.Destroyed || !Find.WorldObjects.Contains(site);
-            if (siteGone && map == null && !InCaravan && (core.ParentHolder == null || core.ParentHolder is Map))
+            if (siteGone && LeftBehind(core))
             {
                 quest.End(QuestEndOutcome.Fail);
             }
@@ -142,6 +143,24 @@ namespace ROCALogistic
     {
         public override int SeedPart => 734190553;
 
+        /// <summary>What the guards stand around.</summary>
+        protected virtual IntVec3 PlaceWreckage(Map map)
+        {
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 6, c => c.Standable(map) && !c.Fogged(map), out IntVec3 root))
+            {
+                root = CellFinder.RandomClosewalkCellNear(map.Center, map, 10);
+            }
+            // Wreckage of the downed command unit.
+            for (int i = 0; i < 8; i++)
+            {
+                if (CellFinder.TryFindRandomCellNear(root, map, 5, c => c.Standable(map) && c.GetFirstItem(map) == null, out IntVec3 slag))
+                {
+                    GenSpawn.Spawn(ThingDefOf.ChunkSlagSteel, slag, map);
+                }
+            }
+            return root;
+        }
+
         public override void Generate(Map map, GenStepParams parms)
         {
             Faction faction = parms.sitePart?.site?.Faction ?? Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN);
@@ -151,20 +170,7 @@ namespace ROCALogistic
             }
             float points = parms.sitePart?.parms?.threatPoints ?? 300f;
             points = UnityEngine.Mathf.Max(points, faction.def.MinPointsToGeneratePawnGroup(PawnGroupKindDefOf.Combat, null));
-            IntVec3 center = map.Center;
-            if (!CellFinder.TryFindRandomCellNear(center, map, 6, c => c.Standable(map) && !c.Fogged(map), out IntVec3 root))
-            {
-                root = CellFinder.RandomClosewalkCellNear(center, map, 10);
-            }
-
-            // Wreckage of the downed command unit.
-            for (int i = 0; i < 8; i++)
-            {
-                if (CellFinder.TryFindRandomCellNear(root, map, 5, c => c.Standable(map) && c.GetFirstItem(map) == null, out IntVec3 slag))
-                {
-                    GenSpawn.Spawn(ThingDefOf.ChunkSlagSteel, slag, map);
-                }
-            }
+            IntVec3 root = PlaceWreckage(map);
 
             List<Pawn> pawns = PawnGroupMakerUtility.GeneratePawns(new PawnGroupMakerParms
             {

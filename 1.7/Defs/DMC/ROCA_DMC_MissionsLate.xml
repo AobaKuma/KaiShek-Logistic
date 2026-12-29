@@ -149,7 +149,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->Operational order from the Defense Mobilization Command: a front-line unit is short of experienced soldiers. Command requests [loanedPawns] by name for about [loanDays] days of detached duty.\n\nIf we accept, a shuttle collects them at once. They come back by drop pod when the tour is over, quite possibly wounded.\n\nThe order is complete when all of them come back. If anyone is killed on duty, the order counts as failed and the front suffers a [frontLoss] setback.</li>
+        <li>questDescription->Operational order from the Defense Mobilization Command: a front-line unit is short of experienced soldiers. Command requests [loanedPawns] by name for about [loanDays] days of detached duty.\n\nIf we accept, a transport lands for them at once; they must be aboard within [boardingTime]. It brings them back when the tour is over, quite possibly wounded.\n\nThe order is complete when all of them come back. If anyone is killed on duty, the order counts as failed and the front suffers a [frontLoss] setback.</li>
       </rulesStrings>
     </questDescriptionRules>
     <root Class="ROCALogistic.QuestNode_Root_DMCPersonnelLoan">

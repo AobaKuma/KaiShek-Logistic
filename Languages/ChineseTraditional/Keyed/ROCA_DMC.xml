@@ -218,13 +218,23 @@
   <ROCA_DMC_MissionCredited>防禦動員司令部記上「{0}」的戰果。戰線推進：{1}，戰功 +{2}。</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>「{0}」失敗。戰線後退：{1}。</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>傷兵抵達</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的空投艙正在殖民地附近降落。\n\n他們會臨時加入殖民地。請把他們救到床上並治療。{2} 天後他們會歸建並自行離開，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
-  <ROCA_DMC_M3_Leaving>收容期滿，{0} 名士兵歸建防禦動員司令部，正離開殖民地。仍倒地的人會留到康復後再走。</ROCA_DMC_M3_Leaving>
+  <ROCA_DMC_M3_ArrivedText>載著 {0} 名防禦動員司令部傷兵的運輸機正在殖民地附近降落。\n\n他們會臨時加入殖民地。請把他們救到床上並治療。{2} 天後運輸機會來接他們歸建，屆時至少要有 {1} 人存活。</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_PickupLabel>傷兵歸建</ROCA_DMC_M3_PickupLabel>
+  <ROCA_DMC_M3_PickupText>收容期滿，{0} 名士兵歸建防禦動員司令部。運輸機正在附近降落，能走動的人會自行登機。</ROCA_DMC_M3_PickupText>
+  <ROCA_DMC_M3_PickupDown>無法行走：{0}。選取一名殖民者，對傷兵或運輸機按右鍵，把人送上機。運輸機最多等 {1}；沒趕上的人會留到康復後自行離開。</ROCA_DMC_M3_PickupDown>
   <ROCA_DMC_M3_JoinLabel>申請留隊：{PAWN_nameDef}</ROCA_DMC_M3_JoinLabel>
   <ROCA_DMC_M3_JoinTitle>{PAWN_nameDef}希望加入殖民地</ROCA_DMC_M3_JoinTitle>
   <ROCA_DMC_M3_JoinText>{PAWN_nameDef}在這裡受到妥善照顧，不想在期滿後歸建，申請轉調到殖民地長期服役。\n\n若接受，{PAWN_nameDef}會保留軍階，正式成為殖民者，並計入傷兵收容任務的存活人數。收容期滿前都可以答覆。</ROCA_DMC_M3_JoinText>
   <ROCA_DMC_M3_JoinedLabel>新兵報到：{PAWN_nameDef}</ROCA_DMC_M3_JoinedLabel>
   <ROCA_DMC_M3_JoinedText>{PAWN_nameDef}已轉調到殖民地，正式成為殖民者。</ROCA_DMC_M3_JoinedText>
+
+  <!-- Any liaison transport: carrying somebody who cannot walk aboard -->
+  <ROCA_LoadPassenger>把{PAWN_nameDef}送上{TRANSPORT_label}</ROCA_LoadPassenger>
+  <ROCA_LoadCargo>把{0}送上{1}</ROCA_LoadCargo>
+  <ROCA_RideHome_Send>起飛</ROCA_RideHome_Send>
+  <ROCA_RideHome_SendDesc>讓運輸機起飛。機上的我方人員、動物與物資會在回程時送到我們的殖民地。仍在地面的人得自行返回。</ROCA_RideHome_SendDesc>
+  <ROCA_RideHome_Missing>尚未上機：\n{0}</ROCA_RideHome_Missing>
+  <ROCA_RideHome_To>送我方人員到{0}</ROCA_RideHome_To>
 
   <!-- M5 -->
   <ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>情報回收</ROCA_DMC_Mission_ROCA_DMC_M5_IntelRecovery>
@@ -233,18 +243,29 @@
   <!-- M11 -->
   <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>飛行員搜救</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
   <ROCA_DMC_M11_PursuitLabel>追兵來襲</ROCA_DMC_M11_PursuitLabel>
-  <ROCA_DMC_M11_PursuitText>無人軍團察覺到{PAWN_nameDef}周圍的動靜，追兵正從以下方向逼近：{EDGES}。\n\n{PAWN_nameDef}無法行走，暫時由我們照料。司令部已派出運輸機，{TIME}後會降落在飛行員附近：守到運輸機抵達，再把人送上機。在那之前不要撤離，留下飛行員就等於命令失敗。</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_PursuitText>無人軍團察覺到{PAWN_nameDef}周圍的動靜，追兵正從以下方向逼近：{EDGES}。\n\n{PAWN_nameDef}無法行走，暫時由我們照料。司令部已派出運輸機，{TIME}後會降落在飛行員附近：守到運輸機抵達，再把人送上機，我們也能一起搭機回殖民地。在那之前不要撤離，留下飛行員就等於命令失敗。</ROCA_DMC_M11_PursuitText>
   <ROCA_DMC_M11_GroupArrived>無人軍團追兵已進入本區，方向：{EDGE}。</ROCA_DMC_M11_GroupArrived>
   <ROCA_DMC_M11_TransportLabel>運輸機抵達</ROCA_DMC_M11_TransportLabel>
-  <ROCA_DMC_M11_TransportText>接應{PAWN_nameDef}的運輸機已經到了。\n\n選取一名殖民者，對{PAWN_nameDef}或運輸機按右鍵，把人送上機。{PAWN_nameDef}一登機，運輸機就會起飛，任務隨即完成。\n\n{PAWN_nameDef}無法加入遠行隊。在運輸機起飛前離開，等於把飛行員留在這裡。</ROCA_DMC_M11_TransportText>
+  <ROCA_DMC_M11_TransportText>接應{PAWN_nameDef}的運輸機已經到了。\n\n選取一名殖民者，對{PAWN_nameDef}或運輸機按右鍵，把人送上機。我們的人員與物資也能搭便機：選取他們，對運輸機按右鍵登機，或使用運輸機的裝載按鈕。\n\n{PAWN_nameDef}上機後，下令運輸機起飛，任務隨即完成，運輸機會順路把我們的人送回殖民地。地面上沒有我方人員時，運輸機會自行起飛。\n\n{PAWN_nameDef}無法加入遠行隊。在運輸機起飛前離開，等於把飛行員留在這裡。</ROCA_DMC_M11_TransportText>
   <ROCA_DMC_M11_TransportAlert>運輸機等候飛行員</ROCA_DMC_M11_TransportAlert>
   <ROCA_DMC_M11_TransportETA>運輸機將在{TIME}後抵達</ROCA_DMC_M11_TransportETA>
-  <ROCA_DMC_M11_TransportSent>司令部已派出運輸機接應飛行員，{TIME}後抵達。</ROCA_DMC_M11_TransportSent>
+  <ROCA_DMC_M11_TransportSent>司令部已派出運輸機，{TIME}後抵達。</ROCA_DMC_M11_TransportSent>
   <ROCA_DMC_M11_TransportLost>運輸機已被摧毀。司令部會再派一架，{TIME}後抵達。</ROCA_DMC_M11_TransportLost>
-  <ROCA_DMC_M11_LoadPilot>把{PAWN_nameDef}送上{TRANSPORT_label}</ROCA_DMC_M11_LoadPilot>
   <ROCA_DMC_M11_Delivered>後送人員已接走{PAWN_nameDef}。</ROCA_DMC_M11_Delivered>
   <ROCA_DMC_M11_PilotDied>{PAWN_nameDef}已死亡，搜救失敗。</ROCA_DMC_M11_PilotDied>
   <ROCA_DMC_M11_PilotLost>{PAWN_nameDef}已不在我們手上，搜救失敗。</ROCA_DMC_M11_PilotLost>
+
+  <!-- M12 -->
+  <ROCA_DMC_Mission_ROCA_DMC_M12_BlackBox>回收黑盒子</ROCA_DMC_Mission_ROCA_DMC_M12_BlackBox>
+  <ROCA_FlightRecorder_Inside>黑盒子還在機內。</ROCA_FlightRecorder_Inside>
+  <ROCA_FlightRecorder_Remove>拆下黑盒子</ROCA_FlightRecorder_Remove>
+  <ROCA_DMC_M12_RemovedLabel>信標中斷</ROCA_DMC_M12_RemovedLabel>
+  <ROCA_DMC_M12_RemovedText>黑盒子已從殘骸拆下，信標隨之中斷。無人軍團察覺到了：約 {0}後會有另一支搜索隊抵達。\n\n司令部已派出運輸機，{1}後會降落在黑盒子附近：守到運輸機抵達，再把黑盒子送上機，我們也能一起搭機回殖民地。若黑盒子毀損或被留在這裡，命令即失敗。</ROCA_DMC_M12_RemovedText>
+  <ROCA_DMC_M12_TransportLabel>運輸機抵達</ROCA_DMC_M12_TransportLabel>
+  <ROCA_DMC_M12_TransportText>接收黑盒子的運輸機已經到了。\n\n選取一名殖民者，對黑盒子或運輸機按右鍵，把黑盒子送上機。我們的人員與物資也能搭便機：選取他們，對運輸機按右鍵登機，或使用運輸機的裝載按鈕。\n\n黑盒子上機後，下令運輸機起飛，任務隨即完成，運輸機會順路把我們的人送回殖民地。地面上沒有我方人員時，運輸機會自行起飛。</ROCA_DMC_M12_TransportText>
+  <ROCA_DMC_M12_TransportAlert>運輸機等候黑盒子</ROCA_DMC_M12_TransportAlert>
+  <ROCA_DMC_M12_Delivered>黑盒子已送交防禦動員司令部。</ROCA_DMC_M12_Delivered>
+  <ROCA_DMC_M12_Lost>黑盒子已經遺失，命令失敗。</ROCA_DMC_M12_Lost>
 
   <!-- Phase F: front events and missions -->
   <ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>緊急求援</ROCA_DMC_Mission_ROCA_DMC_E1_EmergencyRelief>
@@ -265,11 +286,17 @@
   <ROCA_DMC_EventSupplyText>無人軍團襲擾部隊切斷了防禦動員司令部的補給線。本作戰月戰線損耗加快（×{0}），捐贈的武器裝備價值提高（×{1}，每月上限也提高）。</ROCA_DMC_EventSupplyText>
   <ROCA_DMC_M9_Progress>還要再守 {0}。已擊退 {1} 波攻擊。</ROCA_DMC_M9_Progress>
   <ROCA_DMC_M6_Unavailable>指定的士兵目前無法出發，命令撤回。</ROCA_DMC_M6_Unavailable>
+  <ROCA_DMC_M6_BoardLabel>外派運輸機抵達</ROCA_DMC_M6_BoardLabel>
+  <ROCA_DMC_M6_BoardText>防禦動員司令部的運輸機來接：{0}。\n\n選取這些人，對運輸機按右鍵登機；無法行走的人可由其他殖民者送上機。全員登機後運輸機就會起飛。\n\n登機期限還有 {1}，逾時運輸機會離開，命令失敗。</ROCA_DMC_M6_BoardText>
+  <ROCA_DMC_M6_BoardAlert>運輸機等候外派人員</ROCA_DMC_M6_BoardAlert>
+  <ROCA_DMC_M6_BoardProgress>運輸機還會等 {0}。</ROCA_DMC_M6_BoardProgress>
+  <ROCA_DMC_M6_Missed>未能全員準時登機（{0}），命令失敗。</ROCA_DMC_M6_Missed>
+  <ROCA_DMC_M6_TransportLost>運輸機已被摧毀，司令部正另派一架。</ROCA_DMC_M6_TransportLost>
   <ROCA_DMC_M6_LeftLabel>士兵外派</ROCA_DMC_M6_LeftLabel>
-  <ROCA_DMC_M6_LeftText>防禦動員司令部的穿梭機已接走 {0}，前往前線外派約 {1} 天。</ROCA_DMC_M6_LeftText>
+  <ROCA_DMC_M6_LeftText>防禦動員司令部的運輸機已接走 {0}，前往前線外派約 {1} 天。</ROCA_DMC_M6_LeftText>
   <ROCA_DMC_M6_Progress>約 {0} 後歸建。</ROCA_DMC_M6_Progress>
   <ROCA_DMC_M6_BackLabel>外派結束</ROCA_DMC_M6_BackLabel>
-  <ROCA_DMC_M6_BackText>外派期滿，空投艙正把人送回來：{0}。</ROCA_DMC_M6_BackText>
+  <ROCA_DMC_M6_BackText>外派期滿，運輸機正把人送回來：{0}。</ROCA_DMC_M6_BackText>
   <ROCA_DMC_M6_LostText>殉職：{0}。</ROCA_DMC_M6_LostText>
 
   <!-- Phase G: mod settings, collapse aftermath, casualties -->
@@ -429,13 +456,14 @@
   <ROCA_DMC_EnlistIssueDesc>首次入伍者每人配發：{0}。</ROCA_DMC_EnlistIssueDesc>
   <ROCA_DMC_EnlistIssued>{0} 名新兵的制服正在空投。</ROCA_DMC_EnlistIssued>
 
-  <ROCA_DMC_EnlistAge>　年齡：未滿 {0} 歲</ROCA_DMC_EnlistAge>
-  <ROCA_DMC_EnlistTooOld>已滿 {0} 歲，不可入伍</ROCA_DMC_EnlistTooOld>
+  <ROCA_DMC_EnlistAge>　年齡：{0} 歲以下</ROCA_DMC_EnlistAge>
+  <ROCA_DMC_EnlistTooOld>超過 {0} 歲，不可入伍</ROCA_DMC_EnlistTooOld>
   <ROCA_DMC_EnlistNoneFit>沒有符合入伍資格的殖民者。</ROCA_DMC_EnlistNoneFit>
   <ROCA_DMC_EnlistNonviolent>無法從事暴力，不可入伍</ROCA_DMC_EnlistNonviolent>
   <ROCA_DMC_AgeDischargeLabel>屆齡退伍</ROCA_DMC_AgeDischargeLabel>
-  <ROCA_DMC_AgeDischargeText>下列軍人年滿 {0} 歲仍未升上少尉，防禦動員司令部已強制退伍：\n{1}\n\n他們仍留在殖民地，但不能再入伍。</ROCA_DMC_AgeDischargeText>
+  <ROCA_DMC_AgeDischargeText>下列軍人已達所屬軍階的最大服役年齡，防禦動員司令部已令其退伍：\n{0}\n\n他們仍留在殖民地，但不能再入伍。</ROCA_DMC_AgeDischargeText>
+  <ROCA_DMC_AgeDischargeRow>{0}（{1}）：滿 {2} 歲</ROCA_DMC_AgeDischargeRow>
   <ROCA_DMC_AgeWarnLabel>即將屆齡</ROCA_DMC_AgeWarnLabel>
-  <ROCA_DMC_AgeWarnText>下列軍人須在年滿 {0} 歲前升上少尉，否則將被強制退伍：\n{1}</ROCA_DMC_AgeWarnText>
-  <ROCA_DMC_AgeWarnRow>{0}：剩 {1} 天</ROCA_DMC_AgeWarnRow>
+  <ROCA_DMC_AgeWarnText>下列軍人即將達到所屬軍階的最大服役年齡。若未及時升上可服役更久的軍階，屆時就會退伍：\n{0}</ROCA_DMC_AgeWarnText>
+  <ROCA_DMC_AgeWarnRow>{0}（{1}）：服役至 {2} 歲，剩 {3} 天</ROCA_DMC_AgeWarnRow>
 </LanguageData>

@@ -201,7 +201,7 @@ namespace ROCALogistic
                 return false;
             }
             bool main = index == 1;
-            if (main ? size != MainEchelon : index < 1 || index > UnitsPerParent || !SupportUnitsOpen(size))
+            if (main ? size != MainEchelon || def.supportOnly : index < 1 || index > UnitsPerParent || !SupportUnitsOpen(size))
             {
                 return false;
             }

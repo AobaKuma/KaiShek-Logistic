@@ -67,7 +67,7 @@ namespace ROCALogistic
                 triggerRadius = triggerRadius,
                 firstGroupDelayTicks = firstGroupDelayTicks,
                 groupIntervalTicks = groupIntervalTicks,
-                transportDelayTicks = transportDelayTicks,
+                pickup = new PickupTransport(transportDelayTicks),
             });
             QuestGen.quest.challengeRating = Mathf.Min(directions, 3);
             QuestGen.AddQuestDescriptionConstants(new Dictionary<string, string> { { "directions", directions.ToString() } });
@@ -78,8 +78,8 @@ namespace ROCALogistic
 
     /// <summary>
     /// The pilot lies on the site as a DMC soldier until somebody of ours comes near. That gives the position away: the pilot
-    /// joins us as a lodger, and pursuers walk in from one or more edges. Some time later a transport lands near the pilot; done
-    /// once it takes off with the pilot aboard, or the pilot is alive on one of our home maps.
+    /// joins us as a lodger, and pursuers walk in from one or more edges. Some time later a transport lands near the pilot that
+    /// takes our people home as well; done once it takes off with the pilot aboard, or the pilot is alive on one of our home maps.
     /// The transport is needed because vanilla never lists lodgers when reforming a caravan, and switches the exit grid off
     /// as soon as reforming is possible: with the pursuers beaten there is no other way out.
     /// </summary>
@@ -87,8 +87,6 @@ namespace ROCALogistic
     {
         private const int CheckInterval = 30;
         private const float KeepAwayFromPlayer = 20f;
-        private const float TransportMinDistance = 6f;
-        private const float TransportMaxDistance = 40f;
         public const int DefaultTransportDelay = 5000;
 
         public Site site;
@@ -98,20 +96,16 @@ namespace ROCALogistic
         public float triggerRadius = 12f;
         public int firstGroupDelayTicks;
         public int groupIntervalTicks;
-        public int transportDelayTicks = DefaultTransportDelay;
+        public PickupTransport pickup = new PickupTransport(DefaultTransportDelay);
 
         private Pawn pilot;
         private bool triggered;
         private int nextGroupTick;
         private List<Rot4> pendingEdges = new List<Rot4>();
         private float pointsPerGroup;
-        private Thing transport;
-        /// <summary>When the next transport lands, or -1 if none is on its way.</summary>
-        private int transportTick = -1;
 
         public Pawn Pilot => pilot;
-        public Thing Transport => transport;
-        private bool TransportWaiting => transport != null && transport.Spawned;
+        public Thing Transport => pickup.transport;
         private string TransportTag => "Quest" + quest.id + ".ROCA_PilotTransport";
         public bool Triggered => triggered;
         public IReadOnlyList<Rot4> PendingEdges => pendingEdges;
@@ -124,9 +118,9 @@ namespace ROCALogistic
                 {
                     yield return pilot;
                 }
-                if (TransportWaiting)
+                if (pickup.Waiting)
                 {
-                    yield return transport;
+                    yield return pickup.transport;
                 }
                 if (site != null && !site.Destroyed)
                 {
@@ -180,7 +174,7 @@ namespace ROCALogistic
                 }
                 if (triggered)
                 {
-                    TransportTick(siteMap, now);
+                    TransportTick(siteMap);
                 }
             }
             if (triggered && pilot.MapHeld is { IsPlayerHome: true })
@@ -193,81 +187,35 @@ namespace ROCALogistic
 
         // ------------------------------------------------------------ transport
 
-        private void TransportTick(Map map, int now)
+        private void TransportTick(Map map)
         {
-            if (transport != null && !transport.Destroyed)
+            if (pickup.Tick(map, pilot, TransportTag) is { } spot)
             {
-                return;
+                Find.LetterStack.ReceiveLetter("ROCA_DMC_M11_TransportLabel".Translate(), "ROCA_DMC_M11_TransportText".Translate(pilot.Named("PAWN")),
+                    LetterDefOf.PositiveEvent, spot, null, quest);
             }
-            bool lost = transport != null;
-            transport = null;
-            if (transportTick < 0)
-            {
-                // Shot down, or an order from before transports were sent.
-                transportTick = now + transportDelayTicks;
-                Messages.Message((lost ? "ROCA_DMC_M11_TransportLost" : "ROCA_DMC_M11_TransportSent").Translate(transportDelayTicks.ToStringTicksToPeriod().Named("TIME")),
-                    pilot, lost ? MessageTypeDefOf.NegativeEvent : MessageTypeDefOf.NeutralEvent);
-            }
-            if (now >= transportTick && pilot.MapHeld == map)
-            {
-                LandTransport(map);
-            }
-        }
-
-        private void LandTransport(Map map)
-        {
-            TransportShipDef shipDef = ROCA_DMCMission_DefOf.ROCA_Ship_LiaisonTransport;
-            transportTick = -1;
-            transport = ThingMaker.MakeThing(shipDef.shipThing);
-            transport.TryGetComp<CompShuttle>().requiredPawns.Add(pilot);
-            QuestUtility.AddQuestTag(transport, TransportTag);
-            TransportShip ship = TransportShipMaker.MakeTransportShip(shipDef, null, transport);
-            ShipJob_Wait wait = (ShipJob_Wait)ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitForever);
-            wait.leaveImmediatelyWhenSatisfied = true;
-            wait.showGizmos = false;
-            ship.AddJob(wait);
-            IntVec3 cell = FindLandingSpot(map, shipDef.shipThing.Size);
-            ship.ArriveAt(cell, map.Parent);
-            ship.Start();
-            Find.LetterStack.ReceiveLetter("ROCA_DMC_M11_TransportLabel".Translate(), "ROCA_DMC_M11_TransportText".Translate(pilot.Named("PAWN")),
-                LetterDefOf.PositiveEvent, new TargetInfo(cell, map), null, quest);
-        }
-
-        /// <summary>The nearest free ground to the pilot, so nobody has to carry them across the map under fire.</summary>
-        private IntVec3 FindLandingSpot(Map map, IntVec2 size)
-        {
-            IntVec3 from = pilot.PositionHeld;
-            foreach (IntVec3 c in GenRadial.RadialCellsAround(from, TransportMinDistance, TransportMaxDistance))
-            {
-                if (c.InBounds(map) && !c.Fogged(map) && DropCellFinder.SkyfallerCanLandAt(c, map, size, Faction.OfPlayer)
-                    && GenAdj.OccupiedRect(c, Rot4.North, size).Cells.All(x => !x.Roofed(map) && x.GetFirstPawn(map) == null)
-                    && map.reachability.CanReach(from, c, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors, Danger.Deadly)))
-                {
-                    return c;
-                }
-            }
-            return ROCALandingSpots.Find(map, size, from);
         }
 
         /// <summary>Taking off with the pilot aboard: from here on they are the DMC's again.</summary>
         protected override void ProcessQuestSignal(Signal signal)
         {
             base.ProcessQuestSignal(signal);
-            if (signal.tag != TransportTag + ".SentSatisfied" || transport?.TryGetComp<CompTransporter>()?.innerContainer.Contains(pilot) != true)
+            if (signal.tag != TransportTag + ".SentSatisfied" || !pickup.Holds(pilot))
             {
                 return;
             }
+            Thing transport = pickup.transport;
+            pickup.transport = null; // on its own from here: it may still take our people home
             pilot.equipment?.DropAllEquipment(transport.Position, forbid: false);
             Messages.Message("ROCA_DMC_M11_Delivered".Translate(pilot.Named("PAWN")), new TargetInfo(transport.Position, transport.Map), MessageTypeDefOf.PositiveEvent);
             LeaveQuestPartUtility.MakePawnLeave(pilot, quest);
             quest.End(QuestEndOutcome.Success);
         }
 
-        public override string ExpiryInfoPart => triggered && transportTick >= 0
-            ? "ROCA_DMC_M11_TransportETA".Translate(Mathf.Max(0, transportTick - Find.TickManager.TicksGame).ToStringTicksToPeriod().Named("TIME")).ToString() : null;
+        public override string ExpiryInfoPart => triggered ? pickup.ArrivalInfo : null;
 
-        public override AlertReport AlertReport => State == QuestPartState.Enabled && TransportWaiting && pilot != null && pilot.MapHeld == transport.Map
-            ? AlertReport.CulpritIs(transport) : AlertReport.Inactive;
+        public override AlertReport AlertReport => State == QuestPartState.Enabled && pickup.Waiting && pilot != null && pilot.MapHeld == pickup.transport.Map
+            ? AlertReport.CulpritIs(pickup.transport) : AlertReport.Inactive;
 
         public override string AlertLabel => "ROCA_DMC_M11_TransportAlert".Translate();
 
@@ -301,7 +249,8 @@ namespace ROCALogistic
             // A hard landing: the legs are gone, but nothing that bleeds, so the pilot is still alive however long we take.
             BreakLegs(pilot);
             GenSpawn.Spawn(pilot, cell, map);
-            // What is left of the ejection seat.
+            // The aircraft came down some way off; next to the pilot lies only what is left of the ejection seat.
+            CrashedTransports.TrySpawnNear(cell, map, 9, 22, out _);
             for (int i = 0; i < 3; i++)
             {
                 if (CellFinder.TryFindRandomCellNear(cell, map, 5, c => c.Standable(map) && c != cell && c.GetFirstItem(map) == null, out IntVec3 slag))
@@ -350,10 +299,10 @@ namespace ROCALogistic
             }
             pointsPerGroup = Mathf.Max(min, points / pendingEdges.Count);
             nextGroupTick = Find.TickManager.TicksGame + firstGroupDelayTicks;
-            transportTick = Find.TickManager.TicksGame + transportDelayTicks;
+            pickup.Call();
 
             string edges = pendingEdges.Select(r => r.ToStringHuman()).ToCommaList(true);
-            Find.LetterStack.ReceiveLetter("ROCA_DMC_M11_PursuitLabel".Translate(), "ROCA_DMC_M11_PursuitText".Translate(pilot.Named("PAWN"), edges.Named("EDGES"), transportDelayTicks.ToStringTicksToPeriod().Named("TIME")),
+            Find.LetterStack.ReceiveLetter("ROCA_DMC_M11_PursuitLabel".Translate(), "ROCA_DMC_M11_PursuitText".Translate(pilot.Named("PAWN"), edges.Named("EDGES"), pickup.TimeLeft.Named("TIME")),
                 LetterDefOf.ThreatBig, new LookTargets(pilot), plan, quest);
             Find.TickManager.slower.SignalForceNormalSpeedShort();
         }
@@ -395,11 +344,7 @@ namespace ROCALogistic
         public override void Cleanup()
         {
             base.Cleanup();
-            // With nobody left to wait for, a transport on the ground or still landing leaves by itself.
-            if (transport != null && !transport.Destroyed)
-            {
-                transport.TryGetComp<CompShuttle>()?.requiredPawns.Clear();
-            }
+            pickup.Release();
             if (pilot != null && triggered && InOurCare(pilot))
             {
                 LeaveQuestPartUtility.MakePawnsLeave(new[] { pilot }, false, quest);
@@ -429,64 +374,12 @@ namespace ROCALogistic
             Scribe_Values.Look(ref triggered, "triggered");
             Scribe_Values.Look(ref nextGroupTick, "nextGroupTick");
             Scribe_Values.Look(ref pointsPerGroup, "pointsPerGroup");
-            Scribe_Values.Look(ref transportDelayTicks, "transportDelayTicks", DefaultTransportDelay);
-            Scribe_Values.Look(ref transportTick, "transportTick", -1);
-            Scribe_References.Look(ref transport, "transport");
+            pickup.ExposeData(DefaultTransportDelay);
             Scribe_Collections.Look(ref pendingEdges, "pendingEdges", LookMode.Value);
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {
                 pendingEdges ??= new List<Rot4>();
             }
-        }
-    }
-
-    /// <summary>
-    /// "Load the pilot onto the transport", on the pilot and on the transport. Vanilla's own option only knows the Royalty shuttle.
-    /// </summary>
-    public class FloatMenuOptionProvider_LoadRescuedPilot : FloatMenuOptionProvider
-    {
-        protected override bool Drafted => true;
-        protected override bool Undrafted => true;
-        protected override bool Multiselect => false;
-        protected override bool RequiresManipulation => true;
-
-        private static QuestPart_DMCPilotRescue PartOn(Map map) => Find.QuestManager.QuestsListForReading.Where(q => q.State == QuestState.Ongoing)
-            .SelectMany(q => q.PartsListForReading.OfType<QuestPart_DMCPilotRescue>()).FirstOrDefault(p => p.Transport != null && p.Transport.Spawned && p.Transport.Map == map);
-
-        protected override FloatMenuOption GetSingleOptionFor(Pawn clickedPawn, FloatMenuContext context) =>
-            PartOn(context.map) is { } part && part.Pilot == clickedPawn ? Option(part, context) : null;
-
-        protected override FloatMenuOption GetSingleOptionFor(Thing clickedThing, FloatMenuContext context) =>
-            PartOn(context.map) is { } part && part.Transport == clickedThing ? Option(part, context) : null;
-
-        private static FloatMenuOption Option(QuestPart_DMCPilotRescue part, FloatMenuContext context)
-        {
-            Pawn carrier = context.FirstSelectedPawn;
-            Pawn pilot = part.Pilot;
-            Thing transport = part.Transport;
-            // On their feet again, the pilot boards by the transport's own "enter" option.
-            if (carrier == null || carrier == pilot || !carrier.IsColonistPlayerControlled || !pilot.Downed
-                || !pilot.Spawned && carrier.carryTracker?.CarriedThing != pilot)
-            {
-                return null;
-            }
-            string label = "ROCA_DMC_M11_LoadPilot".Translate(pilot.Named("PAWN"), transport.Named("TRANSPORT"));
-            if (pilot.Spawned && !carrier.CanReach(pilot, PathEndMode.ClosestTouch, Danger.Deadly) || !carrier.CanReach(transport, PathEndMode.Touch, Danger.Deadly))
-            {
-                return new FloatMenuOption(label + ": " + "NoPath".Translate().CapitalizeFirst(), null);
-            }
-            return FloatMenuUtility.DecoratePrioritizedTask(new FloatMenuOption(label, () =>
-            {
-                CompTransporter transporter = transport.TryGetComp<CompTransporter>();
-                if (!transporter.LoadingInProgressOrReadyToLaunch)
-                {
-                    TransporterUtility.InitiateLoading(Gen.YieldSingle(transporter));
-                }
-                Job job = JobMaker.MakeJob(JobDefOf.HaulToTransporter, pilot, transport);
-                job.ignoreForbidden = true;
-                job.count = 1;
-                carrier.jobs.TryTakeOrderedJob(job, JobTag.Misc);
-            }, MenuOptionPriority.High), carrier, pilot);
         }
     }
 }

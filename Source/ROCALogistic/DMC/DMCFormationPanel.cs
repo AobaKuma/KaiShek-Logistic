@@ -258,7 +258,7 @@ namespace ROCALogistic
             if (selSize == c.MainEchelon)
             {
                 Heading(rect, ref y, "ROCA_DMC_TypeHeading".Translate(c.UnitLabel));
-                DrawTypes(rect, ref y, c, ROCA_UnitTypeDef.Ordered, c.UnitType);
+                DrawTypes(rect, ref y, c, ROCA_UnitTypeDef.Ordered.Where(u => !u.supportOnly), c.UnitType);
             }
         }
 

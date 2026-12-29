@@ -33,7 +33,7 @@ namespace ROCALogistic
 
     /// <summary>
     /// Graduation (fires when the course countdown ends): promote → course skill XP (maybe a passion) →
-    /// remove one bad trait → graduation letter → complete the lend part so the trainee is dropped home.
+    /// remove one bad trait → graduation letter → complete the lend part and fly the trainee home.
     /// With no bad trait to correct, extra XP is given instead, so a model soldier doesn't come out behind.
     /// </summary>
     public class QuestPart_ROCATrainingGraduation : QuestPart
@@ -172,8 +172,17 @@ namespace ROCALogistic
             if (lend != null && lend.State == QuestPartState.Enabled)
             {
                 // Complete(SignalArgs) is protected (DMS used a publicizer); call it reflectively.
-                // It drops the trainee home and fires the lend part's completion signal (= quest success).
+                // It fires the lend part's completion signal (= quest success) and would send everyone home by drop pod:
+                // take them off its list first and fly them back instead.
+                Map map = lend.returnMap?.Map ?? Find.AnyPlayerHomeMap;
+                List<Thing> lent = lend.LentColonistsListForReading;
+                List<Thing> home = map == null ? new List<Thing>() : lent.ToList();
+                lent.RemoveAll(home.Contains);
                 LendComplete.Invoke(lend, new object[] { new SignalArgs() });
+                if (home.Count > 0)
+                {
+                    ROCATransports.Deliver(map, home);
+                }
             }
         }
 

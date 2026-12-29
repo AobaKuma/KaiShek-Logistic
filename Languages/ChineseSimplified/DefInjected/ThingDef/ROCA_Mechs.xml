@@ -9,7 +9,7 @@
   <ROCA_Mech_MGWalker.tools.sensor_turret.label>传感炮塔</ROCA_Mech_MGWalker.tools.sensor_turret.label>
 
   <ROCA_Mech_MGCarrier.label>机枪运载车</ROCA_Mech_MGCarrier.label>
-  <ROCA_Mech_MGCarrier.description>一种能够搭载重机枪及反坦克制导导弹的无人履带车辆。在尺寸只有半辆小轿车大小的同时，其火力与续航力都能对战场上的大部分目标造成威胁。\n\n制导导弹发射器从车内弹舱供弹，必须装填制导导弹：选取殖民者后右键点击运载车即可装填。</ROCA_Mech_MGCarrier.description>
+  <ROCA_Mech_MGCarrier.description>一种能够搭载重机枪、反坦克制导导弹及轻型巡飞弹的无人履带车辆。在尺寸只有半辆小轿车大小的同时，其火力与续航力都能对战场上的大部分目标造成威胁。\n\n制导导弹与巡飞弹各有独立的车内弹舱，必须以人力装填：选取殖民者后右键点击运载车即可装填。</ROCA_Mech_MGCarrier.description>
   <ROCA_Mech_MGCarrier.tools.hull.label>车体</ROCA_Mech_MGCarrier.tools.hull.label>
 
   <ROCA_Mech_ArmouredWalker.label>装甲步行者</ROCA_Mech_ArmouredWalker.label>

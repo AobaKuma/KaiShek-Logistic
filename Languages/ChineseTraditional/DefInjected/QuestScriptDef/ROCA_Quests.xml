@@ -21,8 +21,8 @@
     <li>questExplain->[asker_nameDef]會派一架聯絡運輸機，把[trainee_nameDef]送到訓練營參加 [trainingDays] 天的[courseName]。</li>
     <li>questExplain->[trainee_nameDef]將在訓練營接受為期 [trainingDays] 天的[courseName]，食宿由司令部支應。</li>
 
-    <li>questEndExplain->結訓當天[trainee_pronoun]會空投送回，說不定連壞習慣也被操掉了。</li>
-    <li>questEndExplain->通過訓練後，[trainee_nameDef]會以空投艙送回[playerFactionName]。</li>
+    <li>questEndExplain->結訓當天[trainee_pronoun]會搭運輸機回來，說不定連壞習慣也被操掉了。</li>
+    <li>questEndExplain->通過訓練後，[trainee_nameDef]會由運輸機送回[playerFactionName]。</li>
 
     <li>questBoarding->接受任務後，[trainee_nameDef]須在兩天內登機，否則受訓名額會讓給別人。</li>
 

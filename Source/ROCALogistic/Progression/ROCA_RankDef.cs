@@ -54,6 +54,9 @@ namespace ROCALogistic
         /// <summary>Time in the previous rank (停年), in in-game years (60 days).</summary>
         public float minYearsInPreviousRank = 0f;
 
+        /// <summary>Biological age at which a holder of this rank is discharged. 0 = no limit.</summary>
+        public int maxServiceAge = 0;
+
         public List<ROCA_SkillReq> skillRequirements = new List<ROCA_SkillReq>();
 
         /// <summary>

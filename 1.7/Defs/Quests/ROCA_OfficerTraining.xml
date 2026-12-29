@@ -31,7 +31,7 @@
         <li>questExplain->[trainee_nameDef] will spend [trainingDays] days at the training camp on the [courseName]. The command covers board and lodging.</li>
 
         <li>questEndExplain->On graduation [trainee_pronoun] will be dropped back to us, quite possibly with a bad habit drilled out of [trainee_objective].</li>
-        <li>questEndExplain->Once the course is passed, [trainee_nameDef] will be returned to [playerFactionName] by drop pod.</li>
+        <li>questEndExplain->Once the course is passed, [trainee_nameDef] will be returned to [playerFactionName] by transport.</li>
 
         <li>questBoarding->Once we accept, [trainee_nameDef] must board the transport within two days, or the course seat goes to someone else.</li>
 
@@ -126,11 +126,11 @@
 
         <li>graduateLetterLabel->[traineeName] graduated</li>
         <li>graduateLetterLabel->[traineeName] promoted to [newRank]</li>
-        <li>graduateLetterText->[traineeName] has passed the [courseName] and been promoted from [oldRank] to [newRank] by order of [issuerFactionName]. [traineeName] is on the way back by drop pod.\n\nThe course report notes clear progress in [skillName]. The instructors also drilled the "[traitName]" out of [traineeName].</li>
+        <li>graduateLetterText->[traineeName] has passed the [courseName] and been promoted from [oldRank] to [newRank] by order of [issuerFactionName]. [traineeName] is on the way back by transport.\n\nThe course report notes clear progress in [skillName]. The instructors also drilled the "[traitName]" out of [traineeName].</li>
 
         <li>graduateNoTraitLetterLabel->[traineeName] graduated</li>
         <li>graduateNoTraitLetterLabel->[traineeName] promoted to [newRank]</li>
-        <li>graduateNoTraitLetterText->[traineeName] has passed the [courseName] and been promoted from [oldRank] to [newRank] by order of [issuerFactionName]. [traineeName] is on the way back by drop pod.\n\nThe instructors found nothing in [traineeName]'s conduct to correct and spent the extra hours on the syllabus. The course report rates [traineeName]'s [skillName] well above the standard for the rank.</li>
+        <li>graduateNoTraitLetterText->[traineeName] has passed the [courseName] and been promoted from [oldRank] to [newRank] by order of [issuerFactionName]. [traineeName] is on the way back by transport.\n\nThe instructors found nothing in [traineeName]'s conduct to correct and spent the extra hours on the syllabus. The course report rates [traineeName]'s [skillName] well above the standard for the rank.</li>
 
         <li>capturedLetterLabel->Trainee detained: [traineeName]</li>
         <li>capturedLetterLabel->[traineeName] detained by [issuerFactionName]</li>
@@ -144,7 +144,7 @@
         <li>refresherMissedLetterText->The liaison transport sent by [askerName] has left without [traineeName]. [issuerFactionName] has given the seat on the [courseName] to another candidate. We can ask for another one.</li>
 
         <li>refresherLetterLabel->[traineeName] completed the course</li>
-        <li>refresherLetterText->[traineeName] has completed the [courseDays]-day [courseName] at the [issuerFactionName] training camp and is on the way back by drop pod.</li>
+        <li>refresherLetterText->[traineeName] has completed the [courseDays]-day [courseName] at the [issuerFactionName] training camp and is on the way back by transport.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>

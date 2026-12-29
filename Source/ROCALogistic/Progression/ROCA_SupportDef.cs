@@ -38,6 +38,9 @@ namespace ROCALogistic
         public FactionDef factionDef;
         public float points = 300f;
 
+        // ---- air assault (with factionDef) ----
+        public List<PawnKindDefCount> pawns = new List<PawnKindDefCount>();
+
         public string iconPath;
 
         [Unsaved]
@@ -72,6 +75,11 @@ namespace ROCALogistic
                 && (projectileDef == null || projectileDef.projectile == null))
             {
                 yield return "barrage support needs a projectileDef with <projectile> properties";
+            }
+            if (workerClass != null && typeof(SupportWorker_AirAssault).IsAssignableFrom(workerClass)
+                && (factionDef == null || pawns.NullOrEmpty()))
+            {
+                yield return "air assault support needs factionDef and pawns";
             }
         }
     }

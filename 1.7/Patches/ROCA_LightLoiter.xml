@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- 輕型巡飛彈在 FFF（與 DMSE 共用），單獨啟用 FFF 時不能製作；這裡加本模組的製作條件，供機槍運載車裝填。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/recipeMaker/recipeUsers</xpath>
+    <value><li>TableMachining</li></value>
+  </Operation>
+  <!-- 有 DMSE 時材料與研究由它決定，不再疊加本模組的條件。 -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ResearchProjectDef[defName="DMSE_FireControlNetwork"]</xpath>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="FFF_Missile_LightLoiter"]/recipeMaker</xpath>
+      <value>
+        <skillRequirements>
+          <Crafting>6</Crafting>
+        </skillRequirements>
+        <researchPrerequisite>ROCA_PrecisionGuided</researchPrerequisite>
+      </value>
+    </nomatch>
+  </Operation>
+</Patch>

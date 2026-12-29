@@ -54,5 +54,6 @@
   <ROCA_Assembly_NoSoldiers>此地圖上沒有軍人。</ROCA_Assembly_NoSoldiers>
   <ROCA_Assembly_RosterEntry>{0}：{1}</ROCA_Assembly_RosterEntry>
   <ROCA_Tab_ServiceAge>服役至 {0} 歲</ROCA_Tab_ServiceAge>
-  <ROCA_Tab_ServiceAgeTip>年滿 {0} 歲仍未升上少尉就會強制退伍。剩餘 {1} 年。</ROCA_Tab_ServiceAgeTip>
+  <ROCA_Block_ServiceAge>已超過該階的服役年齡（{0} 歲）</ROCA_Block_ServiceAge>
+  <ROCA_Tab_ServiceAgeTip>此軍階年滿 {0} 歲就會退伍；升階後改依新軍階的年齡限制。剩餘 {1} 年。</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

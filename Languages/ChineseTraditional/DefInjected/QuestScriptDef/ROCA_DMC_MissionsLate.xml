@@ -25,7 +25,7 @@
   </ROCA_DMC_M6_PersonnelLoan.questNameRules.rulesStrings>
 
   <ROCA_DMC_M6_PersonnelLoan.questDescriptionRules.rulesStrings>
-    <li>questDescription->防禦動員司令部作戰命令：一支前線部隊缺乏有經驗的士兵，司令部點名借調 [loanedPawns]，外派約 [loanDays] 天。\n\n接受後，穿梭機會立刻來接人。外派結束後用空投艙送回，很可能帶傷。\n\n全員歸建即完成命令。若有人殉職，命令算失敗，戰線後退：[frontLoss]。</li>
+    <li>questDescription->防禦動員司令部作戰命令：一支前線部隊缺乏有經驗的士兵，司令部點名借調 [loanedPawns]，外派約 [loanDays] 天。\n\n接受後，運輸機會立刻來接人，須在 [boardingTime]內登機。外派結束後由運輸機送回，很可能帶傷。\n\n全員歸建即完成命令。若有人殉職，命令算失敗，戰線後退：[frontLoss]。</li>
   </ROCA_DMC_M6_PersonnelLoan.questDescriptionRules.rulesStrings>
 
   <ROCA_DMC_M8_StrongholdAssault.questNameRules.rulesStrings>

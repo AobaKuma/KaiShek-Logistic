@@ -1,4 +1,744 @@
 
-========== General load errors (0) ==========
+========== General load errors (3) ==========
+Error loading language from (D:\Steam\steamapps\workshop\content\294100\2890901044\Languages\ChineseTraditional, CETeam.CombatExtended, D:\Steam\steamapps\workshop\content\294100\2890901044): dir AmmoCategoryDef doesn't correspond to any def type. Skipping...
+Error loading language from (D:\Steam\steamapps\workshop\content\294100\2890901044\Languages\ChineseTraditional, CETeam.CombatExtended, D:\Steam\steamapps\workshop\content\294100\2890901044): dir AmmoSetDef doesn't correspond to any def type. Skipping...
+Error loading language from (D:\Steam\steamapps\workshop\content\294100\2890901044\Languages\ChineseTraditional, CETeam.CombatExtended, D:\Steam\steamapps\workshop\content\294100\2890901044): dir MainTabDef doesn't correspond to any def type. Skipping...
 
-========== Def-injected translations load errors (0) ==========
+========== Def-injected translations load errors (720) ==========
+Found no RimWorld.AbilityDef named AnimaTreeLinking to match AnimaTreeLinking.label (Abilities.xml)
+Found no RimWorld.AbilityDef named AnimaTreeLinking to match AnimaTreeLinking.description (Abilities.xml)
+Found no RimWorld.BackstoryDef named ExMilitary9 to match ExMilitary9.baseDesc (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named ExMilitary9 to match ExMilitary9.title (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named ExMilitary9 to match ExMilitary9.titleShort (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named InsuranceBroker9 to match InsuranceBroker9.baseDesc (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named InsuranceBroker9 to match InsuranceBroker9.title (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named InsuranceBroker9 to match InsuranceBroker9.titleShort (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named LazyWorker78 to match LazyWorker78.baseDesc (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named LazyWorker78 to match LazyWorker78.title (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named LazyWorker78 to match LazyWorker78.titleShort (Gambler_Adult.xml)
+Found no RimWorld.BackstoryDef named CardCounter25 to match CardCounter25.baseDesc (Gambler_Child.xml)
+Found no RimWorld.BackstoryDef named CardCounter25 to match CardCounter25.title (Gambler_Child.xml)
+Found no RimWorld.BackstoryDef named CardCounter25 to match CardCounter25.titleShort (Gambler_Child.xml)
+Found no RimWorld.BackstoryDef named StreetUrchin22 to match StreetUrchin22.baseDesc (Gambler_Child.xml)
+Found no RimWorld.BackstoryDef named StreetUrchin22 to match StreetUrchin22.title (Gambler_Child.xml)
+Found no RimWorld.BackstoryDef named StreetUrchin22 to match StreetUrchin22.titleShort (Gambler_Child.xml)
+Found no RimWorld.BackstoryDef named CaesicMarshal72 to match CaesicMarshal72.baseDesc (Marshal_Adult.xml)
+Found no RimWorld.BackstoryDef named CaesicMarshal72 to match CaesicMarshal72.title (Marshal_Adult.xml)
+Found no RimWorld.BackstoryDef named CaesicMarshal72 to match CaesicMarshal72.titleShort (Marshal_Adult.xml)
+Found no RimWorld.BackstoryDef named GrownMate56 to match GrownMate56.baseDesc (Mate_Child.xml)
+Found no RimWorld.BackstoryDef named GrownMate56 to match GrownMate56.title (Mate_Child.xml)
+Found no RimWorld.BackstoryDef named GrownMate56 to match GrownMate56.titleShort (Mate_Child.xml)
+Found no RimWorld.BackstoryDef named ArmyCommander14 to match ArmyCommander14.baseDesc (Sadist_Adult.xml)
+Found no RimWorld.BackstoryDef named ArmyCommander14 to match ArmyCommander14.title (Sadist_Adult.xml)
+Found no RimWorld.BackstoryDef named ArmyCommander14 to match ArmyCommander14.titleShort (Sadist_Adult.xml)
+Found no RimWorld.BackstoryDef named DepartmentHead61 to match DepartmentHead61.baseDesc (Sadist_Adult.xml)
+Found no RimWorld.BackstoryDef named DepartmentHead61 to match DepartmentHead61.title (Sadist_Adult.xml)
+Found no RimWorld.BackstoryDef named DepartmentHead61 to match DepartmentHead61.titleShort (Sadist_Adult.xml)
+Found no RimWorld.BackstoryDef named DivorceKid95 to match DivorceKid95.baseDesc (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named DivorceKid95 to match DivorceKid95.title (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named DivorceKid95 to match DivorceKid95.titleShort (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named PetTorturer60 to match PetTorturer60.baseDesc (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named PetTorturer60 to match PetTorturer60.title (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named PetTorturer60 to match PetTorturer60.titleShort (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named PoliticalClimber28 to match PoliticalClimber28.baseDesc (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named PoliticalClimber28 to match PoliticalClimber28.title (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named PoliticalClimber28 to match PoliticalClimber28.titleShort (Sadist_Child.xml)
+Found no RimWorld.BackstoryDef named ModDesigner85 to match ModDesigner85.baseDesc (Solid_Adult.xml)
+Found no RimWorld.BackstoryDef named ModDesigner85 to match ModDesigner85.title (Solid_Adult.xml)
+Found no RimWorld.BackstoryDef named ModDesigner85 to match ModDesigner85.titleShort (Solid_Adult.xml)
+Found no RimWorld.BackstoryDef named ArtSlave57 to match ArtSlave57.baseDesc (Solid_Child.xml)
+Found no RimWorld.BackstoryDef named ArtSlave57 to match ArtSlave57.title (Solid_Child.xml)
+Found no RimWorld.BackstoryDef named ArtSlave57 to match ArtSlave57.titleShort (Solid_Child.xml)
+Couldn't inject Bird.corePart.parts.Neck.parts.Head.parts.left_eye.customLabel into Verse.BodyDef (Bodies_Animal_Bird.xml): None of the list elements have a handle named Head.
+Couldn't inject Bird.corePart.parts.Neck.parts.Head.parts.right_eye.customLabel into Verse.BodyDef (Bodies_Animal_Bird.xml): None of the list elements have a handle named Head.
+Couldn't inject TurtleLike.corePart.parts.Head.parts.left_eye.customLabel into Verse.BodyDef (Bodies_Animal_Quadruped.xml): None of the list elements have a handle named Head.
+Couldn't inject TurtleLike.corePart.parts.Head.parts.right_eye.customLabel into Verse.BodyDef (Bodies_Animal_Quadruped.xml): None of the list elements have a handle named Head.
+Couldn't inject Lancer.corePart.parts.left_shoulder.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Lancer.corePart.parts.left_shoulder.parts.left_arm.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Lancer.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Lancer.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.parts.left_pinky.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Lancer.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.parts.left_middle_finger.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Lancer.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.parts.left_index_finger.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Lancer.corePart.parts.left_shoulder.parts.left_arm.parts.left_hand.parts.left_thumb.customLabel into Verse.BodyDef (Bodies_Mechanoid.xml): None of the list elements have a handle named left_shoulder.
+Couldn't inject Mech_Agrihand.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_sight_sensor.customLabel into Verse.BodyDef (Bodies_Mechanoid_Light.xml): None of the list elements have a handle named left_sight_sensor.
+Couldn't inject Mech_Agrihand.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_hearing_sensor.customLabel into Verse.BodyDef (Bodies_Mechanoid_Light.xml): None of the list elements have a handle named left_hearing_sensor.
+Couldn't inject Mech_Light.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.left_sight_sensor.customLabel into Verse.BodyDef (Bodies_Mechanoid_Light.xml): None of the list elements have a handle named left_sight_sensor.
+Couldn't inject Mech_Light.corePart.parts.MechanicalNeck.parts.MechanicalHead.parts.right_hearing_sensor.customLabel into Verse.BodyDef (Bodies_Mechanoid_Light.xml): None of the list elements have a handle named right_hearing_sensor.
+Couldn't inject Crab.corePart.parts.InsectHead.parts.left_eye.customLabel into Verse.BodyDef (Bodies_Animal_Crab.xml): None of the list elements have a handle named InsectHead.
+Couldn't inject Crab.corePart.parts.InsectHead.parts.right_eye.customLabel into Verse.BodyDef (Bodies_Animal_Crab.xml): None of the list elements have a handle named InsectHead.
+Couldn't inject Pinniped.corePart.parts.Neck.parts.Head.parts.left_eye.customLabel into Verse.BodyDef (Bodies_Animal_Pinniped.xml): None of the list elements have a handle named Head.
+Couldn't inject Pinniped.corePart.parts.Neck.parts.Head.parts.right_eye.customLabel into Verse.BodyDef (Bodies_Animal_Pinniped.xml): None of the list elements have a handle named Head.
+Couldn't inject PinnipedWithTusks.corePart.parts.Neck.parts.Head.parts.left_eye.customLabel into Verse.BodyDef (Bodies_Animal_Pinniped.xml): None of the list elements have a handle named Head.
+Couldn't inject PinnipedWithTusks.corePart.parts.Neck.parts.Head.parts.right_eye.customLabel into Verse.BodyDef (Bodies_Animal_Pinniped.xml): None of the list elements have a handle named Head.
+Couldn't inject PinnipedWithTusks.corePart.parts.Neck.parts.Head.parts.left_tusk.customLabel into Verse.BodyDef (Bodies_Animal_Pinniped.xml): None of the list elements have a handle named Head.
+Couldn't inject PinnipedWithTusks.corePart.parts.Neck.parts.Head.parts.right_tusk.customLabel into Verse.BodyDef (Bodies_Animal_Pinniped.xml): None of the list elements have a handle named Head.
+Found no Verse.BodyPartDef named CrabShell to match CrabShell.label (BodyParts_Crab.xml)
+Found no RimWorld.ConceptDef named InspectRoomStats to match InspectRoomStats.label (Concepts_NotedSelfshow.xml)
+Found no RimWorld.ConceptDef named InspectRoomStats to match InspectRoomStats.helpText (Concepts_NotedSelfshow.xml)
+Couldn't inject AlcoholTolerance.stages.small-1.label into Verse.HediffDef (Alcohol_Beer.xml): Tried to access handle small[1], but there are only 1 handles matching this name.
+Couldn't inject AmbrosiaTolerance.stages.small-1.label into Verse.HediffDef (Ambrosia.xml): Tried to access handle small[1], but there are only 1 handles matching this name.
+Couldn't inject GoJuiceTolerance.stages.small-1.label into Verse.HediffDef (GoJuice.xml): Tried to access handle small[1], but there are only 1 handles matching this name.
+Couldn't inject PsychiteTolerance.stages.small-1.label into Verse.HediffDef (Psychite_Yayo.xml): Tried to access handle small[1], but there are only 1 handles matching this name.
+Couldn't inject SmokeleafTolerance.stages.small-1.label into Verse.HediffDef (Smokeleaf.xml): Tried to access handle small[1], but there are only 1 handles matching this name.
+Couldn't inject WakeUpTolerance.stages.small-1.label into Verse.HediffDef (WakeUp.xml): Tried to access handle small[1], but there are only 1 handles matching this name.
+Couldn't inject Blast.comps.0.labelTendedWell into Verse.HediffDef (Hediffs_All.xml): Field labelTendedWell does not exist in type CombatExtended.HediffCompProperties_Stabilize.
+Couldn't inject Blast.comps.0.labelTendedWellInner into Verse.HediffDef (Hediffs_All.xml): Field labelTendedWellInner does not exist in type CombatExtended.HediffCompProperties_Stabilize.
+Couldn't inject Blast.comps.0.labelSolidTendedWell into Verse.HediffDef (Hediffs_All.xml): Field labelSolidTendedWell does not exist in type CombatExtended.HediffCompProperties_Stabilize.
+Found no RimWorld.IdeoPresetDef named Individualists to match Individualists.label (IdeoPresetDefs.xml)
+Found no RimWorld.IdeoPresetDef named Individualists to match Individualists.description (IdeoPresetDefs.xml)
+Found no RimWorld.IncidentDef named RefugeeChased to match RefugeeChased.label (Incidents_Map_Misc.xml)
+Found no RimWorld.IncidentDef named RaidEnemyBeacon to match RaidEnemyBeacon.label (Incidents_Map_Special.xml)
+Found no RimWorld.IncidentDef named Quest_BanditCamp to match Quest_BanditCamp.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_BanditCamp to match Quest_BanditCamp.letterLabel (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_BanditCamp to match Quest_BanditCamp.letterText (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_DownedRefugee to match Quest_DownedRefugee.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_DownedRefugee to match Quest_DownedRefugee.letterLabel (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_DownedRefugee to match Quest_DownedRefugee.letterText (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_ItemStash to match Quest_ItemStash.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_ItemStash to match Quest_ItemStash.letterLabel (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_ItemStash to match Quest_ItemStash.letterText (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_ItemStashAICore to match Quest_ItemStashAICore.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_ItemStashAICore to match Quest_ItemStashAICore.letterLabel (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_ItemStashAICore to match Quest_ItemStashAICore.letterText (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_JourneyOffer to match Quest_JourneyOffer.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_PeaceTalks to match Quest_PeaceTalks.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_PeaceTalks to match Quest_PeaceTalks.letterLabel (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_PeaceTalks to match Quest_PeaceTalks.letterText (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_PrisonerRescue to match Quest_PrisonerRescue.label (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_PrisonerRescue to match Quest_PrisonerRescue.letterLabel (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_PrisonerRescue to match Quest_PrisonerRescue.letterText (Incidents_World_Quests.xml)
+Found no RimWorld.IncidentDef named Quest_TradeRequest to match Quest_TradeRequest.label (Incidents_World_Quests.xml)
+Found no RimWorld.InstructionDef named ChooseIdeo to match ChooseIdeo.rejectInputMessage (Tutor.xml)
+Found no RimWorld.InstructionDef named ChooseIdeo to match ChooseIdeo.text (Tutor.xml)
+Found no Verse.JobDef named ActivateThing to match ActivateThing.reportString (Jobs_Misc.xml)
+Found no Verse.KeyBindingDef named MainTab_Factions to match MainTab_Factions.label (ImpliedDefs.xml)
+Found no RimWorld.LifeStageDef named HumanlikeToddler to match HumanlikeToddler.label (LifeStages.xml)
+Couldn't inject Wolf_Great.lifeStages.great_wolf_puppy.label into Verse.PawnKindDef (Races_Animal.xml): None of the list elements have a handle named great_wolf_puppy.
+Couldn't inject Wolf_Great.lifeStages.great_wolf_puppy.labelPlural into Verse.PawnKindDef (Races_Animal.xml): None of the list elements have a handle named great_wolf_puppy.
+Found no Verse.PawnKindDef named MercenaryMachineGunner to match MercenaryMachineGunner.label (PawnKinds_CE.xml)
+Found no Verse.PawnKindDef named MercenaryMachineGunner to match MercenaryMachineGunner.labelPlural (PawnKinds_CE.xml)
+Found no Verse.PawnKindDef named TribalGrenadier to match TribalGrenadier.label (PawnKinds_CE.xml)
+Found no Verse.PawnKindDef named TribalGrenadier to match TribalGrenadier.labelPlural (PawnKinds_CE.xml)
+Found no Verse.PawnKindDef named TribalGunner to match TribalGunner.label (PawnKinds_CE.xml)
+Found no Verse.PawnKindDef named TribalGunner to match TribalGunner.labelPlural (PawnKinds_CE.xml)
+Couldn't inject Animal.root.children.0.children.3.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 2)
+Couldn't inject Humanlike.root.children.0.children.6.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 5)
+Couldn't inject Misc.root.children.0.children.2.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 1)
+Couldn't inject Bulbfreak.root.children.0.children.12.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 11)
+Couldn't inject Devourer.root.children.0.children.2.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 1)
+Couldn't inject Dreadmeld.root.children.0.children.12.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 11)
+Couldn't inject Fingerspike.root.children.0.children.3.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 2)
+Couldn't inject Revenant.root.children.0.children.2.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 1)
+Couldn't inject Toughspike.root.children.0.children.4.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 3)
+Couldn't inject Trispike.root.children.0.children.5.debugLabel into Verse.PawnRenderTreeDef (PawnRenderTreeDefs.xml): Index out of bounds (max index is 4)
+Couldn't inject Orbit.travelToLayerDescExtra into RimWorld.PlanetLayerDef (PlanetLayers.xml): Field travelToLayerDescExtra does not exist in type RimWorld.PlanetLayerDef.
+Found no RimWorld.PrisonerInteractionModeDef named NoInteraction to match NoInteraction.label (PrisonerInteractionMode.xml)
+Found no RimWorld.PrisonerInteractionModeDef named NoInteraction to match NoInteraction.description (PrisonerInteractionMode.xml)
+Couldn't inject ThreatReward_Raid_Joiner.LetterLabelCashing.value.slateRef into RimWorld.QuestScriptDef (Scripts_JoinerThreatCore.xml): Field or TKey LetterLabelCashing does not exist.
+Couldn't inject ThreatReward_Raid_Joiner.LetterTextCashing.value.slateRef into RimWorld.QuestScriptDef (Scripts_JoinerThreatCore.xml): Field or TKey LetterTextCashing does not exist.
+Found no RimWorld.QuestScriptDef named Permit_CallShuttle to match Permit_CallShuttle.questDescriptionAndNameRules.rulesStrings (Scripts_Permits.xml)
+Found no RimWorld.QuestScriptDef named Permit_CallShuttle to match Permit_CallShuttle.LetterLabelPermitShuttleArrived.slateRef (Scripts_Permits.xml)
+Found no RimWorld.QuestScriptDef named Permit_CallShuttle to match Permit_CallShuttle.LetterTextPermitShuttleArrived.slateRef (Scripts_Permits.xml)
+Found no RimWorld.QuestScriptDef named Permit_CallShuttle to match Permit_CallShuttle.GoodwillChangeReasonShuttleDestroyed.slateRef (Scripts_Permits.xml)
+Found no RimWorld.QuestScriptDef named Permit_CallShuttle to match Permit_CallShuttle.LetterLabelPermitShuttleLeft.slateRef (Scripts_Permits.xml)
+Found no RimWorld.QuestScriptDef named Permit_CallShuttle to match Permit_CallShuttle.LetterTextPermitShuttleLeft.slateRef (Scripts_Permits.xml)
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.Letter.label.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named Letter.
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.Letter.text.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named Letter.
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.monumentMarkerMonumentDestroyed.node.nodes.Letter.label.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named monumentMarkerMonumentDestroyed.
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.monumentMarkerMonumentDestroyed.node.nodes.Letter.text.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named monumentMarkerMonumentDestroyed.
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.Delay.expiryInfoPart.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named Delay.
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.Delay.expiryInfoPartTip.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named Delay.
+Couldn't inject BuildMonumentWorker.root.nodes.IsTrue-2.elseNode.elseNode.nodes.IsNull.elseNode.node.nodes.Delay.inspectString.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): None of the list elements have a handle named Delay.
+Couldn't inject BuildMonumentWorker.root.nodes.Delay-1.node.nodes.Letter.label.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): Tried to access handle Delay[1], but there are only 1 handles matching this name.
+Couldn't inject BuildMonumentWorker.root.nodes.Delay-1.node.nodes.Letter.text.slateRef into RimWorld.QuestScriptDef (Script_BuildMonument_Worker.xml): Tried to access handle Delay[1], but there are only 1 handles matching this name.
+Couldn't inject Hospitality_Joiners.root.nodes.IsTrue-0.node.nodes.MoodBelow.node.nodes.Letter.label.slateRef into RimWorld.QuestScriptDef (Script_Hospitality_Root_Joiners.xml): Object reference not set to an instance of an object.
+Couldn't inject Hospitality_Joiners.root.nodes.IsTrue-0.node.nodes.MoodBelow.node.nodes.Letter.text.slateRef into RimWorld.QuestScriptDef (Script_Hospitality_Root_Joiners.xml): Object reference not set to an instance of an object.
+Duplicate def-injected translation key. Both Hospitality_Util_Worker.LetterLabelLodgerRanWild.slateRef and Hospitality_Util_Worker.root.nodes.lodgersRanWild.node.nodes.Letter.label.slateRef refer to the same field (Hospitality_Util_Worker.root.nodes.lodgersRanWild.node.nodes.Letter.label.slateRef) (Script_Hospitality_Worker.xml)
+Duplicate def-injected translation key. Both Hospitality_Util_Worker.LetterTextLodgerRanWild.slateRef and Hospitality_Util_Worker.root.nodes.lodgersRanWild.node.nodes.Letter.text.slateRef refer to the same field (Hospitality_Util_Worker.root.nodes.lodgersRanWild.node.nodes.Letter.text.slateRef) (Script_Hospitality_Worker.xml)
+Duplicate def-injected translation key. Both Hospitality_Util_Worker.LetterLabelQuestFailed.slateRef and Hospitality_Util_Worker.root.nodes.pickupShipThingSentUnsatisfied.node.nodes.Letter.label.slateRef refer to the same field (Hospitality_Util_Worker.root.nodes.pickupShipThingSentUnsatisfied.node.nodes.Letter.label.slateRef) (Script_Hospitality_Worker.xml)
+Duplicate def-injected translation key. Both Hospitality_Util_Worker.LetterTextQuestFailed.slateRef and Hospitality_Util_Worker.root.nodes.pickupShipThingSentUnsatisfied.node.nodes.Letter.text.slateRef refer to the same field (Hospitality_Util_Worker.root.nodes.pickupShipThingSentUnsatisfied.node.nodes.Letter.text.slateRef) (Script_Hospitality_Worker.xml)
+Found no Verse.RecipeDef named Make_Gun_ChargeLance to match Make_Gun_ChargeLance.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Gun_ChargeLance to match Make_Gun_ChargeLance.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Gun_ChargeLance to match Make_Gun_ChargeLance.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Pila to match Make_Pila.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Pila to match Make_Pila.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Pila to match Make_Pila.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_EMP to match Make_Shell_EMP.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_EMP to match Make_Shell_EMP.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_EMP to match Make_Shell_EMP.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_Firefoam to match Make_Shell_Firefoam.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_Firefoam to match Make_Shell_Firefoam.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_Firefoam to match Make_Shell_Firefoam.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_HighExplosive to match Make_Shell_HighExplosive.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_HighExplosive to match Make_Shell_HighExplosive.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_HighExplosive to match Make_Shell_HighExplosive.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_Incendiary to match Make_Shell_Incendiary.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_Incendiary to match Make_Shell_Incendiary.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Shell_Incendiary to match Make_Shell_Incendiary.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeEMP to match Make_Weapon_GrenadeEMP.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeEMP to match Make_Weapon_GrenadeEMP.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeEMP to match Make_Weapon_GrenadeEMP.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeFrag to match Make_Weapon_GrenadeFrag.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeFrag to match Make_Weapon_GrenadeFrag.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeFrag to match Make_Weapon_GrenadeFrag.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeMolotov to match Make_Weapon_GrenadeMolotov.label (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeMolotov to match Make_Weapon_GrenadeMolotov.description (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_Weapon_GrenadeMolotov to match Make_Weapon_GrenadeMolotov.jobString (ImpliedDefs.xml)
+Found no Verse.RecipeDef named Make_TurretGun to match Make_TurretGun.label (Recipes_Add.xml)
+Found no Verse.RecipeDef named Make_TurretGun to match Make_TurretGun.description (Recipes_Add.xml)
+Found no Verse.RecipeDef named Make_TurretGun to match Make_TurretGun.jobString (Recipes_Add.xml)
+Found no Verse.RecipeDef named MakeArrow_Stone to match MakeArrow_Stone.label (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Stone to match MakeArrow_Stone.description (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Stone to match MakeArrow_Stone.jobString (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Steel to match MakeArrow_Steel.label (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Steel to match MakeArrow_Steel.description (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Steel to match MakeArrow_Steel.jobString (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Plasteel to match MakeArrow_Plasteel.label (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Plasteel to match MakeArrow_Plasteel.description (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeArrow_Plasteel to match MakeArrow_Plasteel.jobString (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Stone to match MakeGreatArrow_Stone.label (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Stone to match MakeGreatArrow_Stone.description (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Stone to match MakeGreatArrow_Stone.jobString (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Steel to match MakeGreatArrow_Steel.label (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Steel to match MakeGreatArrow_Steel.description (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Steel to match MakeGreatArrow_Steel.jobString (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Plasteel to match MakeGreatArrow_Plasteel.label (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Plasteel to match MakeGreatArrow_Plasteel.description (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeGreatArrow_Plasteel to match MakeGreatArrow_Plasteel.jobString (Recipes_AmmoNeolithic.xml)
+Found no Verse.RecipeDef named MakeAmmo_40Rimfire to match MakeAmmo_40Rimfire.label (Recipes_AmmoPistols.xml)
+Found no Verse.RecipeDef named MakeAmmo_40Rimfire to match MakeAmmo_40Rimfire.description (Recipes_AmmoPistols.xml)
+Found no Verse.RecipeDef named MakeAmmo_40Rimfire to match MakeAmmo_40Rimfire.jobString (Recipes_AmmoPistols.xml)
+Found no Verse.RecipeDef named MakeAmmo_12Gauge_Bird to match MakeAmmo_12Gauge_Bird.label (Recipes_AmmoShotgun.xml)
+Found no Verse.RecipeDef named MakeAmmo_12Gauge_Bird to match MakeAmmo_12Gauge_Bird.description (Recipes_AmmoShotgun.xml)
+Found no Verse.RecipeDef named MakeAmmo_12Gauge_Bird to match MakeAmmo_12Gauge_Bird.jobString (Recipes_AmmoShotgun.xml)
+Found no Verse.RecipeDef named MakeArtilleryShell to match MakeArtilleryShell.label (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeArtilleryShell to match MakeArtilleryShell.description (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeArtilleryShell to match MakeArtilleryShell.jobString (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeAmmo_81mmMortarShell_Incendiary to match MakeAmmo_81mmMortarShell_Incendiary.label (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeAmmo_81mmMortarShell_Incendiary to match MakeAmmo_81mmMortarShell_Incendiary.description (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeAmmo_81mmMortarShell_Incendiary to match MakeAmmo_81mmMortarShell_Incendiary.jobString (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeAmmo_81mmMortarShell_EMP to match MakeAmmo_81mmMortarShell_EMP.label (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeAmmo_81mmMortarShell_EMP to match MakeAmmo_81mmMortarShell_EMP.description (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeAmmo_81mmMortarShell_EMP to match MakeAmmo_81mmMortarShell_EMP.jobString (Recipes_Shells.xml)
+Found no Verse.RecipeDef named MakeTurret_Blaster to match MakeTurret_Blaster.label (Recipes_Turrets.xml)
+Found no Verse.RecipeDef named MakeTurret_Blaster to match MakeTurret_Blaster.description (Recipes_Turrets.xml)
+Found no Verse.RecipeDef named MakeTurret_Blaster to match MakeTurret_Blaster.jobString (Recipes_Turrets.xml)
+Found no Verse.RecipeDef named MakeTurret_Heavy to match MakeTurret_Heavy.label (Recipes_Turrets.xml)
+Found no Verse.RecipeDef named MakeTurret_Heavy to match MakeTurret_Heavy.description (Recipes_Turrets.xml)
+Found no Verse.RecipeDef named MakeTurret_Heavy to match MakeTurret_Heavy.jobString (Recipes_Turrets.xml)
+Found no RimWorld.ResearchTabDef named CE_Turrets to match CE_Turrets.label (ResearchProjects_Turrets.xml)
+Found no Verse.RulePackDef named NamerPersonEmpire to match NamerPersonEmpire.rulePack.rulesStrings (Faction_Empire.xml)
+Found no Verse.RulePackDef named NamerPersonEmpireFemale to match NamerPersonEmpireFemale.rulePack.rulesStrings (Faction_Empire.xml)
+Couldn't inject DamageEvent_Ceiling.rulePack.rulesStrings.16 into Verse.RulePackDef (RulePacks_DamageEvent.xml): Trying to translate Verse.RulePackDef.DamageEvent_Ceiling.rulePack.rulesStrings.16 at index 16 but the list only has 16 entries (so max index is 15).
+Couldn't inject AmbushEdge.descriptionDialogue into RimWorld.SitePartDef (AmbushEdge.xml): Field descriptionDialogue does not exist in type RimWorld.SitePartDef.
+Couldn't inject AmbushHidden.descriptionDialogue into RimWorld.SitePartDef (AmbushHidden.xml): Field descriptionDialogue does not exist in type RimWorld.SitePartDef.
+Couldn't inject Outpost.descriptionDialogue into RimWorld.SitePartDef (Outpost.xml): Field descriptionDialogue does not exist in type RimWorld.SitePartDef.
+Couldn't inject SleepingMechanoids.descriptionDialogue into RimWorld.SitePartDef (SleepingMechanoids.xml): Field descriptionDialogue does not exist in type RimWorld.SitePartDef.
+Couldn't inject Turrets.descriptionDialogue into RimWorld.SitePartDef (Turrets.xml): Field descriptionDialogue does not exist in type RimWorld.SitePartDef.
+Found no RimWorld.StatDef named Ability_RequiredAmplifier to match Ability_RequiredAmplifier.label (Stats_Abilities.xml)
+Found no RimWorld.StatDef named Ability_RequiredAmplifier to match Ability_RequiredAmplifier.description (Stats_Abilities.xml)
+Found no RimWorld.StatDef named SmokepopBeltRadius to match SmokepopBeltRadius.label (Stats_Apparel.xml)
+Found no RimWorld.StatDef named SmokepopBeltRadius to match SmokepopBeltRadius.description (Stats_Apparel.xml)
+Found no RimWorld.StatDef named SmokepopBeltRadius to match SmokepopBeltRadius.formatString (Stats_Apparel.xml)
+Found no RimWorld.StatDef named HungerRateMultiplier to match HungerRateMultiplier.label (Stats_Pawns_General.xml)
+Found no RimWorld.StatDef named HungerRateMultiplier to match HungerRateMultiplier.description (Stats_Pawns_General.xml)
+Found no RimWorld.StatDef named ToxicSensitivity to match ToxicSensitivity.label (Stats_Pawns_General.xml)
+Found no RimWorld.StatDef named ToxicSensitivity to match ToxicSensitivity.description (Stats_Pawns_General.xml)
+Found no RimWorld.StatDef named SculptingSpeed to match SculptingSpeed.label (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named SculptingSpeed to match SculptingSpeed.description (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named SmithingSpeed to match SmithingSpeed.label (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named SmithingSpeed to match SmithingSpeed.description (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named TailoringSpeed to match TailoringSpeed.label (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named TailoringSpeed to match TailoringSpeed.description (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named UnskilledLaborSpeed to match UnskilledLaborSpeed.label (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named UnskilledLaborSpeed to match UnskilledLaborSpeed.description (Stats_Pawns_WorkRecipes.xml)
+Found no RimWorld.StatDef named WornWeight to match WornWeight.label (Stats_Apparel.xml)
+Found no RimWorld.StatDef named WornWeight to match WornWeight.description (Stats_Apparel.xml)
+Found no RimWorld.StatDef named ArmorPenetration to match ArmorPenetration.label (Stats_Weapons_Melee.xml)
+Found no RimWorld.StatDef named ArmorPenetration to match ArmorPenetration.description (Stats_Weapons_Melee.xml)
+Found no RimWorld.TaleDef named WetHimself to match WetHimself.label (Tales_SinglePawn.xml)
+Found no RimWorld.TattooDef named Face_Double to match Face_Double.label (TattooDefs.xml)
+Found no Verse.TerrainDef named Tile_MorbidStellite to match Tile_MorbidStellite.label (Terrain_Floors.xml)
+Found no Verse.TerrainDef named Tile_MorbidStellite to match Tile_MorbidStellite.description (Terrain_Floors.xml)
+Found no Verse.TerrainDef named Tile_SpikecoreStellite to match Tile_SpikecoreStellite.label (Terrain_Floors.xml)
+Found no Verse.TerrainDef named Tile_SpikecoreStellite to match Tile_SpikecoreStellite.description (Terrain_Floors.xml)
+Found no Verse.TerrainDef named Tile_TotemicStellite to match Tile_TotemicStellite.label (Terrain_Floors.xml)
+Found no Verse.TerrainDef named Tile_TotemicStellite to match Tile_TotemicStellite.description (Terrain_Floors.xml)
+Found no Verse.TerrainDef named FineTileStellite to match FineTileStellite.label (Terrain_Floors_FineStoneTile.xml)
+Found no Verse.TerrainDef named FineTileStellite to match FineTileStellite.description (Terrain_Floors_FineStoneTile.xml)
+Found no Verse.ThingCategoryDef named AmmoSPG9Grenades to match AmmoSPG9Grenades.label (ThingCategories_Ammos.xml)
+Found no Verse.ThingCategoryDef named AmmoXennCell to match AmmoXennCell.label (ThingCategories_Ammos.xml)
+Couldn't inject Apparel_FirefoampopPack.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_FirefoampopPack.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_SmokepopBelt.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_SmokepopBelt.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PsychicInsanityLance.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Utility.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PsychicInsanityLance.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Utility.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PsychicShockLance.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Utility.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PsychicShockLance.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Utility.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Gun_MiniTurretMech.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Mech.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Artillery_AutoMortar.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Mech_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_ChargeBlasterHeavyTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Mech_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_InfernoCannonTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Mech_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Artillery_Mortar.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_AutocannonTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_MiniTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_RocketswarmLauncher.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_TurretSniper.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Turret_Autocannon.comps.CompRefuelable.fuelGizmoLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Autocannon.comps.CompRefuelable.fuelLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Autocannon.comps.CompRefuelable.outOfFuelMessage into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_FoamTurret.comps.CompActivable_FoamTurret.jobString into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompActivable_FoamTurret.
+Couldn't inject Turret_FoamTurret.comps.CompActivable_FoamTurret.onCooldownString into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompActivable_FoamTurret.
+Couldn't inject Turret_MiniTurret.comps.CompRefuelable.fuelGizmoLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_MiniTurret.comps.CompRefuelable.fuelLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_MiniTurret.comps.CompRefuelable.outOfFuelMessage into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Mortar.comps.CompRefuelable.fuelGizmoLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Mortar.comps.CompRefuelable.fuelLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Mortar.comps.CompRefuelable.outOfFuelMessage into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompRefuelable.fuelGizmoLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompRefuelable.fuelLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompRefuelable.outOfFuelMessage into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompInteractableRocketswarmLauncher.jobString into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompInteractableRocketswarmLauncher.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompInteractableRocketswarmLauncher.onCooldownString into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompInteractableRocketswarmLauncher.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompActivable_RocketswarmLauncher.jobString into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompActivable_RocketswarmLauncher.
+Couldn't inject Turret_RocketswarmLauncher.comps.CompActivable_RocketswarmLauncher.onCooldownString into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompActivable_RocketswarmLauncher.
+Couldn't inject Turret_Sniper.comps.CompRefuelable.fuelGizmoLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Sniper.comps.CompRefuelable.fuelLabel into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Couldn't inject Turret_Sniper.comps.CompRefuelable.outOfFuelMessage into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named CompRefuelable.
+Found no Verse.ThingDef named TimedFlyoff to match TimedFlyoff.label (Ethereal_Trailer.xml)
+Found no Verse.ThingDef named TimeMentalBreak to match TimeMentalBreak.label (Ethereal_Trailer.xml)
+Found no Verse.ThingDef named PawnJumper to match PawnJumper.label (Ethereal_Various.xml)
+Found no Verse.ThingDef named Filth_RevenantBlood to match Filth_RevenantBlood.label (Filth_Various.xml)
+Found no Verse.ThingDef named Gas_Smoke to match Gas_Smoke.label (Gas_Various.xml)
+Found no Verse.ThingDef named Blueprint_CarpetDark to match Blueprint_CarpetDark.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Blueprint_Install_StandingLamp_Blue to match Blueprint_Install_StandingLamp_Blue.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Blueprint_Install_StandingLamp_Green to match Blueprint_Install_StandingLamp_Green.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Blueprint_Install_StandingLamp_Red to match Blueprint_Install_StandingLamp_Red.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Blueprint_StandingLamp_Blue to match Blueprint_StandingLamp_Blue.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Blueprint_StandingLamp_Green to match Blueprint_StandingLamp_Green.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Blueprint_StandingLamp_Red to match Blueprint_StandingLamp_Red.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Frame_CarpetDark to match Frame_CarpetDark.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Frame_CarpetDark to match Frame_CarpetDark.description (ImpliedDefs.xml)
+Found no Verse.ThingDef named Frame_StandingLamp_Blue to match Frame_StandingLamp_Blue.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Frame_StandingLamp_Green to match Frame_StandingLamp_Green.label (ImpliedDefs.xml)
+Found no Verse.ThingDef named Frame_StandingLamp_Red to match Frame_StandingLamp_Red.label (ImpliedDefs.xml)
+Couldn't inject ElephantTusk.tools.point.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject ElephantTusk.tools.base.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Found no Verse.ThingDef named MechSerumNeurotrainer to match MechSerumNeurotrainer.label (Items_Exotic.xml)
+Found no Verse.ThingDef named MechSerumNeurotrainer to match MechSerumNeurotrainer.description (Items_Exotic.xml)
+Found no Verse.ThingDef named MechSerumNeurotrainer to match MechSerumNeurotrainer.comps.CompNeurotrainer.useLabel (Items_Exotic.xml)
+Couldn't inject ThrumboHorn.tools.point.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject ThrumboHorn.tools.base.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject WoodLog.tools.log.label into Verse.ThingDef (Items_Resource_Stuff.xml): None of the list elements have a handle named log.
+Couldn't inject MeleeWeapon_Ikwa.tools.handle.label into Verse.ThingDef (MeleeNeolithic.xml): None of the list elements have a handle named handle.
+Couldn't inject MeleeWeapon_Ikwa.tools.edge.label into Verse.ThingDef (MeleeNeolithic.xml): None of the list elements have a handle named edge.
+Couldn't inject MeleeWeapon_Spear.tools.point.label into Verse.ThingDef (MeleeNeolithic.xml): None of the list elements have a handle named point.
+Couldn't inject Cassowary.tools.beak.label into Verse.ThingDef (Races_Animal_BigBirds.xml): None of the list elements have a handle named beak.
+Couldn't inject Emu.tools.beak.label into Verse.ThingDef (Races_Animal_BigBirds.xml): None of the list elements have a handle named beak.
+Couldn't inject Ostrich.tools.beak.label into Verse.ThingDef (Races_Animal_BigBirds.xml): None of the list elements have a handle named beak.
+Couldn't inject Monkey.tools.left_fist.label into Verse.ThingDef (Races_Animal_CatGroup.xml): None of the list elements have a handle named left_fist.
+Couldn't inject Monkey.tools.left_fist.labelNoLocation into Verse.ThingDef (Races_Animal_CatGroup.xml): None of the list elements have a handle named left_fist.
+Couldn't inject Monkey.tools.right_fist.label into Verse.ThingDef (Races_Animal_CatGroup.xml): None of the list elements have a handle named right_fist.
+Couldn't inject Monkey.tools.right_fist.labelNoLocation into Verse.ThingDef (Races_Animal_CatGroup.xml): None of the list elements have a handle named right_fist.
+Couldn't inject YorkshireTerrier.tools.cute_little_teeth.label into Verse.ThingDef (Races_Animal_CatGroup.xml): None of the list elements have a handle named cute_little_teeth.
+Couldn't inject Chicken.tools.beak.label into Verse.ThingDef (Races_Animal_ChickenGroup.xml): None of the list elements have a handle named beak.
+Couldn't inject Duck.tools.beak.label into Verse.ThingDef (Races_Animal_ChickenGroup.xml): None of the list elements have a handle named beak.
+Couldn't inject Goose.tools.beak.label into Verse.ThingDef (Races_Animal_ChickenGroup.xml): None of the list elements have a handle named beak.
+Couldn't inject Turkey.tools.beak.label into Verse.ThingDef (Races_Animal_ChickenGroup.xml): None of the list elements have a handle named beak.
+Couldn't inject Cow.tools.left_hoof.label into Verse.ThingDef (Races_Animal_CowGroup.xml): None of the list elements have a handle named left_hoof.
+Couldn't inject Cow.tools.left_hoof.labelNoLocation into Verse.ThingDef (Races_Animal_CowGroup.xml): None of the list elements have a handle named left_hoof.
+Couldn't inject Cow.tools.right_hoof.label into Verse.ThingDef (Races_Animal_CowGroup.xml): None of the list elements have a handle named right_hoof.
+Couldn't inject Cow.tools.right_hoof.labelNoLocation into Verse.ThingDef (Races_Animal_CowGroup.xml): None of the list elements have a handle named right_hoof.
+Couldn't inject Goat.tools.head.label into Verse.ThingDef (Races_Animal_CowGroup.xml): None of the list elements have a handle named head.
+Couldn't inject Cobra.tools.venomfangs.label into Verse.ThingDef (Races_Animal_MiscGroup.xml): None of the list elements have a handle named venomfangs.
+Couldn't inject Tortoise.tools.beak.label into Verse.ThingDef (Races_Animal_MiscGroup.xml): None of the list elements have a handle named beak.
+Couldn't inject Deer.tools.teeth.label into Verse.ThingDef (Races_Animal_PigGroup.xml): None of the list elements have a handle named teeth.
+Couldn't inject Iguana.tools.left_claw.label into Verse.ThingDef (Races_Animal_SquirrelGroup.xml): None of the list elements have a handle named left_claw.
+Couldn't inject Iguana.tools.left_claw.labelNoLocation into Verse.ThingDef (Races_Animal_SquirrelGroup.xml): None of the list elements have a handle named left_claw.
+Couldn't inject Iguana.tools.right_claw.label into Verse.ThingDef (Races_Animal_SquirrelGroup.xml): None of the list elements have a handle named right_claw.
+Couldn't inject Iguana.tools.right_claw.labelNoLocation into Verse.ThingDef (Races_Animal_SquirrelGroup.xml): None of the list elements have a handle named right_claw.
+Couldn't inject Gun_AssaultRifle.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Autopistol.tools.barrel.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named barrel.
+Couldn't inject Gun_Autopistol.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_BoltActionRifle.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_ChainShotgun.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Found no Verse.ThingDef named Gun_EmpLauncher to match Gun_EmpLauncher.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_EmpLauncher to match Gun_EmpLauncher.description (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_EmpLauncher to match Gun_EmpLauncher.tools.stock.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_EmpLauncher to match Gun_EmpLauncher.tools.barrel.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_EmpLauncher to match Gun_EmpLauncher.verbs.Verb_Shoot.label (RangedIndustrial.xml)
+Couldn't inject Gun_HeavySMG.tools.grip.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named grip.
+Couldn't inject Gun_HeavySMG.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_IncendiaryLauncher.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_LMG.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_MachinePistol.tools.barrel.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named barrel.
+Couldn't inject Gun_MachinePistol.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Minigun.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_PumpShotgun.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Revolver.tools.barrel.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named barrel.
+Couldn't inject Gun_Revolver.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Found no Verse.ThingDef named Gun_SmokeLauncher to match Gun_SmokeLauncher.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_SmokeLauncher to match Gun_SmokeLauncher.description (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_SmokeLauncher to match Gun_SmokeLauncher.tools.stock.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_SmokeLauncher to match Gun_SmokeLauncher.tools.barrel.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_SmokeLauncher to match Gun_SmokeLauncher.verbs.Verb_Shoot.label (RangedIndustrial.xml)
+Couldn't inject Gun_SniperRifle.verbs.Verb_Shoot.label into Verse.ThingDef (RangedIndustrial.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_DoomsdayRocket.verbs.Verb_ShootOneUse.label into Verse.ThingDef (RangedIndustrialConsumable.xml): None of the list elements have a handle named Verb_ShootOneUse.
+Couldn't inject Gun_TripleRocket.verbs.Verb_ShootOneUse.label into Verse.ThingDef (RangedIndustrialConsumable.xml): None of the list elements have a handle named Verb_ShootOneUse.
+Couldn't inject Weapon_GrenadeEMP.verbs.throw_EMP_grenade.label into Verse.ThingDef (RangedIndustrialGrenades.xml): Field or TKey verbs does not exist.
+Couldn't inject Weapon_GrenadeFrag.verbs.throw_frag_grenade.label into Verse.ThingDef (RangedIndustrialGrenades.xml): Field or TKey verbs does not exist.
+Couldn't inject Weapon_GrenadeMolotov.verbs.throw_molotov.label into Verse.ThingDef (RangedIndustrialGrenades.xml): Field or TKey verbs does not exist.
+Couldn't inject Gun_ChargeBlasterHeavy.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_InfernoCannon.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Needle.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Bow_Great.tools.limb.label into Verse.ThingDef (RangedNeolithic.xml): None of the list elements have a handle named limb.
+Couldn't inject Bow_Great.verbs.Verb_Shoot.label into Verse.ThingDef (RangedNeolithic.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Bow_Recurve.tools.limb.label into Verse.ThingDef (RangedNeolithic.xml): None of the list elements have a handle named limb.
+Couldn't inject Bow_Recurve.verbs.Verb_Shoot.label into Verse.ThingDef (RangedNeolithic.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Bow_Short.tools.limb.label into Verse.ThingDef (RangedNeolithic.xml): None of the list elements have a handle named limb.
+Couldn't inject Bow_Short.verbs.Verb_Shoot.label into Verse.ThingDef (RangedNeolithic.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Pila.verbs.Verb_Shoot.label into Verse.ThingDef (RangedNeolithic.xml): Field or TKey verbs does not exist.
+Couldn't inject Gun_ChargeLance.verbs.Verb_Shoot.label into Verse.ThingDef (RangedSpacer.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_ChargeRifle.verbs.Verb_Shoot.label into Verse.ThingDef (RangedSpacer.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject OrbitalTargeterBombardment.comps.CompReloadable.chargeNoun into Verse.ThingDef (RangedSpecial.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject OrbitalTargeterBombardment.comps.CompReloadable.cooldownGerund into Verse.ThingDef (RangedSpecial.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject OrbitalTargeterPowerBeam.comps.CompReloadable.chargeNoun into Verse.ThingDef (RangedSpecial.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject OrbitalTargeterPowerBeam.comps.CompReloadable.cooldownGerund into Verse.ThingDef (RangedSpecial.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject TornadoGenerator.comps.CompReloadable.chargeNoun into Verse.ThingDef (RangedSpecial.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject TornadoGenerator.comps.CompReloadable.cooldownGerund into Verse.ThingDef (RangedSpecial.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Gun_ThumpCannon.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Breach.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Apparel_PackBroadshield.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PackBroadshield.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PackJump.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PackJump.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_ArmorCataphractPhoenix.verbs.launch_incendiary.label into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named launch_incendiary.
+Couldn't inject Apparel_ArmorCataphractPhoenix.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_ArmorCataphractPhoenix.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_ArmorLocust.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_ArmorLocust.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_ArmorMarineGrenadier.verbs.launch_frag_grenade.label into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named launch_frag_grenade.
+Couldn't inject Apparel_ArmorMarineGrenadier.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_ArmorMarineGrenadier.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Various.xml): None of the list elements have a handle named CompReloadable.
+Found no Verse.ThingDef named Proj_GrenadePhoenixFire to match Proj_GrenadePhoenixFire.label (Apparel_Various.xml)
+Found no Verse.ThingDef named Proj_GrenadierGrenade to match Proj_GrenadierGrenade.label (Apparel_Various.xml)
+Couldn't inject OrbitalTargeterMechCluster.comps.CompReloadable.chargeNoun into Verse.ThingDef (OrbitalWeapons.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject OrbitalTargeterMechCluster.comps.CompReloadable.cooldownGerund into Verse.ThingDef (OrbitalWeapons.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PackTox.comps.CompReloadable.chargeNoun into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Apparel_PackTox.comps.CompReloadable.cooldownGerund into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompReloadable.
+Couldn't inject Blackboard.comps.CompStatEntry.reportText into Verse.ThingDef (Buildings_Furniture.xml): None of the list elements have a handle named CompStatEntry.
+Couldn't inject Blackboard.comps.CompStatEntry.statLabel into Verse.ThingDef (Buildings_Furniture.xml): None of the list elements have a handle named CompStatEntry.
+Couldn't inject NanostructuringChip.comps.CompStudiable.completedLetterText into Verse.ThingDef (Items_Resource_Manufactured.xml): None of the list elements have a handle named CompStudiable.
+Couldn't inject NanostructuringChip.comps.CompStudiable.completedLetterTitle into Verse.ThingDef (Items_Resource_Manufactured.xml): None of the list elements have a handle named CompStudiable.
+Couldn't inject PowerfocusChip.comps.CompStudiable.completedLetterText into Verse.ThingDef (Items_Resource_Manufactured.xml): None of the list elements have a handle named CompStudiable.
+Couldn't inject PowerfocusChip.comps.CompStudiable.completedLetterTitle into Verse.ThingDef (Items_Resource_Manufactured.xml): None of the list elements have a handle named CompStudiable.
+Couldn't inject SignalChip.comps.CompStudiable.completedLetterText into Verse.ThingDef (Items_Resource_Manufactured.xml): None of the list elements have a handle named CompStudiable.
+Couldn't inject SignalChip.comps.CompStudiable.completedLetterTitle into Verse.ThingDef (Items_Resource_Manufactured.xml): None of the list elements have a handle named CompStudiable.
+Couldn't inject Gun_ChargeBlasterTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Races_Mechanoids_SuperHeavy.xml): None of the list elements have a handle named Verb_Shoot.
+Found no Verse.ThingDef named Flamebow to match Flamebow.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Flamebow to match Flamebow.description (RangedIndustrial.xml)
+Found no Verse.ThingDef named Flamebow to match Flamebow.tools.limb.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Flamebow to match Flamebow.verbs.Verb_Shoot.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_ToxbombLauncher to match Gun_ToxbombLauncher.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_ToxbombLauncher to match Gun_ToxbombLauncher.description (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_ToxbombLauncher to match Gun_ToxbombLauncher.tools.stock.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_ToxbombLauncher to match Gun_ToxbombLauncher.tools.barrel.label (RangedIndustrial.xml)
+Found no Verse.ThingDef named Gun_ToxbombLauncher to match Gun_ToxbombLauncher.verbs.Verb_Shoot.label (RangedIndustrial.xml)
+Couldn't inject Weapon_GrenadeTox.verbs.throw_tox_grenade.label into Verse.ThingDef (RangedIndustrial.xml): Field or TKey verbs does not exist.
+Couldn't inject Gun_MiniFlameblaster.verbs.Verb_SpewFire.label into Verse.ThingDef (RangedMechanoid_Light.xml): None of the list elements have a handle named Verb_SpewFire.
+Couldn't inject Gun_MiniShotgun.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid_Light.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Slugthrower.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid_Light.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Spiner.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid_Light.xml): None of the list elements have a handle named Verb_Shoot.
+Found no Verse.ThingDef named Gun_NeedleLauncher to match Gun_NeedleLauncher.label (RangedMechanoid_Medium.xml)
+Found no Verse.ThingDef named Gun_NeedleLauncher to match Gun_NeedleLauncher.description (RangedMechanoid_Medium.xml)
+Found no Verse.ThingDef named Gun_NeedleLauncher to match Gun_NeedleLauncher.tools.barrel.label (RangedMechanoid_Medium.xml)
+Found no Verse.ThingDef named Gun_NeedleLauncher to match Gun_NeedleLauncher.verbs.Verb_Shoot.label (RangedMechanoid_Medium.xml)
+Couldn't inject Gun_ToxicNeedle.verbs.Verb_Shoot.label into Verse.ThingDef (RangedMechanoid_Medium.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Apparel_DisruptorFlarePack.comps.CompApparelVerbOwner_Charged.chargeNoun into Verse.ThingDef (Apparel_Packs.xml): None of the list elements have a handle named CompApparelVerbOwner_Charged.
+Couldn't inject Gun_TacticalTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Misc.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_HellcatRifle.comps.CompEquippableAbilityReloadable.chargeNoun into Verse.ThingDef (Weapons_Ranged.xml): None of the list elements have a handle named CompEquippableAbilityReloadable.
+Couldn't inject Gun_HellcatRifle.comps.CompEquippableAbilityReloadable.cooldownGerund into Verse.ThingDef (Weapons_Ranged.xml): None of the list elements have a handle named CompEquippableAbilityReloadable.
+Couldn't inject Gun_HellcatRifle.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Ranged.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Incinerator.comps.CompEquippableAbilityReloadable.chargeNoun into Verse.ThingDef (Weapons_Ranged.xml): None of the list elements have a handle named CompEquippableAbilityReloadable.
+Couldn't inject Gun_Incinerator.comps.CompEquippableAbilityReloadable.cooldownGerund into Verse.ThingDef (Weapons_Ranged.xml): None of the list elements have a handle named CompEquippableAbilityReloadable.
+Couldn't inject Gun_Incinerator.verbs.Verb_ArcSprayIncinerator.label into Verse.ThingDef (Weapons_Ranged.xml): None of the list elements have a handle named Verb_ArcSprayIncinerator.
+Couldn't inject NerveSpiker.tools.limb.label into Verse.ThingDef (Weapons_RangedHoraxian.xml): None of the list elements have a handle named limb.
+Couldn't inject NerveSpiker.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_RangedHoraxian.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_AncientArmoredTurret.verbs.Verb_Shoot.label into Verse.ThingDef (Buildings_Security_Turrets.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject AlphaThrumboHorn.tools.point.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject AlphaThrumboHorn.tools.base.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject MastodonTusk.tools.point.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject MastodonTusk.tools.base.label into Verse.ThingDef (Items_Exotic.xml): Object reference not set to an instance of an object.
+Couldn't inject Alligator.tools.left_claw.label into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named left_claw.
+Couldn't inject Alligator.tools.left_claw.labelNoLocation into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named left_claw.
+Couldn't inject Alligator.tools.right_claw.label into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named right_claw.
+Couldn't inject Alligator.tools.right_claw.labelNoLocation into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named right_claw.
+Couldn't inject Alligator.tools.head.label into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named head.
+Couldn't inject MonitorLizard.tools.left_claw.label into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named left_claw.
+Couldn't inject MonitorLizard.tools.left_claw.labelNoLocation into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named left_claw.
+Couldn't inject MonitorLizard.tools.right_claw.label into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named right_claw.
+Couldn't inject MonitorLizard.tools.right_claw.labelNoLocation into Verse.ThingDef (Races_Animal.xml): None of the list elements have a handle named right_claw.
+Couldn't inject Flamingo.tools.beak.label into Verse.ThingDef (Races_Animal_Birds.xml): None of the list elements have a handle named beak.
+Couldn't inject Heron.tools.beak.label into Verse.ThingDef (Races_Animal_Birds.xml): None of the list elements have a handle named beak.
+Couldn't inject Swan.tools.beak.label into Verse.ThingDef (Races_Animal_Birds.xml): None of the list elements have a handle named beak.
+Couldn't inject SeaTurtle.tools.beak.label into Verse.ThingDef (Races_Animal_Coastal.xml): None of the list elements have a handle named beak.
+Couldn't inject Walrus.tools.tusk.label into Verse.ThingDef (Races_Animal_Coastal.xml): None of the list elements have a handle named tusk.
+Couldn't inject Gun_BeamRepeater.tools.barrels.label into Verse.ThingDef (Ranged_Spacer.xml): None of the list elements have a handle named barrels.
+Couldn't inject Gun_BeamRepeater.verbs.Verb_Shoot.label into Verse.ThingDef (Ranged_Spacer.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Scattergun.verbs.Verb_Shoot.label into Verse.ThingDef (Ranged_Spacer.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Bow_Great_Unique.tools.limb.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named limb.
+Couldn't inject Bow_Great_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_AssaultRifle_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_BeamRepeater_Unique.tools.barrels.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named barrels.
+Couldn't inject Gun_BeamRepeater_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_BoltActionRifle_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_ChainShotgun_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_ChargeLance_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_ChargeRifle_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_HeavySMG_Unique.tools.grip.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named grip.
+Couldn't inject Gun_HeavySMG_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_HellcatRifle_Unique.comps.CompEquippableAbilityReloadable.chargeNoun into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named CompEquippableAbilityReloadable.
+Couldn't inject Gun_HellcatRifle_Unique.comps.CompEquippableAbilityReloadable.cooldownGerund into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named CompEquippableAbilityReloadable.
+Couldn't inject Gun_HellcatRifle_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_LMG_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Minigun_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_Revolver_Unique.tools.barrel.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named barrel.
+Couldn't inject Gun_Revolver_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Couldn't inject Gun_SniperRifle_Unique.verbs.Verb_Shoot.label into Verse.ThingDef (Weapons_Unique.xml): None of the list elements have a handle named Verb_Shoot.
+Found no Verse.ThingDef named Ammo_152x169mm_FMJ to match Ammo_152x169mm_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_152x169mm_FMJ to match Ammo_152x169mm_FMJ.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_152x169mm_Incendiary to match Ammo_152x169mm_Incendiary.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_152x169mm_Incendiary to match Ammo_152x169mm_Incendiary.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_152x169mm_HE to match Ammo_152x169mm_HE.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_152x169mm_HE to match Ammo_152x169mm_HE.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_15x65mmDiffusingCharged_Buck to match Ammo_15x65mmDiffusingCharged_Buck.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_15x65mmDiffusingCharged_Buck to match Ammo_15x65mmDiffusingCharged_Buck.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_20x82mmMauser_FMJ to match Ammo_20x82mmMauser_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_20x82mmMauser_FMJ to match Ammo_20x82mmMauser_FMJ.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_20x99mmRShVAK_FMJ to match Ammo_20x99mmRShVAK_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_20x99mmRShVAK_FMJ to match Ammo_20x99mmRShVAK_FMJ.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_20x110mmHispano_FMJ to match Ammo_20x110mmHispano_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_20x110mmHispano_FMJ to match Ammo_20x110mmHispano_FMJ.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_25x59mmGrenade_HEAT to match Ammo_25x59mmGrenade_HEAT.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_25x59mmGrenade_HEAT to match Ammo_25x59mmGrenade_HEAT.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_80x256mmFuel_Thermobaric to match Ammo_80x256mmFuel_Thermobaric.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_80x256mmFuel_Thermobaric to match Ammo_80x256mmFuel_Thermobaric.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_SPG9Grenade_HEAT to match Ammo_SPG9Grenade_HEAT.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_SPG9Grenade_HEAT to match Ammo_SPG9Grenade_HEAT.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_SPG9Grenade_Frag to match Ammo_SPG9Grenade_Frag.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_SPG9Grenade_Frag to match Ammo_SPG9Grenade_Frag.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_Xenn_Hot to match Ammo_Xenn_Hot.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_Xenn_Hot to match Ammo_Xenn_Hot.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_Xenn_Cold to match Ammo_Xenn_Cold.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_Xenn_Cold to match Ammo_Xenn_Cold.description (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_Xenn_Foam to match Ammo_Xenn_Foam.label (Ammo_All.xml)
+Found no Verse.ThingDef named Ammo_Xenn_Foam to match Ammo_Xenn_Foam.description (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_152x169mm_FMJ to match Bullet_152x169mm_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_152x169mm_Incendiary to match Bullet_152x169mm_Incendiary.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_152x169mm_HE to match Bullet_152x169mm_HE.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_15x65mmDiffusingCharged_Buck to match Bullet_15x65mmDiffusingCharged_Buck.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_20x82mmMauser_FMJ to match Bullet_20x82mmMauser_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_20x99mmRShVAK_FMJ to match Bullet_20x99mmRShVAK_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_20x110mmHispano_FMJ to match Bullet_20x110mmHispano_FMJ.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_25x59mmGrenade_HEAT to match Bullet_25x59mmGrenade_HEAT.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_80x256mmFuel_Thermobaric to match Bullet_80x256mmFuel_Thermobaric.label (Ammo_All.xml)
+Found no Verse.ThingDef named Projectile_BallisticKnifeBlade to match Projectile_BallisticKnifeBlade.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_SPG9Grenade_HEAT to match Bullet_SPG9Grenade_HEAT.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_SPG9Grenade_Frag to match Bullet_SPG9Grenade_Frag.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_Xenn_Hot to match Bullet_Xenn_Hot.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_Xenn_Cold to match Bullet_Xenn_Cold.label (Ammo_All.xml)
+Found no Verse.ThingDef named Bullet_Xenn_Foam to match Bullet_Xenn_Foam.label (Ammo_All.xml)
+Found no Verse.ThingDef named BarbedWire to match BarbedWire.label (Buildings_Defenses.xml)
+Found no Verse.ThingDef named BarbedWire to match BarbedWire.description (Buildings_Defenses.xml)
+Found no Verse.ThingDef named Embrasure to match Embrasure.label (Buildings_Defenses.xml)
+Found no Verse.ThingDef named Embrasure to match Embrasure.description (Buildings_Defenses.xml)
+Found no Verse.ThingDef named LoadoutGen_MechanoidAmmo to match LoadoutGen_MechanoidAmmo.label (LoadoutGen_Mechanoid.xml)
+Found no Verse.ThingDef named LoadoutGen_MercAmmoPrimary to match LoadoutGen_MercAmmoPrimary.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercAmmoPrimaryDouble to match LoadoutGen_MercAmmoPrimaryDouble.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercHeavyAmmoPrimary to match LoadoutGen_MercHeavyAmmoPrimary.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercSidearmMelee to match LoadoutGen_MercSidearmMelee.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercSidearm to match LoadoutGen_MercSidearm.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercSidearmSMG to match LoadoutGen_MercSidearmSMG.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercSidearmAmmo to match LoadoutGen_MercSidearmAmmo.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_MercSidearmSMGAmmo to match LoadoutGen_MercSidearmSMGAmmo.label (LoadoutGen_Mercenary.xml)
+Found no Verse.ThingDef named LoadoutGen_OutlanderAmmoPrimary to match LoadoutGen_OutlanderAmmoPrimary.label (LoadoutGen_Outlander.xml)
+Found no Verse.ThingDef named LoadoutGen_OutlanderSidearmMelee to match LoadoutGen_OutlanderSidearmMelee.label (LoadoutGen_Outlander.xml)
+Found no Verse.ThingDef named LoadoutGen_OutlanderSilver to match LoadoutGen_OutlanderSilver.label (LoadoutGen_Outlander.xml)
+Found no Verse.ThingDef named LoadoutGen_PirateAmmoPrimary to match LoadoutGen_PirateAmmoPrimary.label (LoadoutGen_Pirate.xml)
+Found no Verse.ThingDef named LoadoutGen_TribalAmmo to match LoadoutGen_TribalAmmo.label (LoadoutGen_Tribal.xml)
+Found no Verse.ThingDef named LoadoutGen_TribalPila to match LoadoutGen_TribalPila.label (LoadoutGen_Tribal.xml)
+Found no Verse.ThingDef named LoadoutGen_TribalSidearm to match LoadoutGen_TribalSidearm.label (LoadoutGen_Tribal.xml)
+Found no Verse.ThingDef named Fragment_Shell to match Fragment_Shell.label (Projectiles_Fragments.xml)
+Found no Verse.ThingDef named Fragment_GrenadeFrag to match Fragment_GrenadeFrag.label (Projectiles_Fragments.xml)
+Found no Verse.ThingDef named Fragment_RocketFrag to match Fragment_RocketFrag.label (Projectiles_Fragments.xml)
+Found no Verse.ThingDef named Artillery_81mmMortar to match Artillery_81mmMortar.label (Weapons_Artillery.xml)
+Found no Verse.ThingDef named Artillery_81mmMortar to match Artillery_81mmMortar.description (Weapons_Artillery.xml)
+Couldn't inject CE_Weapon_GrenadeFlashbang.verbs.0.label into Verse.ThingDef (Weapons_Grenades.xml): Field or TKey verbs does not exist.
+Couldn't inject CE_Weapon_GrenadeStickBomb.verbs.0.label into Verse.ThingDef (Weapons_Grenades.xml): Field or TKey verbs does not exist.
+Couldn't inject CE_Weapon_GrenadeSmoke.verbs.0.label into Verse.ThingDef (Weapons_Grenades.xml): Field or TKey verbs does not exist.
+Couldn't inject CE_Weapon_GrenadeFirefoam.verbs.0.label into Verse.ThingDef (Weapons_Grenades.xml): Field or TKey verbs does not exist.
+Couldn't inject Mechanoid.ReportStringPatrolling into Verse.ThinkTreeDef (Mechanoid.xml): Field ReportStringPatrolling does not exist in type Verse.ThinkTreeDef.
+Couldn't inject Mechanoid.thinkRoot.subNodes.1.subNodes.0.subNodes.0.subNodes.0.subNodes.0.crawlingReportStringOverride into Verse.ThinkTreeDef (Mechanoid.xml): Index out of bounds (max index is -1)
+Couldn't inject Mechanoid.thinkRoot.subNodes.1.subNodes.0.subNodes.0.subNodes.0.subNodes.1.subNodes.0.crawlingReportStringOverride into Verse.ThinkTreeDef (Mechanoid.xml): Index out of bounds (max index is -1)
+Couldn't inject Mechanoid.thinkRoot.subNodes.7.subNodes.0.subNodes.1.subNodes.4.subNodes.1.subNodes.0.reportStringOverride into Verse.ThinkTreeDef (Mechanoid.xml): Index out of bounds (max index is 0)
+Couldn't inject Hungover.stages.hung_over_hidden.label into RimWorld.ThoughtDef (Alcohol_Beer.xml): None of the list elements have a handle named hung_over_hidden.
+Found no RimWorld.ThoughtDef named NoRecentAnimalSlaughter to match NoRecentAnimalSlaughter.stages.no_recent_slaughter.label (Precepts_Ranching.xml)
+Found no RimWorld.ThoughtDef named NoRecentAnimalSlaughter to match NoRecentAnimalSlaughter.stages.no_recent_slaughter.description (Precepts_Ranching.xml)
+Found no RimWorld.ThoughtDef named Nuzzled_Improved to match Nuzzled_Improved.stages.nuzzled.label (Thoughts_Memory_Misc.xml)
+Found no RimWorld.ThoughtDef named Nuzzled_Improved to match Nuzzled_Improved.stages.nuzzled.description (Thoughts_Memory_Misc.xml)
+Couldn't inject SleptInBarracks.stages.awful_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named awful_barrack.
+Couldn't inject SleptInBarracks.stages.awful_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named awful_barrack.
+Couldn't inject SleptInBarracks.stages.dull_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named dull_barrack.
+Couldn't inject SleptInBarracks.stages.dull_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named dull_barrack.
+Couldn't inject SleptInBarracks.stages.mediocre_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named mediocre_barrack.
+Couldn't inject SleptInBarracks.stages.mediocre_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named mediocre_barrack.
+Couldn't inject SleptInBarracks.stages.decent_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named decent_barrack.
+Couldn't inject SleptInBarracks.stages.decent_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named decent_barrack.
+Couldn't inject SleptInBarracks.stages.slightly_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named slightly_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.slightly_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named slightly_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named impressive_barrack.
+Couldn't inject SleptInBarracks.stages.impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named impressive_barrack.
+Couldn't inject SleptInBarracks.stages.very_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named very_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.very_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named very_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.extremely_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named extremely_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.extremely_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named extremely_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.unbelievably_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named unbelievably_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.unbelievably_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named unbelievably_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.wondrously_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named wondrously_impressive_barrack.
+Couldn't inject SleptInBarracks.stages.wondrously_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Memory_RoomStats.xml): None of the list elements have a handle named wondrously_impressive_barrack.
+Found no RimWorld.ThoughtDef named RitualDelayed to match RitualDelayed.stages.delayed.label (Thoughts_Ritual.xml)
+Found no RimWorld.ThoughtDef named RitualDelayed to match RitualDelayed.stages.delayed.description (Thoughts_Ritual.xml)
+Couldn't inject PrisonBarracks.stages.awful_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named awful_barrack.
+Couldn't inject PrisonBarracks.stages.awful_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named awful_barrack.
+Couldn't inject PrisonBarracks.stages.dull_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named dull_barrack.
+Couldn't inject PrisonBarracks.stages.dull_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named dull_barrack.
+Couldn't inject PrisonBarracks.stages.slightly_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named slightly_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.slightly_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named slightly_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.somewhat_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named somewhat_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.somewhat_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named somewhat_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.very_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named very_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.very_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named very_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.extremely_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named extremely_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.extremely_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named extremely_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.unbelievably_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named unbelievably_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.unbelievably_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named unbelievably_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.wondrously_impressive_barrack.label into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named wondrously_impressive_barrack.
+Couldn't inject PrisonBarracks.stages.wondrously_impressive_barrack.description into RimWorld.ThoughtDef (Thoughts_Situation_RoomStats.xml): None of the list elements have a handle named wondrously_impressive_barrack.
+Found no RimWorld.ThoughtDef named GeneticChemicalDependency to match GeneticChemicalDependency.stages.genetic_chemical_dependency.label (Thoughts_Situation_Special.xml)
+Found no RimWorld.ThoughtDef named GeneticChemicalDependency to match GeneticChemicalDependency.stages.genetic_chemical_dependency.description (Thoughts_Situation_Special.xml)
+Found no RimWorld.ThoughtDef named PsychicEntropyHangover to match PsychicEntropyHangover.stages.psychic_hangover.label (Thoughts_Situation_Special.xml)
+Found no RimWorld.ThoughtDef named PsychicEntropyHangover to match PsychicEntropyHangover.stages.psychic_hangover.description (Thoughts_Situation_Special.xml)
+Couldn't inject HasAutomatedTurrets_Disapproved.stages.automated_turrets.label into RimWorld.ThoughtDef (Precepts_AutonomousWeapons.xml): None of the list elements have a handle named automated_turrets.
+Couldn't inject HasAutomatedTurrets_Disapproved.stages.automated_turrets.description into RimWorld.ThoughtDef (Precepts_AutonomousWeapons.xml): None of the list elements have a handle named automated_turrets.
+Couldn't inject HasAutomatedTurrets_Horrible.stages.automated_turrets.label into RimWorld.ThoughtDef (Precepts_AutonomousWeapons.xml): None of the list elements have a handle named automated_turrets.
+Couldn't inject HasAutomatedTurrets_Horrible.stages.automated_turrets.description into RimWorld.ThoughtDef (Precepts_AutonomousWeapons.xml): None of the list elements have a handle named automated_turrets.
+Couldn't inject HasAutomatedTurrets_Prohibited.stages.automated_turrets.label into RimWorld.ThoughtDef (Precepts_AutonomousWeapons.xml): None of the list elements have a handle named automated_turrets.
+Couldn't inject HasAutomatedTurrets_Prohibited.stages.automated_turrets.description into RimWorld.ThoughtDef (Precepts_AutonomousWeapons.xml): None of the list elements have a handle named automated_turrets.
+Couldn't inject HasNoProsthetic_Disapproved.stages.no_artificial_part.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named no_artificial_part.
+Couldn't inject HasNoProsthetic_Disapproved.stages.no_artificial_part.description into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named no_artificial_part.
+Couldn't inject HasNoProsthetic_Disapproved_Social.stages.no_artificial_part.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named no_artificial_part.
+Couldn't inject HasProsthetic_Abhorrent.stages.artificial_part.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named artificial_part.
+Couldn't inject HasProsthetic_Abhorrent.stages.artificial_part.description into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named artificial_part.
+Couldn't inject HasProsthetic_Abhorrent_Social.stages.artificial_part.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named artificial_part.
+Couldn't inject HasProsthetic_Disapproved.stages.artificial_part.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named artificial_part.
+Couldn't inject HasProsthetic_Disapproved.stages.artificial_part.description into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named artificial_part.
+Couldn't inject HasProsthetic_Disapproved_Social.stages.artificial_part.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named artificial_part.
+Couldn't inject InstalledProsthetic_Abhorrent.stages.installed_prosthetic.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named installed_prosthetic.
+Couldn't inject InstalledProsthetic_Abhorrent.stages.installed_prosthetic.description into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named installed_prosthetic.
+Couldn't inject InstalledProsthetic_Disapproved.stages.installed_prosthetic.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named installed_prosthetic.
+Couldn't inject InstalledProsthetic_Disapproved.stages.installed_prosthetic.description into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named installed_prosthetic.
+Couldn't inject InstalledProsthetic_Know_Abhorrent.stages.installed_prosthetic.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named installed_prosthetic.
+Couldn't inject InstalledProsthetic_Know_Disapproved.stages.installed_prosthetic.label into RimWorld.ThoughtDef (Precepts_BodyMod.xml): None of the list elements have a handle named installed_prosthetic.
+Couldn't inject Lovin_Know_Approved.stages.initiated_lovin.label into RimWorld.ThoughtDef (Precepts_Lovin.xml): None of the list elements have a handle named initiated_lovin.
+Couldn't inject AteNonMeat_Abhorrent.stages.ate_nonmeat.label into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Abhorrent.stages.ate_nonmeat.description into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Disapproved.stages.ate_nonmeat.label into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Disapproved.stages.ate_nonmeat.description into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Horrible.stages.ate_nonmeat.label into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Horrible.stages.ate_nonmeat.description into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Know_Abhorrent.stages.ate_nonmeat.label into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Know_Disapproved.stages.ate_nonmeat.label into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject AteNonMeat_Know_Horrible.stages.ate_nonmeat.label into RimWorld.ThoughtDef (Precepts_MeatEating.xml): None of the list elements have a handle named ate_nonmeat.
+Couldn't inject InstalledOrgan_Know_Abhorrent_Mood.stages.organ_harvested.label into RimWorld.ThoughtDef (Precepts_OrganUse.xml): None of the list elements have a handle named organ_harvested.
+Couldn't inject InstalledOrgan_Know_Abhorrent_Mood.stages.organ_harvested.description into RimWorld.ThoughtDef (Precepts_OrganUse.xml): None of the list elements have a handle named organ_harvested.
+Couldn't inject SoldOrgan_Know_Horrible_Mood.stages.organ_harvested.label into RimWorld.ThoughtDef (Precepts_OrganUse.xml): None of the list elements have a handle named organ_harvested.
+Couldn't inject SoldOrgan_Know_Horrible_Mood.stages.organ_harvested.description into RimWorld.ThoughtDef (Precepts_OrganUse.xml): None of the list elements have a handle named organ_harvested.
+Couldn't inject TradedOrgan_Know_Abhorrent_Mood.stages.organ_harvested.label into RimWorld.ThoughtDef (Precepts_OrganUse.xml): None of the list elements have a handle named organ_harvested.
+Couldn't inject TradedOrgan_Know_Abhorrent_Mood.stages.organ_harvested.description into RimWorld.ThoughtDef (Precepts_OrganUse.xml): None of the list elements have a handle named organ_harvested.
+Couldn't inject MoodOffsetHappy.stages.happy.label into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named happy.
+Couldn't inject MoodOffsetHappy.stages.happy.description into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named happy.
+Couldn't inject MoodOffsetUnhappy.stages.unhappy.label into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named unhappy.
+Couldn't inject MoodOffsetUnhappy.stages.unhappy.description into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named unhappy.
+Couldn't inject MoodOffsetVeryHappy.stages.very_happy.label into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named very_happy.
+Couldn't inject MoodOffsetVeryHappy.stages.very_happy.description into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named very_happy.
+Couldn't inject MoodOffsetVeryUnhappy.stages.very_unhappy.label into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named very_unhappy.
+Couldn't inject MoodOffsetVeryUnhappy.stages.very_unhappy.description into RimWorld.ThoughtDef (Thoughts_Situation_Genes.xml): None of the list elements have a handle named very_unhappy.
+Couldn't inject KillThirst.stages.s_kill_thirst.label into RimWorld.ThoughtDef (WeaponTraitDefs.xml): None of the list elements have a handle named s_kill_thirst.
+Couldn't inject KillThirst.stages.s_kill_thirst.description into RimWorld.ThoughtDef (WeaponTraitDefs.xml): None of the list elements have a handle named s_kill_thirst.
+Couldn't inject GameplayTips.CaravanSinglePerson into Verse.TipSetDef (Tips.xml): Field CaravanSinglePerson does not exist in type Verse.TipSetDef.
+Couldn't inject GameplayTips.CaravanPackingSpot into Verse.TipSetDef (Tips.xml): Field CaravanPackingSpot does not exist in type Verse.TipSetDef.
+Couldn't inject RoyaltyTips.tips.20 into Verse.TipSetDef (Tips.xml): Trying to translate Verse.TipSetDef.RoyaltyTips.tips.20 at index 20 but the list only has 20 entries (so max index is 19).
+Found no RimWorld.WorkGiverDef named Scan to match Scan.label (WorkGivers.xml)
+Found no RimWorld.WorkGiverDef named Scan to match Scan.gerund (WorkGivers.xml)
+Found no RimWorld.WorkGiverDef named Scan to match Scan.verb (WorkGivers.xml)
+Found no RimWorld.WorkGiverDef named StudyThing to match StudyThing.label (WorkGivers.xml)
+Found no RimWorld.WorkGiverDef named StudyThing to match StudyThing.gerund (WorkGivers.xml)
+Found no RimWorld.WorkGiverDef named StudyThing to match StudyThing.verb (WorkGivers.xml)
+Found no RimWorld.WorldObjectDef named TravelingTransportPods to match TravelingTransportPods.label (WorldObjects.xml)
+Found no RimWorld.WorldObjectDef named TravelingTransportPods to match TravelingTransportPods.description (WorldObjects.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.label (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.description (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.abilityProps.chargeNoun (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.abilityProps.cooldownGerund (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.traitAdjectives.0 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.traitAdjectives.1 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.traitAdjectives.2 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named BioferriteBurner to match BioferriteBurner.traitAdjectives.3 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.label (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.description (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.abilityProps.chargeNoun (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.abilityProps.cooldownGerund (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.traitAdjectives.0 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.traitAdjectives.1 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named EMPLauncher to match EMPLauncher.traitAdjectives.2 (WeaponTraitDefs.xml)
+Couldn't inject GrenadeLauncher.abilityProps.chargeNoun into RimWorld.WeaponTraitDef (WeaponTraitDefs.xml): Object reference not set to an instance of an object.
+Couldn't inject GrenadeLauncher.abilityProps.cooldownGerund into RimWorld.WeaponTraitDef (WeaponTraitDefs.xml): Object reference not set to an instance of an object.
+Couldn't inject IncendiaryLauncher.abilityProps.chargeNoun into RimWorld.WeaponTraitDef (WeaponTraitDefs.xml): Object reference not set to an instance of an object.
+Couldn't inject IncendiaryLauncher.abilityProps.cooldownGerund into RimWorld.WeaponTraitDef (WeaponTraitDefs.xml): Object reference not set to an instance of an object.
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.label (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.description (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.abilityProps.chargeNoun (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.abilityProps.cooldownGerund (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.traitAdjectives.0 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.traitAdjectives.1 (WeaponTraitDefs.xml)
+Found no RimWorld.WeaponTraitDef named SmokeLauncher to match SmokeLauncher.traitAdjectives.2 (WeaponTraitDefs.xml)
+Couldn't inject BlindingCeremony.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject BurnCircle.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject CelebrationPartyChat.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject CelebrationPartyDanceDrum.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject CelebrationPartyDanceTech.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject CelebrationSkyLanterns.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject CelebrationTree.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject FeastCannibal.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject FuneralStandard.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject SacrificeAnimal.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject SacrificePrisoner.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject ScarificationCeremony.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+Couldn't inject SmokeCircle.ritualExpectedPostfix into RimWorld.RitualPatternDef (RitualPatterns.xml): Field ritualExpectedPostfix does not exist in type RimWorld.RitualPatternDef.
+
+========== Argument count mismatches (may or may not be incorrect) (5) ==========
+CE_DetailedWeightTip (BulkAndWeight.xml:16)
+  - 'Current weight: {1}\nCapacity: {0}\n\nMove speed factor: {2}\nMelee dodge chance factor: {3}\nEncumbrance penalty: {4}'
+  - '當前重量：{1}\n上限：{0}\n\n移動速度係數：{2}\n超重懲罰：{3}'
+CE_DetailedBulkTip (BulkAndWeight.xml:17)
+  - 'Current bulk: {1}\nCapacity: {0}\n\nWork speed factor: {2}\nMelee hit chance factor: {3}\nMelee dodge chance factor: {4}'
+  - '當前體積：{1}\n上限：{0}\n\n工作速度係數：{2}'
+CE_DetailedBaseWeightTip (BulkAndWeight.xml:18)
+  - 'Current weight: {1}\nBase capacity: {0}\n\nMove speed factor: {2}\nMelee dodge chance factor: {3}\nEncumbrance penalty: {4}'
+  - '當前重量：{1}\n基礎上限：{0}\n\n移動速度係數：{2}\n超重懲罰：{3}'
+CE_DetailedBaseBulkTip (BulkAndWeight.xml:19)
+  - 'Current bulk: {1}\nBase capacity: {0}\n\nWork speed factor: {2}\nMelee hit chance factor: {3}\nMelee dodge chance factor: {4}'
+  - '當前體積：{1}\n基礎上限：{0}\n\n工作速度係數：{2}'
+CE_ReloadingMote (Keys.xml:41)
+  - 'Reloading {0}!'
+  - '重新裝填中！'
