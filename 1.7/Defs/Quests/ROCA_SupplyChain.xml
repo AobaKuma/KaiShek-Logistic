@@ -3,60 +3,35 @@
 
   <!-- ======================= 後勤供應鏈（移植自 DMS 補給合約鏈） =======================
        母任務 ROCA_SupplyChain 抽定一種物資類別，接受後由產生器逐期生成子任務 ROCA_SupplyChain_Delivery；
-       每期空投補給貨運艙，玩家裝貨後按「確認交付」。發包單位為 ROCA_GarrisonCommand 的補給庫。
-       貼圖為佔位：Things/Building/Misc/ROCA/SupplyLifter*（暫用 DMS MobileCargoLifter / LifterCargoPod / LifterPlatform）。 -->
+       每期由聯絡運輸機降落收貨，玩家裝貨後按「確認交付」。發包單位為 ROCA_GarrisonCommand 的補給庫。 -->
 
-  <!-- ========== 補給貨運艙 ========== -->
-  <ThingDef ParentName="BuildingBase">
+  <!-- ========== 收貨的聯絡運輸機（長期倉儲 ROCA_LongStorage.xml 也用） ==========
+       defName 沿用最初的補給貨運艙，舊存檔與進行中的任務才接得上。不是 TransportShip，沒有 CompShuttle，
+       裝貨與交付都由 CompROCASupplyRequest 處理；起飛用 ROCA_LiaisonTransportLeaving。 -->
+  <ThingDef ParentName="ROCA_LiaisonTransportBase">
     <defName>ROCA_SupplyLifter</defName>
-    <label>supply cargo lifter</label>
-    <description>A reusable cargo lifter sent down by the garrison command's supply depot. Load it with the requested goods and confirm the delivery before the deadline. The lifter then takes off and leaves its landing platform behind.</description>
-    <thingClass>Building</thingClass>
-    <category>Building</category>
-    <graphicData>
-      <texPath>Things/Building/Misc/ROCA/SupplyLifter</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(6,6)</drawSize>
-      <shadowData>
-        <volume>(0.9, 0.5, 0.9)</volume>
-      </shadowData>
-    </graphicData>
-    <size>(3,3)</size>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
-    <pathCost>50</pathCost>
-    <fillPercent>0.5</fillPercent>
-    <selectable>true</selectable>
-    <tickerType>Normal</tickerType>
-    <rotatable>false</rotatable>
-    <useHitPoints>true</useHitPoints>
-    <statBases>
-      <MaxHitPoints>250</MaxHitPoints>
-      <Flammability>0</Flammability>
-    </statBases>
+    <description>A liaison transport sent by the garrison command to collect goods. Load it with what it came for and confirm the delivery before the deadline, and its crew will fly the cargo out. It answers to its own crew and cannot be claimed or flown by the colony.</description>
     <building>
-      <claimable>false</claimable>
       <deconstructible>false</deconstructible>
     </building>
-    <destroyable>true</destroyable>
-    <drawerType>MapMeshAndRealTime</drawerType>
-    <inspectorTabs>
-      <li>ITab_ContentsTransporter</li>
-    </inspectorTabs>
     <comps>
       <li Class="ROCALogistic.CompProperties_ROCASupplyRequest">
         <massCapacity>6000</massCapacity>
-        <!-- 單艙獨立裝載；裝載中仍可開啟裝載對話框增減貨物 -->
+        <!-- 單機獨立裝載；裝載中仍可開啟裝載對話框增減貨物 -->
         <max1PerGroup>true</max1PerGroup>
         <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
         <showMassInInspectString>true</showMassInInspectString>
-        <leavingSkyfaller>ROCA_SupplyLifterLeaving</leavingSkyfaller>
-        <platformDef>ROCA_SupplyLifterPlatform</platformDef>
       </li>
     </comps>
   </ThingDef>
 
-  <!-- 起飛後留下的無主底座，可拆除回收 -->
+  <!-- 降落在裝卸場時會把坪上的人和物品推開，停在正中央 -->
+  <ThingDef ParentName="ROCA_LiaisonTransportIncoming">
+    <defName>ROCA_SupplyLifterIncoming</defName>
+    <thingClass>ROCALogistic.Skyfaller_ROCALifter</thingClass>
+  </ThingDef>
+
+  <!-- 以前的貨運艙起飛後留下的無主底座，可拆除回收。現在不會再產生，留給舊存檔。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_SupplyLifterPlatform</defName>
     <label>cargo lifter platform</label>
@@ -97,100 +72,6 @@
     </building>
     <destroyable>true</destroyable>
     <drawerType>MapMeshOnly</drawerType>
-  </ThingDef>
-
-  <!-- ========== Skyfallers ========== -->
-  <ThingDef Name="ROCA_SupplyLifterSkyfallerBase" Abstract="True">
-    <thingClass>Skyfaller</thingClass>
-    <category>Ethereal</category>
-    <useHitPoints>false</useHitPoints>
-    <drawOffscreen>true</drawOffscreen>
-    <tickerType>Normal</tickerType>
-    <altitudeLayer>Skyfaller</altitudeLayer>
-    <drawerType>RealtimeOnly</drawerType>
-    <label>supply cargo lifter (incoming)</label>
-    <graphicData>
-      <texPath>Things/Building/Misc/ROCA/SupplyLifter</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(6,6)</drawSize>
-      <shaderType>CutoutFlying</shaderType>
-    </graphicData>
-    <skyfaller>
-      <shadow>Things/Skyfaller/SkyfallerShadowCircle</shadow>
-      <shadowSize>(3,3)</shadowSize>
-    </skyfaller>
-  </ThingDef>
-
-  <ThingDef ParentName="ROCA_SupplyLifterSkyfallerBase">
-    <defName>ROCA_SupplyLifterIncoming</defName>
-    <thingClass>ROCALogistic.Skyfaller_ROCALifter</thingClass>
-    <comps>
-      <li Class="CompProperties_Effecter">
-        <effecterDef>ROCA_SupplyLifterDescent</effecterDef>
-      </li>
-      <li Class="CompProperties_SpawnEffecterOnDestroy">
-        <effect>ROCA_SupplyLifterTouchdown</effect>
-      </li>
-    </comps>
-    <skyfaller>
-      <movementType>Decelerate</movementType>
-      <anticipationSound>DropPod_Fall</anticipationSound>
-      <anticipationSoundTicks>100</anticipationSoundTicks>
-      <ticksToImpactRange>160~160</ticksToImpactRange>
-      <hitRoof>true</hitRoof>
-    </skyfaller>
-  </ThingDef>
-
-  <ThingDef ParentName="ROCA_SupplyLifterSkyfallerBase">
-    <defName>ROCA_SupplyLifterLeaving</defName>
-    <label>supply cargo lifter (leaving)</label>
-    <comps>
-      <li Class="CompProperties_Effecter">
-        <effecterDef>ROCA_SupplyLifterLaunch</effecterDef>
-      </li>
-    </comps>
-    <!-- 起飛時只有貨艙升空，底座留在原地 -->
-    <graphicData>
-      <texPath>Things/Building/Misc/ROCA/SupplyLifter_Pod</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>(6,6)</drawSize>
-      <shaderType>CutoutFlying</shaderType>
-    </graphicData>
-    <skyfaller>
-      <reversed>true</reversed>
-      <anticipationSound>Shuttle_Leaving</anticipationSound>
-      <anticipationSoundTicks>-10</anticipationSoundTicks>
-      <ticksToImpactRange>-40~-15</ticksToImpactRange>
-      <moteSpawnTime>0.05</moteSpawnTime>
-      <motesPerCell>1</motesPerCell>
-      <angleCurve>
-        <points>
-          <li>(0,0)</li>
-          <li>(1,50)</li>
-        </points>
-      </angleCurve>
-      <rotationCurve>
-        <points>
-          <li>(0,0)</li>
-          <li>(0.15,5)</li>
-          <li>(0.5,-5)</li>
-        </points>
-      </rotationCurve>
-      <zPositionCurve>
-        <points>
-          <li>(0,0)</li>
-          <li>(0.04,0.1)</li>
-          <li>(0.08,1)</li>
-        </points>
-      </zPositionCurve>
-      <speedCurve>
-        <points>
-          <li>(0.1,0)</li>
-          <li>(0.2,0.1)</li>
-          <li>(0.9,1.0)</li>
-        </points>
-      </speedCurve>
-    </skyfaller>
   </ThingDef>
 
   <!-- ========== 發包單位名稱（國軍後勤單位風格） ========== -->
@@ -254,10 +135,10 @@
       <rulesStrings>
         <li>stageLetterLabel->Supply delivery [stage]/[totalStages]</li>
         <li>stageLetterLabel->Delivery requested: [categoryLabel]</li>
-        <li>stageLetterText->[stageOpen]\n\nLoad [count]x [categoryLabel] into the lifter and confirm the delivery before the deadline. Payment will follow by drop pod once the depot signs for the goods.</li>
+        <li>stageLetterText->[stageOpen]\n\nLoad [count]x [categoryLabel] into the transport and confirm the delivery before the deadline. Payment will follow by drop pod once the depot signs for the goods.</li>
 
-        <li>stageOpen->[issuerUnit] has called for the next delivery under our supply contract. A cargo lifter is on its way down.</li>
-        <li>stageOpen->Delivery [stage] of [totalStages] for [issuerUnit] is due. A cargo lifter will land near the colony shortly.</li>
+        <li>stageOpen->[issuerUnit] has called for the next delivery under our supply contract. A liaison transport is on its way down.</li>
+        <li>stageOpen->Delivery [stage] of [totalStages] for [issuerUnit] is due. A liaison transport will land near the colony shortly.</li>
 
         <li>paymentLetterLabel->Delivery paid</li>
         <li>paymentLetterLabel->Payment received</li>
@@ -267,7 +148,7 @@
         <li>payOpen->The goods reached [issuerUnit] in good order. Payment has arrived by drop pod, as agreed.</li>
 
         <li>intervalMessage->Delivery signed for. [issuerUnit] will call for the next one in about [days] days.</li>
-        <li>intervalMessage->Delivery signed for. The next cargo lifter from [issuerUnit] is due in about [days] days.</li>
+        <li>intervalMessage->Delivery signed for. The next liaison transport from [issuerUnit] is due in about [days] days.</li>
       </rulesStrings>
     </rulePack>
   </RulePackDef>
@@ -289,15 +170,15 @@
     <questDescriptionRules>
       <rulesStrings>
         <!-- 段1：[asker] 代表 [issuerUnit] 提出長期供應需求；段2：首期數量、送貨方式與期限；段3：後續與結算 -->
-        <li>questDescription->[asker_nameFull], a supply officer with [issuerFactionName], has sent us a standing requisition from [issuerUnit]. They need [categoryLabel] in about [totalStages] deliveries, roughly [approxTotalCount] in all, to [supplyPurpose].\n\nBy [asker_possessive] count, the first delivery is about [firstCount]x [categoryLabel]. If we take the contract, [asker_pronoun] will [deployMethod] to land a supply cargo lifter at [map_definite]. The first delivery must be loaded and confirmed within [deadlineDays] days to make [freightWindow].\n\nEach delivery is paid on arrival. The reward we accept the contract for is a bonus, sent only if every delivery arrives on schedule.</li>
+        <li>questDescription->[asker_nameFull], a supply officer with [issuerFactionName], has sent us a standing requisition from [issuerUnit]. They need [categoryLabel] in about [totalStages] deliveries, roughly [approxTotalCount] in all, to [supplyPurpose].\n\nBy [asker_possessive] count, the first delivery is about [firstCount]x [categoryLabel]. If we take the contract, [asker_pronoun] will [deployMethod] to land a liaison transport at [map_definite]. The first delivery must be loaded and confirmed within [deadlineDays] days to make [freightWindow].\n\nEach delivery is paid on arrival. The reward we accept the contract for is a bonus, sent only if every delivery arrives on schedule.</li>
 
         <li>supplyPurpose->keep the forward outposts supplied through the coming season</li>
         <li>supplyPurpose->make up a shortfall in the depot's stocks</li>
         <li>supplyPurpose->replace stores lost when a supply convoy was ambushed</li>
         <li>supplyPurpose->build up reserves before the next offensive</li>
 
-        <li>deployMethod->assign a cargo lifter from the depot</li>
-        <li>deployMethod->divert a lifter from its regular supply run</li>
+        <li>deployMethod->assign a liaison transport from the depot</li>
+        <li>deployMethod->divert a transport from its regular supply run</li>
         <li>deployMethod->book a landing slot with the command's transport section</li>
 
         <li>freightWindow->the next supply convoy</li>
@@ -378,7 +259,7 @@
     </questNameRules>
     <questDescriptionRules>
       <rulesStrings>
-        <li>questDescription->[subOpening]\n\nLoad [targetCount]x [categoryLabel] into the cargo lifter and confirm the delivery before the deadline.\n\nIf the deadline passes or the lifter is destroyed, the contract ends. Payments already received are ours to keep.</li>
+        <li>questDescription->[subOpening]\n\nLoad [targetCount]x [categoryLabel] into the liaison transport and confirm the delivery before the deadline.\n\nIf the deadline passes or the transport is destroyed, the contract ends. Payments already received are ours to keep.</li>
 
         <li>subOpening->This is delivery [stage] of [totalStages] under our supply contract with [issuerFactionName].</li>
         <li>subOpening->[issuerUnit] has scheduled delivery [stage] of [totalStages]: [targetCount]x [categoryLabel].</li>

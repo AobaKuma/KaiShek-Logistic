@@ -2,38 +2,51 @@
 <Defs>
 
   <!-- ======================= 裝卸場（LoadingDock.cs；DESIGN_LogisticsQuest.md §2.3／§3.2） =======================
-       玩家自建的信號桅杆。正前方標出 3×3 降落坪（間隔 1 格），四周 2 格為待運區。
-       補給貨運艙（供應合約、長期倉儲取貨）優先降落在空著的降落坪上；
-       貨運艙停在坪上時，裝卸班每 250 tick 從待運區裝上一件要求的貨物。倉儲貨箱由貨運艙自己裝（有沒有裝卸場都一樣）。
-       停在坪上的貨運艙起飛後不留底座。
-       貼圖為佔位：暫用原版軌道貿易信標貼圖。 -->
+       玩家自建的 9×9 地面平台：一側中間的 H 是 5×3 降落坪，另外六個 3×3 格位是待運區。
+       寫法同原版地面石雕（FloorCoverings、非 edifice）：可走過，上面可以放貨、貨盤與貨箱，也可以劃儲存區。
+       來收貨的聯絡運輸機（供應合約、長期倉儲取貨）優先降落在空著的 H 上，機身與格位平行；
+       停在坪上時，裝卸班每 250 tick 從待運區裝上一件要求的貨物。倉儲貨箱由運輸機自己吊裝（有沒有裝卸場都一樣）。
+       貼圖 640px = 10 格，原圖方向＝朝北（H 在南側）。舊存檔的 1×1 桅杆在讀檔時換成同一塊範圍的平台（CompROCALoadingDock.PostExposeData）。 -->
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_LoadingDock</defName>
-    <label>loading dock mast</label>
-    <description>A signal mast with landing lights and a cargo crew's shelter, marking out a landing pad and a staging apron in front of it. Supply cargo lifters land on the pad when it is clear and open to the sky. While a lifter stands on the pad, the dock crew loads whatever it is waiting for from the apron: bring the goods to the apron and they will be put aboard without anyone carrying them in. A lifter that takes off from the pad leaves no platform behind.</description>
+    <label>loading dock</label>
+    <description>A loading platform nine cells square, marked out on the ground with landing lights set flush in it: a landing pad marked H on one side, and six bays for staging cargo. It can be walked over, and goods and pallets can be set down on it. Liaison transports sent to collect goods land on the pad when it is clear and open to the sky. While one stands on the pad, the dock crew loads whatever it is waiting for from the bays: bring the goods to the platform and they will be put aboard without anyone carrying them in.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <graphicData>
-      <texPath>Things/Building/Misc/DropBeacon</texPath>
+      <texPath>Things/Building/Misc/ROCA/LoadingDock_Platform</texPath>
       <graphicClass>Graphic_Single</graphicClass>
-      <color>(170,160,120)</color>
-      <shadowData>
-        <volume>(0.3, 0.6, 0.3)</volume>
-      </shadowData>
+      <shaderType>Transparent</shaderType>
+      <drawSize>(10,10)</drawSize>
+      <damageData>
+        <enabled>false</enabled>
+      </damageData>
     </graphicData>
-    <size>(1,1)</size>
+    <size>(9,9)</size>
     <rotatable>true</rotatable>
-    <altitudeLayer>Building</altitudeLayer>
-    <passability>PassThroughOnly</passability>
-    <pathCost>42</pathCost>
-    <fillPercent>0.2</fillPercent>
+    <altitudeLayer>FloorCoverings</altitudeLayer>
+    <blocksAltitudes>
+      <li>FloorCoverings</li>
+    </blocksAltitudes>
+    <passability>Standable</passability>
+    <pathCost>0</pathCost>
+    <fillPercent>0</fillPercent>
+    <canOverlapZones>true</canOverlapZones>
+    <blockWind>false</blockWind>
+    <clearBuildingArea>false</clearBuildingArea>
+    <blockPlants>true</blockPlants>
+    <wipesPlants>true</wipesPlants>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <tickerType>Normal</tickerType>
     <designationCategory>Misc</designationCategory>
     <uiOrder>2600</uiOrder>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
     <statBases>
       <MaxHitPoints>150</MaxHitPoints>
       <WorkToBuild>1800</WorkToBuild>
-      <Flammability>0.5</Flammability>
+      <Flammability>0</Flammability>
       <Mass>20</Mass>
     </statBases>
     <costList>
@@ -51,9 +64,8 @@
     </placeWorkers>
     <comps>
       <li Class="ROCALogistic.CompProperties_ROCALoadingDock">
-        <padSize>3</padSize>
-        <padGap>1</padGap>
-        <apronWidth>2</apronWidth>
+        <padLength>5</padLength>
+        <padDepth>3</padDepth>
         <loadIntervalTicks>250</loadIntervalTicks>
       </li>
     </comps>

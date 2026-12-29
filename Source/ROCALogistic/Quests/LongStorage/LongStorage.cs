@@ -202,7 +202,7 @@ namespace ROCALogistic
     /// <summary>
     /// 長期倉儲 (DESIGN_LogisticsQuest.md; DMC mission M7, one version per cooperation level).
     /// Accept → sealed containers are dropped as buildings → keep them on pallets, to the storage standard, for
-    /// the storage period (integrity drops every hour the standard is not met; PLAN may raid) → a cargo lifter lands
+    /// the storage period (integrity drops every hour the standard is not met; PLAN may raid) → a liaison transport lands
     /// and the containers must be moved to it and handed over within the delivery window.
     /// </summary>
     public class QuestNode_Root_ROCALongStorage : QuestNode
@@ -732,7 +732,8 @@ namespace ROCALogistic
                 comp.requestLabel = containerDef.label;
             }
             QuestUtility.AddQuestTag(pod, lifterTag);
-            IntVec3 cell = QuestPart_ROCASpawnSupplyPod.FindLandingCell(map);
+            IntVec3 cell = QuestPart_ROCASpawnSupplyPod.FindLandingCell(map, out Rot4 facing);
+            pod.Rotation = facing;
             SkyfallerMaker.SpawnSkyfaller(lifterSkyfaller, pod, cell, map);
             lifter = pod;
             phase = Phase.Pickup;

@@ -31,19 +31,19 @@
   <!-- ===== 後勤供應鏈 ===== -->
   <ROCA_SupplyPod_Progress>交付進度：{0} / {1}（{2}）</ROCA_SupplyPod_Progress>
   <ROCA_SupplyPod_AutoDesignate>自動裝貨</ROCA_SupplyPod_AutoDesignate>
-  <ROCA_SupplyPod_AutoDesignateDesc>將地圖上的{0}標記為搬入貨運艙，直到達到需求量。</ROCA_SupplyPod_AutoDesignateDesc>
+  <ROCA_SupplyPod_AutoDesignateDesc>將地圖上的{0}標記為搬入運輸機，直到達到需求量。</ROCA_SupplyPod_AutoDesignateDesc>
   <ROCA_SupplyPod_Deliver>確認交付</ROCA_SupplyPod_Deliver>
-  <ROCA_SupplyPod_DeliverDesc>交出貨運艙內的 {0} 個{1}並讓貨運艙起飛。其餘裝載物會先卸下。</ROCA_SupplyPod_DeliverDesc>
+  <ROCA_SupplyPod_DeliverDesc>交出運輸機內的 {0} 個{1}並讓運輸機起飛。其餘裝載物會先卸下。</ROCA_SupplyPod_DeliverDesc>
   <ROCA_SupplyPod_NotEnough>裝載量不足：{0} / {1}</ROCA_SupplyPod_NotEnough>
   <ROCA_SupplyPod_AlreadyDesignated>需求量已裝載或已標記待裝。</ROCA_SupplyPod_AlreadyDesignated>
   <ROCA_SupplyPod_Designated>已標記貨物待裝載。</ROCA_SupplyPod_Designated>
   <ROCA_SupplyPod_NoneFound>地圖上找不到可搬運的{0}。</ROCA_SupplyPod_NoneFound>
-  <ROCA_SupplyPod_SelectLabel>貨運艙</ROCA_SupplyPod_SelectLabel>
+  <ROCA_SupplyPod_SelectLabel>運輸機</ROCA_SupplyPod_SelectLabel>
 
   <ROCA_SupplyChain_DeadlineTitle>交付期限</ROCA_SupplyChain_DeadlineTitle>
-  <ROCA_SupplyChain_DeadlineTip>把指定物資裝進貨運艙並確認交付的剩餘時間。</ROCA_SupplyChain_DeadlineTip>
+  <ROCA_SupplyChain_DeadlineTip>把指定物資裝進運輸機並確認交付的剩餘時間。</ROCA_SupplyChain_DeadlineTip>
   <ROCA_SupplyChain_AlertLabel>補給交付即將到期</ROCA_SupplyChain_AlertLabel>
-  <ROCA_SupplyChain_AlertExplanation>須在期限前將 {0} 個{1}裝入貨運艙並確認交付，否則供應合約終止。</ROCA_SupplyChain_AlertExplanation>
+  <ROCA_SupplyChain_AlertExplanation>須在期限前將 {0} 個{1}裝入運輸機並確認交付，否則供應合約終止。</ROCA_SupplyChain_AlertExplanation>
   <ROCA_SupplyChain_FallbackIssuer>守備補給庫</ROCA_SupplyChain_FallbackIssuer>
   <ROCA_SupplyChain_BonusLetterLabel>供應合約履行完畢</ROCA_SupplyChain_BonusLetterLabel>
   <ROCA_SupplyChain_BonusLetterText>供應合約的每一期都如期送達。補給庫依約在已付貨款之外另發了一筆獎勵。</ROCA_SupplyChain_BonusLetterText>

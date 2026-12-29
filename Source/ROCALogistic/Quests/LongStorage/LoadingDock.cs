@@ -9,27 +9,28 @@ namespace ROCALogistic
 {
     // ====================================================================== 裝卸場 (DESIGN_LogisticsQuest.md §2.3 / §3.2)
     //
-    // A signal mast the player builds next to the depot. It marks a landing pad in front of it and a staging apron
-    // around the pad. Supply cargo lifters (supply contracts, long-term storage pickup) land on the pad when it is
-    // clear, and while a lifter stands there the dock crew loads whatever goods it asked for from the apron: they only
-    // need to be brought to the apron, not carried aboard. (Storage crates are taken in by the lifter itself, on or off a dock.) A lifter that leaves the pad leaves no platform behind.
+    // A 9x9 platform painted on the ground, which the player builds next to the depot: the landing pad (the H) in the
+    // middle of one side and six 3x3 bays as the staging apron. It lies flat like a floor covering, so people walk over
+    // it, and goods, pallets and crates stand on it. Liaison transports that come for goods (supply contracts, long-term
+    // storage pickup; "lifters" in the code) land on the H when it is clear, broadside to the bays, and while one stands
+    // there the dock crew loads whatever goods it asked for from the apron: they only need to be brought to the apron,
+    // not carried aboard. (Storage crates are taken in by the transport itself, on or off a dock.)
 
     /// <summary>
     /// Vanilla puts a skyfaller's building beside its cell when a pawn or item stands there on impact. The dock only
-    /// works for a lifter exactly on the pad, so on a pad whatever is in the way is moved aside instead.
+    /// works for a lifter exactly on the pad, so whatever is in the way is moved aside instead.
     /// </summary>
-    public class Skyfaller_ROCALifter : Skyfaller
+    public class Skyfaller_ROCALifter : LiaisonTransportIncoming
     {
         protected override void SpawnThings()
         {
             Map map = Map;
             Thing pod = innerContainer.FirstOrDefault(t => t.TryGetComp<CompROCASupplyRequest>() != null);
-            if (pod != null && CompROCALoadingDock.IsPadCenter(map, Position)
-                && GenSpawn.CanSpawnAt(pod.def, Position, map, Rot4.North, canWipeEdifices: false))
+            if (pod != null && GenSpawn.CanSpawnAt(pod.def, Position, map, pod.Rotation, canWipeEdifices: false))
             {
-                GenSpawn.CheckMoveItemsAside(Position, Rot4.North, pod.def, map);
+                GenSpawn.CheckMoveItemsAside(Position, pod.Rotation, pod.def, map);
                 innerContainer.Remove(pod);
-                GenSpawn.Spawn(pod, Position, map, Rot4.North);
+                GenSpawn.Spawn(pod, Position, map, pod.Rotation);
                 foreach (IntVec3 c in pod.OccupiedRect())
                 {
                     PawnUtility.RecoverFromUnwalkablePositionOrKill(c, map);
@@ -41,12 +42,9 @@ namespace ROCALogistic
 
     public class CompProperties_ROCALoadingDock : CompProperties
     {
-        /// <summary>Side of the square landing pad; matches the lifter's footprint.</summary>
-        public int padSize = 3;
-        /// <summary>Cells between the mast and the near edge of the pad.</summary>
-        public int padGap = 1;
-        /// <summary>Width of the staging apron around the pad.</summary>
-        public int apronWidth = 2;
+        /// <summary>The landing pad in the middle of the platform's bottom side, as the transport stands on it: length along the side, depth into the platform (both odd).</summary>
+        public int padLength = 5;
+        public int padDepth = 3;
         /// <summary>The dock crew loads one thing (or stack) every this many ticks.</summary>
         public int loadIntervalTicks = 250;
 
@@ -60,15 +58,36 @@ namespace ROCALogistic
     {
         public CompProperties_ROCALoadingDock Props => (CompProperties_ROCALoadingDock)props;
 
-        public CellRect PadRect => PadRectFor(parent.Position, parent.Rotation, Props);
-        public CellRect ApronRect => PadRect.ExpandedBy(Props.apronWidth);
-        public IntVec3 PadCenter => PadRect.CenterCell;
+        /// <summary>
+        /// 0: a dock from a save made when it was a 1x1 mast at the edge of the area it faced. 1: the platform itself.
+        /// </summary>
+        private int layout = 1;
 
-        public static CellRect PadRectFor(IntVec3 pos, Rot4 rot, CompProperties_ROCALoadingDock p)
+        public CellRect PadRect => PadRectFor(parent.def, parent.Position, parent.Rotation, Props);
+        /// <summary>The whole platform: everything on it that is not under the transport is the staging apron.</summary>
+        public CellRect ApronRect => parent.OccupiedRect();
+        public IntVec3 PadCenter => PadRect.CenterCell;
+        /// <summary>The way a transport on the pad faces: broadside to the bays.</summary>
+        public Rot4 PadFacing => parent.Rotation.Rotated(RotationDirection.Clockwise);
+
+        public static CellRect PadRectFor(ThingDef dock, IntVec3 pos, Rot4 rot, CompProperties_ROCALoadingDock p)
         {
-            int half = p.padSize / 2;
-            IntVec3 center = pos + rot.FacingCell * (p.padGap + 1 + half);
-            return CellRect.CenteredOn(center, half);
+            IntVec3 center = pos + rot.Opposite.FacingCell * (dock.size.z / 2 - p.padDepth / 2);
+            return rot.IsHorizontal ? CellRect.CenteredOn(center, p.padDepth, p.padLength) : CellRect.CenteredOn(center, p.padLength, p.padDepth);
+        }
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref layout, "dockLayout", 0);
+            if (Scribe.mode == LoadSaveMode.LoadingVars && layout == 0)
+            {
+                // The mast stood in the middle of the near edge and faced across the platform, towards the pad. Its cell and
+                // rotation are still only numbers here: the building is put on the map after everything is loaded.
+                parent.Position += parent.Rotation.FacingCell * (parent.def.size.z / 2);
+                parent.Rotation = parent.Rotation.Opposite;
+                layout = 1;
+            }
         }
 
         public static IEnumerable<CompROCALoadingDock> DocksOn(Map map)
@@ -88,7 +107,7 @@ namespace ROCALogistic
         }
 
         /// <summary>A clear dock pad for a lifter to land on, if the player has one.</summary>
-        public static bool TryFindLandingCell(Map map, out IntVec3 cell)
+        public static bool TryFindLandingCell(Map map, out IntVec3 cell, out Rot4 facing)
         {
             foreach (CompROCALoadingDock dock in DocksOn(map))
             {
@@ -108,15 +127,17 @@ namespace ROCALogistic
                         }
                     }
                     cell = dock.PadCenter;
+                    facing = dock.PadFacing;
                     return true;
                 }
             }
             cell = IntVec3.Invalid;
+            facing = default;
             return false;
         }
 
-        /// <summary>Whether this cell is the centre of a dock pad (the lifter then leaves no platform behind).</summary>
-        public static bool IsPadCenter(Map map, IntVec3 cell) => DocksOn(map).Any(d => d.PadCenter == cell);
+        /// <summary>The dock whose pad has its centre here, if any.</summary>
+        public static CompROCALoadingDock WithPadCenter(Map map, IntVec3 cell) => DocksOn(map).FirstOrDefault(d => d.PadCenter == cell);
 
         /// <summary>A lifter cannot stand on mud or in a marsh: it would be pushed off the pad at touchdown.</summary>
         public static bool FirmGround(IntVec3 c, Map map) => c.SupportsStructureType(map, TerrainAffordanceDefOf.Light);
@@ -145,7 +166,7 @@ namespace ROCALogistic
                 }
                 foreach (Thing t in c.GetThingList(map))
                 {
-                    if (t.def.category == ThingCategory.Building || t.def.IsBlueprint || t.def.IsFrame || t is Skyfaller)
+                    if ((t.def.category == ThingCategory.Building && t != parent) || t.def.IsBlueprint || t.def.IsFrame || t is Skyfaller)
                     {
                         return "ROCA_Dock_PadOccupied".Translate(t.LabelShort);
                     }
@@ -258,52 +279,21 @@ namespace ROCALogistic
         public override void PostDrawExtraSelectionOverlays()
         {
             base.PostDrawExtraSelectionOverlays();
-            DrawAreas(PadRect, ApronRect);
-        }
-
-        public static void DrawAreas(CellRect pad, CellRect apron)
-        {
-            GenDraw.DrawFieldEdges(apron.Cells.Where(c => !pad.Contains(c)).ToList(), new Color(0.4f, 0.8f, 1f));
-            GenDraw.DrawFieldEdges(pad.Cells.ToList(), Color.white);
+            GenDraw.DrawFieldEdges(PadRect.Cells.ToList(), Color.white);
         }
     }
 
-    /// <summary>Shows the landing pad and apron while placing the dock, and keeps the pad on the map.</summary>
+    /// <summary>Outlines the landing pad while placing the dock.</summary>
     public class PlaceWorker_ROCALoadingDock : PlaceWorker
     {
-        private static CompProperties_ROCALoadingDock PropsOf(BuildableDef def)
-            => (def as ThingDef)?.GetCompProperties<CompProperties_ROCALoadingDock>()
-               ?? ((def as ThingDef)?.entityDefToBuild as ThingDef)?.GetCompProperties<CompProperties_ROCALoadingDock>();
-
         public override void DrawGhost(ThingDef def, IntVec3 center, Rot4 rot, Color ghostCol, Thing thing = null)
         {
-            CompProperties_ROCALoadingDock p = PropsOf(def);
-            if (p == null)
+            ThingDef dock = GenConstruct.BuiltDefOf(def) as ThingDef;
+            CompProperties_ROCALoadingDock p = dock?.GetCompProperties<CompProperties_ROCALoadingDock>();
+            if (p != null)
             {
-                return;
+                GenDraw.DrawFieldEdges(CompROCALoadingDock.PadRectFor(dock, center, rot, p).Cells.ToList(), Color.white);
             }
-            CellRect pad = CompROCALoadingDock.PadRectFor(center, rot, p);
-            CompROCALoadingDock.DrawAreas(pad, pad.ExpandedBy(p.apronWidth));
-        }
-
-        public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map, Thing thingToIgnore = null, Thing thing = null)
-        {
-            CompProperties_ROCALoadingDock p = PropsOf(checkingDef);
-            if (p == null)
-            {
-                return true;
-            }
-            CellRect pad = CompROCALoadingDock.PadRectFor(loc, rot, p);
-            // Crates cannot be set down in the no-build strip along the map edge, so the lifter must not stand in it either.
-            if (!pad.Cells.All(c => c.InBounds(map) && !c.InNoBuildEdgeArea(map)))
-            {
-                return "ROCA_Dock_PadOffMap".Translate();
-            }
-            if (!pad.Cells.All(c => CompROCALoadingDock.FirmGround(c, map)))
-            {
-                return "ROCA_Dock_PadOnSoftGround".Translate();
-            }
-            return true;
         }
     }
 }

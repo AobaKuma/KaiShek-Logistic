@@ -11,11 +11,6 @@ namespace ROCALogistic
 {
     public class CompProperties_ROCASupplyRequest : CompProperties_Transporter
     {
-        /// <summary>Leaving skyfaller played on delivery/departure (visual only).</summary>
-        public ThingDef leavingSkyfaller;
-        /// <summary>Unowned platform left behind after lift-off (deconstructible); null = none.</summary>
-        public ThingDef platformDef;
-
         public CompProperties_ROCASupplyRequest()
         {
             compClass = typeof(CompROCASupplyRequest);
@@ -23,7 +18,7 @@ namespace ROCALogistic
     }
 
     /// <summary>
-    /// Cargo lifter comp. Extends CompTransporter to reuse the vanilla load dialog, leftToLoad and hauling jobs;
+    /// The liaison transport come for goods ("lifter" in the code: it used to be a cargo lifter of its own). Extends CompTransporter to reuse the vanilla load dialog, leftToLoad and hauling jobs;
     /// adds category counting, auto-designation and a "confirm delivery" gizmo. Ported from DMS CompSupplyRequest.
     /// </summary>
     public class CompROCASupplyRequest : CompTransporter
@@ -47,8 +42,22 @@ namespace ROCALogistic
         private const int LoadingAreaWidth = 2;
         private const int CrateLoadInterval = 250;
 
-        /// <summary>Crates set down here (touching it is enough) are taken aboard by the lifter's own winch.</summary>
-        public CellRect LoadingArea => parent.OccupiedRect().ExpandedBy(LoadingAreaWidth);
+        private CellRect loadingArea;
+        private int loadingAreaTick = -1;
+
+        /// <summary>Crates set down here (touching it is enough) are taken aboard by the lifter's own winch. On a loading dock, the whole apron.</summary>
+        public CellRect LoadingArea
+        {
+            get
+            {
+                if (loadingAreaTick != Find.TickManager.TicksGame)
+                {
+                    loadingAreaTick = Find.TickManager.TicksGame;
+                    loadingArea = CompROCALoadingDock.WithPadCenter(parent.Map, parent.Position)?.ApronRect ?? parent.OccupiedRect().ExpandedBy(LoadingAreaWidth);
+                }
+                return loadingArea;
+            }
+        }
 
         /// <summary>This lifter came for particular crates and does not have all of them yet.</summary>
         public bool WaitsForCrates => SpecificMode && !sent && parent.Spawned && !Satisfied;
@@ -282,7 +291,8 @@ namespace ROCALogistic
                 {
                     continue;
                 }
-                if (!map.reachability.CanReach(parent.Position, t, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors, Danger.Deadly)))
+                // From the goods to the transport: nobody can stand in the middle of it, so a search starting there finds nothing.
+                if (!map.reachability.CanReach(t.Position, parent, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors, Danger.Deadly)))
                 {
                     continue;
                 }
@@ -333,7 +343,7 @@ namespace ROCALogistic
             SendAway();
         }
 
-        /// <summary>On delivery or deadline: unload leftovers, remove the building, leave the platform, play lift-off.</summary>
+        /// <summary>On delivery or deadline: unload leftovers, remove the building, play lift-off.</summary>
         public void SendAway()
         {
             if (sent)
@@ -362,20 +372,9 @@ namespace ROCALogistic
             }
             CancelLoad();
             innerContainer.TryDropAll(pos, map, ThingPlaceMode.Near);
-            ThingDef leaving = Props.leavingSkyfaller;
-            // A lifter on a loading dock pad leaves no platform behind: the pad stays clear for the next one.
-            ThingDef platformDef = CompROCALoadingDock.IsPadCenter(map, pos) ? null : Props.platformDef;
+            Rot4 facing = parent.Rotation;
             parent.Destroy(DestroyMode.QuestLogic);
-            if (platformDef != null)
-            {
-                Thing platform = ThingMaker.MakeThing(platformDef);
-                platform.SetFactionDirect(null);
-                GenSpawn.Spawn(platform, pos, map);
-            }
-            if (leaving != null)
-            {
-                SkyfallerMaker.SpawnSkyfaller(leaving, pos, map);
-            }
+            ROCATransports.FlyOff(map, pos, facing);
         }
 
         public override void PostExposeData()

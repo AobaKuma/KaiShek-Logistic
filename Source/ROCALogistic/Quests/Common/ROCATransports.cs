@@ -124,6 +124,17 @@ namespace ROCALogistic
             return transport;
         }
 
+        /// <summary>Shows a transport taking off from here, with nothing aboard. For one that is no <see cref="TransportShip"/>.</summary>
+        public static void FlyOff(Map map, IntVec3 cell, Rot4 facing)
+        {
+            ActiveTransporter hold = (ActiveTransporter)ThingMaker.MakeThing(ThingDefOf.ActiveDropPod);
+            hold.Contents = new ActiveTransporterInfo();
+            hold.Rotation = facing;
+            FlyShipLeaving leaving = (FlyShipLeaving)SkyfallerMaker.MakeSkyfaller(Def.leavingSkyfaller, hold);
+            leaving.createWorldObject = false;
+            GenSpawn.Spawn(leaving, cell, map);
+        }
+
         /// <summary>So that vanilla lets people board or be carried aboard.</summary>
         public static void OpenForBoarding(Thing transport)
         {

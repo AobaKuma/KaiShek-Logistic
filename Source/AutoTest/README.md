@@ -87,6 +87,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `72`～`80_*` | 守備、衛生、化學兵、保修連：編制與補給分頁、大面積煙幕（`-Only services`） |
 | `54` / `55_*Attached` | 配屬排：編制分頁與合併後的補給清單（`-Only formation`） |
 | `120_Aviation_*`～`123_Aviation_Standby` | 高空勤務中隊與空運支援中隊：編制分頁、選點時的機身虛影（可降落與不可降落）、六名涼山特勤隊員下機、待命的運輸機；另測起飛後組成遠行隊、降落到另一張地圖、遣返與冷卻天數（`-Only aviation`，程式在 `AutoTest.Aviation.cs`） |
+| `125_Freight_Loaded`、`126_Freight_Dock_*`、`127_Freight_Takeoff`、`128_Freight_Platform_*`、`129_Freight_Platform_EdgeOfScreen` | 供應合約的交付：聯絡運輸機降落、搬運上機、9×9 裝卸場朝四個方向時的停放與裝載，舊存檔桅杆轉成平台、逾期離開與被摧毀（`-Only freight`，程式在 `AutoTest.Freight.cs`） |
 | `10_DMC_Enlist` | 入伍名單視窗 |
 | `11_DMC_Broadcast` / `12_DMC_DeadChannel` | 接觸前的招募廣播、崩潰後的死頻道 |
 | `13_Alert_FrontCritical` | 戰線危急警示 |

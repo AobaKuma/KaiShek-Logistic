@@ -106,7 +106,7 @@ namespace ROCALogistic
         /// <summary>Storage crates standing on the map.</summary>
         public static IEnumerable<Thing> CratesOn(Map map) => crateDefs.SelectMany(d => map.listerThings.ThingsOfDef(d));
 
-        /// <summary>Cargo lifters standing on the map.</summary>
+        /// <summary>Transports standing on the map to collect goods.</summary>
         public static IEnumerable<CompROCASupplyRequest> LiftersOn(Map map) => lifterDefs.SelectMany(d => map.listerThings.ThingsOfDef(d)).Select(t => t.TryGetComp<CompROCASupplyRequest>());
 
         /// <summary>The pallet that carries this whole footprint, if any.</summary>
@@ -129,7 +129,7 @@ namespace ROCALogistic
         /// <summary>Whether a crate of this size fits a pallet of that size, turned or not.</summary>
         public static bool Fits(IntVec2 crate, IntVec2 pallet) => (crate.x <= pallet.x && crate.z <= pallet.z) || (crate.z <= pallet.x && crate.x <= pallet.z);
 
-        /// <summary>Whether a crate can come down here from outside: walkable, firm, seen, and nothing but a pallet in the way. Under the open sky also nothing else falling there.</summary>
+        /// <summary>Whether a crate can come down here from outside: walkable, firm, seen, and nothing but a pallet or a loading dock's platform in the way. Under the open sky also nothing else falling there.</summary>
         private static bool Free(CellRect rect, ThingDef crate, Map map, bool openSky)
         {
             foreach (IntVec3 c in rect)
@@ -140,7 +140,7 @@ namespace ROCALogistic
                 }
                 foreach (Thing t in c.GetThingList(map))
                 {
-                    if ((openSky && t is Skyfaller) || t.def.IsBlueprint || t.def.IsFrame || (t.def.category == ThingCategory.Building && !(t is Building_ROCAPallet)))
+                    if ((openSky && t is Skyfaller) || t.def.IsBlueprint || t.def.IsFrame || (t.def.category == ThingCategory.Building && !(t is Building_ROCAPallet) && t.TryGetComp<CompROCALoadingDock>() == null))
                     {
                         return false;
                     }

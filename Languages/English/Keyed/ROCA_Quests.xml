@@ -31,19 +31,19 @@
   <!-- ===== Supply chain ===== -->
   <ROCA_SupplyPod_Progress>Delivery progress: {0} / {1} ({2})</ROCA_SupplyPod_Progress>
   <ROCA_SupplyPod_AutoDesignate>Auto-load cargo</ROCA_SupplyPod_AutoDesignate>
-  <ROCA_SupplyPod_AutoDesignateDesc>Mark {0} on this map to be hauled into the lifter, up to the requested amount.</ROCA_SupplyPod_AutoDesignateDesc>
+  <ROCA_SupplyPod_AutoDesignateDesc>Mark {0} on this map to be hauled into the transport, up to the requested amount.</ROCA_SupplyPod_AutoDesignateDesc>
   <ROCA_SupplyPod_Deliver>Confirm delivery</ROCA_SupplyPod_Deliver>
-  <ROCA_SupplyPod_DeliverDesc>Hand over {0}x {1} from this lifter and send it off. Anything else on board is unloaded first.</ROCA_SupplyPod_DeliverDesc>
+  <ROCA_SupplyPod_DeliverDesc>Hand over {0}x {1} from this transport and send it off. Anything else on board is unloaded first.</ROCA_SupplyPod_DeliverDesc>
   <ROCA_SupplyPod_NotEnough>Not enough loaded: {0} / {1}</ROCA_SupplyPod_NotEnough>
   <ROCA_SupplyPod_AlreadyDesignated>The requested amount is already loaded or marked for loading.</ROCA_SupplyPod_AlreadyDesignated>
   <ROCA_SupplyPod_Designated>Cargo marked for loading.</ROCA_SupplyPod_Designated>
   <ROCA_SupplyPod_NoneFound>No haulable {0} found on this map.</ROCA_SupplyPod_NoneFound>
-  <ROCA_SupplyPod_SelectLabel>cargo lifter</ROCA_SupplyPod_SelectLabel>
+  <ROCA_SupplyPod_SelectLabel>liaison transport</ROCA_SupplyPod_SelectLabel>
 
   <ROCA_SupplyChain_DeadlineTitle>Delivery deadline</ROCA_SupplyChain_DeadlineTitle>
-  <ROCA_SupplyChain_DeadlineTip>Time left to load the requested goods into the cargo lifter and confirm the delivery.</ROCA_SupplyChain_DeadlineTip>
+  <ROCA_SupplyChain_DeadlineTip>Time left to load the requested goods into the transport and confirm the delivery.</ROCA_SupplyChain_DeadlineTip>
   <ROCA_SupplyChain_AlertLabel>Supply delivery due</ROCA_SupplyChain_AlertLabel>
-  <ROCA_SupplyChain_AlertExplanation>Load {0}x {1} into the cargo lifter and confirm the delivery before the deadline, or the supply contract ends.</ROCA_SupplyChain_AlertExplanation>
+  <ROCA_SupplyChain_AlertExplanation>Load {0}x {1} into the transport and confirm the delivery before the deadline, or the supply contract ends.</ROCA_SupplyChain_AlertExplanation>
   <ROCA_SupplyChain_FallbackIssuer>the garrison supply depot</ROCA_SupplyChain_FallbackIssuer>
   <ROCA_SupplyChain_BonusLetterLabel>Supply contract fulfilled</ROCA_SupplyChain_BonusLetterLabel>
   <ROCA_SupplyChain_BonusLetterText>Every delivery under the supply contract arrived on schedule. As promised, the depot has sent a bonus on top of the payments already made.</ROCA_SupplyChain_BonusLetterText>

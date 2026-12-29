@@ -35,10 +35,10 @@
   <ROCA_SupplyChainLetters.rulePack.rulesStrings>
     <li>stageLetterLabel->补给交付 [stage]/[totalStages]</li>
     <li>stageLetterLabel->请购到期：[categoryLabel]</li>
-    <li>stageLetterText->[stageOpen]\n\n在期限前将 [count] 个[categoryLabel]装进货运舱并确认交付。补给库签收后，货款会以空投舱送达。</li>
+    <li>stageLetterText->[stageOpen]\n\n在期限前将 [count] 个[categoryLabel]装进运输机并确认交付。补给库签收后，货款会以空投舱送达。</li>
 
-    <li>stageOpen->[issuerUnit]要求依供应合约进行下一期交付，货运舱正在降落中。</li>
-    <li>stageOpen->[issuerUnit]的第 [stage]/[totalStages] 期交付到期了，货运舱即将降落在殖民地附近。</li>
+    <li>stageOpen->[issuerUnit]要求依供应合约进行下一期交付，联络运输机正在降落中。</li>
+    <li>stageOpen->[issuerUnit]的第 [stage]/[totalStages] 期交付到期了，联络运输机即将降落在殖民地附近。</li>
 
     <li>paymentLetterLabel->交付款项入账</li>
     <li>paymentLetterLabel->收到货款</li>
@@ -48,7 +48,7 @@
     <li>payOpen->货物已完好送抵[issuerUnit]，货款依约以空投舱送达。</li>
 
     <li>intervalMessage->交付已签收。[issuerUnit]约 [days] 天后会要求下一期交付。</li>
-    <li>intervalMessage->交付已签收。[issuerUnit]的下一架货运舱约 [days] 天后抵达。</li>
+    <li>intervalMessage->交付已签收。[issuerUnit]的下一架运输机约 [days] 天后抵达。</li>
   </ROCA_SupplyChainLetters.rulePack.rulesStrings>
 
   <!-- ===================== 发包单位名称 ===================== -->

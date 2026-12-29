@@ -395,6 +395,10 @@ namespace ROCA_AutoTest
             {
                 StorageLevelsSection(map);
             }
+            if (Wanted("freight"))
+            {
+                foreach (int w in FreightSection(map, officer)) { yield return w; }
+            }
             if (Wanted("storage"))
             {
                 foreach (int w in LongStorageFlow(map, officer)) { yield return w; }
@@ -9402,8 +9406,8 @@ namespace ROCA_AutoTest
             bool onDock = dock != null && lifter.Position == dock.PadCenter;
             if (dock != null)
             {
-                // The lifter can be walked through, so a sleeping or busy pawn may still be there; it must be unharmed and able to leave.
-                Check(onDock && standIn.Spawned && !standIn.Downed && standIn.health.hediffSet.hediffs.All(h => !(h is Hediff_Injury) || woundsBefore.Contains(h)) && standIn.CanReach(dock.parent, PathEndMode.Touch, Danger.Deadly),
+                // The transport cannot be walked through: whoever stood there is moved aside.
+                Check(onDock && standIn.Spawned && !standIn.Downed && standIn.health.hediffSet.hediffs.All(h => !(h is Hediff_Injury) || woundsBefore.Contains(h)) && !lifter.OccupiedRect().Contains(standIn.Position) && standIn.CanReach(dock.parent, PathEndMode.Touch, Danger.Deadly),
                     "Dock: a pawn on the pad is not hurt or trapped by the landing", standIn.Position + ", before: " + hurtBefore + " / after: " + Hurt() + ", downed " + standIn.Downed + ", spawned " + standIn.Spawned);
                 Check(onDock, "Dock: the lifter lands on the dock pad", lifter.Position + " / pad " + dock.PadCenter + ", just before: " + (padBlocked ?? "clear") + "; " + landing);
             }
@@ -9465,8 +9469,8 @@ namespace ROCA_AutoTest
                 {
                     Find.TickManager.DoSingleTick();
                 }
-                Check(!dock.PadCenter.GetThingList(map).Any(t => t.def.defName == "ROCA_SupplyLifterPlatform") && dock.PadBlockedReason() == null,
-                    "Dock: the lifter leaves no platform and the pad is clear again", dock.PadBlockedReason());
+                Check(dock.PadBlockedReason() == null,
+                    "Dock: the pad is clear again", dock.PadBlockedReason());
             }
             TickFor(600);
 
@@ -9514,19 +9518,30 @@ namespace ROCA_AutoTest
                 {
                     return false;
                 }
-                CellRect apron = CompROCALoadingDock.PadRectFor(x, Rot4.North, props).ExpandedBy(props.apronWidth);
+                CellRect apron = GenAdj.OccupiedRect(x, Rot4.North, def.size);
                 return apron.Cells.All(y => y.InBounds(map) && y.Standable(map) && y.SupportsStructureType(map, TerrainAffordanceDefOf.Light) && !y.InNoBuildEdgeArea(map) && !y.Roofed(map) && !y.Fogged(map) && y.GetFirstBuilding(map) == null && y.GetFirstPawn(map) == null
                     && !y.GetThingList(map).Any(t => t.def.category == ThingCategory.Item));
             }
             if (!CellFinder.TryFindRandomCellNear(near, map, 40, Fits, out IntVec3 cell))
             {
-                Check(false, "Dock: found room for a loading dock");
-                yield break;
+                // Rough maps have no open 9x9 near the colony: level some ground without buildings, items or people on it.
+                bool Level(IntVec3 x) => GenAdj.OccupiedRect(x, Rot4.North, def.size).Cells.All(y => y.InBounds(map) && !y.InNoBuildEdgeArea(map) && !y.Fogged(map) && !y.Roofed(map)
+                    && y.GetThingList(map).All(t => t.def.category == ThingCategory.Plant || t.def.category == ThingCategory.Filth || t.def.thingCategories?.Contains(ThingCategoryDefOf.StoneChunks) == true));
+                if (!CellFinder.TryFindRandomCellNear(near, map, 60, Level, out cell))
+                {
+                    Check(false, "Dock: found room for a loading dock");
+                    yield break;
+                }
+                foreach (IntVec3 y in GenAdj.OccupiedRect(cell, Rot4.North, def.size))
+                {
+                    foreach (Thing t in y.GetThingList(map).ToList()) { t.Destroy(); }
+                    map.terrainGrid.SetTerrain(y, TerrainDefOf.Concrete);
+                }
             }
             Thing mast = GenSpawn.Spawn(ThingMaker.MakeThing(def), cell, map, Rot4.North);
             mast.SetFaction(Faction.OfPlayer);
             CompROCALoadingDock dock = mast.TryGetComp<CompROCALoadingDock>();
-            Check(dock.PadBlockedReason() == null && CompROCALoadingDock.TryFindLandingCell(map, out IntVec3 landing) && landing == dock.PadCenter,
+            Check(dock.PadBlockedReason() == null && CompROCALoadingDock.TryFindLandingCell(map, out IntVec3 landing, out Rot4 facing) && landing == dock.PadCenter && facing == dock.PadFacing,
                 "Dock: a clear pad is offered as the landing spot", dock.PadBlockedReason());
             IntVec3 corner = dock.PadRect.Cells.First();
             map.roofGrid.SetRoof(corner, RoofDefOf.RoofConstructed);

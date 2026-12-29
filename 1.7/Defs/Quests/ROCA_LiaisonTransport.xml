@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ======================= 聯絡運輸機（受訓接送、任務接應、空中支援） =======================
+  <!-- ======================= 聯絡運輸機（受訓接送、任務接應、空中支援、收貨） =======================
        移植自 DMS 的軌道運輸機。只用 Core 定義（ShuttleWorldObjectBase），不需 Royalty。
        外形：CH-47SD 機身＋ Bell X-22A 式的四具傾轉涵道風扇，由 Source/Art/krita_liaison_transport.py 產生。
        停在地上用 TransportShuttle（看得到槳葉），起降途中用 TransportShuttle_Flying（風扇轉動）。
@@ -24,10 +24,9 @@
     <jobClass>ROCALogistic.ShipJob_ROCAWaitForRideHome</jobClass>
   </ShipJobDef>
 
-  <ThingDef ParentName="BuildingBase">
-    <defName>ROCA_LiaisonTransport</defName>
+  <!-- 載人的（下方）與收貨的（ROCA_SupplyChain.xml 的 ROCA_SupplyLifter）共用 -->
+  <ThingDef Name="ROCA_LiaisonTransportBase" ParentName="BuildingBase" Abstract="True">
     <label>liaison transport</label>
-    <description>A garrison-command utility transport used to ferry couriers, staff officers and course students between outposts. It answers to its own crew and cannot be claimed or flown by the colony.</description>
     <altitudeLayer>Building</altitudeLayer>
     <preventDroppingThingsOn>true</preventDroppingThingsOn>
     <pathCost>50</pathCost>
@@ -74,6 +73,16 @@
       <li>ITab_ContentsTransporter</li>
     </inspectorTabs>
     <comps>
+      <li Class="CompProperties_AmbientSound">
+        <sound>ShuttleIdle_Ambience</sound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_LiaisonTransportBase">
+    <defName>ROCA_LiaisonTransport</defName>
+    <description>A garrison-command utility transport used to ferry couriers, staff officers and course students between outposts. It answers to its own crew and cannot be claimed or flown by the colony.</description>
+    <comps>
       <li Class="CompProperties_Shuttle">
         <!-- 玩家派它飛往別的地圖時，原版靠這個決定降落的機型；不填就會用皇權的穿梭機 -->
         <shipDef>ROCA_Ship_LiaisonTransport</shipDef>
@@ -85,9 +94,6 @@
         <showOverallStats>false</showOverallStats>
         <pawnLoadedSound>Shuttle_PawnLoaded</pawnLoadedSound>
         <pawnExitSound>Shuttle_PawnExit</pawnExitSound>
-      </li>
-      <li Class="CompProperties_AmbientSound">
-        <sound>ShuttleIdle_Ambience</sound>
       </li>
     </comps>
   </ThingDef>
@@ -108,7 +114,7 @@
     </skyfaller>
   </ThingDef>
 
-  <ThingDef ParentName="ROCA_LiaisonTransportSkyfallerBase">
+  <ThingDef Name="ROCA_LiaisonTransportIncoming" ParentName="ROCA_LiaisonTransportSkyfallerBase">
     <defName>ROCA_LiaisonTransportIncoming</defName>
     <label>liaison transport (incoming)</label>
     <thingClass>ROCALogistic.LiaisonTransportIncoming</thingClass>

@@ -61,15 +61,15 @@
   </ROCA_SupplyChain.questNameRules.rulesStrings>
 
   <ROCA_SupplyChain.questDescriptionRules.rulesStrings>
-    <li>questDescription->[issuerFactionName]的補給官[asker_nameFull]代[issuerUnit]向我們提出一份長期請購。他們需要分約 [totalStages] 期交付的[categoryLabel]，總量約 [approxTotalCount] 個，用來[supplyPurpose]。\n\n依[asker_possessive]估算，第一期約需 [firstCount] 個[categoryLabel]。若我們接下合約，[asker_pronoun]會[deployMethod]，讓一架補給貨運艙降落在[map_definite]。第一期須在 [deadlineDays] 天內裝貨並確認交付，才趕得上[freightWindow]。\n\n每期貨到即付款。接受合約時選定的獎勵是全勤獎金，每一期都如期送達才會發放。</li>
+    <li>questDescription->[issuerFactionName]的補給官[asker_nameFull]代[issuerUnit]向我們提出一份長期請購。他們需要分約 [totalStages] 期交付的[categoryLabel]，總量約 [approxTotalCount] 個，用來[supplyPurpose]。\n\n依[asker_possessive]估算，第一期約需 [firstCount] 個[categoryLabel]。若我們接下合約，[asker_pronoun]會[deployMethod]，讓一架聯絡運輸機降落在[map_definite]。第一期須在 [deadlineDays] 天內裝貨並確認交付，才趕得上[freightWindow]。\n\n每期貨到即付款。接受合約時選定的獎勵是全勤獎金，每一期都如期送達才會發放。</li>
 
     <li>supplyPurpose->維持前進哨所這一季的補給</li>
     <li>supplyPurpose->補足補給庫的存量缺口</li>
     <li>supplyPurpose->補回補給車隊遇伏損失的物資</li>
     <li>supplyPurpose->在下次攻勢前囤積預備存量</li>
 
-    <li>deployMethod->從補給庫調撥一架貨運艙</li>
-    <li>deployMethod->從例行補給航線調一架貨運艙過來</li>
+    <li>deployMethod->從補給庫調撥一架運輸機</li>
+    <li>deployMethod->從例行補給航線調一架運輸機過來</li>
     <li>deployMethod->向司令部運輸組排定降落時段</li>
 
     <li>freightWindow->下一梯次補給車隊</li>
@@ -83,7 +83,7 @@
   </ROCA_SupplyChain_Delivery.questNameRules.rulesStrings>
 
   <ROCA_SupplyChain_Delivery.questDescriptionRules.rulesStrings>
-    <li>questDescription->[subOpening]\n\n在期限前將 [targetCount] 個[categoryLabel]裝進貨運艙並確認交付。\n\n若逾期或貨運艙被毀，合約即告終止。已收到的貨款歸我們所有。</li>
+    <li>questDescription->[subOpening]\n\n在期限前將 [targetCount] 個[categoryLabel]裝進運輸機並確認交付。\n\n若逾期或運輸機被毀，合約即告終止。已收到的貨款歸我們所有。</li>
 
     <li>subOpening->這是與[issuerFactionName]供應合約的第 [stage]/[totalStages] 期交付。</li>
     <li>subOpening->[issuerUnit]排定了第 [stage]/[totalStages] 期交付：[targetCount] 個[categoryLabel]。</li>

@@ -17,21 +17,21 @@
   <ROCA_Storage_Standard_Standard>standard</ROCA_Storage_Standard_Standard>
   <ROCA_Storage_Standard_Strict>strict</ROCA_Storage_Standard_Strict>
   <ROCA_Storage_DescStoring>Storage period remaining: {0}.</ROCA_Storage_DescStoring>
-  <ROCA_Storage_DescPickup>Hand the cargo over to the lifter within {0}.</ROCA_Storage_DescPickup>
+  <ROCA_Storage_DescPickup>Hand the cargo over to the transport within {0}.</ROCA_Storage_DescPickup>
   <ROCA_Storage_DescIntegrity>Average cargo integrity: {0} (needs {1}).</ROCA_Storage_DescIntegrity>
   <ROCA_Storage_ArrivedLabel>Crates arrived</ROCA_Storage_ArrivedLabel>
-  <ROCA_Storage_ArrivedText>{0}x {1} from {6} have arrived. Look after them for {2} days, until a cargo lifter comes to collect them.\n\nYou have {8} hours to put the crates away. They need:\n{4}\n\n{9}</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_ArrivedText>{0}x {1} from {6} have arrived. Look after them for {2} days, until a liaison transport comes to collect them.\n\nYou have {8} hours to put the crates away. They need:\n{4}\n\n{9}</ROCA_Storage_ArrivedText>
   <ROCA_Storage_Warning>The cargo you are keeping is badly stored and has begun to spoil.</ROCA_Storage_Warning>
-  <ROCA_Storage_PickupLabel>Cargo lifter arrived</ROCA_Storage_PickupLabel>
-  <ROCA_Storage_PickupText>A cargo lifter has arrived to collect {0}x {1}. It will take off in {2} days. Load all the crates before then.</ROCA_Storage_PickupText>
+  <ROCA_Storage_PickupLabel>Liaison transport arrived</ROCA_Storage_PickupLabel>
+  <ROCA_Storage_PickupText>A liaison transport has arrived to collect {0}x {1}. It will take off in {2} days. Load all the crates before then.</ROCA_Storage_PickupText>
   <ROCA_Storage_RaidLabel>Raid: storehouse</ROCA_Storage_RaidLabel>
   <ROCA_Storage_RaidText>NORIMCO has learned that you are keeping supplies for {0}. They have sent a party to destroy them.</ROCA_Storage_RaidText>
   <ROCA_Storage_Delivered>Stored cargo handed over at {0} integrity.</ROCA_Storage_Delivered>
   <ROCA_Storage_FailLabel>Quest failed</ROCA_Storage_FailLabel>
   <ROCA_Storage_FailLost>A crate you were keeping has been destroyed or lost.</ROCA_Storage_FailLost>
   <ROCA_Storage_FailSpoiled>The cargo you were keeping has completely spoiled.</ROCA_Storage_FailSpoiled>
-  <ROCA_Storage_FailLifter>The cargo lifter was destroyed before it was fully loaded.</ROCA_Storage_FailLifter>
-  <ROCA_Storage_FailDeadline>The cargo lifter waited for the crates in vain, and has left.</ROCA_Storage_FailDeadline>
+  <ROCA_Storage_FailLifter>The transport was destroyed before it was fully loaded.</ROCA_Storage_FailLifter>
+  <ROCA_Storage_FailDeadline>The transport waited for the crates in vain, and has left.</ROCA_Storage_FailDeadline>
   <ROCA_Storage_FailRejected>{2} rejected the cargo. Its average integrity was only {0}, and at least {1} was needed.</ROCA_Storage_FailRejected>
 
 
@@ -53,13 +53,13 @@
   <!-- 貨盤與搬移 -->
   <ROCA_Storage_HandlingHand>These crates are small enough to be pushed by hand. A hand pallet jack is faster for the 1x2 ones.</ROCA_Storage_HandlingHand>
   <ROCA_Storage_HandlingJack>These crates are too heavy to push: they can only be moved with a hand pallet jack. Build one before the cargo has to be moved.</ROCA_Storage_HandlingJack>
-  <ROCA_SupplyPod_NoRoom>There is no room next to the lifter for some of the crates. Clear the ground within two cells of it.</ROCA_SupplyPod_NoRoom>
+  <ROCA_SupplyPod_NoRoom>There is no room next to the transport for some of the crates. Clear the ground within two cells of it, or the apron if it stands on a loading dock.</ROCA_SupplyPod_NoRoom>
   <ROCA_SupplyPod_NeedsJack>The crates are marked, but they can only be moved with a hand pallet jack and there is none on this map.</ROCA_SupplyPod_NeedsJack>
-  <ROCA_Pallet_MustBeOn>Must stand entirely on one cargo pallet, or next to the cargo lifter that came for it.</ROCA_Pallet_MustBeOn>
+  <ROCA_Pallet_MustBeOn>Must stand entirely on one cargo pallet, or next to the transport that came for it.</ROCA_Pallet_MustBeOn>
   <ROCA_Pallet_UnderCrate>{0} is standing there. Build the pallet somewhere else and move the crate onto it.</ROCA_Pallet_UnderCrate>
   <ROCA_Pallet_Standard>Storage conditions: {0}</ROCA_Pallet_Standard>
   <ROCA_Pallet_NextStandard>For the next level: {0}</ROCA_Pallet_NextStandard>
-  <ROCA_SupplyPod_CarryMarked>The stored crates will be moved up to the lifter.</ROCA_SupplyPod_CarryMarked>
+  <ROCA_SupplyPod_CarryMarked>The stored crates will be moved up to the transport.</ROCA_SupplyPod_CarryMarked>
   <ROCA_Storage_FallbackIssuer>the command</ROCA_Storage_FallbackIssuer>
 
   <!-- 接受前的倉庫現況 -->
@@ -71,15 +71,13 @@
 
   <!-- 裝卸場 -->
   <ROCA_Dock_PadImpassable>part of the pad cannot be walked on</ROCA_Dock_PadImpassable>
-  <ROCA_Dock_PadSoft>part of the pad is too soft for a lifter to stand on</ROCA_Dock_PadSoft>
-  <ROCA_Dock_PadOnSoftGround>The landing pad would be on ground too soft for a lifter.</ROCA_Dock_PadOnSoftGround>
+  <ROCA_Dock_PadSoft>part of the pad is too soft for a transport to stand on</ROCA_Dock_PadSoft>
   <ROCA_Dock_PadRoofed>part of the pad is roofed</ROCA_Dock_PadRoofed>
   <ROCA_Dock_PadOccupied>{0} is in the way</ROCA_Dock_PadOccupied>
-  <ROCA_Dock_PadClear>Landing pad clear: supply lifters will land here.</ROCA_Dock_PadClear>
+  <ROCA_Dock_PadClear>Landing pad clear: liaison transports sent for goods will land here.</ROCA_Dock_PadClear>
   <ROCA_Dock_PadBlocked>Landing pad blocked: {0}.</ROCA_Dock_PadBlocked>
-  <ROCA_Dock_Loading>Lifter on the pad: {0} / {1} {2} aboard. The dock crew loads requested cargo from the apron.</ROCA_Dock_Loading>
+  <ROCA_Dock_Loading>Transport on the pad: {0} / {1} {2} aboard. The dock crew loads requested cargo from the apron.</ROCA_Dock_Loading>
   <ROCA_Dock_Loaded>Loaded: {0}</ROCA_Dock_Loaded>
-  <ROCA_Dock_PadOffMap>The landing pad would be too close to the map edge.</ROCA_Dock_PadOffMap>
 
   <!-- Danger labels on the cargo -->
   <ROCA_Hazard_Toxic>toxic</ROCA_Hazard_Toxic>

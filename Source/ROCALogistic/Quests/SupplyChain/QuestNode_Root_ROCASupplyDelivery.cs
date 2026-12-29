@@ -9,7 +9,7 @@ namespace ROCALogistic
 {
     /// <summary>
     /// One delivery stage (subquest). Slate input from <see cref="QuestPart_ROCASupplyChainGenerator"/>.
-    /// Flow: auto-accept → cargo lifter drops → countdown.
+    /// Flow: auto-accept → liaison transport lands → countdown.
     ///   Delivered → payment dropped → parent notified → success.
     ///   Deadline / lifter destroyed → lifter leaves → parent notified → failure.
     /// </summary>
@@ -105,7 +105,7 @@ namespace ROCALogistic
         }
     }
 
-    /// <summary>inSignal: drops the cargo lifter at the colony and sets its request. inSignalSendAway: lifter unloads and leaves.</summary>
+    /// <summary>inSignal: lands the transport at the colony and sets its request. inSignalSendAway: it unloads and leaves.</summary>
     public class QuestPart_ROCASpawnSupplyPod : QuestPart
     {
         public string inSignal;
@@ -187,7 +187,8 @@ namespace ROCALogistic
             }
             QuestUtility.AddQuestTag(pod, questTagToAdd);
 
-            IntVec3 cell = FindLandingCell(map);
+            IntVec3 cell = FindLandingCell(map, out Rot4 facing);
+            pod.Rotation = facing;
             SkyfallerMaker.SpawnSkyfaller(skyfallerDef, pod, cell, map);
 
             string[] vars =
@@ -204,24 +205,9 @@ namespace ROCALogistic
                 LetterDefOf.PositiveEvent, new TargetInfo(cell, map), null, quest);
         }
 
-        /// <summary>The centre of a clear landing-beacon zone if there is one, else the trade drop spot.</summary>
-        internal static IntVec3 FindLandingCell(Map map)
-        {
-            // The player's loading dock comes first (LoadingDock.cs), then vanilla ship landing beacons.
-            if (CompROCALoadingDock.TryFindLandingCell(map, out IntVec3 dockCell))
-            {
-                return dockCell;
-            }
-            List<ShipLandingArea> zones = ShipLandingBeaconUtility.GetLandingZones(map);
-            for (int i = 0; i < zones.Count; i++)
-            {
-                if (zones[i].Active && zones[i].Clear)
-                {
-                    return zones[i].CenterCell;
-                }
-            }
-            return DropCellFinder.TradeDropSpot(map);
-        }
+        /// <summary>The player's loading dock (LoadingDock.cs) if its pad is clear, else where any liaison transport lands: landing beacons first, then near the colony.</summary>
+        internal static IntVec3 FindLandingCell(Map map, out Rot4 facing) =>
+            CompROCALoadingDock.TryFindLandingCell(map, out IntVec3 dockCell, out facing) ? dockCell : ROCATransports.LandingSpot(map, out facing);
 
         private void TrySendAway()
         {

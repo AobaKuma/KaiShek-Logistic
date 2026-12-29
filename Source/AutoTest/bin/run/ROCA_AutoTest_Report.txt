@@ -1,14 +1,14 @@
 ROCA auto test - UI screenshots
-Written 2026-12-29 23:59:02, 127 s after mod load, world seed "rocaautotest"
-FINISHED - 68 passed, 0 failed, 0 errors and 2 warnings logged
+Written 2026-12-30 00:42:38, 80 s after mod load, world seed "rocaautotest"
+FINISHED - 70 passed, 0 failed, 0 errors and 1 warnings logged
 
 == Arrival
 PASS  The scenario's start dialog is shown
       Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Taco (ROCA_Rank_Trooper), Henri (ROCA_Rank_Trooper), SJ (ROCA_Rank_Trooper), Lowell (ROCA_Rank_Trooper), Puppy (ROCA_Rank_Trooper)
+      Colonists: Kaba (ROCA_Rank_Trooper), Lucy (ROCA_Rank_Trooper), Linn (ROCA_Rank_Trooper), Diver (ROCA_Rank_Trooper), Pixel (ROCA_Rank_Trooper)
 PASS  At least two colonists on the map   [5]
 PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
-PASS  The squad starts between 16 and 25 years old   [21, 23, 24, 19, 16]
+PASS  The squad starts between 16 and 25 years old   [19, 16, 25, 24, 21]
 PASS  Nobody in the starting squad is incapable of violence
 PASS  In contact with the Defense Mobilization Command from the start
 PASS  The DMC faction exists   [防禦動員司令部]
@@ -17,90 +17,98 @@ PASS  Supplies can be requested from the start
 PASS  Starting kit: ROCA_T65K2AR   [2 / 2]
 PASS  Starting kit: ROCA_M249SAW   [1 / 1]
 PASS  Starting kit: ROCA_Apparel_M1Helmet   [5 / 5]
-PASS  Starting kit: ROCA_Apparel_MaskPouch   [5 / 3]
+PASS  Starting kit: ROCA_Apparel_MaskPouch   [6 / 3]
 PASS  Starting kit: ROCA_Apparel_RadioBackpack   [1 / 1]
 PASS  Starting kit: ROCA_Apparel_JavelinLauncher   [1 / 1]
 PASS  Starting kit: ROCA_Weeder   [1 / 1]
-PASS  Starting kit: Ammo_556x45mmNATO_FMJ   [1500 / 1500]
-PASS  Starting kit: Ammo_9x19mmPara_FMJ   [150 / 150]
 PASS  Exactly one Javelin missile, already in its launcher   [1]
-      Weapons in hand: ROCA_T91AR, ROCA_T91AR, ROCA_T91AR_Bayonet, ROCA_T86AR, ROCA_T91AR_Bayonet
-      Scenario summary:  / 可能是由於今天沒燒香，無人軍團襲擊了在軌道上等待地面補給的母艦。 / 由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令。 / 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。 /  / 緊接著，無人軍團開始登陸，地面上的部隊被打散，彼此失去了聯繫。 / 排長決定在這裡紮營等待，直到母艦回來…… / 不過僅僅過了一個晚上，整個排就跑得只剩下五個人，排長也不在其中。 /  / 我們現在擁有的只是身上的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給，以及一枚沒人來得及打掉的標槍飛彈。 / 好在無線電還能用。防禦動員司令部仍在這顆星球上抵擋無人軍團，他們把我們編入了名冊，所有人都從二兵做起。 / 我們的目標是重新組建部隊，協助司令部守住戰線，並活到能夠歸隊的那一天。 /  / 幸運的是，我們在附近發現了一台被遺棄的重裝備…… /  / 是台割草機。 /  /  / 你將以失聯部隊派系開始遊戲。 / 5人開局。 / 你的殖民者年齡將介於16至25歲之間。 / 殖民者開局即以「二兵」身分在防禦動員司令部服役（合作等級 2，不需招募官）。 /  / 起始資源: /    -白銀 x1450 /    -生存食品包 x30 /    -醫療包 x10 /    -零件 x5 /    -割草機 /    -鐵製工兵鏟 /    -增強型戰術背心 /    -T65K2突擊步槍 x2 /    -M249班用自動武器 /    -M1鋼盔 x5 /    -T3-75面具袋 x3 /    -背負式無線電 /    -標槍飛彈發射具 /    -哈士奇 x1 /    -棉布 x300 /    -5.56x45mm北約標準彈 (全金屬被甲彈) x1500 /    -9×19mm 魯格彈 (全金屬被甲彈) x150
+      Weapons in hand: ROCA_T65AR_Bayonet, ROCA_T65AR, ROCA_T65AR, ROCA_T86AR, ROCA_T86AR
+      Scenario summary:  / 可能是由於今天沒燒香，無人軍團襲擊了在軌道上等待地面補給的母艦。 / 由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令。 / 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。 /  / 緊接著，無人軍團開始登陸，地面上的部隊被打散，彼此失去了聯繫。 / 排長決定在這裡紮營等待，直到母艦回來…… / 不過僅僅過了一個晚上，整個排就跑得只剩下五個人，排長也不在其中。 /  / 我們現在擁有的只是身上的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給，以及一枚沒人來得及打掉的標槍飛彈。 / 好在無線電還能用。防禦動員司令部仍在這顆星球上抵擋無人軍團，他們把我們編入了名冊，所有人都從二兵做起。 / 我們的目標是重新組建部隊，協助司令部守住戰線，並活到能夠歸隊的那一天。 /  / 幸運的是，我們在附近發現了一台被遺棄的重裝備…… /  / 是台割草機。 /  /  / 你將以失聯部隊派系開始遊戲。 / 5人開局。 / 你的殖民者年齡將介於16至25歲之間。 / 殖民者開局即以「二兵」身分在防禦動員司令部服役（合作等級 2，不需招募官）。 /  / 起始資源: /    -白銀 x1450 /    -生存食品包 x30 /    -醫療包 x10 /    -零件 x5 /    -割草機 /    -鐵製工兵鏟 /    -增強型戰術背心 /    -T65K2突擊步槍 x2 /    -M249班用自動武器 /    -M1鋼盔 x5 /    -T3-75面具袋 x3 /    -背負式無線電 /    -標槍飛彈發射具 /    -哈士奇 x1 /    -棉布 x300
 
 == Officer and NCO setup
-PASS  Taco is an infantry lieutenant
-PASS  Henri is a sergeant
-PASS  Taco wears ROCA_Apparel_MaskPouch
-PASS  Henri wears ROCA_Apparel_RadioBackpack
+PASS  Kaba is an infantry lieutenant
+PASS  Lucy is a sergeant
+PASS  Kaba wears ROCA_Apparel_MaskPouch
+PASS  Lucy wears ROCA_Apparel_RadioBackpack
 
-== Aviation squadrons
-PASS  Both squadrons exist at company size only
-PASS  Neither is what a colony starts as
-PASS  The colony itself cannot become one
-PASS  A company has no room for them yet
-PASS  Nor can a platoon slot take one
-PASS  A battalion forms both beside its company   [第2連（高空勤務中隊）; 第3連（空運支援中隊）]
-PASS  The command screen opens for 120_Aviation_Airborne
-      Screenshot 120_Aviation_Airborne.png (PrintWindow)
-PASS  The command screen opens for 120b_Aviation_Airlift
-      Screenshot 120b_Aviation_Airlift.png (PrintWindow)
-PASS  The command screen opens for 120c_Aviation_NotOwn
-      Screenshot 120c_Aviation_NotOwn.png (PrintWindow)
-PASS  The battalion commander can call both
-PASS  It does not land on a wall, and says why   [太空梭無法在此降落: 區域必須可以行走。]
-PASS  In a narrow gap it turns to fit   [北方]
-      Screenshot 121_Aviation_LandingGhost.png (PrintWindow)
-PASS  The Liangshan team is called and the cooldown runs   [30 days]
-PASS  It is ready again after 30 days; the other squadron is unaffected
-PASS  The transport lands on the chosen cell   [(106, 0, 31), (106, 0, 31)]
-      Screenshot 122_Aviation_Liangshan.png (PrintWindow)
-PASS  Six get out   [涼山部隊突擊兵, 涼山部隊突擊兵, 涼山部隊突擊兵, 涼山部隊突擊兵, 涼山部隊狙擊手, 涼山部隊工兵]
-PASS  They are armed DMC soldiers on our side   [ROCA_T91AR_UBGL, ROCA_XT68AR, ROCA_T91SAR, ROCA_T91AR, ROCA_XT98SR, ROCA_XT107SMG]
-PASS  They fight as one group for the colony
-PASS  The transport has left and is forgotten   [0 ships, before 0]
-PASS  They deal with two attackers   [6 of six still standing]
-PASS  After ten hours they march off   [LordToil_Travel]
-PASS  The standby transport is called   [3 days]
-PASS  It can be called again after three days   [3]
-PASS  It lands and is still waiting half a day later
-PASS  Empty, it can be sent home but not launched   [遣散, 指定裝載]
-PASS  It takes our people and goods
-PASS  With someone aboard it can be launched   [發射, 遣散, 卸下所有, 指定裝載]
-      Screenshot 123_Aviation_Standby.png (PrintWindow)
-PASS  An empty tile offers to form a caravan   [在此組織旅隊]
-PASS  The passenger arrives and forms a caravan
-PASS  with the cargo
-PASS  but not with the transport   [鋼鐵 x75]
-      Caravan commands: 
-PASS  That transport is gone for good   [0 ships]
-PASS  Chosen cell: the same transport lands on the other map   [(56, 0, 57) 南方]
-PASS  Chosen cell: the passenger gets out
-PASS  Chosen cell: the cargo is unloaded
-PASS  Chosen cell: and the transport flies home   [0 ships]
-PASS  Vanilla's pick: the same transport lands on the other map   [(86, 0, 24) 東方]
-PASS  Vanilla's pick: the passenger gets out
-PASS  Vanilla's pick: the cargo is unloaded
-PASS  Vanilla's pick: and the transport flies home   [0 ships]
-PASS  Dismissed, it puts everything back and leaves
+== Freight by liaison transport
+PASS  Goods are collected by the same transport that carries people   [聯絡運輸機 (3, 5)]
+PASS  A delivery is due   [Ongoing]
+      Letter: Test Depot要求依供應合約進行下一期交付，聯絡運輸機正在降落中。 /  / 在期限前將 100 個毛皮裝進運輸機並確認交付。補給庫簽收後，貨款會以空投艙送達。
+PASS  Freight: it lands near the colony where people can get to it   [(23, 0, 33) 南方]
+PASS  Freight: its loading area is two cells around it
+PASS  Freight: empty, it cannot be sent off
+PASS  Freight: auto-load marks the goods   [100 of 100]
+PASS  Freight: a colonist carries them aboard   [100 / 100]
+      Screenshot 125_Freight_Loaded.png (PrintWindow)
+PASS  Freight: confirming the delivery completes the stage   [EndedSuccess]
+PASS  Freight: what was not asked for is put back on the ground   [30]
+PASS  Freight: it takes off the way it faced   [南方, stood 南方]
+PASS  Freight: it is gone and leaves nothing behind
+PASS  Dock facing 北方: a mast from an older save turns into the platform it marked out   [(30, 0, 34) 南方, mast (30, 0, 30)]
+PASS  Dock facing 北方: it covers 9x9 with a 5x3 pad   [(26,26,34,34)]
+PASS  Dock facing 北方: it can be walked over and built on, but two docks do not overlap
+PASS  Dock facing 北方: a pallet stands on it without blocking the pad
+      Screenshot 128_Freight_Platform_North.png (PrintWindow)
+      Screenshot 129_Freight_Platform_EdgeOfScreen.png (PrintWindow)
+PASS  Dock facing 北方: the transport stands on the pad, broadside to the bays   [(30, 0, 27) 東方]
+PASS  Dock facing 北方: crates can be set down anywhere on the apron
+      Screenshot 126_Freight_Dock_North.png (PrintWindow)
+PASS  Dock facing 北方: the dock crew loads what was asked for   [100 aboard, 50 left]
+PASS  Dock facing 北方: the stage is completed   [EndedSuccess]
+PASS  Dock facing 北方: the pad is free for the next one
+PASS  Dock facing 東方: a mast from an older save turns into the platform it marked out   [(34, 0, 30) 西方, mast (30, 0, 30)]
+PASS  Dock facing 東方: it covers 9x9 with a 5x3 pad   [(26,26,34,34)]
+PASS  Dock facing 東方: it can be walked over and built on, but two docks do not overlap
+PASS  Dock facing 東方: a pallet stands on it without blocking the pad
+      Screenshot 128_Freight_Platform_East.png (PrintWindow)
+PASS  Dock facing 東方: the transport stands on the pad, broadside to the bays   [(27, 0, 30) 南方]
+PASS  Dock facing 東方: crates can be set down anywhere on the apron
+      Screenshot 126_Freight_Dock_East.png (PrintWindow)
+PASS  Dock facing 東方: the dock crew loads what was asked for   [100 aboard, 50 left]
+PASS  Dock facing 東方: the stage is completed   [EndedSuccess]
+      Screenshot 127_Freight_Takeoff.png (PrintWindow)
+PASS  Dock facing 東方: the pad is free for the next one
+PASS  Dock facing 南方: a mast from an older save turns into the platform it marked out   [(30, 0, 26) 北方, mast (30, 0, 30)]
+PASS  Dock facing 南方: it covers 9x9 with a 5x3 pad   [(26,26,34,34)]
+PASS  Dock facing 南方: it can be walked over and built on, but two docks do not overlap
+PASS  Dock facing 南方: a pallet stands on it without blocking the pad
+      Screenshot 128_Freight_Platform_South.png (PrintWindow)
+PASS  Dock facing 南方: the transport stands on the pad, broadside to the bays   [(30, 0, 33) 西方]
+PASS  Dock facing 南方: crates can be set down anywhere on the apron
+      Screenshot 126_Freight_Dock_South.png (PrintWindow)
+PASS  Dock facing 南方: the dock crew loads what was asked for   [100 aboard, 50 left]
+PASS  Dock facing 南方: at the deadline it leaves the goods and flies off   [EndedFailed, 150 on the ground]
+PASS  Dock facing 南方: the pad is free for the next one
+PASS  Dock facing 西方: a mast from an older save turns into the platform it marked out   [(26, 0, 30) 東方, mast (30, 0, 30)]
+PASS  Dock facing 西方: it covers 9x9 with a 5x3 pad   [(26,26,34,34)]
+PASS  Dock facing 西方: it can be walked over and built on, but two docks do not overlap
+PASS  Dock facing 西方: a pallet stands on it without blocking the pad
+      Screenshot 128_Freight_Platform_West.png (PrintWindow)
+PASS  Dock facing 西方: the transport stands on the pad, broadside to the bays   [(33, 0, 30) 北方]
+PASS  Dock facing 西方: crates can be set down anywhere on the apron
+      Screenshot 126_Freight_Dock_West.png (PrintWindow)
+PASS  Dock facing 西方: the dock crew loads what was asked for   [100 aboard, 50 left]
+PASS  Dock facing 西方: shot to pieces, the delivery fails   [EndedFailed]
 PASS  No errors along the way
-
-== Translation load errors (Traditional Chinese)
-PASS  No translation load errors from this mod   [lines mentioning ROCA: 0 (see TranslationErrors.txt)]
-      Missing translations from this mod: 90 (see MissingTranslations.txt)
-PASS  Every screenshot was written   [7 taken]
+PASS  Every screenshot was written   [12 taken]
 PASS  No errors from this mod   [0]
 
-== Screenshots (7) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+== Screenshots (12) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
       01_StartDialog.png
-      120_Aviation_Airborne.png
-      120b_Aviation_Airlift.png
-      120c_Aviation_NotOwn.png
-      121_Aviation_LandingGhost.png
-      122_Aviation_Liangshan.png
-      123_Aviation_Standby.png
+      125_Freight_Loaded.png
+      128_Freight_Platform_North.png
+      129_Freight_Platform_EdgeOfScreen.png
+      126_Freight_Dock_North.png
+      128_Freight_Platform_East.png
+      126_Freight_Dock_East.png
+      127_Freight_Takeoff.png
+      128_Freight_Platform_South.png
+      126_Freight_Dock_South.png
+      128_Freight_Platform_West.png
+      126_Freight_Dock_West.png
 
 == Errors logged (0)
 
-== Warnings logged (2)
-      [loading mods] Translation data for language Traditional Chinese has 723 errors. Generate translation report for more info.
-      [Aviation squadrons] Changed rotation of a spawned non-single-cell thing which affects regions. This is not supported.
+== Warnings logged (1)
+      [loading mods] Translation data for language Traditional Chinese has 360 errors. Generate translation report for more info.

@@ -68,7 +68,7 @@
 
 貨箱抵達後，你有 [graceHours] 小時可以安置它。之後如果仍然放在外面，裡面的貨物就會逐漸損壞。
 
-[storageDays] 天後會有貨運艙前來取貨，並停留 [deliveryDays] 天。完整度低於 [minIntegrity] 的貨物會被拒收。
+[storageDays] 天後會有運輸機前來取貨，並停留 [deliveryDays] 天。完整度低於 [minIntegrity] 的貨物會被拒收。
 
 如果你弄丟或弄壞了貨箱，與[issuerFactionName]的友好度會下降 [goodwillOnFail]。</li>
     <li>questDescription(stage!=Trial)->[issuerFactionName]的軍需官[asker_nameFull]需要地方存放[storageReason]。[asker_pronoun]請求你保管 [containerCount] 個[containerLabel]，為期 [storageDays] 天。[dangerIntro]
@@ -78,7 +78,7 @@
 
 [handlingNote]貨箱抵達後，你有 [graceHours] 小時可以安置。之後只要條件不符，裡面的貨物就會逐漸損壞。[hazardNote][raidNote][inspectionNote]
 
-[storageDays] 天後會有貨運艙前來取貨，並停留 [deliveryDays] 天。平均完整度低於 [minIntegrity] 的貨物會被拒收。
+[storageDays] 天後會有運輸機前來取貨，並停留 [deliveryDays] 天。平均完整度低於 [minIntegrity] 的貨物會被拒收。
 
 如果你弄丟或弄壞了任何一個貨箱，與[issuerFactionName]的友好度會下降 [goodwillOnFail]。</li>
     <li>contractIntro(fromContract==True)->你上次準時交了貨。[asker_nameDef]說這種事並不常見。
@@ -88,7 +88,7 @@
     <li>trialReason->補給庫的屋頂上個月塌了。所有人都說自己沒有動過那根柱子。</li>
     <li>trialReason->清點時多出了這個貨箱。帳面上它並不存在，所以也不能放在補給庫裡。</li>
     <li>trialReason->原本負責看管的士兵已經調走，接手的人堅稱自己從來沒有簽收。</li>
-    <li>dangerIntro(stage==Dangerous)->[asker_nameDef]保證這批貨物很安全，但拒絕和它搭乘同一艘貨運艙。</li>
+    <li>dangerIntro(stage==Dangerous)->[asker_nameDef]保證這批貨物很安全，但拒絕和它搭乘同一架運輸機。</li>
     <li>dangerIntro(stage==Dangerous)->上一座存放這種貨物的倉庫，現在是一個池塘。</li>
     <li>dangerIntro(stage==Dangerous)->[asker_nameDef]想知道你的倉庫離臥室有多遠。</li>
     <li>dangerIntro(stage!=Dangerous)-></li>

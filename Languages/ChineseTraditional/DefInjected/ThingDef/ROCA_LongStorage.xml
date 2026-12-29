@@ -76,8 +76,8 @@
   <ROCA_StorageCrate_Chemical_Large.description>固定在貨櫃框架裡的化學品罐，長期儲存中。標籤上只寫了一組編號。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Chemical_Large.description>
 
   <!-- 裝卸場 -->
-  <ROCA_LoadingDock.label>裝卸場信號桅杆</ROCA_LoadingDock.label>
-  <ROCA_LoadingDock.description>附有降落燈與裝卸班崗亭的信號桅杆，在前方標出一塊降落坪與一圈待運區。降落坪淨空且上方沒有屋頂時，補給貨運艙會降落在這裡。貨運艙停在坪上時，裝卸班會從待運區把它要的貨物裝上艙：把貨物送到待運區就好，不必有人扛上艙。從降落坪起飛的貨運艙不會留下底座。</ROCA_LoadingDock.description>
+  <ROCA_LoadingDock.label>裝卸場</ROCA_LoadingDock.label>
+  <ROCA_LoadingDock.description>在地面劃出九格見方的裝卸平台，嵌有降落燈：一側標著 H 的是降落坪，另外六個格位是待運區。平台可以走過，也可以放置貨物與貨盤。降落坪淨空且上方沒有屋頂時，前來收貨的聯絡運輸機會降落在這裡。運輸機停在坪上時，裝卸班會從待運區把它要的貨物裝上機：把貨物送到待運區就好，不必有人扛上機。</ROCA_LoadingDock.description>
 
   <!-- 貨盤與拖板車 -->
   <ROCA_Pallet_Small.label>小型貨盤</ROCA_Pallet_Small.label>
