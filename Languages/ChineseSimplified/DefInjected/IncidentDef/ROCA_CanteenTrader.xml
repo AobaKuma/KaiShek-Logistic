@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ROCA_CanteenArrival.label>小蜜蜂运输机来访</ROCA_CanteenArrival.label>
+  <ROCA_CanteenArrival.letterLabel>小蜜蜂运输机</ROCA_CanteenArrival.letterLabel>
+  <ROCA_CanteenArrival.letterText>一架蓝色的小蜜蜂运输机正在殖民地附近降落。没有人告诉过老板我们在哪里，但小蜜蜂总是找得到部队。\n\n机上出售热食、零食、饮料、化合燃料和医药，也会少量收购同类的东西。选中一名殖民者，右键点击运输机即可交易。它会在{TIME}后飞走。</ROCA_CanteenArrival.letterText>
+</LanguageData>

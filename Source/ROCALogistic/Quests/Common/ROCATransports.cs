@@ -82,6 +82,31 @@ namespace ROCALogistic
             return transport;
         }
 
+        /// <summary>Lands near the colony, stays for a while and leaves again. Takes nobody along.</summary>
+        /// <returns>false if there is no spot people can walk to.</returns>
+        public static bool TryVisit(Map map, TransportShipDef def, int stayTicks, out TargetInfo spot)
+        {
+            IntVec3 home = HomeCell(map);
+            IntVec3 cell = ROCALandingSpots.Find(map, def.shipThing.Size, home, out Rot4 facing);
+            spot = new TargetInfo(cell, map);
+            if (!cell.IsValid || (home.IsValid && !map.reachability.CanReach(home, cell, PathEndMode.Touch, TraverseParms.For(TraverseMode.PassDoors, Danger.Deadly))))
+            {
+                return false;
+            }
+            Thing transport = ThingMaker.MakeThing(def.shipThing);
+            TransportShip ship = TransportShipMaker.MakeTransportShip(def, null, transport);
+            ShipJob_WaitTime wait = (ShipJob_WaitTime)ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitTime);
+            wait.duration = stayTicks;
+            wait.showGizmos = false;
+            ShipJob_FlyAway leave = (ShipJob_FlyAway)ShipJobMaker.MakeShipJob(ShipJobDefOf.FlyAway);
+            leave.dropMode = TransportShipDropMode.None;
+            ship.AddJob(wait);
+            ship.AddJob(leave);
+            transport.Rotation = facing;
+            ship.ArriveAt(cell, map.Parent);
+            return true;
+        }
+
         /// <summary>
         /// Lands for one pawn or item and takes along any of our people, animals, machines, prisoners and goods; see
         /// <see cref="ShipJob_ROCAWaitForRideHome"/>.

@@ -457,6 +457,11 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in TransportArtSection(map)) { yield return w; }
             }
+            if (Wanted("canteen"))
+            {
+                foreach (int w in CanteenArtSection(map)) { yield return w; }
+                foreach (int w in CanteenTradeSection(map, officer)) { yield return w; }
+            }
             if (Wanted("radio"))
             {
                 foreach (int w in WornOnBackSection(map, "ROCA_Apparel_RadioBackpack", "Radio", "25_RadioBackpack")) { yield return w; }
@@ -4937,6 +4942,194 @@ namespace ROCA_AutoTest
             }
             Check(blocked.Count == 0, "Transport: landing spots are free under the turned ship", string.Join("; ", blocked));
             Check(used.Count == 4, "Transport: it may land facing any side", string.Join(", ", used.Select(u => u.ToStringHuman())));
+        }
+
+        /// <summary>The blue canteen version of the liaison transport: lands, stands and leaves in all four directions, beside the green one.</summary>
+        private static IEnumerable<int> CanteenArtSection(Map map)
+        {
+            Section("Canteen transport art");
+            TransportShipDef canteen = DefDatabase<TransportShipDef>.GetNamed("ROCA_Ship_CanteenTransport"), liaison = DefDatabase<TransportShipDef>.GetNamed("ROCA_Ship_LiaisonTransport");
+            string parked = canteen.shipThing.graphicData.texPath, flying = canteen.arrivingSkyfaller.graphicData.texPath;
+            Check(new[] { parked, flying }.All(t => new[] { "_north", "_south", "_east" }.All(s => ContentFinder<Texture2D>.Get(t + s, false) != null)) && parked != flying && canteen.leavingSkyfaller.graphicData.texPath == flying,
+                "Canteen: standing and flying pictures load", parked + ", " + flying);
+            Check(liaison.shipThing.graphicData.texPath != parked && liaison.arrivingSkyfaller.graphicData.texPath != flying, "Canteen: the liaison transport keeps its own pictures", liaison.shipThing.graphicData.texPath);
+            Check(canteen.shipThing.GetCompProperties<CompProperties_Shuttle>().shipDef == canteen && canteen.shipThing.comps.Count == liaison.shipThing.comps.Count && canteen.shipThing.size == liaison.shipThing.size
+                && canteen.arrivingSkyfaller.thingClass == typeof(LiaisonTransportIncoming) && canteen.leavingSkyfaller.thingClass == typeof(LiaisonTransportLeaving) && canteen.worldObject != liaison.worldObject,
+                "Canteen: otherwise the same aircraft, and it flies on as itself", string.Join(", ", canteen.shipThing.comps.Select(c => c.GetType().Name)));
+            Check(canteen.shipThing.label != liaison.shipThing.label && canteen.shipThing.description != liaison.shipThing.description && canteen.worldObject.description != liaison.worldObject.description, "Canteen: has its own texts", canteen.shipThing.LabelCap + ": " + canteen.shipThing.description);
+            if (!CellFinder.TryFindRandomCellNear(map.Center, map, 100, c => CellRect.CenteredOn(c, 35, 17).Cells.All(x => x.InBounds(map) && !x.Fogged(map)), out IntVec3 center))
+            {
+                Check(false, "Canteen: found room");
+                yield break;
+            }
+            foreach (IntVec3 c in CellRect.CenteredOn(center, 35, 17).Cells)
+            {
+                foreach (Thing t in c.GetThingList(map).Where(t => t.def.destroyable && t is not Pawn).ToList()) { t.Destroy(); }
+                map.roofGrid.SetRoof(c, null);
+            }
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + (int)((24f + 12f - GenLocalDate.HourFloat(map)) % 24f * GenDate.TicksPerHour));
+            Find.Selector.ClearSelection();
+            Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 9f);
+            Rot4[] sides = { Rot4.North, Rot4.South, Rot4.East, Rot4.West };
+            int[] at = { -11, -5, 2, 10 };
+            List<TransportShip> ships = new List<TransportShip>();
+            for (int i = 0; i < sides.Length; i++)
+            {
+                TransportShip ship = TransportShipMaker.MakeTransportShip(canteen, null, null);
+                ship.shipThing.Rotation = sides[i];
+                ship.AddJob(ShipJobMaker.MakeShipJob(ShipJobDefOf.WaitForever));
+                ship.ArriveAt(center + new IntVec3(at[i], 0, 0), map.Parent);
+                ships.Add(ship);
+            }
+            List<Skyfaller> All(ThingDef def) => map.listerThings.ThingsOfDef(def).OfType<Skyfaller>().ToList();
+            List<Skyfaller> down = All(canteen.arrivingSkyfaller);
+            Check(down.Count == 4, "Canteen: four fly in", down.Count.ToString());
+            foreach (Skyfaller s in down) { s.ticksToImpact = 200; }
+            for (int i = 0; i < 600 && down.Any(s => s.Spawned && s.ticksToImpact > 25); i++) { TickFor(1); }
+            foreach (int w in Shot("26i_Canteen_Landing")) { yield return w; }
+            for (int i = 0; i < 600 && ships.Any(s => !s.shipThing.Spawned); i++) { TickFor(1); }
+            TickFor(60);
+            Check(ships.Select((s, i) => s.shipThing.Spawned && s.shipThing.Rotation == sides[i]).All(b => b), "Canteen: all stand the way they were sent");
+            foreach (int w in Shot("26j_Canteen_Parked")) { yield return w; }
+            Find.CameraDriver.SetRootPosAndSize((center + new IntVec3(5, 0, 0)).ToVector3Shifted(), 6f);
+            Pawn customer = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, PawnGenerationContext.NonPlayer));
+            GenSpawn.Spawn(customer, center + new IntVec3(3, 0, -2), map);
+            customer.drafter.Drafted = true;
+            foreach (int w in Shot("26k_Canteen_Close")) { yield return w; }
+            customer.Destroy();
+            foreach (TransportShip s in ships) { s.ForceJob(ShipJobDefOf.FlyAway); }
+            for (int i = 0; i < 300 && All(canteen.leavingSkyfaller).Count < 4; i++) { TickFor(1); }
+            Check(All(canteen.leavingSkyfaller).Count == 4, "Canteen: all four take off");
+            TickFor(600);
+            Check(ships.All(s => s.shipThing.Destroyed || !s.shipThing.Spawned), "Canteen: all four are gone");
+        }
+
+        /// <summary>The canteen transport as a visiting trader: when it comes, what the menu offers, buying and selling, saving, leaving, being shot down.</summary>
+        private static IEnumerable<int> CanteenTradeSection(Map map, Pawn officer)
+        {
+            Section("Canteen transport visit");
+            IncidentDef visit = DefDatabase<IncidentDef>.GetNamed("ROCA_CanteenArrival");
+            TransportShipDef def = DefDatabase<TransportShipDef>.GetNamed("ROCA_Ship_CanteenTransport");
+            IncidentParms parms = StorytellerUtility.DefaultParmsNow(visit.category, map);
+            parms.forced = true; // skips the storyteller's day and refire limits, not the worker's own conditions
+            bool CanCome() { TickFor(1); return visit.Worker.CanFireNow(parms); } // the answer is kept for the tick
+            Thing Ship() => map.listerThings.ThingsOfDef(def.shipThing).FirstOrDefault();
+            bool Land() { for (int i = 0; i < 1500 && Ship() == null; i++) { TickFor(1); } TickFor(5); return Ship() != null; }
+            int OnMap(ThingDef d) => map.listerThings.ThingsOfDef(d).Sum(t => t.stackCount);
+
+            Check(visit.category.defName == "FactionArrival" && visit.baseChance > 0f && visit.TargetAllowed(map), "Visit: the storyteller can pick it for a colony", visit.baseChance + ", from day " + visit.earliestDay + ", every " + visit.minRefireDays + " days at most");
+            Check(CanCome(), "Visit: it can come in peace");
+            Pawn raider = PawnGenerator.GeneratePawn(PawnKindDefOf.Pirate, Find.FactionManager.FirstFactionOfDef(FactionDefOf.Pirate) ?? Find.FactionManager.RandomEnemyFaction());
+            GenSpawn.Spawn(raider, CellFinder.RandomClosewalkCellNear(officer.Position, map, 25, c => !c.Fogged(map)), map);
+            Check(!CanCome(), "Visit: it stays away while enemies are about", "pirates in this world: " + (Find.FactionManager.FirstFactionOfDef(FactionDefOf.Pirate) != null) + ", raider of " + (raider.Faction?.def.defName ?? "no faction"));
+            raider.Destroy();
+            Check(CanCome(), "Visit: it can come once they are gone");
+
+            officer.jobs.StopAll();
+            officer.drafter.Drafted = false;
+            Thing silver = ThingMaker.MakeThing(ThingDefOf.Silver);
+            silver.stackCount = 400;
+            GenPlace.TryPlaceThing(silver, officer.Position, map, ThingPlaceMode.Near);
+            Thing chocolate = ThingMaker.MakeThing(ThingDefOf.Chocolate);
+            chocolate.stackCount = 10;
+            GenPlace.TryPlaceThing(chocolate, officer.Position, map, ThingPlaceMode.Near);
+            foreach (IntVec3 c in GenRadial.RadialCellsAround(officer.Position, 8f, true).Where(c => c.InBounds(map))) { map.areaManager.Home[c] = true; }
+            map.wealthWatcher.ForceRecount();
+            float wealth = map.wealthWatcher.WealthItems;
+
+            int letters = Find.LetterStack.LettersListForReading.Count;
+            Check(visit.Worker.TryExecute(parms), "Visit: it comes");
+            Letter letter = Find.LetterStack.LettersListForReading.LastOrDefault();
+            Check(Find.LetterStack.LettersListForReading.Count == letters + 1 && letter is ChoiceLetter { Text: var body } && !body.RawText.Contains("{"), "Visit: a letter announces it", (letter as ChoiceLetter)?.Label.RawText + ": " + (letter as ChoiceLetter)?.Text.RawText.Replace("\n", " / "));
+            Check(!CanCome(), "Visit: no second one while the first is on its way");
+            Check(Land(), "Visit: it lands");
+            Thing canteen = Ship();
+            if (canteen == null) { yield break; }
+            CompROCACanteen comp = canteen.TryGetComp<CompROCACanteen>();
+            TransportShip ship = comp.shipParent;
+            Check(canteen.TryGetComp<CompShuttle>() == comp && ship?.ShuttleComp == comp && ship.TransporterComp is CompROCACanteenHold, "Visit: the ship finds its own comps");
+            Check(ship.curJob is ShipJob_WaitTime { duration: 30000 } && comp.CanTradeNow, "Visit: open for twelve hours", canteen.GetInspectString().Replace("\n", " / "));
+            Check(!CanCome(), "Visit: no second one while the first is here");
+            List<ThingDef> want = comp.TraderKind.stockGenerators.Select(g => DefDatabase<ThingDef>.AllDefs.Single(g.HandlesThingDef)).ToList();
+            Check(want.All(d => comp.Goods.Any(g => g.def == d)) && comp.Goods.Where(g => g.def != ThingDefOf.Silver).All(g => g.def.IsIngestible || g.def == ThingDefOf.Chemfuel || g.def == ThingDefOf.MedicineIndustrial) && want.Contains(ThingDefOf.Chemfuel) && want.Contains(ThingDefOf.MedicineIndustrial), "Visit: food, drink, chemfuel and medicine aboard", string.Join(", ", comp.Goods.Select(g => g.LabelCap)));
+            map.wealthWatcher.ForceRecount();
+            Check(Math.Abs(map.wealthWatcher.WealthItems - wealth) < 1f, "Visit: its goods do not count as ours", wealth + " -> " + map.wealthWatcher.WealthItems);
+            Check(!canteen.GetGizmos().OfType<Command>().Any(g => g.defaultLabel == "CommandSendShuttle".Translate() || g is Command_LoadToTransporter) && canteen.def.inspectorTabs.NullOrEmpty(), "Visit: no loading or launching", string.Join(", ", canteen.GetGizmos().OfType<Command>().Select(g => g.defaultLabel)));
+
+            Find.CameraDriver.SetRootPosAndSize(canteen.DrawPos, 9f);
+            CloseAll<Dialog_NodeTree>();
+            Find.Selector.ClearSelection();
+            Find.Selector.Select(canteen, false, false);
+            foreach (int w in Shot("26l_Canteen_Open")) { yield return w; }
+            Find.Selector.ClearSelection();
+
+            string trade = "TradeWith".Translate(canteen.LabelShort), board = "EnterShuttle".Translate();
+            List<FloatMenuOption> menu = FloatMenuMakerMap.GetOptions(new List<Pawn> { officer }, canteen.DrawPos, out _);
+            FloatMenuOption offer = menu.FirstOrDefault(o => o.Label.StartsWith(trade));
+            Check(offer is { Disabled: false } && !menu.Any(o => o.Label.StartsWith(board)), "Visit: the menu offers to trade, not to board", string.Join(", ", menu.Select(o => o.Label)));
+            for (int i = 0; i < 80; i++)
+            {
+                Pawn silent = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
+                if (!silent.skills.GetSkill(SkillDefOf.Social).TotallyDisabled) { silent.Destroy(); continue; }
+                GenSpawn.Spawn(silent, officer.Position, map);
+                FloatMenuOption refused = comp.CompFloatMenuOptions(silent).Single();
+                Check(refused.Disabled && refused.Label.StartsWith("CannotTrade".Translate().RawText), "Visit: someone who cannot talk to people cannot trade", refused.Label);
+                silent.Destroy();
+                break;
+            }
+            offer?.action();
+            Check(officer.CurJobDef == ROCA_Canteen_DefOf.ROCA_TradeWithCanteen, "Visit: the officer walks over", officer.CurJob?.GetReport(officer));
+            for (int i = 0; i < 6000 && Find.WindowStack.WindowOfType<Dialog_Trade>() == null; i++) { TickFor(1); }
+            Dialog_Trade dialog = Find.WindowStack.WindowOfType<Dialog_Trade>();
+            Check(dialog != null && officer.Position.AdjacentTo8WayOrInside(canteen), "Visit: the trade screen opens at the counter");
+            if (dialog != null)
+            {
+                Tradeable Row(ThingDef d) => TradeSession.deal.AllTradeables.First(t => t.ThingDef == d);
+                Row(ThingDefOf.MealFine).AdjustTo(3);
+                Row(ThingDefOf.Beer).AdjustTo(5);
+                Row(ThingDefOf.Chemfuel).AdjustTo(20);
+                Row(ThingDefOf.MedicineIndustrial).AdjustTo(2);
+                Row(ThingDefOf.Chocolate).AdjustTo(-4);
+                TradeSession.deal.UpdateCurrencyCount();
+                foreach (int w in Shot("26m_Canteen_Trade")) { yield return w; }
+                int ours = OnMap(ThingDefOf.Silver), theirs = comp.Goods.Where(g => g.def == ThingDefOf.Silver).Sum(g => g.stackCount), meals = OnMap(ThingDefOf.MealFine), beer = OnMap(ThingDefOf.Beer), sweets = OnMap(ThingDefOf.Chocolate), fuel = OnMap(ThingDefOf.Chemfuel), medicine = OnMap(ThingDefOf.MedicineIndustrial);
+                int price = -TradeSession.deal.CurrencyTradeable.CountToTransfer;
+                bool done = TradeSession.deal.TryExecute(out bool traded);
+                Check(done && traded && price > 0 && OnMap(ThingDefOf.Silver) == ours - price && comp.Goods.Where(g => g.def == ThingDefOf.Silver).Sum(g => g.stackCount) == theirs + price, "Visit: the silver changes hands", price + " silver");
+                Check(OnMap(ThingDefOf.MealFine) == meals + 3 && OnMap(ThingDefOf.Beer) == beer + 5 && OnMap(ThingDefOf.Chocolate) == sweets - 4, "Visit: so do the goods, both ways", OnMap(ThingDefOf.MealFine) + " meals, " + OnMap(ThingDefOf.Beer) + " beer, " + OnMap(ThingDefOf.Chocolate) + " chocolate");
+                Check(OnMap(ThingDefOf.Chemfuel) == fuel + 20 && OnMap(ThingDefOf.MedicineIndustrial) == medicine + 2, "Visit: chemfuel and medicine can be bought", OnMap(ThingDefOf.Chemfuel) + " chemfuel, " + OnMap(ThingDefOf.MedicineIndustrial) + " medicine");
+                Check(map.listerThings.ThingsOfDef(ThingDefOf.MealFine).Any(t => t.Position.InHorDistOf(officer.Position, 4f)), "Visit: handed over beside the customer");
+                CloseAll<Dialog_Trade>();
+            }
+
+            string path = Path.Combine(GenFilePaths.SaveDataFolderPath, "canteen_roundtrip.xml");
+            string Goods(CompROCACanteen c) => string.Join(", ", c.Goods.Select(g => g.def.defName + " " + g.stackCount));
+            Thing thing = canteen;
+            TransportShip craft = ship;
+            Scribe.saver.InitSaving(path, "test");
+            Scribe_Deep.Look(ref thing, "canteen");
+            Scribe_Deep.Look(ref craft, "ship");
+            Scribe.saver.FinalizeSaving();
+            Thing readThing = null;
+            TransportShip readCraft = null;
+            Scribe.loader.InitLoading(path);
+            Scribe_Deep.Look(ref readThing, "canteen");
+            Scribe_Deep.Look(ref readCraft, "ship");
+            Scribe.loader.FinalizeLoading();
+            CompROCACanteen read = readThing.TryGetComp<CompROCACanteen>();
+            Check(Goods(read) == Goods(comp) && read.RandomPriceFactorSeed == comp.RandomPriceFactorSeed && comp.RandomPriceFactorSeed > 0 && read.shipParent == readCraft && readCraft.curJob is ShipJob_WaitTime, "Visit: saved and loaded with its goods and prices", Goods(read));
+
+            ((ShipJob_WaitTime)ship.curJob).duration = 10; // its time is up
+            TickFor(30);
+            Check(Ship() == null && map.listerThings.ThingsOfDef(def.leavingSkyfaller).Count == 1, "Visit: it takes off when its time is up");
+            TickFor(600);
+            Check(canteen.Destroyed && !comp.Goods.Any() && !comp.CanTradeNow, "Visit: it is gone with its goods");
+
+            Check(CanCome() && visit.Worker.TryExecute(parms) && Land(), "Visit: another one comes later");
+            int food = OnMap(ThingDefOf.Chocolate) + OnMap(ThingDefOf.Beer);
+            Ship()?.Kill();
+            TickFor(5);
+            Check(Ship() == null && OnMap(ThingDefOf.Chocolate) + OnMap(ThingDefOf.Beer) == food, "Visit: shot up, its goods burn with it");
         }
 
         /// <summary>Gear worn on the back: five body types (columns) in four rotations (rows), over the BDU and the vest.</summary>

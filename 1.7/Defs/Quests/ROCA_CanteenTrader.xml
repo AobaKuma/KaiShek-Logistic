@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- ======================= 小蜜蜂運輸機來訪 =======================
+       隨機事件：降落在殖民地附近，停 12 小時賣吃的喝的、燃料和醫療包，然後飛走。
+       機體在 ROCA_LiaisonTransport.xml（ROCA_CanteenTransport），停留時間也在那裡。 -->
+
+  <IncidentDef>
+    <defName>ROCA_CanteenArrival</defName>
+    <label>canteen transport arrival</label>
+    <targetTags>
+      <li>Map_PlayerHome</li>
+    </targetTags>
+    <workerClass>ROCALogistic.IncidentWorker_ROCACanteenArrival</workerClass>
+    <!-- 與原版商隊（4）、訪客（4）、路過的旅人（4）同一類，一起抽 -->
+    <category>FactionArrival</category>
+    <baseChance>3</baseChance>
+    <earliestDay>5</earliestDay>
+    <minRefireDays>10</minRefireDays>
+    <requireColonistsPresent>True</requireColonistsPresent>
+    <letterDef>PositiveEvent</letterDef>
+    <letterLabel>Canteen transport</letterLabel>
+    <letterText>A blue canteen transport is coming in to land near the colony. Nobody told the vendor where you are, but little bees always find the troops.\n\nIt sells hot meals, snacks, drinks, chemfuel and medicine, and buys a little of the same. Select a colonist and right-click the transport to trade. It flies on after {TIME}.</letterText>
+  </IncidentDef>
+
+  <JobDef>
+    <defName>ROCA_TradeWithCanteen</defName>
+    <driverClass>ROCALogistic.JobDriver_ROCATradeWithCanteen</driverClass>
+    <reportString>trading with TargetA.</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+
+  <!-- 粽子、包子是簡單餐，便當是精緻餐，泡麵、罐頭是包裝生存餐，肉乾是乾肉餅；也少量收購自己賣的東西 -->
+  <TraderKindDef>
+    <defName>ROCA_Trader_Canteen</defName>
+    <label>mobile canteen</label>
+    <requestable>false</requestable>
+    <stockGenerators>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Silver</thingDef>
+        <countRange>150~350</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MealSimple</thingDef>
+        <countRange>15~30</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MealFine</thingDef>
+        <countRange>8~16</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MealSurvivalPack</thingDef>
+        <countRange>10~20</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Pemmican</thingDef>
+        <countRange>75~150</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Chocolate</thingDef>
+        <countRange>40~80</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Milk</thingDef>
+        <countRange>25~50</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Beer</thingDef>
+        <countRange>20~40</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>Chemfuel</thingDef>
+        <countRange>75~150</countRange>
+      </li>
+      <li Class="StockGenerator_SingleDef">
+        <thingDef>MedicineIndustrial</thingDef>
+        <countRange>5~12</countRange>
+      </li>
+    </stockGenerators>
+  </TraderKindDef>
+
+</Defs>

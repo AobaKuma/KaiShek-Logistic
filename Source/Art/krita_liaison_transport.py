@@ -1,4 +1,5 @@
 # The liaison transport, 896 x 640 px = 7 x 5 cells, nose to the right like the vanilla shuttles. Run with krita_run.py, see the skill.
+# LIVERY = 'canteen' (krita_liaison_transport_canteen.py) draws the blue flying canteen instead: TransportShuttleCanteen, _Flying.
 # Two sets from one drawing: TransportShuttle (standing, blades visible) and TransportShuttle_Flying (the same, fans blurred), each _east,
 # _north and _south (640 x 896 px = 5 x 7 cells) as Graphic_Multi wants them; west is east mirrored by the game.
 #
@@ -14,7 +15,9 @@ HERE = 'translate(0 0)'
 # Matt army paint: neighbouring tones lie close together and nothing shines. Wider steps, or glints on the glass, look like a plastic toy.
 G1, G2, G3, G4, G5 = '#666a54', '#5f634e', '#555946', '#494c3c', '#383b2f'    # olive drab, light to dark
 SL, S1, S2, S3, S4 = '#686b64', '#5c5f59', '#4d504b', '#3b3e39', '#282b28'                    # bare metal
-GLASS = '#282d31'
+GLASS, GX = '#282d31', '#424536'
+CANTEEN = globals().get('LIVERY') == 'canteen'                   # krita_liaison_transport_canteen.py sets it: the same aircraft, rebuilt as a flying canteen
+if CANTEEN: G1, G2, G3, G4, G5, GX = '#4f6c90', '#486385', '#3f5775', '#344861', '#273648', '#304158'
 BLUE, WHITE, STENCIL = '#34496f', '#c4c4b8', '#8f917f'
 
 
@@ -73,7 +76,7 @@ pylon = [(98, 306), (80, 172), (92, 150), (186, 150)] + bezier((186, 150), (210,
 cap = [(80, 172), (92, 150), (102, 126), (176, 126), (198, 150), (204, 172)]
 wheel_shapes, wheel_art = wheel(524, 474, 19, 12, '#41423e', S4, S2)
 
-body = grad(hull, ((0, G3), (.12, G2), (.44, G2), (.54, G3), (1, '#424536')))
+body = grad(hull, ((0, G3), (.12, G2), (.44, G2), (.54, G3), (1, GX)))
 body += veil([(72, 252), (92, 226), (150, 226), (112, 300), (120, 384), (72, 352)], '#000000', .16)               # upswept tail
 body += poly(corners(118, 300, 124, 378), G5)                                                                     # hinge of the ramp
 tunnel = [(200, 264)] + [(690, 264), (712, 272), (712, 288), (690, 296)] + [(200, 296)]
@@ -103,14 +106,66 @@ screen += grad(nose, ((0, S3), (.4, S3), (1, S4)))
 fin = grad(pylon, ((0, G2), (.55, G3), (1, G4))) + poly(cap, G1)
 fin += poly([(80, 172), (98, 306), (112, 306), (95, 172)], G5)
 roundel = lambda x, y, r: poly(ellipse(x, y, r, r), BLUE) + poly(ellipse(x, y, r * .5, r * .5), WHITE)               # the national marking, reduced to two circles
-fin += roundel(152, 224, 27)
+if not CANTEEN: fin += roundel(152, 224, 27)
 jet, intake = round_box(112, 296, 206, 346, 8), [(206, 298), (222, 302), (240, 314), (240, 328), (222, 340), (206, 344)]
 pipe = [(88, 302), (114, 298), (114, 344), (88, 340)]
 engine = poly([(x, y + 7) for x, y in jet], G5) + shade(pipe, S1, S2, S4) + poly(corners(88, 306, 94, 336), S4) + shade(jet, G1, G2, G4) + box(140, 296, 146, 346, G4)
 engine += shade(intake, SL, S1, S3) + box(203, 296, 210, 346, G5)
 
 
+# ---------------------------------------------------------------- the canteen
+# After the blue pickups ("little bees") that follow the troops to the ranges, and the army's own canteen truck: sheet metal sides that
+# swing up into awnings on struts, two shelves of snacks, a counter with a cool box, and white discs with red characters along the
+# side board. The characters are reduced to a red block. In flight the sides are shut.
+# The back keeps the hull's own structure: the beam from the aft pylon to the gearbox runs on over the hatch, which is cut in below it.
+T1, T2, T3, T4 = '#85877f', '#787a73', '#64665f', '#474944'       # galvanized sheet metal, dulled
+RED, YELLOW, GREEN, ORANGE, COOL, INSIDE = '#8a443b', '#a88f48', '#5d7650', '#9c6a3f', '#6f8ea8', '#24262a'
+BOX0, BOX1 = 350, 586                                            # the hatch along the hull, between the fans
+def disc(x, y, r):
+    """A white sign disc with a red block standing for its character. No crossing strokes: they would read as a red cross."""
+    q, k = r * .5, .82                                           # flattened: it sits on a side the camera looks down on
+    return poly(ellipse(x, y, r, r * k), WHITE) + box(x - q, y - q * k, x + q, y - 1.2, RED, 1) + box(x - q, y + 1.2, x + q, y + q * k, RED, 1)
+def tone(c, f): return '#' + ''.join('%02x' % min(255, int(int(c[i:i + 2], 16) * f)) for i in (1, 3, 5))
+def tier(x0, x1, y, depth, height, colors, gap=8):
+    """A row of boxes on a shelf, seen like the aircraft itself: from above and the near side, without vanishing points. So every edge that
+    runs outward or down is vertical on the picture; the top of a box shows (depth), and below it its darker front (height)."""
+    s = (x1 - x0 + gap) / len(colors)
+    return ''.join(box(a, y, a + s - gap, y + depth, c) + box(a, y + depth, a + s - gap, y + depth + height, tone(c, .72)) for a, c in ((x0 + i * s, c) for i, c in enumerate(colors)))
+def canteen_side(open_):
+    """The hatch in the near side on the east picture, below the beam along the roof."""
+    if not open_:                                                # shut: the sheet follows the round of the hull
+        art = grad(corners(BOX0, 302, BOX1, 404), ((0, T1), (.35, T2), (1, '#54564f'))) + box(BOX0, 302, BOX1, 306, T4) + box(BOX0, 399, BOX1, 404, T4)
+        return art + ''.join(veil(corners(x, 306, x + 4, 399), '#000000', .16) for x in range(BOX0 + 44, BOX1 - 20, 48)) + box(452, 384, 484, 391, T4, 2)
+    art = box(BOX0, 302, BOX1, 408, INSIDE)
+    # two steps of a stand, the lower one further out
+    art += tier(360, 576, 347, 8, 12, (RED, YELLOW, GREEN, ORANGE, RED)) + box(BOX0, 367, BOX1, 371, T3)
+    art += tier(360, 498, 375, 9, 14, (YELLOW, RED, GREEN)) + box(508, 372, 576, 385, WHITE) + box(508, 385, 576, 398, COOL)
+    # the counter sticks out from the hull: mostly its top shows, then the edge, then its shade on the sponson
+    art += box(346, 398, 590, 414, T1) + box(346, 398, 590, 401, T3) + box(346, 414, 590, 419, T4) + veil(corners(346, 419, 590, 426), '#000000', .22)
+    art += ''.join(box(x, 334, x + 5, 402, S1) for x in (350, 581))                                      # struts, upright
+    # the awning: a flat sheet standing out from below the beam, its ribs square to the hull; its shade falls on the upper goods
+    art += veil(corners(BOX0, 340, BOX1, 351), '#000000', .35)
+    art += grad(corners(BOX0 - 4, 302, BOX1 + 4, 335), ((0, T3), (.3, T2), (1, T1))) + ''.join(box(x, 304, x + 4, 335, T3) for x in range(BOX0 + 44, BOX1 - 20, 48))
+    return art + box(BOX0 - 4, 335, BOX1 + 4, 341, T4) + box(BOX0 - 4, 300, BOX1 + 4, 303, G5)
+def canteen_top(along, north, open_):
+    """The hatches from above, for north and south, beside the untouched back: (outline shapes, what lies under the awnings, fill)."""
+    y0, y1 = sorted((along(BOX0), along(BOX1)))
+    if not open_: return [], '', box(256, y0, 264, y1, T2) + box(376, y0, 384, y1, T2)
+    art = box(260, y0 + 3, 264, y1, G5) + box(376, y0 + 3, 380, y1, G5)
+    awnings, trays, under = both([(262, y0 + 4), (262, y1), (218, y1 + 6), (218, y0 - 2)]), both(corners(192, y0 + 2, 222, y1 + 4)), ''
+    for p, x in zip(trays, (196, 428)):
+        under += poly(p, T3)
+        s = (y1 - y0 - 4) / 7
+        under += ''.join(box(x, y0 + 5 + i * s, x + 16, y0 + 5 + (i + 1) * s - 6, c, 2) for i, c in enumerate((RED, YELLOW, GREEN, RED, COOL, YELLOW, ORANGE)))
+    for p, x in zip(awnings, (218, 417)): art += poly(p, T2) + box(x, y0 - 2, x + 5, y1 + 6, T4)
+    return awnings + trays, under, art
+
+
 SETS = (('TransportShuttle', False), ('TransportShuttle_Flying', True))
+if CANTEEN:
+    SETS = (('TransportShuttleCanteen', False), ('TransportShuttleCanteen_Flying', True))
+    pod = grad(sponson, ((0, G2), (.2, G2), (.42, G3), (1, G4))) + ''.join(disc(x, 445, 16) for x in (398, 446, 494, 542))
+    side = poly(round_box(716, 348, 740, 426, 5), G5) + poly(round_box(719, 351, 737, 423, 4), G3)                 # no windows, the crew door only
 for name, spin in SETS:
     name += '_east'
     parts = {k: duct(x, y, turn, spin) for k, x, y, turn in (('ff', FRONT, FAR, 20), ('rf', REAR, FAR, 75), ('fn', FRONT, NEAR, 100), ('rn', REAR, NEAR, 40))}
@@ -119,7 +174,7 @@ for name, spin in SETS:
     d, n = document(name, (W, H), [
         group('Far fans', ('rf', 'ff')),
         stroked('Fuselage', [hull, sponson, pylon, cap, jet, pipe, intake] + wheel_shapes, OUT, HERE, ('Wheel', wheel_art, HERE), ('Hull', body, HERE), ('Roof', roof, HERE), ('Side', side, HERE),
-                ('Sponson', pod, HERE), ('Windscreen', screen, HERE), ('Aft pylon', fin, HERE), ('Engine', engine, HERE)),
+                ('Sponson', pod, HERE), *([('Canteen', canteen_side(not spin), HERE)] if CANTEEN else []), ('Windscreen', screen, HERE), ('Aft pylon', fin, HERE), ('Engine', engine, HERE)),
         ('Near wings', [(k, wings[k][1], HERE) for k in ('rn', 'fn')], 0),
         stroked('Near fans', parts['rn'][0] + parts['fn'][0], OUT, HERE, *[('Near fan ' + k, parts[k][1], HERE) for k in ('rn', 'fn')])])
     export(d, n, TEX + '/Building/Misc/ROCA/' + name + '.png'); save(d, n, name)
@@ -137,7 +192,7 @@ def glazing(cy, small, big, posts): return ''.join(poly(polar(cy, *small, a, b) 
 def bar(x0, x1, ya, yb, fill, rx=0): return box(x0, min(ya, yb), x1, max(ya, yb), fill, rx)
 
 
-def upright_view(north):
+def upright_view(north, open_=True):
     """Everything but the fans: (outline shapes, [(layer, fill)], along)."""
     along = (lambda x: 428 + (465 - x) * L) if north else (lambda x: 483 + (x - 465) * L)
     tail, shoulder = along(72), along(722)
@@ -151,12 +206,12 @@ def upright_view(north):
     body = grad(hull, ((0, G4), (.1, G3), (.2, G2), (.8, G2), (.9, G3), (1, G4)), 1, 0)
     a, b = sorted((tail, along(150)))
     body += veil([p for p in hull if a - 1 <= p[1] <= b + 1], '#000000', .16)
-    if north: body += poly(end, G5) + poly([(282, tail + 4), (358, tail + 4), (350, tail + 30), (290, tail + 30)], '#424536')       # underside: the loading ramp
+    if north: body += poly(end, G5) + poly([(282, tail + 4), (358, tail + 4), (350, tail + 30), (290, tail + 30)], GX)       # underside: the loading ramp
     # ---- sponsons, low on both sides; the end towards the camera shows its face
     y0, y1 = sorted((along(176) + DROP, along(706) + DROP))
     long_ = round_box(222, y0, 300, y1 + 34, 22)
     sponsons = both(long_)
-    pods = ''.join(poly(p, '#424536') for p in sponsons) + ''.join(poly(p, G3) for p in both(round_box(222, y0, 300, y1, 22)))
+    pods = ''.join(poly(p, GX) for p in sponsons) + ''.join(poly(p, G3) for p in both(round_box(222, y0, 300, y1, 22)))
     pods += ''.join(bar(x, x + 40, along(q) + DROP, along(q) + DROP + 4, G4) for q in (400, 470) for x in (222, 378))
     # ---- roof: shaft tunnel, hatches, gearbox of the front pair of fans
     roof = bar(303, 337, along(200), along(640), G4) + bar(307, 333, along(200), along(640), G1)
@@ -214,12 +269,16 @@ def upright_view(north):
             stubs += poly(w2, G4) + grad(w, ((0, G3), (.45, G2), (1, G2)) if s > 0 else ((0, G2), (.55, G2), (1, G3)), 1, 0)
             stubs += bar(CX + s * 112 - 11, CX + s * 112 + 11, y - 26, y + 26, G4) + bar(CX + s * 112 - 8, CX + s * 112 + 8, y - 20, y + 20, S2)
     layers = [('Sponsons', pods), ('Hull', body), ('Roof', roof), ('Windscreen', front), ('Wings', stubs), ('Aft pylon', fin), ('Engines', engines)]
+    if CANTEEN:
+        more, under, art = canteen_top(along, north, open_)
+        wings += more
+        layers = layers[:3] + [('Canteen', under + art)] + layers[3:]
     return [hull, cap, face] + sponsons + shapes + wings + ([end] if end else [nose]), layers, along
 
 
 for name, spin in SETS:
     for side_, north in (('_north', True), ('_south', False)):
-        shapes, layers, along = upright_view(north)
+        shapes, layers, along = upright_view(north, not spin)
         turned = -90 if north else 90                            # the blades stand as on the east picture
         fans = []
         for q, s, a in ((REAR, -1, 75), (REAR, 1, 40), (FRONT, -1, 20), (FRONT, 1, 100)):      # s: -1 the aircraft's left

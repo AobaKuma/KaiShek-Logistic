@@ -79,7 +79,7 @@
     </comps>
   </ThingDef>
 
-  <ThingDef ParentName="ROCA_LiaisonTransportBase">
+  <ThingDef Name="ROCA_LiaisonTransport" ParentName="ROCA_LiaisonTransportBase">
     <defName>ROCA_LiaisonTransport</defName>
     <description>A garrison-command utility transport used to ferry couriers, staff officers and course students between outposts. It answers to its own crew and cannot be claimed or flown by the colony.</description>
     <comps>
@@ -151,7 +151,7 @@
     </skyfaller>
   </ThingDef>
 
-  <ThingDef ParentName="ROCA_LiaisonTransportSkyfallerBase">
+  <ThingDef Name="ROCA_LiaisonTransportLeaving" ParentName="ROCA_LiaisonTransportSkyfallerBase">
     <defName>ROCA_LiaisonTransportLeaving</defName>
     <label>liaison transport (leaving)</label>
     <thingClass>ROCALogistic.LiaisonTransportLeaving</thingClass>
@@ -189,12 +189,80 @@
     </skyfaller>
   </ThingDef>
 
-  <WorldObjectDef ParentName="ShuttleWorldObjectBase">
+  <WorldObjectDef Name="ROCA_TravelingLiaisonTransport" ParentName="ShuttleWorldObjectBase">
     <defName>ROCA_TravelingLiaisonTransport</defName>
     <label>liaison transport</label>
     <description>A garrison-command liaison transport in flight.</description>
     <expandingIconTexture>Things/Building/Misc/ROCA/TransportShuttle_east</expandingIconTexture>
     <expandingIconDrawSize>1.6</expandingIconDrawSize>
+  </WorldObjectDef>
+
+  <!-- ======================= 小蜜蜂運輸機（聯絡運輸機的民間改裝版） =======================
+       參考跟著部隊跑的「小蜜蜂」藍色發財車與國軍福利車：發財車藍、鐵皮貨斗、掀起的側板棚、兩層零食架與保冷箱、白底紅字圓牌。
+       停在地上時棚子掀開（TransportShuttleCanteen），起降途中側板收起（TransportShuttleCanteen_Flying）。
+       除了外觀、名稱與交易，其餘都沿用聯絡運輸機；由 Source/Art/krita_liaison_transport_canteen.py 產生。 -->
+
+  <TransportShipDef>
+    <defName>ROCA_Ship_CanteenTransport</defName>
+    <label>canteen transport</label>
+    <shipThing>ROCA_CanteenTransport</shipThing>
+    <arrivingSkyfaller>ROCA_CanteenTransportIncoming</arrivingSkyfaller>
+    <leavingSkyfaller>ROCA_CanteenTransportLeaving</leavingSkyfaller>
+    <worldObject>ROCA_TravelingCanteenTransport</worldObject>
+    <maxLaunchDistance>85</maxLaunchDistance>
+  </TransportShipDef>
+
+  <ThingDef ParentName="ROCA_LiaisonTransport">
+    <defName>ROCA_CanteenTransport</defName>
+    <label>canteen transport</label>
+    <description>A retired liaison transport, repainted blue and rebuilt by a civilian vendor. The cabin sides swing up into awnings over shelves of snacks and a cool box of drinks. Troops call these vendors "little bees", because they find every exercise, however secret its location. It answers to its own crew and cannot be claimed or flown by the colony.</description>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttleCanteen</texPath>
+    </graphicData>
+    <inspectorTabs Inherit="False" />
+    <comps Inherit="False">
+      <li Class="CompProperties_AmbientSound">
+        <sound>ShuttleIdle_Ambience</sound>
+      </li>
+      <!-- 不載人，改成走到機旁交易；事件、貨品見 ROCA_CanteenTrader.xml -->
+      <li Class="ROCALogistic.CompProperties_ROCACanteen">
+        <shipDef>ROCA_Ship_CanteenTransport</shipDef>
+        <traderKind>ROCA_Trader_Canteen</traderKind>
+        <stayTicks>30000</stayTicks>
+      </li>
+      <li Class="CompProperties_Transporter">
+        <compClass>ROCALogistic.CompROCACanteenHold</compClass>
+        <massCapacity>2000</massCapacity>
+        <max1PerGroup>true</max1PerGroup>
+        <canChangeAssignedThingsAfterStarting>true</canChangeAssignedThingsAfterStarting>
+        <showOverallStats>false</showOverallStats>
+        <pawnLoadedSound>Shuttle_PawnLoaded</pawnLoadedSound>
+        <pawnExitSound>Shuttle_PawnExit</pawnExitSound>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_LiaisonTransportIncoming">
+    <defName>ROCA_CanteenTransportIncoming</defName>
+    <label>canteen transport (incoming)</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttleCanteen_Flying</texPath>
+    </graphicData>
+  </ThingDef>
+
+  <ThingDef ParentName="ROCA_LiaisonTransportLeaving">
+    <defName>ROCA_CanteenTransportLeaving</defName>
+    <label>canteen transport (leaving)</label>
+    <graphicData>
+      <texPath>Things/Building/Misc/ROCA/TransportShuttleCanteen_Flying</texPath>
+    </graphicData>
+  </ThingDef>
+
+  <WorldObjectDef ParentName="ROCA_TravelingLiaisonTransport">
+    <defName>ROCA_TravelingCanteenTransport</defName>
+    <label>canteen transport</label>
+    <description>A civilian canteen transport in flight, on its way to the next hungry unit.</description>
+    <expandingIconTexture>Things/Building/Misc/ROCA/TransportShuttleCanteen_Flying_east</expandingIconTexture>
   </WorldObjectDef>
 
 </Defs>

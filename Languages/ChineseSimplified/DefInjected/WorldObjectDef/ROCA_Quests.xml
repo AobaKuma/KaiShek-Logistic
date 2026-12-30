@@ -2,4 +2,6 @@
 <LanguageData>
   <ROCA_TravelingLiaisonTransport.label>联络运输机</ROCA_TravelingLiaisonTransport.label>
   <ROCA_TravelingLiaisonTransport.description>飞行中的守备司令部联络运输机。</ROCA_TravelingLiaisonTransport.description>
+  <ROCA_TravelingCanteenTransport.label>小蜜蜂运输机</ROCA_TravelingCanteenTransport.label>
+  <ROCA_TravelingCanteenTransport.description>飞行中的民间小蜜蜂运输机，正赶往下一个饿着肚子的单位。</ROCA_TravelingCanteenTransport.description>
 </LanguageData>

@@ -77,6 +77,8 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `94_Containers` | 兩種配色的 2×3 補給貨櫃，各四個方向 |
 | `95_SupplyDepot` / `96_CommandNode` | 無人軍團前哨裡的補給貨櫃 |
 | `26a_Transport_Landing`～`26e_Transport_Takeoff` | 聯絡運輸機與原版帝國穿梭機並排：降落、停放、遠景、選取、起飛；`26f`～`26h_Transport_Rotations*` 為北、南、東、西四向同時降落、停放、起飛（`-Only transport`） |
+| `26i_Canteen_Landing`～`26k_Canteen_Close` | 小蜜蜂運輸機（藍色改裝版）四個方向的降落、停放與近看（`-Only canteen`） |
+| `26l_Canteen_Open`、`26m_Canteen_Trade` | 小蜜蜂運輸機來訪：降落後營業中、交易視窗（`-Only canteen`） |
 | `88_BlackBox_Wrecks`～`88_BlackBox_Home` | M12 回收黑盒子：兩套墜毀運輸機各四向、任務頁、墜機地點、拆黑盒子、等候中的運輸機、載人回到殖民地（`-Only blackbox`） |
 | `87_Pilot_Quest` / `87_Pilot_Found` / `87_Pilot_Pursuers` / `87_Pilot_Transport` / `87_Pilot_Takeoff` | M11 飛行員搜救：任務說明、倒地的飛行員、四個方向的追兵、等候中的運輸機、載著飛行員起飛（`-Only pilot`） |
 | `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、`67a`、`99_TOW_Worn`、`99b` 背負的拖式（後兩張在 `-Only stinger`）、標槍瞄準、升空與俯衝（`-Only antiarmor`） |

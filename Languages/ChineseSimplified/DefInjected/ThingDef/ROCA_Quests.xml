@@ -5,6 +5,10 @@
   <ROCA_LiaisonTransport.description>守备司令部的通用运输机，用来在各据点之间接送传令、参谋军官与受训学员。机组只听命于司令部，殖民地无法占用或驾驶。</ROCA_LiaisonTransport.description>
   <ROCA_LiaisonTransportIncoming.label>联络运输机（降落中）</ROCA_LiaisonTransportIncoming.label>
   <ROCA_LiaisonTransportLeaving.label>联络运输机（起飞中）</ROCA_LiaisonTransportLeaving.label>
+  <ROCA_CanteenTransport.label>小蜜蜂运输机</ROCA_CanteenTransport.label>
+  <ROCA_CanteenTransport.description>退役的联络运输机，由民间商贩漆成蓝色并改装。机身两侧可以掀起来当遮阳棚，棚下摆着两层零食和一箱冰凉的饮料。官兵都管这种摊贩叫“小蜜蜂”，因为不管演习地点多保密，他们总能找到。机组只听命于自己的老板，殖民地无法占用或驾驶。</ROCA_CanteenTransport.description>
+  <ROCA_CanteenTransportIncoming.label>小蜜蜂运输机（降落中）</ROCA_CanteenTransportIncoming.label>
+  <ROCA_CanteenTransportLeaving.label>小蜜蜂运输机（起飞中）</ROCA_CanteenTransportLeaving.label>
 
   <ROCA_SupplyLifter.label>联络运输机</ROCA_SupplyLifter.label>
   <ROCA_SupplyLifter.description>司令部派来收货的联络运输机。在期限前装入指定物资并确认交付，机组就会把货物运走。它只听命于自己的机组，殖民地不能占用或驾驶。</ROCA_SupplyLifter.description>
