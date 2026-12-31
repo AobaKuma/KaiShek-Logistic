@@ -225,3 +225,104 @@ def command(side):
 def mast(x, y):    # antenna on the left: pole on its foot, crossbar, upright rod with a brace; the pair always faces the viewer, as from the end it would be a mere stick
     return D(x - 4, y - 72, x + 4, y, K1) + D(x - 42, y - 76, x + 42, y - 68, K1) + D(x - 3.5, y - 104, x + 3.5, y - 72, K1) + P([(x - 3.5, y - 104), (x + 3.5, y - 104), (x - 26, y - 70), (x - 36, y - 70)], K1, False) + D(x - 11, y - 8, x + 11, y + 7, K2, 3)
 VIEWS['FieldCommandVehicle'] = {s: [command(s)] for s in ('south', 'north')}
+
+# ---------------------------------------------------------------- Type 59: the medium tank on the frame of DMS's Krepost (huge round turret in front, box hull behind it, side plates, two legs)
+# The east picture is the author's own: Krita/Mech_Type59Mech_east.kra, exported by walker_east.py. It is not drawn here, so nothing here overwrites it.
+# South and north are that picture turned a quarter. A point is (x, w, up): x = its x in the east picture (stern 77, turret front 443), w = px from the centre line, + on the machine's right, up = px above the deck; lengths at SHORT.
+# In the east picture it stands at y = 210 + w - up. So the camera box, 41 px under the centre line there, sits on the turret's right cheek, and the head lamp further out on the same side.
+# Two blocks have outlines, as there: legs, hull with turret. The gun is not drawn: the machine carries its weapon as an item.
+DRAW['Type59Mech'], LINE['Type59Mech'] = 3.7, 6
+SHORT, REAR, EGG = .86, 219, .95                                # REAR: x of the turret's back; EGG: its size against the points below
+SHELL = [(103 - 103 * cos(pi * i / 24), 109 * sin(pi * i / 24)) for i in range(12)] + [(103 + 133 * t, 109 * max(0, 1 - t ** 2) ** .62) for t in (sin(pi * i / 32) for i in range(17))]    # half of the turret's foot: (distance from its back, half width)
+def type59(side):
+    front = side == 'south'
+    at = (lambda x, w=0, up=0: (256 - w, 7 + x * SHORT - up)) if front else (lambda x, w=0, up=0: (256 + w, 86 + (443 - x) * SHORT - up))
+    def Q(p, fill, paint=True): return P([at(*q) for q in p], fill, paint)
+    def sym(p, fill, paint=True): return Q(p + [(q[0], -q[1]) + tuple(q[2:]) for q in p[::-1]], fill, paint)
+    def two(p, fill, paint=True): return Q(p, fill, paint) + Q([(q[0], -q[1]) + tuple(q[2:]) for q in p], fill, paint)
+    def R(x0, w0, x1, w1, fill, paint=True, up=0): return Q([(x0, w0, up), (x1, w0, up), (x1, w1, up), (x0, w1, up)], fill, paint)
+    def bar(x0, w0, x1, w1, width, fill, up=0): return limb(*at(x0, w0, up), *at(x1, w1, up), width, width, fill)
+    def disc(x, w, r, fill, up=0): return E(*at(x, w, up), r, r * .92, fill)
+    long = lambda rear, fore: (rear, fore) if front else (fore, rear)
+    return [legs59(front, at, Q, long), hull59(front, at, Q, two, R, bar, disc, long) + tower59(front, at, Q, sym, R, bar, disc, long)]
+def shoes(x0, x1, y, d, n):                                     # n track shoes under an edge, d deep, with dark gaps between them
+    w = (x1 - x0) / n
+    return D(x0, y - 3, x1, y + d * .7, HOLE) + sum((D(x0 + w * (i + .1), y - 3, x0 + w * (i + .9), y + d, PAD) for i in range(n)), [])
+def legs59(front, at, Q, long, hip=-9, out_by=5):
+    """One leg by its corners in the east picture: a cover sloping down to the toe, and under its edge the side face. Both stand apart: moved out by hip px (less than 0: in), then turned toes outward by out_by degrees about the hip."""
+    L0, L1, L2 = 66, 135, 142                                   # inner edge, outer edge of the cover, foot of the side face
+    top, foot = ((143, -27), (237, -44), (364, -86)), ((140, -44), (156, -70), (192, -75), (299, -113), (359, -110), (373, -99))
+    out = []
+    if front: out = shoes(256 - L2 + 2, 256 - L0, 7 + 359 * SHORT + 110, 9, 5)
+    out += Q([(x, L1, u) for x, u in top] + [(x, L2, u) for x, u in foot[::-1]] + [(156, L0, -70), (143, L0, -27)], A5) + Q([(364, L0, -86), (364, L1, -86), (373, L2, -99), (359, L2 - 2, -110), (359, L0, -110)], A5)    # plain ground, so no gap opens where shaded faces meet
+    out += Q([(x, L1, u) for x, u in top] + [(x, L2, u) for x, u in foot[::-1]], long(A6, A4))
+    if front:    # toe: blunt front face with the prong of the east picture on it
+        out += Q([(364, L0, -86), (364, L1, -86), (373, L2, -99), (359, L2 - 2, -110), (359, L0, -110)], (A4, A5))
+    else:        # heel, seen from behind
+        out += Q([(143, L0, -27), (143, L1, -27), (140, L2, -44), (156, L2, -70), (156, L0, -70)], (A5, A6)) + Q([(142, L0 + 32, -44), (142, L1, -44), (143, L1, -50), (143, L0 + 32, -50)], A7)
+    out += Q([(x, L1, u) for x, u in top] + [(x, L0, u) for x, u in top[::-1]], long(A6, A2))
+    if front:    # toe plate with its two ribs
+        out += Q([(324, L0, -73), (324, L1, -73), (364, L1, -86), (364, L0, -86)], (A3, A5))
+        for w in (89, 112): out += limb(256 - w, 7 + 335 * SHORT + 77, 256 - w, 7 + 357 * SHORT + 83, 7, 7, A6)
+        out += Q([(364, 86, -86), (364, 115, -86), (372, 107, -92), (372, 94, -92)], A6)
+    (cx, cy), s = at(143, (L0 + L1) / 2, -27), -1 if front else 1    # this leg is on the left of the south view, on the right of the north view; the toe is below the hip there, above it here
+    c, d = cos(radians(out_by)), sin(radians(out_by))
+    out = [([(cx + (x - cx) * c - (y - cy) * d + s * hip, cy + (x - cx) * d + (y - cy) * c) for x, y in p], f, k) for p, f, k in out]
+    return both(out)
+def hull59(front, at, Q, two, R, bar, disc, long):
+    out, OUT, IN = [], 94, 62                                   # half widths over the fenders, of the deck between them
+    if not front:                                               # stern face under the drums
+        y = at(106)[1]
+        out += P([(174, y), (338, y), (338, y + 38), (328, y + 47), (184, y + 47), (174, y + 38)], A6) + P([(174, y), (338, y), (338, y + 38), (328, y + 47), (184, y + 47), (174, y + 38)], (A5, A6)) + sum((D(x - 7, y + 34, x + 7, y + 41, RED) for x in (200, 312)), [])
+    # three pointed plates a side, hung from the fender and spread outward; the middle one is the longest and has a crease
+    lean = lambda down: OUT + down * .56
+    def plate(x0, x1, square, point, fill): return two([(x0, OUT - 4), (x1, OUT - 4), (x1, OUT), (x1, lean(square), -square), ((x0 + x1) / 2, lean(point), -point), (x0, lean(square), -square), (x0, OUT)], fill)
+    out += two([(111, OUT - 4), (274, OUT - 4), (274, OUT), (274, lean(14), -14), (111, lean(14), -14), (111, OUT)], A7)    # what shows between them
+    for x0, x1, square, point in ((111, 165, 14, 27), (224, 274, 14, 27), (168, 222, 36, 48)):
+        out += plate(x0, x1, square, point, A5) + two([(x0, lean(square), -square), (x1, lean(square), -square), ((x0 + x1) / 2, lean(point), -point)], A6)
+    out += two([(168, lean(23), -23), (222, lean(23), -23), (222, lean(27), -27), (168, lean(27), -27)], A6)
+    # deck; right fender: fuel cells with the pressed cross; left fender: ribbed box, exhaust louvre, stowage box
+    out += R(106, -OUT, 330, OUT, A3)
+    for x0, x1 in ((112, 164), (170, 222)):
+        c, w = (x0 + x1) / 2, 78
+        out += R(x0, IN + 3, x1, OUT - 3, A2) + bar(x0 + 10, w - 8, x1 - 10, w + 8, 4, A4) + bar(x0 + 10, w + 8, x1 - 10, w - 8, 4, A4) + disc(c, w, 6, A4)
+    out += R(112, 3 - OUT, 160, -IN - 3, A2) + R(120, 11 - OUT, 152, -IN - 11, A4) + R(166, 3 - OUT, 196, -IN - 3, A5) + sum((R(x, 5 - OUT, x + 4, -IN - 5, A7) for x in (170, 179, 188)), []) + R(202, 3 - OUT, 244, -IN - 3, A2)
+    # engine deck: louvres in two halves, access plate, the turret's shadow
+    out += R(118, -IN + 6, 170, IN - 6, A4) + sum((R(x, w0, x + 6, w1, A7) for x in (123, 133, 143, 153, 162) for w0, w1 in ((-51, -4), (4, 51))), [])
+    out += R(178, -44, 224, 44, A2) + sum((disc(x, w, 3, A5) for x in (184, 218) for w in (-37, 37)), []) + R(226, -IN, 262, IN, A5)
+    # two fuel drums across the stern
+    for s in (1, -1): out += R(77, s * 5, 107, s * 88, long(A5, A2)) + sum((R(77, s * w, 107, s * (w + 5), A5) for w in (28, 62)), [])
+    return out
+def tower59(front, at, Q, sym, R, bar, disc, long):
+    egg = SHELL + [(d, -w) for d, w in SHELL[-2:0:-1]]
+    def level(k, up, fill): return Q([(REAR + EGG * (100 + (d - 100) * k), EGG * w * k, up) for d, w in egg], fill)      # the shell cut at a height: k = size there
+    T = lambda d: REAR + EGG * d
+    def drum(x, w, r, h, up):                                   # upright cylinder
+        cx, cy = at(x, w, up)
+        return E(cx, cy, r, r * .92, A6) + B(cx - r, cy - h, cx + r, cy, A6), (cx, cy - h, r, r * .92)
+    out = []
+    if front:    # under the turret's front: hull nose, head lamp at its right edge
+        out += level(.9, -29, A6)
+        x, y = at(386, 80, -19)
+        out += B(x - 9, y - 24, x + 14, y, A6) + E(x, y, 12.5, 11.5, A5) + E(x, y + 2, 9.5, 8.5, A2)
+    # camera box on the turret's right cheek; from behind only its front edge shows past the shell
+    box = [(395, 66), (415, 66), (436, 55), (436, 27), (415, 16), (395, 16)]
+    if front:
+        drop = lambda a, b, fill: Q([a, b, b + (-24,), a + (-24,)], fill)
+        out += drop(box[1], box[2], A6) + drop(box[3], box[4], A6) + drop(box[2], box[3], A5) + Q(box, A4) + E(*at(436, 41, -12), 8.5, 8.5, HOLE, False)
+    else: out += Q(box, A4)
+    out += level(1, 0, A5) + level(.95, 6, A4) + level(.86, 13, long(A3, A2))
+    for s in (1, -1): out += bar(T(62), s * 90, T(98), s * 94, 4, A6, 4) + bar(T(112), s * 93, T(168), s * 74, 4, A6, 4)      # handrails, two a side
+    # roof: two plates on either side of the weld, hatches, ventilator, periscopes
+    up = 21
+    out += E(*at(310, 0, up), 65, 57, A2) + bar(248, 0, 353, 0, 3, A4, up)
+    parts = []
+    for x, w, r, h, lid, ring in ((295, 34, 26, 7, 19, A3), (297, -34, 26.5, 12, 20, A3), (344.5, 13, 12.5, 4, 0, A3), (340, -28, 7.5, 4, 0, A4), (334, 46, 7.5, 4, 0, A4)):
+        wall, head = drum(x, w, r, h, up)
+        p = wall + E(*head, ring) + (disc(x, w, lid, A2, up + h) if lid else [])
+        if w == 34: p += R(274, 28, 281, 41, A6, True, up + 7)
+        if w == -34 and front: p += D(head[0] - 9, head[1] + 26, head[0] + 9, head[1] + 34, HOLE)
+        parts.append((at(x, w)[1], p))
+    for _, p in sorted(parts, key=lambda t: t[0]): out += p
+    return out
+VIEWS['Type59Mech'] = {s: type59(s) for s in ('south', 'north')}

@@ -102,7 +102,7 @@
 
 | 欄位 | 等級 2 | 等級 3 新增 | 等級 4 新增 | 等級 5 新增 |
 |---|---|---|---|---|
-| 步槍 | `ROCA_T65AR` | `ROCA_T57R`、`ROCA_T65K2AR` | `ROCA_T86AR` | `ROCA_T91AR` |
+| 步槍 | `ROCA_T65AR` | `ROCA_T57R`、`ROCA_T65K2AR` | — | `ROCA_T91AR` |
 | 頭盔 | `ROCA_Apparel_M1Helmet` | — | `ROCA_Apparel_Helmet` | — |
 | 制服 | `ROCA_Apparel_FieldUniform` | — | — | — |
 | 面具 | `ROCA_Apparel_MaskPouch` | — | — | — |
@@ -116,7 +116,7 @@
 
 | 欄位 | 等級 2 | 等級 3 新增 | 等級 4 新增 | 等級 5 新增 |
 |---|---|---|---|---|
-| 步槍 | `ROCA_T57R` | `ROCA_T65K2AR` | `ROCA_T86AR` | `ROCA_T91AR` |
+| 步槍 | `ROCA_T57R` | `ROCA_T65K2AR` | — | `ROCA_T91AR` |
 | 頭盔 | `ROCA_Apparel_M1Helmet` | — | `ROCA_Apparel_Helmet` | — |
 | 制服 | `ROCA_Apparel_FieldUniform` | — | — | — |
 | 面具 | `ROCA_Apparel_MaskPouch` | — | — | — |
@@ -130,7 +130,7 @@
 
 | 欄位 | 等級 3 | 等級 4 新增 | 等級 5 新增 |
 |---|---|---|---|
-| 步槍 | `ROCA_T65K2AR` | `ROCA_T86AR` | `ROCA_T91AR` |
+| 步槍 | `ROCA_T65K2AR` | — | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 | 同左 | — |
 | 專用武器 | `ROCA_Turret_T74GPMG`、`ROCA_M72Rocket` | `ROCA_M249SAW` | `ROCA_FNMAG`、`ROCA_Apparel_T91GMG` |
 
@@ -140,7 +140,7 @@
 |---|---|---|---|
 | 迫砲 | `ROCA_Turret_Mortar81mm` ※ | — | — |
 | 砲彈 | `Shell_HighExplosive`、`Shell_Smoke` | `Shell_Incendiary` | — |
-| 步槍 | `ROCA_T65K2AR`、`ROCA_T77SMG` | `ROCA_T86AR` | `ROCA_T91AR` |
+| 步槍 | `ROCA_T65K2AR`、`ROCA_T77SMG` | — | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 | 同左 | — |
 
 **防空連**（等級 4 起）
@@ -150,7 +150,7 @@
 | 發射具 | `FFF_Apparel_StingerLauncher` ※ | — |
 | 飛彈 | `FFF_Missile_Stinger` ※ | — |
 | 雷達 | `ROCA_InfantrySearchRadar` ※ | — |
-| 步槍 | `ROCA_T86AR` | `ROCA_T91AR` |
+| 步槍 | `ROCA_T65K2AR` | `ROCA_T91AR` |
 | 頭盔／制服／面具／背心 | 與同等級步兵相同 | — |
 
 **憲兵連**（等級 4 起）

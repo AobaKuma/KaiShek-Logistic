@@ -29,7 +29,7 @@
   <ROCA_Apparel_OfficerDress.label>甲式軍禮服</ROCA_Apparel_OfficerDress.label>
   <ROCA_Apparel_OfficerDress.description>軍官在正式場合穿的較華麗制服，顏色代表穿戴者的軍種。</ROCA_Apparel_OfficerDress.description>
   <ROCA_Apparel_RadioBackpack.label>背負式無線電</ROCA_Apparel_RadioBackpack.label>
-  <ROCA_Apparel_RadioBackpack.description>背負式野戰無線電。穿戴時可作為移動式軌道貿易信標：堆放在附近的貨物可賣給軌道商人。操作員也能隨時開啟通訊選單，呼叫各派系與貿易船。&lt;NL&gt;&lt;NL&gt;佔用功能欄位。</ROCA_Apparel_RadioBackpack.description>
+  <ROCA_Apparel_RadioBackpack.description>背負式野戰無線電。穿戴時可作為移動式軌道貿易信標。能隨時開啟通訊呼叫各派系與貿易船。&lt;NL&gt;&lt;NL&gt;佔用功能欄位。</ROCA_Apparel_RadioBackpack.description>
   <ROCA_Apparel_RiotGoggles.label>防暴護目鏡</ROCA_Apparel_RiotGoggles.label>
   <ROCA_Apparel_RiotGoggles.description>鎮暴警察與憲兵使用的聚合物防彈護目鏡。能擋下輕兵器破片又不妨礙視線，讓穿戴者能放心近身作戰。</ROCA_Apparel_RiotGoggles.description>
   <ROCA_Apparel_ServiceDress.label>甲式軍便服</ROCA_Apparel_ServiceDress.label>
@@ -45,14 +45,14 @@
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>解鎖貨櫃……</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解鎖貨櫃</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
   <ROCA_Footlocker.label>內務櫃</ROCA_Footlocker.label>
-  <ROCA_Footlocker.description>收納士兵個人裝備的制式內務櫃。關上櫃門就能備妥一套制服與帽子，並可用來快速更換服裝。能讓附近的床稍微舒適一些；同一張床附近放置多個不會有額外效果。</ROCA_Footlocker.description>
+  <ROCA_Footlocker.description>收納士兵個人裝備的制式內務櫃。關上櫃門就能備妥一套制服與帽子並可用來快速更換服裝。能讓附近的床稍微舒適一些；同一張床附近放置多個不會有額外效果。</ROCA_Footlocker.description>
   <ROCA_Mech_Type59Tank.label>59式突擊機甲</ROCA_Mech_Type59Tank.label>
-  <ROCA_Mech_Type59Tank.description>仿照古代主力戰車打造的履帶式重型機械體。速度緩慢但裝甲厚重，能頂著持續火力推進，並以重型充能砲還擊。</ROCA_Mech_Type59Tank.description>
+  <ROCA_Mech_Type59Tank.description>仿照主力戰車生產的重型雙足履帶式機械體。速度緩慢但裝甲厚重，能頂著持續火力推進並以105mm戰車砲還擊。砲塔頂的遙控高射機槍負責阻止步兵接近。</ROCA_Mech_Type59Tank.description>
   <ROCA_Mech_Type59Tank.tools.head.label>車首</ROCA_Mech_Type59Tank.tools.head.label>
   <ROCA_AssemblyGround.label>集合場</ROCA_AssemblyGround.label>
-  <ROCA_AssemblyGround.description>劃設標線的部隊集合場，部隊的人事命令都在此執行：晉升、晉升典禮與解除軍籍。殖民地有任一名軍人後即可建造。</ROCA_AssemblyGround.description>
+  <ROCA_AssemblyGround.description>劃設標線的部隊集合場，部隊的人事命令都在此執行：晉升、晉升典禮與解除軍籍。</ROCA_AssemblyGround.description>
   <ROCA_MusterSpot.label>集合點</ROCA_MusterSpot.label>
-  <ROCA_MusterSpot.description>晨間點名的指定集合地點。每天在設定的時間，士兵會在此集合點名並接受當日命令。使用此處的開關可啟用或停用自動點名。</ROCA_MusterSpot.description>
+  <ROCA_MusterSpot.description>晨間點名的指定集合地點。每天在設定的時間，士兵會在此集合點名並接受當日命令。</ROCA_MusterSpot.description>
   <ROCA_SupportMissile_AntiArmor.label>反裝甲飛彈</ROCA_SupportMissile_AntiArmor.label>
   <ROCA_SupportShell_106mm_HEAT.label>106mm無後座力砲彈</ROCA_SupportShell_106mm_HEAT.label>
   <ROCA_SupportShell_120mm_HE.label>120mm迫擊砲彈</ROCA_SupportShell_120mm_HE.label>
@@ -77,7 +77,7 @@
   <ROCA_T65K2AR.tools.barrel.label>槍管</ROCA_T65K2AR.tools.barrel.label>
   <ROCA_T65K2AR.tools.stock.label>槍托</ROCA_T65K2AR.tools.stock.label>
   <ROCA_T74GPMG.label>T74排用機槍</ROCA_T74GPMG.label>
-  <ROCA_T74GPMG.description>發射全威力彈藥的彈鏈供彈通用機槍。一般士兵只能收在背包裡攜帶，架起兩腳架後才能射擊；體型夠大，或有義肢、動力裝甲輔助的人才能直接提在手上開火。</ROCA_T74GPMG.description>
+  <ROCA_T74GPMG.description>發射全威力彈藥的彈鏈供彈通用機槍。一般士兵只能收在背包裡攜帶，架起兩腳架後才能射擊；體型夠大或有動力裝甲輔助的人能直接提在手上開火。</ROCA_T74GPMG.description>
   <ROCA_T74GPMG.tools.barrel.label>槍管</ROCA_T74GPMG.tools.barrel.label>
   <ROCA_T74GPMG.tools.stock.label>槍托</ROCA_T74GPMG.tools.stock.label>
 </LanguageData>

@@ -14,7 +14,7 @@
 | 1 | **研究太早結束。** 六個研究合計只有 1,950 點。連同原版前置，做完 `ROCA_Research_C` 約 9,350 點，全樹約 11,850 點，一名全職研究員約 60 天就能完成。 | `1.7/Defs/ROCA_Research.xml` |
 | 2 | **自製與補給脫節。** 標槍、拖式在第一年就能自製；補給卻要合作等級 4、5 才開放，而停年使這兩級最早落在第 240 天與第 375 天。補給開放時，裝備早就不稀奇了。 | 停年、合作等級、補給清單 |
 | 3 | **基本班用武器排在最後。** T74 機槍、66 火箭和標槍同在 `ROCA_Research_C`，前期沒有應付裝甲目標的手段。 | 同上 |
-| 4 | **CE 與原版的研究不一致。** CE 版的 T57、T65、T86、T91、XT 系列直接掛原版研究，繞過本模組的研究樹。 | `1.7/CombatExtended/Defs/ThingDefs_Misc/Weapons/` |
+| 4 | **CE 與原版的研究不一致。** CE 版的 T57、T65、T91、XT 系列直接掛原版研究，繞過本模組的研究樹。 | `1.7/CombatExtended/Defs/ThingDefs_Misc/Weapons/` |
 | 5 | **敵人沒有階段感。** NORIMCO 的兵種只看襲擊點數，沒有「打贏某一仗，戰局就變了」的節點。唯一的首領在合作等級 6 的 M10。 | `ROCA_EnemyFaction.xml` |
 
 合作等級最早可申請的日子，只計停年，從二兵開始算，不含受訓任務：
@@ -43,7 +43,7 @@
 前期：站穩腳跟          中期：協同作戰             後期：反攻               終局
 合作等級 1～2           合作等級 3～4              合作等級 4～5
 
-舊式步槍、T74、66火箭    T86/T91、拖式、刺針、       標槍、XT系列、            M10 斬首作戰
+舊式步槍、T74、66火箭    T85/T91、拖式、刺針、       標槍、XT系列、            M10 斬首作戰
 野戰通信                步行框架                   復仇者重武裝
     │                      │                         │                        ▲
     ▼                      ▼                         ▼                        │
@@ -177,9 +177,9 @@
 | `ROCA_FieldComms` ※ | `ROCA_Apparel_RadioBackpack`、`ROCA_DecoyStation` ※（可召喚首領一） | — |
 | `ROCA_BDU` | 野戰服、軍便服、`ROCA_BDUPants`、`ROCA_Apparel_M1Helmet`、野戰小帽等（不變） | 2 |
 | `ROCA_VestGear` | EMBH105 系列頭盔、`ROCA_Apparel_TacVest`、`ROCA_Apparel_MaskPouch`、面罩、鎮暴目鏡（不變） | 2～4 |
-| `ROCA_Research_B` | `ROCA_T86AR`、`ROCA_T86AR_UBGL`、`ROCA_T85GL`、`ROCA_T91SAR` | 4 |
+| `ROCA_Research_B` | `ROCA_T85GL`、`ROCA_T91SAR` | 4 |
 | `ROCA_VestGearAdv` | `ROCA_Apparel_NVGPouch`、`ROCA_Apparel_BallisticMask`、`ROCA_Apparel_ProtectiveVestBlack`、`ROCA_Apparel_HazmatSuit`、`ROCA_Apparel_CBRNMask`（CE） | 4～5 |
-| `ROCA_NewRifle` ※ | `ROCA_T91AR`、`ROCA_T91AR_UBGL`、`ROCA_T91AR_Bayonet`、`ROCA_T91SAW`、`ROCA_T93K1SR` | 5 |
+| `ROCA_NewRifle` ※ | `ROCA_T91AR`、`ROCA_T91AR_UBGL`、`ROCA_T91AR_Bayonet`、`ROCA_T93K1SR` | 5 |
 | `ROCA_HeavySupport` ※ | `ROCA_M249SAW`、`ROCA_FNMAG`、`ROCA_Apparel_T91GMG` | 4～5 |
 | `ROCA_AntiArmorOps` ※ | `ROCA_Apparel_TOW`、`ROCA_Missile_TOW`、`ROCA_Kestrel` | 4 |
 | `ROCA_FieldAirDefense` ※ | `FFF_Apparel_StingerLauncher`、`FFF_Missile_Stinger`、`ROCA_InfantrySearchRadar` | 4 |

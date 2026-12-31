@@ -1,4 +1,4 @@
-"""East pictures of the machines the author edits by hand: python walker_east.py <output folder> [ArmouredWalker] [MGWalker] [LightDogge] [FieldCommandVehicle]
+"""East pictures of the machines the author edits by hand: python walker_east.py <output folder> [ArmouredWalker] [MGWalker] [LightDogge] [FieldCommandVehicle] [Type59Mech]
 
 Reads Krita/Mech_<name>_east.kra without changing it; no name = all. MGWalker also gets a west picture, the east one mirrored. The picture is Krita's own merged image; the paint mask is rebuilt from the
 visible shapes (bare metal, rubber and openings stay unpainted), because the hidden Mask layer in that file still has the older outline.
@@ -13,11 +13,11 @@ from math import cos, pi, sin
 from PIL import Image, ImageDraw, ImageOps
 
 KRA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Krita', 'Mech_%s_east.kra')
-BARE = {'ArmouredWalker': {'#30302d', '#454542', '#2f2f2d'}, 'MGWalker': {'#4a4a4a', '#3a3a3a', '#2c2c2c', '#3e3e3e', '#252525'},
+BARE = {'ArmouredWalker': {'#30302d', '#454542', '#2f2f2d'}, 'Type59Mech': {'#30302d', '#454542'}, 'MGWalker': {'#4a4a4a', '#3a3a3a', '#2c2c2c', '#3e3e3e', '#252525'},
         'LightDogge': {'#4a4a4a', '#3a3a3a', '#262626', '#343434'},
         'FieldCommandVehicle': {'#4a4a4a', '#3a3a3a', '#1e1e1e', '#2c2c2c', '#6a6a6a', '#8a8a8a', '#a8a8a8', '#fbfbf4'}}
 MIRRORED = {'MGWalker'}
-EDGE = {'MGWalker': 1, 'LightDogge': 1, 'FieldCommandVehicle': 1}    # px by which paint reaches over its neighbours, as the shapes in that file have a hairline of their own; without it a pale line shows between painted and bare parts
+EDGE = {'Type59Mech': 1, 'MGWalker': 1, 'LightDogge': 1, 'FieldCommandVehicle': 1}    # px by which paint reaches over its neighbours, as the shapes in that file have a hairline of their own; without it a pale line shows between painted and bare parts
 Z, NUM = 4, r'-?\d+\.?\d*(?:e-?\d+)?'
 
 

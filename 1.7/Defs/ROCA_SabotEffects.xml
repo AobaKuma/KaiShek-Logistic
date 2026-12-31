@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 穩定翼脫殼穿甲彈的特效：複製自古代機兵的 2A46M（脫落的彈托、砲口塵煙、穿透後的破片），貼圖一併複製，不需要載入該模組。 -->
+
+  <FleckDef ParentName="FleckBase_Thrown" Name="ROCA_SabotPetalBase">
+    <defName>ROCA_Fleck_SabotPetalA</defName>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/Sabot_PetalA</texPath>
+      <shaderType>Transparent</shaderType>
+      <color>(1, 1, 1, 1)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.45</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+    <collide>true</collide>
+    <speedPerTime>-2~-1</speedPerTime>
+    <landSound>BulletImpact_Metal</landSound>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <acceleration>(0, 0, -2.7326)</acceleration>
+    <archDuration>0.5</archDuration>
+  </FleckDef>
+
+  <FleckDef ParentName="ROCA_SabotPetalBase">
+    <defName>ROCA_Fleck_SabotPetalB</defName>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/Sabot_PetalB</texPath>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="ROCA_SabotPetalBase">
+    <defName>ROCA_Fleck_SabotPetalC</defName>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/Sabot_PetalC</texPath>
+    </graphicData>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>ROCA_Fleck_SabotBase</defName>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/Sabot_Base</texPath>
+      <shaderType>Transparent</shaderType>
+      <color>(1, 1, 1,0.9)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <altitudeLayerIncOffset>-0.1</altitudeLayerIncOffset>
+    <fadeInTime>0.1</fadeInTime>
+    <solidTime>0</solidTime>
+    <fadeOutTime>0.9</fadeOutTime>
+    <rotateTowardsMoveDirection>true</rotateTowardsMoveDirection>
+    <collide>true</collide>
+    <acceleration>(0, 0, -1)</acceleration>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>ROCA_Fleck_TankGunDust</defName>
+    <graphicData>
+      <texPath>Things/Mote/DustPuff</texPath>
+      <renderInstanced>true</renderInstanced>
+      <color>(1,1,1,0.5)</color>
+    </graphicData>
+    <altitudeLayer>BuildingBelowTop</altitudeLayer>
+    <fadeInTime>0.01</fadeInTime>
+    <solidTime>3</solidTime>
+    <fadeOutTime>0.5</fadeOutTime>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>ROCA_Fleck_SpallCenter</defName>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Shotgun</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.04</fadeInTime>
+    <solidTime>0.15</solidTime>
+    <fadeOutTime>0.1</fadeOutTime>
+    <growthRate>0.5</growthRate>
+    <collide>true</collide>
+  </FleckDef>
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>ROCA_Fleck_Spall</defName>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Shotgun</texPath>
+      <renderInstanced>true</renderInstanced>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.5</solidTime>
+    <fadeOutTime>0.25</fadeOutTime>
+    <growthRate>0.5</growthRate>
+    <collide>false</collide>
+  </FleckDef>
+
+  <EffecterDef>
+    <defName>ROCA_Effecter_SabotDiscard</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_SabotPetalB</fleckDef>
+        <burstCount>1</burstCount>
+        <speed>18~24</speed>
+        <scale>1.15</scale>
+        <angle>-6~-3</angle>
+        <rotationRate>-15~-10</rotationRate>
+        <useTargetAInitialRotation>true</useTargetAInitialRotation>
+        <airTime>0~2</airTime>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionLerpFactor>0.95</positionLerpFactor>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_SabotPetalC</fleckDef>
+        <burstCount>1</burstCount>
+        <speed>18~24</speed>
+        <scale>1.15</scale>
+        <angle>3~6</angle>
+        <rotationRate>10~15</rotationRate>
+        <useTargetAInitialRotation>true</useTargetAInitialRotation>
+        <airTime>0~2</airTime>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionLerpFactor>0.95</positionLerpFactor>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_SabotBase</fleckDef>
+        <burstCount>1</burstCount>
+        <speed>28~40</speed>
+        <scale>1.15</scale>
+        <angle>0</angle>
+        <airTime>1.2~2.2</airTime>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionLerpFactor>0.98</positionLerpFactor>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_SabotPetalA</fleckDef>
+        <burstCount>1</burstCount>
+        <speed>18~24</speed>
+        <scale>1.15</scale>
+        <angle>0</angle>
+        <rotationRate>-30~30</rotationRate>
+        <useTargetAInitialRotation>true</useTargetAInitialRotation>
+        <airTime>0~2</airTime>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <positionLerpFactor>0.95</positionLerpFactor>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <EffecterDef>
+    <defName>ROCA_Effecter_TankGunDust</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_TankGunDust</fleckDef>
+        <burstCount>5</burstCount>
+        <speed>-0.6~-0.5</speed>
+        <useTargetAInitialRotation>true</useTargetAInitialRotation>
+        <positionRadiusMin>1</positionRadiusMin>
+        <positionRadius>4</positionRadius>
+        <orbitSnapStrength>5</orbitSnapStrength>
+        <scale>5~7</scale>
+        <angle>160~200</angle>
+        <rotationRate>1~2</rotationRate>
+        <airTime>4~5</airTime>
+        <orbitOrigin>true</orbitOrigin>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>DustPuff</fleckDef>
+        <burstCount>5</burstCount>
+        <speed>-1.5~-1</speed>
+        <useTargetAInitialRotation>true</useTargetAInitialRotation>
+        <positionRadiusMin>1</positionRadiusMin>
+        <positionRadius>4</positionRadius>
+        <scale>2~3</scale>
+        <angle>160~200</angle>
+        <rotationRate>-1~1</rotationRate>
+        <airTime>1~5</airTime>
+        <orbitOrigin>true</orbitOrigin>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>DustPuff</fleckDef>
+        <burstCount>8</burstCount>
+        <speed>-1.5~-1</speed>
+        <useTargetAInitialRotation>true</useTargetAInitialRotation>
+        <positionRadiusMin>1</positionRadiusMin>
+        <positionRadius>3</positionRadius>
+        <scale>2~3</scale>
+        <angle>-45~45</angle>
+        <rotationRate>-1~1</rotationRate>
+        <airTime>1~5</airTime>
+        <orbitOrigin>true</orbitOrigin>
+        <positionLerpFactor>0.9</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <absoluteAngle>false</absoluteAngle>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <EffecterDef>
+    <defName>ROCA_Effecter_Spall</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>-0.15</positionRadius>
+        <fleckDef>ROCA_Fleck_Spall</fleckDef>
+        <burstCount>10~15</burstCount>
+        <speed>10~20</speed>
+        <scale>0.25~0.5</scale>
+        <angle>-20~20</angle>
+        <positionLerpFactor>0.8</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <attachToSpawnThing>true</attachToSpawnThing>
+        <color>(100,100,100)</color>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <positionRadius>-0.15</positionRadius>
+        <fleckDef>ROCA_Fleck_SpallCenter</fleckDef>
+        <burstCount>4~8</burstCount>
+        <speed>20~40</speed>
+        <scale>0.25~0.5</scale>
+        <angle>-5~5</angle>
+        <positionLerpFactor>0.8</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <attachToSpawnThing>true</attachToSpawnThing>
+      </li>
+    </children>
+  </EffecterDef>
+
+</Defs>

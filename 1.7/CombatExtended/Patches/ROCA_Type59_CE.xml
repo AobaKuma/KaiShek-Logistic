@@ -28,4 +28,112 @@
     <value><combatPower>640</combatPower></value>
   </Operation>
 
+  <!-- 主砲 (CE 自帶的 105x617mmR，有破甲彈與高爆彈；砲彈每發體積 45、重 23 kg)。載量由蜈蚣的 150 / 60 提高，否則只帶得下一發備彈。 -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>ROCA_MechGun_ZPL94</defName>
+    <statBases>
+      <Mass>0</Mass>
+      <Bulk>0</Bulk>
+      <RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
+      <SightsEfficiency>2.2</SightsEfficiency>
+      <ShotSpread>0.02</ShotSpread>
+      <SwayFactor>1.0</SwayFactor>
+    </statBases>
+    <Properties>
+      <recoilAmount>2.35</recoilAmount>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Bullet_105x617mmRCannonShell_HEAT</defaultProjectile>
+      <warmupTime>2.5</warmupTime>
+      <range>90</range>
+      <minRange>5.9</minRange>
+      <burstShotCount>1</burstShotCount>
+      <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
+      <soundCast>Shot_TurretSniper</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>20</muzzleFlashScale>
+      <recoilPattern>Mounted</recoilPattern>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </Properties>
+    <AmmoUser>
+      <magazineSize>1</magazineSize>
+      <reloadTime>6.5</reloadTime>
+      <ammoSet>AmmoSet_105x617mmRCannonShell</ammoSet>
+    </AmmoUser>
+    <FireModes>
+      <aiAimMode>AimedShot</aiAimMode>
+    </FireModes>
+    <weaponTags>
+      <li>NoSwitch</li>
+      <li>ROCA_MechMountedTankGun</li>
+    </weaponTags>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_Mech_Type59Tank"]/statBases</xpath>
+    <value>
+      <CarryWeight>500</CarryWeight>
+      <CarryBulk>600</CarryBulk>
+    </value>
+  </Operation>
+  <!-- 蜈蚣的 4～6 個彈匣是照連發武器訂的，單發的戰車砲不夠用；Inherit="False" 才能取代父級的同一個擴充。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnKindDef[defName="ROCA_Mech_Type59Tank" or defName="ROCA_Mech_Type59Command"]</xpath>
+    <value>
+      <modExtensions Inherit="False">
+        <li Class="CombatExtended.LoadoutPropertiesExtension">
+          <primaryMagazineCount>
+            <min>8</min>
+            <max>10</max>
+          </primaryMagazineCount>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+
+  <!-- 高射機槍子砲塔 (12.7x108mm，砲塔供彈)。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ThingDef[defName="ROCA_MechTurret_Type54AA"]/verbs</xpath>
+    <value>
+      <verbs>
+        <li Class="CombatExtended.VerbPropertiesCE">
+          <recoilAmount>1.6</recoilAmount>
+          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+          <hasStandardCommand>true</hasStandardCommand>
+          <defaultProjectile>Bullet_127x108mm_FMJ</defaultProjectile>
+          <warmupTime>1.4</warmupTime>
+          <range>75</range>
+          <burstShotCount>8</burstShotCount>
+          <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
+          <soundCast>Shot_Autocannon</soundCast>
+          <soundCastTail>GunTail_Heavy</soundCastTail>
+          <muzzleFlashScale>10</muzzleFlashScale>
+          <recoilPattern>Mounted</recoilPattern>
+        </li>
+      </verbs>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_MechTurret_Type54AA"]/statBases</xpath>
+    <value>
+      <SightsEfficiency>1.2</SightsEfficiency>
+      <ShotSpread>0.06</ShotSpread>
+      <SwayFactor>1.0</SwayFactor>
+      <Bulk>0</Bulk>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="ROCA_MechTurret_Type54AA"]</xpath>
+    <value>
+      <comps>
+        <li Class="FortifiedCE.CompProperties_TurretProjectileCE">
+          <ammoSet>AmmoSet_127x108mm</ammoSet>
+          <defaultAmmoPickUp>150</defaultAmmoPickUp>
+          <startingAmmoRange>75~150</startingAmmoRange>
+        </li>
+      </comps>
+    </value>
+  </Operation>
+
 </Patch>

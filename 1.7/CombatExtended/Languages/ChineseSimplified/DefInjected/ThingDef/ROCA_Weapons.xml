@@ -14,4 +14,6 @@
   <ROCA_MechGun_RecoillessGun.verbs.Verb_ShootCE.label>野战无后坐力炮</ROCA_MechGun_RecoillessGun.verbs.Verb_ShootCE.label>
   <ROCA_MechGun_LightRapidGun.verbs.Verb_ShootCE.label>轻型速射炮</ROCA_MechGun_LightRapidGun.verbs.Verb_ShootCE.label>
   <ROCA_MechTurret_RemoteLMG.verbs.Verb_ShootCE.label>遥控轻机枪</ROCA_MechTurret_RemoteLMG.verbs.Verb_ShootCE.label>
+  <ROCA_MechGun_ZPL94.verbs.Verb_ShootCE.label>ZPL94坦克炮</ROCA_MechGun_ZPL94.verbs.Verb_ShootCE.label>
+  <ROCA_MechTurret_Type54AA.verbs.Verb_ShootCE.label>54式高射机枪</ROCA_MechTurret_Type54AA.verbs.Verb_ShootCE.label>
 </LanguageData>

@@ -28,8 +28,8 @@
 
   <!-- EN: Armament Upgrade Program -->
   <ROCA_Research_B.label>武备升级方案</ROCA_Research_B.label>
-  <!-- EN: Move the main armament on from the old service rifles to the T86 family and the 40mm grenade launcher. -->
-  <ROCA_Research_B.description>将主力装备由旧式步枪换装为 T86 系列与 40mm 榴弹发射器。</ROCA_Research_B.description>
+  <!-- EN: Move the main armament on from the old service rifles to the T91S assault rifle and the 40mm grenade launcher. -->
+  <ROCA_Research_B.description>将主力装备由旧式步枪换装为 T91S 突击步枪与 40mm 榴弹发射器。</ROCA_Research_B.description>
 
   <!-- EN: Advanced tactical gear -->
   <ROCA_VestGearAdv.label>先进战术装备</ROCA_VestGearAdv.label>
@@ -38,8 +38,8 @@
 
   <!-- EN: New service rifle -->
   <ROCA_NewRifle.label>新式步枪</ROCA_NewRifle.label>
-  <!-- EN: Put the T91 family into production, together with its squad automatic weapon and the T93K1 sniper rifle. -->
-  <ROCA_NewRifle.description>投产 T91 系列步枪，以及同系列的班用机枪与 T93K1 狙击枪。</ROCA_NewRifle.description>
+  <!-- EN: Put the T91 family into production, together with the T93K1 sniper rifle. -->
+  <ROCA_NewRifle.description>投产 T91 系列步枪与 T93K1 狙击枪。</ROCA_NewRifle.description>
 
   <!-- EN: Heavy support weapons -->
   <ROCA_HeavySupport.label>重型支援武器</ROCA_HeavySupport.label>

@@ -23,8 +23,4 @@
   <ROCA_T91SAR.tools.muzzle.label>格斗枪口</ROCA_T91SAR.tools.muzzle.label>
   <!-- EN: T91S Assault rifle -->
   <ROCA_T91SAR.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91SAR.verbs.Verb_ShootCE.label>
-  <!-- EN: muzzle -->
-  <ROCA_T91SAW.tools.muzzle.label>枪口</ROCA_T91SAW.tools.muzzle.label>
-  <!-- EN: T91C SAW -->
-  <ROCA_T91SAW.verbs.Verb_ShootCE.label>T91突击步枪</ROCA_T91SAW.verbs.Verb_ShootCE.label>
 </LanguageData>

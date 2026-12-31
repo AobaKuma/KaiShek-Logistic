@@ -111,12 +111,13 @@
 
   <!-- ===================================================================
        Type59 — 招牌重型履帶機兵 (tank-class). 以蜈蚣為基礎（重型、履帶感）。
-       使用 Things/Pawn/Mechanoid/ROCA/Type59Mech 貼圖 (_east/_north/_south)。
+       貼圖 Things/Pawn/Mechanoid/ROCA/Type59Mech：灰白底加塗裝遮罩，顏色由下方 PawnKind 的 color 決定；
+       來源 Source/Art/norimco_mechs.py（以 DMS 的 Krepost 為架構，配置照 59 式坦克）。
   ==================================================================== -->
   <ThingDef ParentName="MechCentipede">
     <defName>ROCA_Mech_Type59Tank</defName>
     <label>Type-59 assault mech</label>
-    <description>A tracked heavy mechanoid patterned after an ancient main battle tank. Slow but heavily armored, it grinds forward under sustained fire and answers with a heavy charge cannon.</description>
+    <description>A tracked heavy mechanoid patterned after an ancient main battle tank. Slow but heavily armored, it grinds forward under sustained fire and answers with a 105mm tank gun. A remote-controlled anti-aircraft machine gun on the turret roof covers it against infantry.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
       <ArmorRating_Blunt>0.30</ArmorRating_Blunt>
@@ -159,6 +160,48 @@
           </li>
         </eraEntries>
       </li>
+      <!-- 主砲側掛在車身右側：朝西時在車身後方。layer 1 等於身體節點的 100 層，0.15 介於車身與砲塔頂機槍（20 層）之間 -->
+      <li Class="ROCALogistic.CompProperties_HullWeapon">
+        <defaultWeapon>ROCA_MechGun_ZPL94</defaultWeapon>
+        <hullDrawSize>3.7</hullDrawSize>
+        <drawData>
+          <dataNorth><offset>(1.0,0,0.32)</offset><layer>0.15</layer></dataNorth>
+          <dataEast><offset>(0.32,0,-0.45)</offset><layer>0.15</layer></dataEast>
+          <dataSouth><offset>(-1.0,0,-0.12)</offset><layer>0.15</layer></dataSouth>
+          <dataWest><offset>(-0.32,0,0.78)</offset><layer>-0.2</layer></dataWest>
+        </drawData>
+        <turretRotationFollowPawn>true</turretRotationFollowPawn>
+        <rotationSmoothTime>0.12</rotationSmoothTime>
+      </li>
+      <!-- Fortified Framework：裝填手艙口上的高射機槍，獨立轉向與射擊；偏移量對準貼圖上的艙口圓心 -->
+      <li Class="Fortified.CompPropertiesMultipleTurretGun">
+        <subTurrets>
+          <li>
+            <ID>roof machine gun</ID>
+            <turret>ROCA_MechTurret_Type54AA</turret>
+            <autoAttack>true</autoAttack>
+            <warmingTime>2</warmingTime>
+            <angleOffset>-90</angleOffset>
+            <renderNodeProperties>
+              <li Class="ROCALogistic.PawnRenderNodeProperties_HullTurret">
+                <nodeClass>Fortified.PawnRenderNode_SubTurretGun</nodeClass>
+                <workerClass>ROCALogistic.PawnRenderNodeWorker_HullTurret</workerClass>
+                <hullDrawSize>3.7</hullDrawSize>
+                <parentTagDef>Body</parentTagDef>
+                <baseLayer>20</baseLayer>
+                <pawnType>Any</pawnType>
+                <drawData>
+                  <dataNorth><offset>(0.25,0,0.51)</offset></dataNorth>
+                  <dataEast><offset>(0.28,0,0.30)</offset></dataEast>
+                  <dataSouth><offset>(-0.25,0,0.17)</offset></dataSouth>
+                  <!-- 朝西時遊戲會水平翻轉貼圖，需再轉 180 度槍口才對 -->
+                  <dataWest><offset>(-0.28,0,0.30)</offset><rotationOffset>180</rotationOffset></dataWest>
+                </drawData>
+              </li>
+            </renderNodeProperties>
+          </li>
+        </subTurrets>
+      </li>
     </comps>
   </ThingDef>
 
@@ -171,29 +214,33 @@
       <li MayRequire="Ludeon.RimWorld.Biotech">
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/ROCA/Type59Mech</texPath>
-          <shaderType>Cutout</shaderType>
+          <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.5</drawSize>
+          <drawSize>3.7</drawSize>
+          <color>(104,112,84)</color>
           <shadowData>
-            <volume>(0.7, 0.6, 0.7)</volume>
+            <volume>(1.25, 1, 1.25)</volume>
+            <offset>(0, 0, -0.35)</offset>
           </shadowData>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/ROCA/Type59Mech</texPath>
-          <shaderType>Cutout</shaderType>
+          <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>2.5</drawSize>
+          <drawSize>3.7</drawSize>
+          <color>(104,112,84)</color>
           <shadowData>
-            <volume>(0.7, 0.6, 0.7)</volume>
+            <volume>(1.25, 1, 1.25)</volume>
+            <offset>(0, 0, -0.35)</offset>
           </shadowData>
         </bodyGraphicData>
       </li>
     </lifeStages>
     <weaponMoney>9999~9999</weaponMoney>
     <weaponTags>
-      <li>ChargeBlasterHeavyGun</li>
+      <li>ROCA_MechMountedTankGun</li>
     </weaponTags>
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>9999~9999</techHediffsMoney>

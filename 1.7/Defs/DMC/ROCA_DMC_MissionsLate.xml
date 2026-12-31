@@ -16,31 +16,33 @@
       <li MayRequire="Ludeon.RimWorld.Biotech">
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/ROCA/Type59Mech</texPath>
-          <shaderType>Cutout</shaderType>
+          <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.1</drawSize>
+          <drawSize>4.6</drawSize>
           <color>(170,150,120)</color>
           <shadowData>
-            <volume>(0.8, 0.6, 0.8)</volume>
+            <volume>(1.5, 1, 1.5)</volume>
+            <offset>(0, 0, -0.45)</offset>
           </shadowData>
         </bodyGraphicData>
       </li>
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/ROCA/Type59Mech</texPath>
-          <shaderType>Cutout</shaderType>
+          <shaderType>CutoutComplex</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3.1</drawSize>
+          <drawSize>4.6</drawSize>
           <color>(170,150,120)</color>
           <shadowData>
-            <volume>(0.8, 0.6, 0.8)</volume>
+            <volume>(1.5, 1, 1.5)</volume>
+            <offset>(0, 0, -0.45)</offset>
           </shadowData>
         </bodyGraphicData>
       </li>
     </lifeStages>
     <weaponMoney>9999~9999</weaponMoney>
     <weaponTags>
-      <li>ChargeBlasterHeavyGun</li>
+      <li>ROCA_MechMountedTankGun</li>
     </weaponTags>
     <techHediffsChance>1</techHediffsChance>
     <techHediffsMoney>9999~9999</techHediffsMoney>

@@ -14,20 +14,15 @@
   <ROCA_T65AR_Bayonet.verbs.Verb_Shoot.label>T65突擊步槍</ROCA_T65AR_Bayonet.verbs.Verb_Shoot.label>
   <ROCA_T75K2HG.verbs.Verb_Shoot.label>T75K2手槍</ROCA_T75K2HG.verbs.Verb_Shoot.label>
   <ROCA_T85GL.verbs.Verb_Shoot.label>T85榴彈發射器</ROCA_T85GL.verbs.Verb_Shoot.label>
-  <ROCA_T86AR.verbs.Verb_Shoot.label>T86突擊步槍</ROCA_T86AR.verbs.Verb_Shoot.label>
-  <ROCA_T86AR_UBGL.verbs.Verb_Shoot.label>T86突擊步槍</ROCA_T86AR_UBGL.verbs.Verb_Shoot.label>
   <ROCA_T91AR.verbs.Verb_Shoot.label>T91突擊步槍</ROCA_T91AR.verbs.Verb_Shoot.label>
   <ROCA_T91AR_Bayonet.verbs.Verb_Shoot.label>T91突擊步槍</ROCA_T91AR_Bayonet.verbs.Verb_Shoot.label>
   <ROCA_T91AR_UBGL.verbs.Verb_Shoot.label>T91突擊步槍</ROCA_T91AR_UBGL.verbs.Verb_Shoot.label>
   <ROCA_T91SAR.verbs.Verb_Shoot.label>T91S突擊步槍</ROCA_T91SAR.verbs.Verb_Shoot.label>
-  <ROCA_T91SAW.verbs.Verb_Shoot.label>T91C班用機槍</ROCA_T91SAW.verbs.Verb_Shoot.label>
   <ROCA_T93K1SR.verbs.Verb_Shoot.label>T93K1狙擊步槍</ROCA_T93K1SR.verbs.Verb_Shoot.label>
   <ROCA_XT107SMG.verbs.Verb_Shoot.label>XT107衝鋒槍</ROCA_XT107SMG.verbs.Verb_Shoot.label>
   <ROCA_XT98SR.verbs.Verb_Shoot.label>XT98實驗型狙擊步槍</ROCA_XT98SR.verbs.Verb_Shoot.label>
   <ROCA_T75K2HG.tools.barrel.label>槍管</ROCA_T75K2HG.tools.barrel.label>
   <ROCA_XT107SMG.tools.grip.label>握把</ROCA_XT107SMG.tools.grip.label>
-  <ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>榴彈</ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>
-  <ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>冷卻中</ROCA_T86AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>
   <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>榴彈</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>
   <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>冷卻中</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>
   <ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>車載重機槍</ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>
@@ -35,6 +30,8 @@
   <ROCA_MechGun_RecoillessGun.verbs.Verb_Shoot.label>野戰無後座力砲</ROCA_MechGun_RecoillessGun.verbs.Verb_Shoot.label>
   <ROCA_MechGun_LightRapidGun.verbs.Verb_Shoot.label>輕型速射砲</ROCA_MechGun_LightRapidGun.verbs.Verb_Shoot.label>
   <ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>
+  <ROCA_MechGun_ZPL94.verbs.Verb_Shoot.label>ZPL94戰車砲</ROCA_MechGun_ZPL94.verbs.Verb_Shoot.label>
+  <ROCA_MechTurret_Type54AA.verbs.Verb_Shoot.label>54式高射機槍</ROCA_MechTurret_Type54AA.verbs.Verb_Shoot.label>
   <ROCA_T57R.verbs.Verb_Shoot.label>T57步槍</ROCA_T57R.verbs.Verb_Shoot.label>
   <ROCA_T77SMG.verbs.Verb_Shoot.label>T77衝鋒槍</ROCA_T77SMG.verbs.Verb_Shoot.label>
   <ROCA_Gun_TOW.verbs.Verb_Shoot.label>拖式飛彈發射架</ROCA_Gun_TOW.verbs.Verb_Shoot.label>

@@ -103,6 +103,9 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `19_UniformPaint` | 野戰服與戰術背心、頭盔與迷彩小帽三種外觀（迷彩、黑色、未塗裝），各三個方向與地面圖示 |
 | `22_MaskPouch_Paint` | 面具攜行袋的穿戴外觀與塗裝：五種體型（欄）、四個方向（列，西側應看不到），右側為迷彩、黑色、未塗裝的地面圖示。`22b_MaskPouch_BeltLine` 脫掉背心並把 BDU 改成淺灰，背帶末端應對齊 BDU 的腰帶線 |
 | `26_Guns` | 有自己貼圖的槍：左側徵召持槍、右側放在地上（`-Only guns`） |
+| `130_Type59` | 59 式區域指揮機、59 式機兵、裝甲步行者（列）各四個方向（欄），比對貼圖、塗裝與大小，車身右側掛 ZPL94 主砲、砲塔頂有高射機槍（`-Only type59`） |
+| `132_Type59_MainGun`、`133_Type59_Impact` | 59 式以 ZPL94 主砲射擊 18 格外的牆：原版是穩定翼脫殼穿甲彈（彈托脫落），CE 是 CE 自帶的 105mm 砲彈，以及命中瞬間（`-Only type59`） |
+| `131_Type59_RoofGun` | 背對目標的 59 式只靠砲塔頂的高射機槍，自行轉向並射擊（`-Only type59`；加 `-CombatExtended` 可測 CE） |
 | `40_ArmouredWalker_Guns` | 裝甲步行者的三種主武器（列）與四個方向（欄）；`41_ArmouredWalker_Fires_*` 為各砲射擊瞬間。報告另列 80 臺的配發比例與實射結果（`-Only walkerguns`） |
 | `41a_Carrier_LoiterButton`～`41d_Carrier_EnemyLoiter` | 玩家的機槍運載車發射輕型巡飛彈：按鈕、升空、俯衝；另檢查兩發命中、打完停用、殖民者裝填、對空地盤旋後落下、機槍與導引飛彈不受影響、舊存檔的車補上技能、尾焰貼著彈尾、敵方的車自行發射兩發（不打屋頂下的人與建築，玩家的車不自動發射）（`-Only carrier`，可加 `-CombatExtended`） |
 | `25_RadioBackpack` | 背負式無線電（KY-38）的穿戴外觀：五種體型（欄）、四個方向（列）（`-Only radio`） |

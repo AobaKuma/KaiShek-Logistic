@@ -89,7 +89,7 @@
   <ResearchProjectDef>
     <defName>ROCA_Research_B</defName>
     <label>Armament Upgrade Program</label>
-    <description>Move the main armament on from the old service rifles to the T86 family and the 40mm grenade launcher.</description>
+    <description>Move the main armament on from the old service rifles to the T91S assault rifle and the 40mm grenade launcher.</description>
     <prerequisites>
       <li>ROCA_SquadSupport</li>
       <li>GasOperation</li>
@@ -139,7 +139,7 @@
   <ResearchProjectDef>
     <defName>ROCA_NewRifle</defName>
     <label>New service rifle</label>
-    <description>Put the T91 family into production, together with its squad automatic weapon and the T93K1 sniper rifle.</description>
+    <description>Put the T91 family into production, together with the T93K1 sniper rifle.</description>
     <prerequisites>
       <li>ROCA_Research_B</li>
       <li>PrecisionRifling</li>

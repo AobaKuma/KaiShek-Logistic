@@ -41,13 +41,5 @@
   <!-- EN: barrel -->
   <ROCA_T91SAR.tools.barrel.label>槍管</ROCA_T91SAR.tools.barrel.label>
   
-  <!-- EN: T91C SAW -->
-  <ROCA_T91SAW.label>T91C班用機槍</ROCA_T91SAW.label>
-  <!-- EN: A T91 rifle fitted with a C-Mag, heavy barrel, bipod and other equipment. It serves as a stand-in for infantry companies that have no proper squad machine gun. -->
-  <ROCA_T91SAW.description>加裝了C-Mag、重型槍管與兩腳架等裝備的T91步槍，在沒有正規班用機槍的步兵連中作為替代品存在。</ROCA_T91SAW.description>
-  <!-- EN: stock -->
-  <ROCA_T91SAW.tools.stock.label>槍托</ROCA_T91SAW.tools.stock.label>
-  <!-- EN: barrel -->
-  <ROCA_T91SAW.tools.barrel.label>槍管</ROCA_T91SAW.tools.barrel.label>
   
 </LanguageData>
