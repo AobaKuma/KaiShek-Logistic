@@ -26,7 +26,6 @@
   <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>榴彈</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.chargeNoun>
   <ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>冷卻中</ROCA_T91AR_UBGL.comps.CompEquippableAbilityReloadable.cooldownGerund>
   <ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>車載重機槍</ROCA_MechGun_CarrierHMG.verbs.Verb_Shoot.label>
-  <ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>低壓加農砲</ROCA_MechGun_LowPressureCannon.verbs.Verb_Shoot.label>
   <ROCA_MechGun_RecoillessGun.verbs.Verb_Shoot.label>野戰無後座力砲</ROCA_MechGun_RecoillessGun.verbs.Verb_Shoot.label>
   <ROCA_MechGun_LightRapidGun.verbs.Verb_Shoot.label>輕型速射砲</ROCA_MechGun_LightRapidGun.verbs.Verb_Shoot.label>
   <ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.verbs.Verb_Shoot.label>

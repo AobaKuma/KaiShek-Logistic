@@ -1,4 +1,4 @@
-"""Main guns of the armoured walker besides the low-pressure cannon: the field recoilless gun and the light rapid-fire gun.
+"""Main guns of the armoured walker: the field recoilless gun and the light rapid-fire gun.
 
 Run with the texture skill's krita_run.py (or exec after krita_common.py, then flush() in a second call). 512 px, muzzle to the right;
 DRAW is the drawSize of the weapon def and sets the outline. Both are original designs in the language of the author's T82: a straight

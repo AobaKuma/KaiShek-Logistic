@@ -49,7 +49,7 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 | `Comps/CompRadioBackpack.cs` | 通訊背包:行動通訊選單(交易信標由 `Patch_MobileTradeBeacon` 提供)。 |
 | `HarmonyPatches/Patch_ToxicWhenBurning.cs` | PU 地板（`1.7/Defs/ROCA_Floors.xml`，貼圖由 `Source/Art/krita_floors.py` 產生）：TerrainDef 或 TerrainTemplateDef（跟地毯一樣每種顏色一個地板，`ToxicFloors.CopyToColours` 在啟動時補上擴充）掛 `ModExtension_ToxicWhenBurning` 時，地板上的火每 150 tick 依火勢放出毒氣。`ToxicFumes.Release` 也供危險貨箱使用；沒有 Biotech 時改為直接傷害同一房間內附近的人。 |
 | `HarmonyPatches/Patch_MobileTradeBeacon.cs` | 讓通訊背包週遭物品可進行軌道貿易。 |
-| `Progression/ROCA_RankDef.cs` | 官階 Def（國軍完整官階，二兵～一級上將）：`promoteFrom` 晉升圖、殖民地軍人數門檻、停年、技能門檻、編制員額、技能/支援/被動屬性。 |
+| `Progression/ROCA_RankDef.cs` | 官階 Def（完整官階，二兵～一級上將）：`promoteFrom` 晉升圖、殖民地軍人數門檻、停年、技能門檻、編制員額、技能/支援/被動屬性。 |
 | `Progression/ROCA_BranchDef.cs` | 軍官兵科 Def（步兵連/火力連/迫砲連），任官少尉時選擇，依官階累積授予支援與屬性。 |
 | `Progression/ROCA_SupportDef.cs`、`SupportWorkers.cs` | 呼叫支援 Def 與 worker：砲擊（含煙幕）、補給空投、駐防司令部增援。需電台或通訊台。 |
 | `Progression/SupportWorkers_Air.cs` | 搭聯絡運輸機的支援：`SupportWorker_AirAssault` 放下 `pawns` 指定的人員協同作戰，`SupportWorker_Airlift` 讓運輸機待命供玩家飛一趟（`ROCATransports.StandBy`）。 |

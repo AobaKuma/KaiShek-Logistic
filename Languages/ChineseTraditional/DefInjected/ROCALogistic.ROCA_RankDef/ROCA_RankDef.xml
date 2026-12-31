@@ -56,5 +56,5 @@
   <ROCA_Rank_General.description>軍級指揮。</ROCA_Rank_General.description>
   <ROCA_Rank_GeneralFirstClass.label>一級上將</ROCA_Rank_GeneralFirstClass.label>
   <ROCA_Rank_GeneralFirstClass.labelShort>一級上將</ROCA_Rank_GeneralFirstClass.labelShort>
-  <ROCA_Rank_GeneralFirstClass.description>國軍最高軍階。</ROCA_Rank_GeneralFirstClass.description>
+  <ROCA_Rank_GeneralFirstClass.description>最高軍階。</ROCA_Rank_GeneralFirstClass.description>
 </LanguageData>

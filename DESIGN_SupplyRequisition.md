@@ -1,6 +1,6 @@
 # 部隊類型與補給申請（Supply Requisition）— 初期規劃
 
-> 狀態：**S0 已完成並通過遊戲內測試**（編制層級、部隊類型、「編制」分頁；2026-12-23）。**S1～S3 已完成**（申請、冷卻、貨櫃空投、「補給申請」分頁、三語言）並通過原版與 CE 的遊戲內測試（`-Only supply`），另加入伍配發（§6.4）。**S4 已完成**（迫砲連與便攜式 81mm 迫砲）並通過原版與 CE 的遊戲內測試（`-Only mortar`）。**配屬排已實作**（§11.4）。**S5 已完成**（防空連、刺針與步兵搜索雷達，`-Only airdefense`）。**S6 已完成**（裝甲連，`-Only armor`，加 `-Exosuit` 測有框架的情況）。**反裝甲連已完成**（拖式、紅隼一型與二型、標槍，§3.8，`-Only antiarmor`）。S7 尚未進行。依國軍現實編制整理的後續候選見 **§11**。
+> 狀態：**S0 已完成並通過遊戲內測試**（編制層級、部隊類型、「編制」分頁；2026-12-23）。**S1～S3 已完成**（申請、冷卻、貨櫃空投、「補給申請」分頁、三語言）並通過原版與 CE 的遊戲內測試（`-Only supply`），另加入伍配發（§6.4）。**S4 已完成**（迫砲連與便攜式 81mm 迫砲）並通過原版與 CE 的遊戲內測試（`-Only mortar`）。**配屬排已實作**（§11.4）。**S5 已完成**（防空連、刺針與步兵搜索雷達，`-Only airdefense`）。**S6 已完成**（裝甲連，`-Only armor`，加 `-Exosuit` 測有框架的情況）。**反裝甲連已完成**（拖式、紅隼一型與二型、標槍，§3.8，`-Only antiarmor`）。S7 尚未進行。依現實編制整理的後續候選見 **§11**。
 > 範圍：先建立殖民地的**編制層級**與**部隊類型**，再讓玩家經通訊向防禦動員司令部（DMC）申請基本裝備，7～15 天後以貨櫃空降送達。
 > 上層設計見 [DESIGN_DefenseMobilizationCommand.md](DESIGN_DefenseMobilizationCommand.md)，貨箱外觀與空投沿用 [DESIGN_LogisticsQuest.md](DESIGN_LogisticsQuest.md)。
 > 標示：**[XML]** 純定義、**[C#]** 需程式；**（建議）** 是需求沒有指定、由本文件先填的值；未確認的 API 標 `[UNVERIFIED]`。
@@ -269,7 +269,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 實作要點：
 
-- 刺針貼圖在 FFF 的 `1.7/Missiles/Textures/Things/Weapon/FFF_Stinger`，雷達貼圖在本模組的 `Textures/Things/Building/Security/ROCA/Radar_*`（頭部、三腳架、收起的背包與選單圖示，仿國軍刺針小組使用的 PSTAR，由 `Source/Art/krita_radar.py` 產生）；發射具的背負貼圖以 Krita 重畫（`Source/Art/krita_stinger.py`、`Source/Art/Krita/Stinger_Worn_*.kra`），發射特效改用 FFF 的，點火音效改用原版 `Shot_IncendiaryLauncher`。
+- 刺針貼圖在 FFF 的 `1.7/Missiles/Textures/Things/Weapon/FFF_Stinger`，雷達貼圖在本模組的 `Textures/Things/Building/Security/ROCA/Radar_*`（頭部、三腳架、收起的背包與選單圖示，仿刺針小組使用的 PSTAR，由 `Source/Art/krita_radar.py` 產生）；發射具的背負貼圖以 Krita 重畫（`Source/Art/krita_stinger.py`、`Source/Art/Krita/Stinger_Worn_*.kra`），發射特效改用 FFF 的，點火音效改用原版 `Shot_IncendiaryLauncher`。
 - 三項都在 `TableMachining` 製作，需 `ROCA_Research_B`（啟用 DMSE 時刺針改依 DMSE 的研究）；都不可交易，也不能捐贈。
 - 實測預警時間 640 ticks。射手瞄準 90 ticks、每次發射後冷卻 300 ticks，所以一名射手對同一批空投最多射兩枚。射擊 14 級時每枚命中率約 50%。
 - CE 的射擊精度尺度不同（約 2～2.8），FFF 直接相乘會讓命中率變成 100%，所以 FFF 的 CE 補丁把 `maxHitChance` 降為 0.24，DMSE 也一併套用。
@@ -613,7 +613,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 - 彈藥每 30 天一次；CE 每人 180 發（360～3600），5.56、7.62、9mm 共用配額。40mm 沒有 FMJ，目前不能申請。
 - 舊存檔的配屬排會轉成虛編排。
 
-## 11. 依國軍現實編制的後續規劃
+## 11. 依現實編制的後續規劃
 
 2026-12-23 查證。來源標記：**[官]** 國防部刊物或官員發言；**[報]** 新聞報導；**[網]** 論壇或百科，僅供參考。編制近年變動頻繁，本節取「有哪些兵種、各做什麼」，不追求員額正確。
 

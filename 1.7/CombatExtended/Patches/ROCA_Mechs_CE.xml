@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    國軍無人機械體（ROCA_Mechs.xml / ROCA_Mechs_Weapons.xml）的 CE 相容。
-    本資料夾只在 Combat Extended 啟用時載入。
-    - 車載重機槍：.50 BMG；低壓加農砲：90mm 戰車砲彈（HE）。兩者用 CE 彈匣，敵方 PawnKind 以 LoadoutPropertiesExtension 帶彈。
-    - 遙控輕機槍子砲塔：不掛 CE 彈匣，改由 FortifiedCE.CompProperties_TurretProjectileCE 從機體背包扣 7.62 NATO。
-    - 飛彈技能改用 CE 彈頭（ROCA_Bullet_GuidedMissile_CE），榴彈技能改用 CE 的 40x46mm HE；原版投射物的穿甲在 CE 尺度下幾乎為零。
--->
 <Patch>
 
   <Operation Class="PatchOperationSequence">
@@ -199,49 +192,6 @@
         <weaponTags>
           <li>NoSwitch</li>
           <li>ROCA_MechMountedHMG</li>
-        </weaponTags>
-      </li>
-
-      <!-- ===================== 低壓加農砲 (90mm) ===================== -->
-      <li Class="CombatExtended.PatchOperationMakeGunCECompatible">
-        <defName>ROCA_MechGun_LowPressureCannon</defName>
-        <statBases>
-          <Mass>0</Mass>
-          <Bulk>0</Bulk>
-          <RangedWeapon_Cooldown>1.0</RangedWeapon_Cooldown>
-          <SightsEfficiency>2.0</SightsEfficiency>
-          <ShotSpread>0.02</ShotSpread>
-          <SwayFactor>1.0</SwayFactor>
-        </statBases>
-        <Properties>
-          <recoilAmount>2.0</recoilAmount>
-          <verbClass>CombatExtended.Verb_ShootCE</verbClass>
-          <hasStandardCommand>true</hasStandardCommand>
-          <defaultProjectile>Bullet_90mmCannonShell_HE</defaultProjectile>
-          <warmupTime>2.5</warmupTime>
-          <range>62</range>
-          <minRange>3.9</minRange>
-          <burstShotCount>1</burstShotCount>
-          <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
-          <soundCast>Shot_TurretSniper</soundCast>
-          <soundCastTail>GunTail_Heavy</soundCastTail>
-          <muzzleFlashScale>16</muzzleFlashScale>
-          <recoilPattern>Mounted</recoilPattern>
-          <targetParams>
-            <canTargetLocations>true</canTargetLocations>
-          </targetParams>
-        </Properties>
-        <AmmoUser>
-          <magazineSize>1</magazineSize>
-          <reloadTime>4.5</reloadTime>
-          <ammoSet>AmmoSet_90mmCannonShell</ammoSet>
-        </AmmoUser>
-        <FireModes>
-          <aiAimMode>AimedShot</aiAimMode>
-        </FireModes>
-        <weaponTags>
-          <li>NoSwitch</li>
-          <li>ROCA_MechMountedCannon</li>
         </weaponTags>
       </li>
 

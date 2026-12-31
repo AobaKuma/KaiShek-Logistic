@@ -32,7 +32,7 @@ namespace ROCALogistic
     }
 
     /// <summary>
-    /// One military rank (國軍官階). Ranks form a graph through <see cref="promoteFrom"/>, so the
+    /// One military rank (官階). Ranks form a graph through <see cref="promoteFrom"/>, so the
     /// enlisted/NCO ladder and the officer ladder can be separate and joined by a commission step.
     /// The colony's soldier head count caps the highest rank anyone can reach.
     /// </summary>

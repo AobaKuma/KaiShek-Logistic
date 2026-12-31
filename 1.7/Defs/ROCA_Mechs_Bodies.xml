@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ===================================================================
-       國軍機械體用身體（全部使用原版機械部位，不依賴 DMS）。
-       人形機器人沿用 ROCA_PLAN_Synthroid.xml 的 ROCA_PLAN_SynthroidBody。
-  ==================================================================== -->
-
   <!-- 輕型機器狗：四足、無頸，感測頭直接裝在機身前端 -->
   <BodyDef>
     <defName>ROCA_MechBody_LightDogge</defName>

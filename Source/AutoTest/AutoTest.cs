@@ -7970,12 +7970,12 @@ namespace ROCA_AutoTest
             Check(errors.Count == errorsBefore, "No errors", string.Join(" | ", errors.Skip(errorsBefore)));
         }
 
-        /// <summary>The armoured walker's three main guns: how often each is issued, how it sits on the hull from four sides, and a live shot with each at a wall.</summary>
+        /// <summary>The armoured walker's two main guns: how often each is issued, how it sits on the hull from four sides, and a live shot with each at a wall.</summary>
         private static IEnumerable<int> WalkerGuns(Map map, Faction faction)
         {
             Section("Armoured walker guns");
             PawnKindDef kind = DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_ArmouredWalker");
-            string[] names = { "ROCA_MechGun_LowPressureCannon", "ROCA_MechGun_RecoillessGun", "ROCA_MechGun_LightRapidGun" };
+            string[] names = { "ROCA_MechGun_RecoillessGun", "ROCA_MechGun_LightRapidGun" };
             Pawn Make() => PawnGenerator.GeneratePawn(new PawnGenerationRequest(kind, faction, PawnGenerationContext.NonPlayer, mustBeCapableOfViolence: true));
             Dictionary<string, int> issued = names.ToDictionary(n => n, n => 0);
             for (int i = 0; i < 80; i++)
@@ -7985,8 +7985,9 @@ namespace ROCA_AutoTest
                 issued[gun] = issued.TryGetValue(gun, out int n) ? n + 1 : 1;
                 p.Destroy();
             }
-            Check(issued.Count == 3 && names.All(n => issued[n] > 0), "Walkers are issued all three guns and nothing else", string.Join(", ", issued.Select(x => x.Key + " " + x.Value)));
-            Check(issued[names[0]] >= issued[names[2]], "The low-pressure cannon is the usual one");
+            Check(issued.Count == 2 && names.All(n => issued[n] > 0), "Walkers are issued both guns and nothing else", string.Join(", ", issued.Select(x => x.Key + " " + x.Value)));
+            string saved = BackCompatibility.BackCompatibleDefName(typeof(ThingDef), "ROCA_MechGun_LowPressureCannon");
+            Check(saved == names[0], "The removed low-pressure cannon loads from an old save as the recoilless gun", saved);
 
             Check(CellFinder.TryFindRandomCellNear(map.Center, map, 80, c => CellRect.CenteredOn(c, 15).InBounds(map)
                 && CellRect.CenteredOn(c, 15).Cells.All(x => !x.Fogged(map) && x.GetEdifice(map) == null && x.Walkable(map) && !x.GetTerrain(map).IsWater), out IntVec3 center), "Found a range for the walkers");
@@ -8003,7 +8004,7 @@ namespace ROCA_AutoTest
                 return p;
             }
             List<Pawn> line = new List<Pawn>();
-            for (int g = 0; g < 3; g++) { for (int r = 0; r < 4; r++) { line.Add(Armed(names[g], center + new IntVec3(-9 + r * 6, 0, 5 - g * 5), new Rot4(r))); } }
+            for (int g = 0; g < names.Length; g++) { for (int r = 0; r < 4; r++) { line.Add(Armed(names[g], center + new IntVec3(-9 + r * 6, 0, 5 - g * 5), new Rot4(r))); } }
             Find.Selector.ClearSelection();
             Find.CameraDriver.SetRootPosAndSize(center.ToVector3Shifted(), 11f);
             yield return SettleFrames;

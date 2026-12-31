@@ -106,7 +106,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `130_Type59` | 59 式區域指揮機、59 式機兵、裝甲步行者（列）各四個方向（欄），比對貼圖、塗裝與大小，車身右側掛 ZPL94 主砲、砲塔頂有高射機槍（`-Only type59`） |
 | `132_Type59_MainGun`、`133_Type59_Impact` | 59 式以 ZPL94 主砲射擊 18 格外的牆：原版是穩定翼脫殼穿甲彈（彈托脫落），CE 是 CE 自帶的 105mm 砲彈，以及命中瞬間（`-Only type59`） |
 | `131_Type59_RoofGun` | 背對目標的 59 式只靠砲塔頂的高射機槍，自行轉向並射擊（`-Only type59`；加 `-CombatExtended` 可測 CE） |
-| `40_ArmouredWalker_Guns` | 裝甲步行者的三種主武器（列）與四個方向（欄）；`41_ArmouredWalker_Fires_*` 為各砲射擊瞬間。報告另列 80 臺的配發比例與實射結果（`-Only walkerguns`） |
+| `40_ArmouredWalker_Guns` | 裝甲步行者的兩種主武器（列）與四個方向（欄）；`41_ArmouredWalker_Fires_*` 為各砲射擊瞬間。報告另列 80 臺的配發比例與實射結果（`-Only walkerguns`） |
 | `41a_Carrier_LoiterButton`～`41d_Carrier_EnemyLoiter` | 玩家的機槍運載車發射輕型巡飛彈：按鈕、升空、俯衝；另檢查兩發命中、打完停用、殖民者裝填、對空地盤旋後落下、機槍與導引飛彈不受影響、舊存檔的車補上技能、尾焰貼著彈尾、敵方的車自行發射兩發（不打屋頂下的人與建築，玩家的車不自動發射）（`-Only carrier`，可加 `-CombatExtended`） |
 | `25_RadioBackpack` | 背負式無線電（KY-38）的穿戴外觀：五種體型（欄）、四個方向（列）（`-Only radio`） |
 | `21a`／`21b_GasMask_*` | T3-75 面具收起／戴上：應在臉、鬍子、頭髮之上，頭盔之下；上排戴頭盔、下排未戴，各四個方向。`23a`／`23b` 為 T3-102（僅 CE） |

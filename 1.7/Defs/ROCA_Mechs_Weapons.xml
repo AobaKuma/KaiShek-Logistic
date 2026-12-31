@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ===================================================================
-       國軍機械體的專用武器、飛彈彈藥與技能（原版數值；CE 數值見
-       1.7/CombatExtended/Patches/ROCA_Mechs_CE.xml）。
-       車載武器 destroyOnDrop，只有對應武器標籤的機體能裝備。
-  ==================================================================== -->
-
   <ThingDef Name="ROCA_MechMountedGunBase" ParentName="BaseGun" Abstract="True">
     <tradeability>None</tradeability>
     <destroyOnDrop>true</destroyOnDrop>
@@ -86,64 +80,8 @@
     </weaponTags>
   </ThingDef>
 
-  <!-- ============ 裝甲步行者：低壓加農砲 ============ -->
-  <ThingDef ParentName="BaseBullet">
-    <defName>ROCA_Bullet_LowPressureCannon</defName>
-    <label>low-pressure cannon shell</label>
-    <graphicData>
-      <texPath>Things/Projectile/Bullet_Big</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <drawSize>1.4</drawSize>
-    </graphicData>
-    <thingClass>Projectile_Explosive</thingClass>
-    <projectile>
-      <damageDef>Bomb</damageDef>
-      <damageAmountBase>45</damageAmountBase>
-      <armorPenetrationBase>0.8</armorPenetrationBase>
-      <explosionRadius>2.4</explosionRadius>
-      <speed>60</speed>
-    </projectile>
-  </ThingDef>
-
-  <ThingDef ParentName="ROCA_MechMountedGunBase">
-    <defName>ROCA_MechGun_LowPressureCannon</defName>
-    <label>low-pressure cannon</label>
-    <description>A short-barrelled, low-pressure cannon firing high-explosive shells, used to clear obstacles and knock out fortifications at the front of an amphibious landing.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
-    <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_LowPressureCannon</texPath>
-      <drawSize>2.2</drawSize>
-    </graphicData>
-    <statBases>
-      <AccuracyTouch>0.50</AccuracyTouch>
-      <AccuracyShort>0.70</AccuracyShort>
-      <AccuracyMedium>0.70</AccuracyMedium>
-      <AccuracyLong>0.55</AccuracyLong>
-      <RangedWeapon_Cooldown>4.5</RangedWeapon_Cooldown>
-    </statBases>
-    <verbs>
-      <li>
-        <verbClass>Verb_Shoot</verbClass>
-        <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>ROCA_Bullet_LowPressureCannon</defaultProjectile>
-        <warmupTime>2.5</warmupTime>
-        <range>32.9</range>
-        <minRange>3.9</minRange>
-        <burstShotCount>1</burstShotCount>
-        <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
-        <soundCast>Shot_TurretSniper</soundCast>
-        <soundCastTail>GunTail_Heavy</soundCastTail>
-        <muzzleFlashScale>16</muzzleFlashScale>
-        <!-- 爆炸彈必須大於 0（原版設定檢查）；0.5 以下不啟用強制偏移，命中照上面的精準度 -->
-        <forcedMissRadius>0.1</forcedMissRadius>
-      </li>
-    </verbs>
-    <weaponTags>
-      <li>ROCA_MechMountedCannon</li>
-    </weaponTags>
-  </ThingDef>
-
   <!-- ============ 裝甲步行者：野戰無後座力砲（主武器選項，反裝甲） ============
-       三種主武器共用標籤 ROCA_MechMountedCannon，生成時依 generateCommonality 抽一種；
+       兩種主武器共用標籤 ROCA_MechMountedCannon，生成時依 generateCommonality 抽一種；
        貼圖：Source/Art/krita_mech_guns.py。 -->
   <ThingDef ParentName="BaseBullet">
     <defName>ROCA_Bullet_RecoillessGun</defName>
@@ -166,7 +104,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechGun_RecoillessGun</defName>
     <label>field recoilless gun</label>
-    <description>A light field recoilless gun moved from its tripod to a walker mount, with a spotting rifle over the barrel. Its shaped-charge shells reach further and pierce far more armor than the low-pressure cannon's, but burst over a small area, and each shot throws up a cloud of dust behind the gun.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A light field recoilless gun moved from its tripod to a walker mount, with a spotting rifle over the barrel. Its shaped-charge shells pierce heavy armor at long range, but burst over a small area, and each shot throws up a cloud of dust behind the gun.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
     <generateCommonality>0.6</generateCommonality>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_RecoillessGun</texPath>

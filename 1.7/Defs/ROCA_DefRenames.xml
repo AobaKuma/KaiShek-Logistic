@@ -78,6 +78,17 @@
         <oldDefName>Make_ROCA_Kestrel2</oldDefName>
         <newDefName>Make_ROCA_KestrelII</newDefName>
       </li>
+      <!-- 低壓加農砲已移除，由裝甲步行者的野戰無後座力砲取代 -->
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_MechGun_LowPressureCannon</oldDefName>
+        <newDefName>ROCA_MechGun_RecoillessGun</newDefName>
+      </li>
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_Bullet_LowPressureCannon</oldDefName>
+        <newDefName>ROCA_Bullet_RecoillessGun</newDefName>
+      </li>
     </renames>
   </Fortified.DefRenameDef>
 </Defs>

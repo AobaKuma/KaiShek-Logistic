@@ -5,7 +5,7 @@
 
   <ROCA_BS_LostRecruit.title>迷茫的新兵</ROCA_BS_LostRecruit.title>
   <ROCA_BS_LostRecruit.titleShort>新兵</ROCA_BS_LostRecruit.titleShort>
-  <ROCA_BS_LostRecruit.description>在某大學機械系畢業之後因為經濟因素加入國軍成為新兵，不過經常因為天兵行為被罵。但是意外地會製作一些小東西應付奇怪的故障，只是有時候東西會壞掉，因而需要把它藏起來。</ROCA_BS_LostRecruit.description>
+  <ROCA_BS_LostRecruit.description>在某大學機械系畢業之後因為經濟因素加入軍隊成為新兵，不過經常因為天兵行為被罵。但是意外地會製作一些小東西應付奇怪的故障，只是有時候東西會壞掉，因而需要把它藏起來。</ROCA_BS_LostRecruit.description>
 
   <ROCA_BS_Corpsman.title>衛生兵</ROCA_BS_Corpsman.title>
   <ROCA_BS_Corpsman.titleShort>衛生兵</ROCA_BS_Corpsman.titleShort>
@@ -25,7 +25,7 @@
 
   <ROCA_BS_VolunteerSoldier.title>志願役士兵</ROCA_BS_VolunteerSoldier.title>
   <ROCA_BS_VolunteerSoldier.titleShort>志願役</ROCA_BS_VolunteerSoldier.titleShort>
-  <ROCA_BS_VolunteerSoldier.description>高中時期受國軍人才招募中心的招募文宣吸引，畢業後以社會青年身份成為志願役士兵。然而新訓後對部隊內的生活大失所望，因此也對未來感到一片迷茫。</ROCA_BS_VolunteerSoldier.description>
+  <ROCA_BS_VolunteerSoldier.description>高中時期受人才招募中心的招募文宣吸引，畢業後以社會青年身份成為志願役士兵。然而新訓後對部隊內的生活大失所望，因此也對未來感到一片迷茫。</ROCA_BS_VolunteerSoldier.description>
 
   <ROCA_BS_SlackerHazed.title>茫茫兵</ROCA_BS_SlackerHazed.title>
   <ROCA_BS_SlackerHazed.titleShort>士兵</ROCA_BS_SlackerHazed.titleShort>
@@ -37,11 +37,11 @@
 
   <ROCA_BS_VeteranCook.title>老練伙房兵</ROCA_BS_VeteranCook.title>
   <ROCA_BS_VeteranCook.titleShort>伙房兵</ROCA_BS_VeteranCook.titleShort>
-  <ROCA_BS_VeteranCook.description>因為在校成績不理想無法正常畢業而找不到工作，只好加入國軍。分發部隊後因沒有任何專長，被丟到伙房裡打雜；幾年下來從伙房中學到不少好手藝，完全能準時出菜——而飯菜只要吃不死人就好。</ROCA_BS_VeteranCook.description>
+  <ROCA_BS_VeteranCook.description>因為在校成績不理想無法正常畢業而加入軍隊。分發部隊後因沒有任何專長被丟到伙房裡打雜；幾年下來從伙房中學到不少好手藝，完全能準時出菜...而飯菜只要吃不死人就沒問題。</ROCA_BS_VeteranCook.description>
 
   <ROCA_BS_OldHandNCO.title>老油條士官</ROCA_BS_OldHandNCO.title>
-  <ROCA_BS_OldHandNCO.titleShort>士官</ROCA_BS_OldHandNCO.titleShort>
-  <ROCA_BS_OldHandNCO.description>軍中極品——老油條。什麼技能都會，各種良肥爽差都有[PAWN_possessive]一份，但就是從不做事，只會在旁邊監督、出一張嘴；出事先切割烙跑，有好處全往自己撈。</ROCA_BS_OldHandNCO.description>
+  <ROCA_BS_OldHandNCO.titleShort>老油條</ROCA_BS_OldHandNCO.titleShort>
+  <ROCA_BS_OldHandNCO.description>什麼技能都會因此各種良肥爽差都有[PAWN_possessive]一份，但就是從不做事只會在旁邊監督、出一張嘴；出事先切割烙跑，有好處全往自己撈。</ROCA_BS_OldHandNCO.description>
 
   <ROCA_BS_StrangeDeserter.title>奇怪的逃兵</ROCA_BS_StrangeDeserter.title>
   <ROCA_BS_StrangeDeserter.titleShort>逃兵</ROCA_BS_StrangeDeserter.titleShort>
@@ -51,7 +51,7 @@
   <ROCA_BS_WarSurvivor.titleShort>生還者</ROCA_BS_WarSurvivor.titleShort>
   <ROCA_BS_WarSurvivor.description>在經歷傷亡無數的殘酷戰爭後，[PAWN_pronoun]唯一能做的就是為了活下去而不惜代價：學會了狩獵、為自己煮飯與製作救生工具，但也因此導致個性變得古怪。</ROCA_BS_WarSurvivor.description>
 
-  <ROCA_BS_Recruiter.title>國軍招募員</ROCA_BS_Recruiter.title>
+  <ROCA_BS_Recruiter.title>招募員</ROCA_BS_Recruiter.title>
   <ROCA_BS_Recruiter.titleShort>招募員</ROCA_BS_Recruiter.titleShort>
   <ROCA_BS_Recruiter.description>[PAWN_nameDef]穿著筆挺的制服，不拿武器，而是帶著厚厚的招募傳單，專門鎖定前來殖民地的訪客或新來者，向他們推銷軍旅生活。[PAWN_possessive]口中滿是「榮譽、穩定與保障」，試圖說服任何路過的對象加入軍隊的行列。</ROCA_BS_Recruiter.description>
 
@@ -61,7 +61,7 @@
 
   <ROCA_BS_LiangshanGhost.title>涼山特勤隊</ROCA_BS_LiangshanGhost.title>
   <ROCA_BS_LiangshanGhost.titleShort>涼山鬼</ROCA_BS_LiangshanGhost.titleShort>
-  <ROCA_BS_LiangshanGhost.description>[PAWN_nameDef]來自山地特戰單位，訓練嚴苛，善於叢林、山岳與極端環境作戰。[PAWN_pronoun]行動迅速、紀律嚴明，常被派遣執行高風險的斬首或突擊任務。</ROCA_BS_LiangshanGhost.description>
+  <ROCA_BS_LiangshanGhost.description>[PAWN_nameDef]在訓練嚴苛的特戰單位服務，善於叢林、山岳與極端環境作戰。[PAWN_pronoun]被多次派遣執行高風險的斬首或突擊任務。</ROCA_BS_LiangshanGhost.description>
 
   <ROCA_BS_OfficerCadet.title>軍校預官</ROCA_BS_OfficerCadet.title>
   <ROCA_BS_OfficerCadet.titleShort>預校生</ROCA_BS_OfficerCadet.titleShort>
@@ -87,7 +87,7 @@
 
   <ROCA_BS_VillageKid.title>眷村囝仔</ROCA_BS_VillageKid.title>
   <ROCA_BS_VillageKid.titleShort>眷村童</ROCA_BS_VillageKid.titleShort>
-  <ROCA_BS_VillageKid.description>[PAWN_nameDef]在擁擠的眷村裡長大，從小聽著老兵講述沙場往事，吃著大鍋飯。[PAWN_pronoun]學會了用一張嘴化解麻煩，也懂得把一份配給變出一桌菜。</ROCA_BS_VillageKid.description>
+  <ROCA_BS_VillageKid.description>[PAWN_nameDef]在擁擠的眷村裡長大，從小吃著大鍋飯聽老兵講述沙場往事。[PAWN_pronoun]學會了用一張嘴化解麻煩，也懂得把一份配給變出一桌菜。</ROCA_BS_VillageKid.description>
 
   <ROCA_BS_ScoutTroop.title>童軍團員</ROCA_BS_ScoutTroop.title>
   <ROCA_BS_ScoutTroop.titleShort>童軍</ROCA_BS_ScoutTroop.titleShort>

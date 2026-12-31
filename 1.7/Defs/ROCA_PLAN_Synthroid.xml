@@ -1,19 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- ===================================================================
-       PLAN 人形合成機兵（共軍人型機器人）
-       以 Ascension Megacorp 的 M88 "Rocky"（USAC_Mech_Rocky）為模板複製，
-       不依賴 USAC：父類、身體、渲染樹全部獨立定義於本檔。
-       與原版差異：
-         - 身體 ROCA_PLAN_SynthroidBody 改為純機械部位（無脊椎/胃/肺/肝/骨骼/顎）。
-         - 移除 USAC 專屬元件（MechReadiness、USAC 交易標籤、USAC 生命階段）。
-         - 渲染樹移除「頭部斷頸」節點：原版 HasHead 只認 BodyPartDefOf.Head，
-           改成 MechanicalHead 後斷頸貼圖會永遠被畫出；FFF 的頭部節點本身不檢查 HasHead。
-       貼圖 Things/Pawn/Mechanoid/ROCA/PLANSynthroid(Head) 目前為 Rocky 原圖的佔位複本，
-       塗裝遮罩由 Source/Art/plan_synthroid_masks.py 產生。原本另外定義的機器人形（ROCA_Mech_Robot）已併入本檔。
-  ==================================================================== -->
-
   <!-- ==================== 身體：純機械人形 ==================== -->
   <BodyDef>
     <defName>ROCA_PLAN_SynthroidBody</defName>
@@ -550,10 +537,7 @@
   </ThingDef>
 
   <!-- ==================== 兵種 ==================== -->
-  <!-- 武器與服裝都用專屬來源，避免抽到國軍（ROCA）自己的制式裝備：
-       - 武器標籤 ROCA_PLANSynthroid_* 由 Patches/ROCA_PLANSynthroid_Weapons.xml 掛到原版槍械上；
-         載入 PLA-Armory 時由 Patches/ROCA_PLANSynthroid_PLAArmory.xml 改為 PLA 制式武器。
-       - 服裝不用 apparelTags（IndustrialMilitaryBasic 會抽到國軍迷彩服與軍官禮服），改以 apparelRequired 指定原版防彈裝。 -->
+
   <PawnKindDef Name="ROCA_PLANSynthroidKindBase" Abstract="True">
     <label>NORIMCO synthroid</label>
     <race>ROCA_Mech_PLANSynthroid</race>

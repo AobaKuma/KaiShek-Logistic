@@ -197,10 +197,7 @@
     <expandingIconDrawSize>1.6</expandingIconDrawSize>
   </WorldObjectDef>
 
-  <!-- ======================= 小蜜蜂運輸機（聯絡運輸機的民間改裝版） =======================
-       參考跟著部隊跑的「小蜜蜂」藍色發財車與國軍福利車：發財車藍、鐵皮貨斗、掀起的側板棚、兩層零食架與保冷箱、白底紅字圓牌。
-       停在地上時棚子掀開（TransportShuttleCanteen），起降途中側板收起（TransportShuttleCanteen_Flying）。
-       除了外觀、名稱與交易，其餘都沿用聯絡運輸機；由 Source/Art/krita_liaison_transport_canteen.py 產生。 -->
+  <!-- ======================= 小蜜蜂運輸機（聯絡運輸機的民間改裝版） ======================= -->
 
   <TransportShipDef>
     <defName>ROCA_Ship_CanteenTransport</defName>

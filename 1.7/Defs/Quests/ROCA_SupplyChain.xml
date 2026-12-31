@@ -74,7 +74,7 @@
     <drawerType>MapMeshOnly</drawerType>
   </ThingDef>
 
-  <!-- ========== 發包單位名稱（國軍後勤單位風格） ========== -->
+  <!-- ========== 發包單位名稱 ========== -->
   <RulePackDef>
     <defName>ROCA_SupplyChainIssuer</defName>
     <rulePack>
