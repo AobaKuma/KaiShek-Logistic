@@ -310,7 +310,7 @@ namespace ROCA_Stage
                         CellRect rect = l.Words.Count > 2 ? new CellRect(Origin.x + l.I(2), Origin.z + l.I(3), l.I(4), l.I(5)) : Area;
                         foreach (IntVec3 c in rect.ClipInsideMap(Map)) { Map.terrainGrid.SetTerrain(c, DefDatabase<TerrainDef>.GetNamed(l[1])); }
                         break;
-                    case "pawn":        // pawn <id> <kind> <faction> <x> <z> <N|E|S|W> [weapon= wear=a,b off=a,b bare=1 seed= gender= drafted=0]
+                    case "pawn":        // pawn <id> <kind> <faction> <x> <z> <N|E|S|W> [weapon= wear=a,b off=a,b bare=1 seed= gender= drafted=0 bed= berth=]
                         Pawn p = MakePawn(l);
                         GenSpawn.Spawn(p, Cell(l.F(4), l.F(5)), Map, Facing(l[6]), WipeMode.Vanish);
                         p.jobs?.StopAll();
@@ -450,6 +450,15 @@ namespace ROCA_Stage
         {
             switch (l[0])
             {
+                case "pawn" when things[l[1]] is Pawn sleeper && l.S("bed") is string id:       // bed=<id> berth=<n>: asleep in it
+                    Building_Bed bed = (Building_Bed)things[id];
+                    sleeper.Position = bed.GetSleepingSlotPos((int)l.F("berth", 0f));
+                    sleeper.Notify_Teleported();
+                    Job sleep = JobMaker.MakeJob(JobDefOf.LayDown, bed);
+                    sleep.forceSleep = true;
+                    sleeper.jobs.StartJob(sleep, JobCondition.InterruptForced);
+                    log.Add(l[1] + " in bed: " + (sleeper.CurrentBed() == bed));
+                    break;
                 case "pawn" when things[l[1]] is Pawn own && l.Keys.ContainsKey("paint"):
                     // The Studio draws its actors itself, and then clothes with Fortified's paint come out below the skin: the game draws these.
                     standing[own] = new Vector2(Origin.x + l.F(4), Origin.z + l.F(5));

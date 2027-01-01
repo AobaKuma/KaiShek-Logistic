@@ -412,6 +412,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in OutpostConditions(map, officer)) { yield return w; }
             }
+            if (Wanted("containers"))
+            {
+                foreach (int w in ContainerUnlockSection(map)) { yield return w; }
+            }
             if (Wanted("rewards"))
             {
                 foreach (int w in RewardChoices(map, officer)) { yield return w; }
@@ -444,6 +448,10 @@ namespace ROCA_AutoTest
             if (Wanted("walkerguns"))
             {
                 foreach (int w in WalkerGuns(map, Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN))) { yield return w; }
+            }
+            if (Wanted("walkersmoke"))
+            {
+                foreach (int w in WalkerSmoke(map, Find.FactionManager.FirstFactionOfDef(ROCA_DMCMission_DefOf.ROCA_PLAN))) { yield return w; }
             }
             if (Wanted("pawnkinds"))
             {
@@ -597,6 +605,10 @@ namespace ROCA_AutoTest
                 CombatExtendedAudit();
                 CombatExtendedSupplyChain(map);
                 CombatExtendedLive(map);
+            }
+            if (Wanted("atgm"))
+            {
+                foreach (int w in AtgmSection(map)) { yield return w; }
             }
             if (Wanted("launchfx"))
             {
@@ -2074,13 +2086,14 @@ namespace ROCA_AutoTest
 
             // The way up, in every direction: nose, movement and flame in one line, and off the top of the screen
             foreach (int w in Settle()) { yield return w; }
-            Find.CameraDriver.SetRootPosAndSize(field.ToVector3Shifted() + new Vector3(0f, 0f, 6f), 17f);
+            IntVec3 row = new IntVec3(Mathf.Clamp(field.x, 22, map.Size.x - 23), 0, field.z);   // the range may lie at the edge of the map
+            Find.CameraDriver.SetRootPosAndSize(row.ToVector3Shifted() + new Vector3(0f, 0f, 6f), 17f);
             List<Fortified.Projectile_MissileLaunch> rising = new List<Fortified.Projectile_MissileLaunch>();
             IntVec3[] aims = { new IntVec3(30, 0, 0), new IntVec3(-30, 0, 0), new IntVec3(0, 0, -30), new IntVec3(0, 0, 30), new IntVec3(20, 0, 20), new IntVec3(30, 0, 0) };
             for (int k = 0; k < aims.Length; k++)
             {
                 bool stinger = k == aims.Length - 1;
-                IntVec3 cell = field + new IntVec3(-20 + k * 8, 0, 0);
+                IntVec3 cell = row + new IntVec3(-20 + k * 8, 0, 0);
                 rising.Add((Fortified.Projectile_MissileLaunch)Fortified.MissileProjectileMaker.LaunchLocalReentry(ThingDef.Named(stinger ? "FFF_Launch_Stinger" : "ROCA_Launch_Javelin"),
                     cell, map, Rot4.FromAngleFlat(aims[k].AngleFlat), null, stinger ? null : new Fortified.LocalReentry { aimCell = cell + aims[k], origin = cell }));
             }
@@ -8002,6 +8015,11 @@ namespace ROCA_AutoTest
                     p.kindDef.defName + "'s main gun follows the hull's size and colour", "gun " + g?.drawSize + " " + g?.Color + " at " + mount.GetOffsetByRot() + ", hull " + hull.drawSize + " " + hull.Color);
             }
             foreach (int w in Shot("130_Type59")) { yield return w; }
+            // Facing west the gun is behind the hull: far enough that the Animation Studio, which squeezes a pawn's heights together, still tells them apart, but within the pawns' own layer.
+            float slot = (AltitudeLayer.Pawn.AltitudeFor() - ((AltitudeLayer)((int)AltitudeLayer.Pawn - 1)).AltitudeFor()) / Altitudes.AltInc;
+            List<string> layers = line.Take(8).Select(p => p.Rotation.ToStringHuman() + " " + p.GetComp<Fortified.CompVehicleWeapon>().Props.drawData.LayerForRot(p.Rotation, 1f)).ToList();
+            Check(line.Take(8).All(p => p.GetComp<Fortified.CompVehicleWeapon>().Props.drawData.LayerForRot(p.Rotation, 1f) is float layer && (p.Rotation == Rot4.West ? layer <= -5f && layer > 1f - slot : layer > 0f && layer < 0.2f)),
+                "The main gun is well under the hull facing west, else between hull and roof gun", string.Join(", ", layers) + "; pawn layer is " + slot.ToString("0.#") + " high");
             foreach (Pawn p in line) { p.Destroy(); }
 
             Pawn shooter = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_Type59Tank"), faction, PawnGenerationContext.NonPlayer, map.Tile));
@@ -8022,8 +8040,15 @@ namespace ROCA_AutoTest
             Check(ce59 ? round.defName.StartsWith("Bullet_105x617mmRCannonShell_") : round.defName == "ROCA_Bullet_ZPL94" && round.graphicData.texPath.EndsWith("Bullet_105mmSabot"), ce59 ? "The main gun is loaded with CE's own 105mm tank shell" : "The main gun is loaded with the fin-stabilized sabot shell", round.defName + ", " + round.label);
             foreach (int w in FireMainGun(map, shooter, "132_Type59_MainGun", "133_Type59_Impact")) { yield return w; }
 
+            foreach (int w in RoofGun(map, faction, "ROCA_Mech_Type59Tank", center, "131_Type59_RoofGun")) { yield return w; }
+            Check(errors.Count == errorsBefore, "No errors", string.Join(" | ", errors.Skip(errorsBefore)));
+        }
+
+        /// <summary>The Type 54 on the roof of a mech: it picks a target, turns to it while the hull faces away, fires, and is drawn pointing where it aims.</summary>
+        private static IEnumerable<int> RoofGun(Map map, Faction faction, string kindName, IntVec3 center, string shot)
+        {
             // The roof gun picks its own target: a hostile mechanoid nearby, or a colonist if NORIMCO is at war with the player. The tank always faces away from it.
-            Pawn tank = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_Type59Tank"), faction, PawnGenerationContext.NonPlayer, map.Tile));
+            Pawn tank = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed(kindName), faction, PawnGenerationContext.NonPlayer, map.Tile));
             GenSpawn.Spawn(tank, center + new IntVec3(-5, 0, 0), map, Rot4.South);
             tank.equipment.DestroyAllEquipment();   // only the roof gun may shoot
             Pawn target = PawnGenerator.GeneratePawn(new PawnGenerationRequest(DefDatabase<PawnKindDef>.GetNamed("Mech_CentipedeBlaster"), Faction.OfMechanoids, PawnGenerationContext.NonPlayer, map.Tile));
@@ -8054,13 +8079,13 @@ namespace ROCA_AutoTest
                         && Mathf.Abs(Mathf.DeltaAngle(gun.curRotation, tank.Rotation.AsAngle - 90f)) > 90f;
                     aim = "target " + gun.currentTarget + " at " + (gun.currentTarget.IsValid ? (gun.currentTarget.Cell.ToVector3Shifted() - tank.DrawPos).AngleFlat() : 0f) + ", gun aims " + (gun.curRotation + 90f) + ", tank faces " + tank.Rotation.ToStringHuman();
                     Find.CameraDriver.SetRootPosAndSize(tank.DrawPos + new Vector3(3f, 0f, 0f), 7f);
-                    foreach (int w in Shot("131_Type59_RoofGun", 0.1)) { yield return w; }
+                    foreach (int w in Shot(shot, 0.1)) { yield return w; }
                 }
             }
             Check(rounds.Count >= roofVerb.verbProps.burstShotCount, "The roof machine gun fires its burst of " + roofVerb.verbProps.burstShotCount + " by itself", rounds.Count + " rounds of " + roofVerb.GetProjectile()?.defName);
             // Facing west the game flips the picture, so what is drawn can point the other way while curRotation is right.
-            PawnRenderNode Find59(PawnRenderNode n) => n is Fortified.PawnRenderNode_SubTurretGun ? n : n.children?.Select(Find59).FirstOrDefault(x => x != null);
-            PawnRenderNode roofNode = Find59(tank.Drawer.renderer.renderTree.rootNode);
+            PawnRenderNode FindGun(PawnRenderNode n) => n is Fortified.PawnRenderNode_SubTurretGun ? n : n.children?.Select(FindGun).FirstOrDefault(x => x != null);
+            PawnRenderNode roofNode = FindGun(tank.Drawer.renderer.renderTree.rootNode);
             List<string> wrong = new List<string>();
             for (int r = 0; r < 4 && roofNode != null; r++)
             {
@@ -8074,7 +8099,6 @@ namespace ROCA_AutoTest
             Check(aimed, "It turns to the target while the tank faces another way", aim + lost);
             tank.Destroy();
             target.Destroy();
-            Check(errors.Count == errorsBefore, "No errors", string.Join(" | ", errors.Skip(errorsBefore)));
         }
 
         /// <summary>The armoured walker's two main guns: how often each is issued, how it sits on the hull from four sides, and a live shot with each at a wall.</summary>
@@ -8095,6 +8119,8 @@ namespace ROCA_AutoTest
             Check(issued.Count == 2 && names.All(n => issued[n] > 0), "Walkers are issued both guns and nothing else", string.Join(", ", issued.Select(x => x.Key + " " + x.Value)));
             string saved = BackCompatibility.BackCompatibleDefName(typeof(ThingDef), "ROCA_MechGun_LowPressureCannon");
             Check(saved == names[0], "The removed low-pressure cannon loads from an old save as the recoilless gun", saved);
+            saved = BackCompatibility.BackCompatibleDefName(typeof(ThingDef), "ROCA_MechTurret_RemoteLMG");
+            Check(saved == "ROCA_MechTurret_Type54AA", "The removed remote light machine gun loads from an old save as the Type 54", saved);
 
             Check(CellFinder.TryFindRandomCellNear(map.Center, map, 80, c => CellRect.CenteredOn(c, 15).InBounds(map)
                 && CellRect.CenteredOn(c, 15).Cells.All(x => !x.Fogged(map) && x.GetEdifice(map) == null && x.Walkable(map) && !x.GetTerrain(map).IsWater), out IntVec3 center), "Found a range for the walkers");
@@ -8122,6 +8148,13 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in FireMainGun(map, Armed(name, center + new IntVec3(-9, 0, 0), Rot4.East), "41_ArmouredWalker_Fires_" + name.Substring("ROCA_MechGun_".Length))) { yield return w; }
             }
+            int errorsBefore = errors.Count;
+            Pawn sample = Make();
+            Fortified.SubTurret roof = sample.TryGetComp<Fortified.CompMultipleTurretGun>()?.turrets.FirstOrDefault();
+            Check(roof?.turret?.def.defName == "ROCA_MechTurret_Type54AA", "The walker carries the Type 54 on its roof", (roof?.turret?.def.defName ?? "none") + ", carried " + string.Join(", ", sample.inventory.innerContainer.Select(x => x.def.defName + "x" + x.stackCount)));
+            sample.Destroy();
+            foreach (int w in RoofGun(map, faction, "ROCA_Mech_ArmouredWalker", center, "42_ArmouredWalker_RoofGun")) { yield return w; }
+            Check(errors.Count == errorsBefore, "No errors", string.Join(" | ", errors.Skip(errorsBefore)));
         }
 
         /// <summary>A mech's main gun against a wall 18 cells to its east; the mech and the wall are removed afterwards.</summary>

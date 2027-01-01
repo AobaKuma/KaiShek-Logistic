@@ -17,7 +17,7 @@ from PIL import Image
 VANILLA = 3 / 128
 HERE = os.path.dirname(os.path.abspath(__file__))
 # pictures not shown at one cell: drawSize in the Defs
-DRAW = {'Gun_ZPL94': 3.2, 'Gun_Type54AA': 2.0, 'Gun_T74': 1.25, 'Gun_T93K1': 1.25, 'Gun_Kestrel': 1.2, 'Gun_RecoillessGun': 2.4, 'Gun_LightRapidGun': 2.4, 'Gun_RemoteLMG': 1.5, 'Gun_ElephantTurret': 2}
+DRAW = {'Gun_ZPL94': 3.2, 'Gun_Type54AA': 2.0, 'Gun_T74': 1.25, 'Gun_T93K1': 1.25, 'Gun_Kestrel': 1.2, 'Gun_RecoillessGun': 2.4, 'Gun_LightRapidGun': 2.4, 'Gun_ElephantTurret': 2}
 A, S, B, G = 'Weapon/ROCA_AntiArmor/', '../../../_Fortified-Framework/1.7/Missiles/Textures/Things/Weapon/FFF_Stinger/', 'Building/Security/ROCA/', 'Item/Equipment/WeaponRanged/ROCA/'
 DRAWN = {A + 'Javelin_Launcher': 1.4, A + 'Javelin_Round': 1.2, A + 'Javelin_Missile': 1.33, A + 'TOW_Missile': 1.2,
          G + 'Gun_M72Rocket': 1, G + 'Gun_Kestrel2': 1.2, S + 'Launcher': 1.33, S + 'Missile': 1.33, B + 'TOW_Gun': 2.4, B + 'TOW_Base': 1.6, B + 'TOW_Icon': 1.6}

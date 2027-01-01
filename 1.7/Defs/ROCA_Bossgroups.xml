@@ -364,7 +364,7 @@
   <ThingDef ParentName="ROCA_IntelBase">
     <defName>ROCA_Intel_CipherKey</defName>
     <label>enemy cipher key</label>
-    <description>The key device a Type-59 assault mech uses to talk to its headquarters. With it the enemy command network can be read from the inside.\n\nCan be analyzed at a research bench.</description>
+    <description>The key device an assault walker uses to talk to its headquarters. With it the enemy command network can be read from the inside.\n\nCan be analyzed at a research bench.</description>
     <graphicData>
       <texPath>Things/Item/Special/ROCA/Intel_CipherKey</texPath>
       <graphicClass>Graphic_Single</graphicClass>

@@ -120,7 +120,7 @@ scene('06_armory', 3.5, lambda: ['ground ROCA_PalletFloor', [thing(f'a{i}', g, 2
 scene('07_enemy', 4.3, lambda: [
     'ground Soil', grass(50, 9, .5), mech('t', 'Mech_Type59Tank', 620, 540), mech('c', 'Mech_FieldCommandVehicle', 1060, 410), mech('w', 'Mech_ArmouredWalker', 1460, 430), mech('k', 'Mech_MGCarrier', 1060, 715),
     mech('g', 'Mech_MGWalker', 1460, 730), mech('s', 'Mech_PLANSynthroid_Rifle', 220, 480, 'S'), mech('d', 'Drone_LightDogge', 230, 760), aim('g', 200, 730),
-    fires((800, 290, .9), (1270, 560, .9), (390, 400, .8), (420, 840, .7), (1260, 850, .7)), smoke((840, 340, 200), (1250, 330, 200), (400, 360, 180), (1620, 560, 150), (1260, 800, 150))], 17.4)
+    fires((800, 290, .9), (1270, 670, .9), (390, 400, .8), (420, 840, .7)), smoke((840, 340, 200), (1250, 330, 200), (400, 360, 180), (1620, 560, 150), (1260, 800, 150))], 17.4)
 
 for n, k in (('1', 'Mech_FieldCommandVehicle'), ('2', 'Mech_ArmouredWalker'), ('3', 'Mech_Type59Tank')):
     scene('08_boss' + n, 1.9, lambda: ['ground Soil', grass(50, 9, .5), mech('b', k, 850, 480, 'W', 'weapon=ROCA_MechGun_LightRapidGun' if n == '2' else ''), fires((180, 250, .5), (1480, 300, .6)), smoke((250, 200, 200), (1400, 200, 200), (850, 100, 150))], 17.3)

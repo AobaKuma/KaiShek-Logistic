@@ -147,11 +147,11 @@ def machine(name, tex, cells, gun=None, gun_cells=1, at=(0, 0), paint=GREEN, gun
 
 cannon = tint(G('ZPL94'), GREEN, mask=False)
 turret = tint(G('ElephantTurret'), GREEN)
-lmg = (G('RemoteLMG'), 1.5, (439, 285))        # the walker's second gun, turns on a pivot at 40 %
+roof = (G('Type54AA'), 2.0, (323, 183))        # on the hatch ring of the walker's turret
 for i, paint in (('', GREEN),):
     machine('m_type59' + i, 'Type59Mech_east', 3.7, cannon, 3.2, (300, 313), paint, (G('Type54AA'), 2.0, (353, 209)))
-    machine('m_walker' + i, 'ArmouredWalker_east', 3.5, G('LightRapidGun'), 2.4, (272, 300), paint, behind=lmg)
-    machine('m_walker_rr' + i, 'ArmouredWalker_east', 3.5, G('RecoillessGun'), 2.4, (262, 282), paint, behind=lmg)
+    machine('m_walker' + i, 'ArmouredWalker_east', 3.5, G('LightRapidGun'), 2.4, (272, 300), paint, roof)
+    machine('m_walker_rr' + i, 'ArmouredWalker_east', 3.5, G('RecoillessGun'), 2.4, (262, 282), paint, roof)
     machine('m_carrier' + i, 'Elephant_east', 2.0, turret, 2.0, (276, 225), paint)
     machine('m_command' + i, 'FieldCommandVehicle_east', 3.2, turret, 2.0, (352, 229), paint)
     machine('m_mgwalker' + i, 'MGWalker_east', 1.75, G('T91MG'), 1.05, (272, 236), paint)

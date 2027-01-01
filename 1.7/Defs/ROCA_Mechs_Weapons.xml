@@ -208,43 +208,7 @@
     </modExtensions>
   </ThingDef>
 
-  <!-- ============ 裝甲步行者：遙控輕機槍砲塔（子砲塔） ============ -->
-  <ThingDef ParentName="ROCA_MechMountedGunBase">
-    <defName>ROCA_MechTurret_RemoteLMG</defName>
-    <label>remote light machine gun</label>
-    <description>A light machine gun in a small remote turret, used to keep infantry away from the vehicle.</description>
-    <graphicData>
-      <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_RemoteLMG</texPath>
-      <drawSize>1.5</drawSize>
-    </graphicData>
-    <statBases>
-      <AccuracyTouch>0.55</AccuracyTouch>
-      <AccuracyShort>0.62</AccuracyShort>
-      <AccuracyMedium>0.55</AccuracyMedium>
-      <AccuracyLong>0.40</AccuracyLong>
-      <RangedWeapon_Cooldown>2.2</RangedWeapon_Cooldown>
-    </statBases>
-    <verbs>
-      <li>
-        <verbClass>Verb_Shoot</verbClass>
-        <hasStandardCommand>true</hasStandardCommand>
-        <defaultProjectile>Bullet_AssaultRifle</defaultProjectile>
-        <warmupTime>1.0</warmupTime>
-        <range>28.9</range>
-        <burstShotCount>8</burstShotCount>
-        <ticksBetweenBurstShots>6</ticksBetweenBurstShots>
-        <soundCast>Shot_AssaultRifle</soundCast>
-        <soundCastTail>GunTail_Medium</soundCastTail>
-        <muzzleFlashScale>9</muzzleFlashScale>
-      </li>
-    </verbs>
-    <weaponTags>
-      <li>NoSwitch</li>
-      <li>ROCA_MechTurretLMG</li>
-    </weaponTags>
-  </ThingDef>
-
-  <!-- ============ 59 式機兵：ZPL94 105mm 戰車砲（主武器） ============
+  <!-- ============ 突擊步行者：ZPL94 105mm 戰車砲（主武器） ============
        貼圖為作者繪製的灰白底圖，砲口朝右、以畫布中心為轉軸；上機後的顏色與大小跟著車身（CompProperties_HullWeapon），
        下面的 color 只用在物品圖示。 -->
   <!-- 砲彈照搬古代機兵的 DMS_Bullet_JusticeGavel（125mm）：命中時先打出一道向後的錐形破片，再結算本體；特效在 ROCA_SabotEffects.xml -->
@@ -346,7 +310,7 @@
     </modExtensions>
   </ThingDef>
 
-  <!-- ============ 59 式機兵：高射機槍（子砲塔） ============
+  <!-- ============ 突擊步行者與裝甲步行者：高射機槍（子砲塔） ============
        貼圖由 Source/Art/type59_aagun.py 從作者的 Krita/Mech_Gun_Type54AA.kra 輸出，以畫布中心為轉軸 -->
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechTurret_Type54AA</defName>
@@ -438,6 +402,7 @@
     <graphicData>
       <texPath>Things/Projectile/ROCA/GuidedMissile</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.6</drawSize>
       <shaderType>TransparentPostLight</shaderType>
     </graphicData>
     <thingClass>Projectile_Explosive</thingClass>
@@ -469,6 +434,12 @@
         </SmokeCurve>
       </li>
     </comps>
+    <modExtensions>
+      <!-- 噴口＝彈尾：貼圖中心到彈尾的距離，改 drawSize 時要重算 -->
+      <li Class="ROCALogistic.TailExhaustExtension">
+        <distance>0.68</distance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <AbilityDef>
@@ -595,6 +566,59 @@
     <comps>
       <li Class="CompProperties_AbilityLaunchProjectile">
         <projectileDef>ROCA_Bullet_MechAPGrenade</projectileDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- ============ 煙霧彈發射具（技能） ============ -->
+  <!--
+    齊射四枚，落點與發射方向垂直，半徑與間距合起來約 14 格寬的煙幕。CE 也用這個投射物：沒有傷害，不需要換成 CE 的彈藥。
+    敵方的機體中彈受損後會自己發射（條件見 CompAbilityEffect_SmokeSalvo.AICanTargetNow）；玩家的機體只聽命令。
+  -->
+  <ThingDef ParentName="BaseBullet">
+    <defName>ROCA_Bullet_MechSmokeGrenade</defName>
+    <label>smoke grenade</label>
+    <graphicData>
+      <texPath>Things/Projectile/ShellSmoke</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.7</drawSize>
+    </graphicData>
+    <thingClass>Projectile_Explosive</thingClass>
+    <projectile>
+      <damageDef>Smoke</damageDef>
+      <explosionRadius>2.4</explosionRadius>
+      <postExplosionGasType>BlindSmoke</postExplosionGasType>
+      <speed>30</speed>
+      <arcHeightFactor>0.4</arcHeightFactor>
+      <shadowSize>0.3</shadowSize>
+      <screenShakeFactor>0.5</screenShakeFactor>
+    </projectile>
+  </ThingDef>
+
+  <AbilityDef>
+    <defName>ROCA_Ability_MechSmoke</defName>
+    <label>fire smoke grenades</label>
+    <description>Fire a salvo of four smoke grenades from the turret dischargers. They land side by side and lay a smoke screen across the line of fire, which makes shots through it less accurate and keeps turrets from locking on. The dischargers reload automatically over time.</description>
+    <iconPath>UI/Abilities/ROCA/SmokeGrenades</iconPath>
+    <aiCanUse>true</aiCanUse>
+    <!-- 原版只有「攻擊性」技能會在交戰時由 AI 選用 -->
+    <ai_IsOffensive>true</ai_IsOffensive>
+    <hostile>false</hostile>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>14.9</range>
+      <warmupTime>0.5</warmupTime>
+      <soundCast>Shot_IncendiaryLauncher</soundCast>
+      <targetParams>
+        <canTargetLocations>true</canTargetLocations>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_AbilitySmokeSalvo">
+        <projectileDef>ROCA_Bullet_MechSmokeGrenade</projectileDef>
+        <canTargetBosses>true</canTargetBosses>
       </li>
     </comps>
   </AbilityDef>

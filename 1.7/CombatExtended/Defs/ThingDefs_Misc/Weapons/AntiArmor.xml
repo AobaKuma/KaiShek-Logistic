@@ -7,8 +7,9 @@
     <defName>ROCA_Bullet_TOW</defName>
     <label>TOW missile</label>
     <graphicData>
-      <texPath>Things/Projectile/Missile/TOW2A</texPath>
+      <texPath>Things/Projectile/ROCA/TOW</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.45</drawSize>
     </graphicData>
     <projectile Class="CombatExtended.ProjectilePropertiesCE">
       <damageDef>ROCA_TandemHEAT</damageDef>
@@ -16,7 +17,38 @@
       <armorPenetrationSharp>900</armorPenetrationSharp>
       <armorPenetrationBlunt>83.747</armorPenetrationBlunt>
     </projectile>
-    <comps>
+    <!-- 同 CE 的 BaseBulletCE 與 BaseBGM71_TOW，只把尾焰的 originOffset 由 0.4 改為 0.1，讓火焰接在這張貼圖的彈尾。 -->
+    <comps Inherit="False">
+      <li Class="CombatExtended.CompProperties_CIWSImpactHandler">
+        <compClass>CombatExtended.CompCIWSImpactHandler_Projectile</compClass>
+      </li>
+      <li Class="CombatExtended.CompProperties_ProjectileFleck">
+        <FleckDatas>
+          <li>
+            <fleck>Fleck_CERocketFlame</fleck>
+            <emissionsPerTick>7</emissionsPerTick>
+            <flecksPerEmission>3</flecksPerEmission>
+            <scale>1.5</scale>
+            <cutoffTickRange>25~60</cutoffTickRange>
+            <originOffset>0.1</originOffset>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmokeTrail</fleck>
+            <emissionsPerTick>1</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <scale>1.5</scale>
+            <flecksPerEmission>1</flecksPerEmission>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmoke</fleck>
+            <emissionsPerTick>2</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <scale>1</scale>
+            <flecksPerEmission>1</flecksPerEmission>
+            <cutoffTickRange>25~60</cutoffTickRange>
+          </li>
+        </FleckDatas>
+      </li>
       <li Class="CombatExtended.CompProperties_ExplosiveCE">
         <damageAmountBase>120</damageAmountBase>
         <explosiveDamageType>Bomb</explosiveDamageType>
@@ -37,8 +69,9 @@
     <defName>ROCA_Bullet_Kestrel</defName>
     <label>Kestrel rocket</label>
     <graphicData>
-      <texPath>Things/Projectile/Rocket/M72LAW</texPath>
+      <texPath>Things/Projectile/ROCA/Kestrel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
       <shaderType>TransparentPostLight</shaderType>
     </graphicData>
     <projectile Class="CombatExtended.ProjectilePropertiesCE">
@@ -49,7 +82,39 @@
       <armorPenetrationBlunt>36</armorPenetrationBlunt>
       <soundAmbient>RocketPropelledLoop_Small</soundAmbient>
     </projectile>
-    <comps>
+    <!-- 同 CE 的 BaseBulletCE 與 BaseRPG7Grenade，只把尾焰的 originOffset 由 0.4 改小，讓火焰接在這張貼圖的彈尾。 -->
+    <comps Inherit="False">
+      <li Class="CombatExtended.CompProperties_CIWSImpactHandler">
+        <compClass>CombatExtended.CompCIWSImpactHandler_Projectile</compClass>
+      </li>
+      <li Class="CombatExtended.CompProperties_ProjectileFleck">
+        <FleckDatas>
+          <li>
+            <fleck>Fleck_CERocketFlame</fleck>
+            <emissionsPerTick>7</emissionsPerTick>
+            <flecksPerEmission>3</flecksPerEmission>
+            <scale>1</scale>
+            <cutoffTickRange>25~30</cutoffTickRange>
+            <originOffset>0.1</originOffset>
+            <startDelayTick>2</startDelayTick>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmokeTrail</fleck>
+            <emissionsPerTick>2</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <scale>0.5</scale>
+            <flecksPerEmission>1</flecksPerEmission>
+            <startDelayTick>2</startDelayTick>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmoke</fleck>
+            <emissionsPerTick>2</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <flecksPerEmission>2</flecksPerEmission>
+            <cutoffTickRange>25~60</cutoffTickRange>
+          </li>
+        </FleckDatas>
+      </li>
       <li Class="CombatExtended.CompProperties_ExplosiveCE">
         <damageAmountBase>105</damageAmountBase>
         <explosiveDamageType>Bomb</explosiveDamageType>
@@ -206,8 +271,9 @@
     <defName>ROCA_Bullet_KestrelII</defName>
     <label>Kestrel II rocket</label>
     <graphicData>
-      <texPath>Things/Projectile/Rocket/M72LAW</texPath>
+      <texPath>Things/Projectile/ROCA/KestrelII</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>1.1</drawSize>
       <shaderType>TransparentPostLight</shaderType>
     </graphicData>
     <projectile Class="CombatExtended.ProjectilePropertiesCE">
@@ -218,7 +284,39 @@
       <armorPenetrationBlunt>36</armorPenetrationBlunt>
       <soundAmbient>RocketPropelledLoop_Small</soundAmbient>
     </projectile>
-    <comps>
+    <!-- 同 CE 的 BaseBulletCE 與 BaseRPG7Grenade，只把尾焰的 originOffset 由 0.4 改小，讓火焰接在這張貼圖的彈尾。 -->
+    <comps Inherit="False">
+      <li Class="CombatExtended.CompProperties_CIWSImpactHandler">
+        <compClass>CombatExtended.CompCIWSImpactHandler_Projectile</compClass>
+      </li>
+      <li Class="CombatExtended.CompProperties_ProjectileFleck">
+        <FleckDatas>
+          <li>
+            <fleck>Fleck_CERocketFlame</fleck>
+            <emissionsPerTick>7</emissionsPerTick>
+            <flecksPerEmission>3</flecksPerEmission>
+            <scale>1</scale>
+            <cutoffTickRange>25~30</cutoffTickRange>
+            <originOffset>0.25</originOffset>
+            <startDelayTick>2</startDelayTick>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmokeTrail</fleck>
+            <emissionsPerTick>2</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <scale>0.5</scale>
+            <flecksPerEmission>1</flecksPerEmission>
+            <startDelayTick>2</startDelayTick>
+          </li>
+          <li>
+            <fleck>Fleck_CERocketSmoke</fleck>
+            <emissionsPerTick>2</emissionsPerTick>
+            <rotation>0~360</rotation>
+            <flecksPerEmission>2</flecksPerEmission>
+            <cutoffTickRange>25~60</cutoffTickRange>
+          </li>
+        </FleckDatas>
+      </li>
       <li Class="CombatExtended.CompProperties_ExplosiveCE">
         <damageAmountBase>105</damageAmountBase>
         <explosiveDamageType>Bomb</explosiveDamageType>

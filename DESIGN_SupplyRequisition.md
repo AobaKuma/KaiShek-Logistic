@@ -281,15 +281,15 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 ### 3.8 新裝備：反裝甲武器
 
-| 武器 | 形式 | 對 59 式的反應裝甲 |
+| 武器 | 形式 | 對突擊步行者的反應裝甲 |
 |---|---|---|
 | 拖式 `ROCA_Turret_TOW` | 收起時是腰帶層的衣服 `ROCA_Apparel_TOW`，徵召後架在相鄰格；直射，一次一枚 | 串聯彈頭，直接擊穿 |
 | 標槍 `ROCA_Apparel_JavelinLauncher` | 腰帶層發射具，可重複使用；攻頂、射後不理 | 串聯彈頭，直接擊穿 |
 | 紅隼 `ROCA_Kestrel` | 單發，發射後銷毀 | 被擋下，消耗一塊 |
 | 紅隼二型 `ROCA_KestrelII` | 同上；較輕（5.1 對 7.6 kg）、較遠、穿甲較高 | 被擋下，消耗一塊 |
 
-- **串聯彈頭**：傷害類型 `ROCA_TandemHEAT` 列在 59 式 `CompProperties_DamageBlocker` 的 `excludedDamageDefs`。新增其他有反應裝甲的單位時要一併列入。
-- **反應裝甲**：FFF 的 `Comp_DamageBlocker` 只對穿戴的裝甲有效，直接掛在 59 式身上時不會觸發。改用 `ROCALogistic.CompReactiveArmor` 後才真正生效：擋下 8 次 20 點以上的傷害，每擋一次自傷 15。
+- **串聯彈頭**：傷害類型 `ROCA_TandemHEAT` 列在突擊步行者 `CompProperties_DamageBlocker` 的 `excludedDamageDefs`。新增其他有反應裝甲的單位時要一併列入。
+- **反應裝甲**：FFF 的 `Comp_DamageBlocker` 只對穿戴的裝甲有效，直接掛在突擊步行者身上時不會觸發。改用 `ROCALogistic.CompReactiveArmor` 後才真正生效：擋下 8 次 20 點以上的傷害，每擋一次自傷 15。
 - **漸層**：圓柱面以 `krita_common.py` 的 `shade()` 上漸層，與拖式原稿一致；背負的刺針維持平塗，配合握持圖。選單圖示的底色由 `tow_bake.py` 產生。
 - **細節**：窄於 20px 的零件用純色塊；格柵、文字等繁雜處降低對比。刺針天線已用 `calm` 處理，原圖在 `Source/Art/StingerOriginals`。通用畫法收在個人 Skill `rimworld-texture-art`。
 - **拖式裝填**：原版砲手只找迫砲彈。槍身的 `ModExtension_TurretAmmo` 指定專用彈藥；飛彈不放進 MortarShells 分類，否則所有迫砲都會裝它。CE 用自己的彈藥系統。
@@ -297,8 +297,9 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 - **拖式收起與架設**：FFF 的 `MinifiedThing` 不能穿，所以收起型態另寫成 `Apparel_FoldedTurret`，砲塔本身（含已裝的飛彈）收在裡面，架設時交給 FFF 的 `MinifiedThingDeployable`。腰帶層已有東西時改放背包，一樣可以架設。建築沒有 `minifiedDef`，不能用「拆除」收走，只能拾起。舊存檔中收起的拖式仍可架設，之後拾起就變成新的型態。
 - **拖式會自動射擊**射程內的任何敵人；要把飛彈留給裝甲目標時請停火。
 - **標槍**以 FFF 的 BVR 系統實作：`Verb_LaunchManPortableLoiter` 讓飛彈升空離開畫面，再於指定點俯衝；`GuidanceType_Imaging` 在 8.9 格內鎖定最危險的敵人並追蹤，沒有目標就打指定點。`WarheadEffect_ShapedCharge` 負責直擊傷害。升空路徑由 `Projectile_JavelinLaunch` 計算（朝目標彈出、點火、拉起、往畫面上方爬升，機頭永遠等於行進方向）；`Projectile_MissileLaunchSynced` 讓彈體與尾焰畫在同一時刻，刺針也使用。噴口位置（`offsetY`）要對到貼圖彈尾，換貼圖時一起改。無法在厚岩頂下發射或命中厚岩頂下的目標。
-- **CE**：現有的 M72 在 CE 版使用 40mm 榴彈，對 59 式幾乎無效，尚未更動。
+- **CE**：現有的 M72 在 CE 版使用 40mm 榴彈，對突擊步行者幾乎無效，尚未更動。
 - **貼圖**：`Source/Art/krita_tow.py`（拖式）、`krita_tow_worn.py`（拖式背負圖，簡化重畫）、`krita_javelin.py`（紅隼二型、標槍）與 `krita_m72.py`（M72），在 Krita 執行。紅隼一型使用作者原稿（原先掛在 M72 名下），由 `export_guns.py` 輸出。拖式的底圖由 `tow_split.py` 自 `TOW/reference.png` 拆出，米色部分成為遮罩。
+- **飛行中的飛彈貼圖**：每種反戰車飛彈各有一張，彈頭朝上，在 `Things/Projectile/ROCA/`，由 `Source/Art/krita_atgm.py` 產生：`TOW`（拖式二A型，伸出探針）、`GuidedMissile`（機槍運載車，紅箭-9）、`AntiArmorMissile`（呼叫支援，AGM-114）、`Kestrel` 與 `KestrelII`（紅隼兩型的火箭，依中科院展示的實彈）。標槍在 `krita_javelin.py`。尾焰由特效產生，不畫在貼圖上。原版與 CE 共用同一張圖，改 `drawSize` 時兩邊要一起改。
 - **連身工作服貼圖**：重畫順序為 `Source/Art/coverall_bodies.py`（由 DMS 制服描出五種體型的外形，體型不變就不用重跑）→ 在 Krita 依序執行 `krita_common.py`、`krita_apparel.py`、`krita_coverall.py`，並於第二次呼叫 `flush()` → `apparel_slice.py coverall` 切成 16 張貼圖與遮罩。布料以白灰階繪製供塗裝，名條與軍種條不塗裝。外框沿用衣物的寬度，不套用下面的武器黑邊規則。
 - **飛行服與飛行頭盔貼圖**：做法同上，外形共用 `coverall_bodies.json`；在 Krita 依序執行 `krita_common.py`、`krita_apparel.py`、`krita_flight.py`，並於第二次呼叫 `flush()` → `apparel_slice.py flight` 切成 30 張貼圖與遮罩。可塗裝的只有飛行服布料與盔殼；抗 G 褲、救生背心、吊帶、遮陽鏡與氧氣面罩不塗裝。穿戴時遮陽鏡是半透明的：頭盔貼圖在鏡片處挖空，`FlightGlass*`（鏡片）與 `FlightLining`（內襯）由 `renderNodeProperties` 另外疊上；深淺由 `krita_flight.py` 的 `TINT` 決定。物品圖示的鏡片仍是實色。
 - **黑邊**：全部武器貼圖統一為原版粗細：128px 貼圖上 3px，即遊戲內 0.0234 格。貼圖內部不留純黑線，改為周圍顏色的深色過渡；工兵鏟的孔洞除外。
@@ -639,7 +640,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 | 優先 | 類型 | 條件（建議） | 遊戲定位 | 補給品項 | 難度 |
 |---|---|---|---|---|---|
-| 1 | ~~反裝甲連~~（已完成，§3.8） | 營級；中尉以上，兵科為火力連 | 專剋無人軍團的 59 式與機械單位 | 現有 `ROCA_M72Rocket`；新增紅隼火箭、可部署的拖式飛彈架（沿用迫砲的攜帶方式） | 中 |
+| 1 | ~~反裝甲連~~（已完成，§3.8） | 營級；中尉以上，兵科為火力連 | 專剋無人軍團的突擊步行者與機械單位 | 現有 `ROCA_M72Rocket`；新增紅隼火箭、可部署的拖式飛彈架（沿用迫砲的攜帶方式） | 中 |
 | 2 | **工兵連** | 連級；中尉以上，兵科不限 | 築城與排爆，補給以工事材料為主 | 現有工兵鏟；新增炸藥包、可部署的沙包組與鐵絲網、地雷 | 中 |
 | 3 | ~~衛生連~~（已完成，§3.5） | 連級；中尉以上，兵科不限 | 前線救護，降低長期戰損 | 藥品；新增急救包、可部署的野戰擔架床 | 低～中 |
 | 4 | ~~守備連~~（已完成，§3.5） | 連級；中尉以上，兵科不限 | 義務役大量動員：配額高、裝備舊，適合人多的殖民地 | T65 系列、M1 鋼盔、BDU，每人 1 份而非 0.5 份 | 低 |

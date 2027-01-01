@@ -531,7 +531,7 @@
   <ThingDef ParentName="ROCA_BaseCombatMech">
     <defName>ROCA_Mech_ArmouredWalker</defName>
     <label>armored walker</label>
-    <description>A medium-armored walking drone. It mounts either a field recoilless gun or a light rapid-fire gun to break armor and strongpoints at the front of amphibious landings, along with a remote light machine gun turret and anti-personnel grenade dischargers to suppress infantry that try to close in.</description>
+    <description>A medium-armored walking drone. It mounts either a field recoilless gun or a light rapid-fire gun to break armor and strongpoints at the front of amphibious landings, along with a Type 54 anti-aircraft machine gun on the turret roof and anti-personnel grenade dischargers to suppress infantry that try to close in. When it comes under heavy fire it can screen itself with smoke grenades.</description>
     <statBases>
       <MoveSpeed>3.8</MoveSpeed>
       <ArmorRating_Sharp>1.0</ArmorRating_Sharp>
@@ -603,40 +603,29 @@
         <turretRotationFollowPawn>true</turretRotationFollowPawn>
         <rotationSmoothTime>0.1</rotationSmoothTime>
       </li>
-      <!-- 遙控輕機槍砲塔 -->
+      <!-- 砲塔頂艙口圓環上的 54 式高射機槍，與突擊步行者相同；偏移量對準貼圖上的圓環中心。ID 沿用舊名，舊存檔才對得到這個子砲塔 -->
       <li Class="Fortified.CompPropertiesMultipleTurretGun">
         <subTurrets>
           <li>
             <ID>remote light machine gun</ID>
-            <turret>ROCA_MechTurret_RemoteLMG</turret>
+            <turret>ROCA_MechTurret_Type54AA</turret>
             <autoAttack>true</autoAttack>
-            <warmingTime>3</warmingTime>
+            <warmingTime>2</warmingTime>
             <angleOffset>-90</angleOffset>
             <renderNodeProperties>
-              <li>
+              <li Class="ROCALogistic.PawnRenderNodeProperties_HullTurret">
                 <nodeClass>Fortified.PawnRenderNode_SubTurretGun</nodeClass>
-                <workerClass>Fortified.PawnRenderNodeWorker_SubTurretGun</workerClass>
+                <workerClass>ROCALogistic.PawnRenderNodeWorker_HullTurret</workerClass>
+                <hullDrawSize>3.5</hullDrawSize>
                 <parentTagDef>Body</parentTagDef>
-                <drawSize>1.5</drawSize>
-                <baseLayer>-21</baseLayer>
+                <baseLayer>20</baseLayer>
                 <pawnType>Any</pawnType>
                 <drawData>
-                  <defaultData>
-                    <pivot>(0.4,0.5)</pivot>
-                  </defaultData>
-                  <dataEast>
-                    <offset>(1.1,0,-0.2)</offset>
-                  </dataEast>
-                  <dataWest>
-                    <offset>(-1.1,0,-0.2)</offset>
-                    <rotationOffset>180</rotationOffset>
-                  </dataWest>
-                  <dataSouth>
-                    <offset>(0,0,-1)</offset>
-                  </dataSouth>
-                  <dataNorth>
-                    <offset>(0,0,0)</offset>
-                  </dataNorth>
+                  <dataNorth><offset>(-0.23,0,0.57)</offset></dataNorth>
+                  <dataEast><offset>(0.46,0,0.50)</offset></dataEast>
+                  <dataSouth><offset>(0.23,0,-0.35)</offset></dataSouth>
+                  <!-- 朝西時遊戲會水平翻轉貼圖，需再轉 180 度槍口才對 -->
+                  <dataWest><offset>(-0.46,0,0.50)</offset><rotationOffset>180</rotationOffset></dataWest>
                 </drawData>
               </li>
             </renderNodeProperties>
@@ -668,6 +657,7 @@
     <maxPerGroup>6</maxPerGroup>
     <abilities>
       <li>ROCA_Ability_MechAPGrenade</li>
+      <li>ROCA_Ability_MechSmoke</li>
     </abilities>
     <lifeStages>
       <li>

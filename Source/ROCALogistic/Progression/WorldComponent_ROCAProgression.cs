@@ -15,7 +15,7 @@ namespace ROCALogistic
     /// </summary>
     public class WorldComponent_ROCAProgression : WorldComponent
     {
-        public const int CurrentVersion = 3;
+        public const int CurrentVersion = 4;
 
         private const string PackageId = "aoba.roca.armory";
 
@@ -116,15 +116,15 @@ namespace ROCALogistic
         }
 
         /// <summary>
-        /// Before version 3 the machine gun carrier had no loitering munitions. A pawn only gets the abilities of its kind when it is
-        /// generated, so carriers already in the save are given theirs here, loaded like a new one.
+        /// Before version 3 the machine gun carrier had no loitering munitions, before version 4 the armored walker no smoke grenades. A pawn
+        /// only gets the abilities of its kind when it is generated, so mechs already in the save are given theirs here, loaded like a new one.
         /// </summary>
         public static void GiveMissingMechAbilities()
         {
-            PawnKindDef carrier = DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_MGCarrier");
-            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive.Where(p => p.kindDef == carrier && p.abilities != null).ToList())
+            PawnKindDef[] kinds = { DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_MGCarrier"), DefDatabase<PawnKindDef>.GetNamed("ROCA_Mech_ArmouredWalker") };
+            foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive.Where(p => kinds.Contains(p.kindDef) && p.abilities != null).ToList())
             {
-                foreach (AbilityDef def in carrier.abilities.Where(a => pawn.abilities.GetAbility(a) == null))
+                foreach (AbilityDef def in pawn.kindDef.abilities.Where(a => pawn.abilities.GetAbility(a) == null))
                 {
                     pawn.abilities.GainAbility(def);
                 }

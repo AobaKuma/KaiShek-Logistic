@@ -46,7 +46,7 @@
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解鎖貨櫃</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
   <ROCA_Footlocker.label>內務櫃</ROCA_Footlocker.label>
   <ROCA_Footlocker.description>收納士兵個人裝備的制式內務櫃。關上櫃門就能備妥一套制服與帽子並可用來快速更換服裝。能讓附近的床稍微舒適一些；同一張床附近放置多個不會有額外效果。</ROCA_Footlocker.description>
-  <ROCA_Mech_Type59Tank.label>59式突擊機甲</ROCA_Mech_Type59Tank.label>
+  <ROCA_Mech_Type59Tank.label>突擊步行者</ROCA_Mech_Type59Tank.label>
   <ROCA_Mech_Type59Tank.description>仿照主力戰車生產的重型雙足履帶式機械體。速度緩慢但裝甲厚重，能頂著持續火力推進並以105mm戰車砲還擊。砲塔頂的遙控高射機槍負責阻止步兵接近。</ROCA_Mech_Type59Tank.description>
   <ROCA_Mech_Type59Tank.tools.head.label>車首</ROCA_Mech_Type59Tank.tools.head.label>
   <ROCA_AssemblyGround.label>集合場</ROCA_AssemblyGround.label>

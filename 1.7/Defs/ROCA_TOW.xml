@@ -10,7 +10,7 @@
     - 塗裝：TOW_Gun、TOW_Icon、TOW_Worn 的遮罩紅色部分可塗裝，架設與收起時互相帶過去；三腳架不塗裝（空遮罩）。
       貼圖由 Source/Art/krita_tow.py 產生。
     - 砲塔槍身、飛彈與投射物分別在 1.7/Vanilla 與 1.7/CombatExtended 的 Weapons/AntiArmor.xml。CE 直接使用它自己的 BGM-71 彈藥。
-    - ROCA_TandemHEAT：串聯彈頭。59 式的反應裝甲以 excludedDamageDefs 排除它，所以擋不住。
+    - ROCA_TandemHEAT：串聯彈頭。突擊步行者的反應裝甲以 excludedDamageDefs 排除它，所以擋不住。
   -->
   <DamageDef ParentName="Bullet">
     <defName>ROCA_TandemHEAT</defName>

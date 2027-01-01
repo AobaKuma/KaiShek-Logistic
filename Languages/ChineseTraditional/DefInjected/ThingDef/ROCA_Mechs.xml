@@ -13,7 +13,7 @@
   <ROCA_Mech_MGCarrier.tools.hull.label>車體</ROCA_Mech_MGCarrier.tools.hull.label>
 
   <ROCA_Mech_ArmouredWalker.label>裝甲步行者</ROCA_Mech_ArmouredWalker.label>
-  <ROCA_Mech_ArmouredWalker.description>一種具備中等裝甲的步行無人機，安裝野戰無後座力砲或輕型速射砲，用於在兩棲登陸的前沿擊破裝甲目標與據點，並有一門遙控輕機槍砲塔與反人員榴彈發射具用於壓制試圖靠近的步兵。</ROCA_Mech_ArmouredWalker.description>
+  <ROCA_Mech_ArmouredWalker.description>一種具備中等裝甲的步行無人機，安裝野戰無後座力砲或輕型速射砲，用於在兩棲登陸的前沿擊破裝甲目標與據點，並有砲塔頂的54式高射機槍與反人員榴彈發射具用於壓制試圖靠近的步兵。遭到猛烈射擊時，會發射煙霧彈掩護自己。</ROCA_Mech_ArmouredWalker.description>
   <ROCA_Mech_ArmouredWalker.tools.left_leg.label>左腿</ROCA_Mech_ArmouredWalker.tools.left_leg.label>
   <ROCA_Mech_ArmouredWalker.tools.right_leg.label>右腿</ROCA_Mech_ArmouredWalker.tools.right_leg.label>
 
@@ -26,8 +26,6 @@
   <ROCA_Bullet_LightRapidGun.label>速射砲彈</ROCA_Bullet_LightRapidGun.label>
   <ROCA_MechGun_LightRapidGun.label>輕型速射砲</ROCA_MechGun_LightRapidGun.label>
   <ROCA_MechGun_LightRapidGun.description>供步行機體使用的縮減型速射砲，由艦載與超重型機兵的重型速射砲系統簡化而來。小型轉輪裝彈機每次供應三發穿甲彈，能持續重擊單一目標，但實心彈對人群與工事的效果有限。</ROCA_MechGun_LightRapidGun.description>
-  <ROCA_MechTurret_RemoteLMG.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.label>
-  <ROCA_MechTurret_RemoteLMG.description>裝在小型遙控砲塔內的輕機槍，用來阻止步兵接近載具。</ROCA_MechTurret_RemoteLMG.description>
   <ROCA_Bullet_ZPL94.label>105mm穩定翼脫殼穿甲彈</ROCA_Bullet_ZPL94.label>
   <ROCA_MechGun_ZPL94.label>ZPL94戰車砲</ROCA_MechGun_ZPL94.label>
   <ROCA_MechGun_ZPL94.description>一種105mm線膛戰車砲。能在遠距離擊毀重裝甲目標，但裝填緩慢，也打不到靠近車身的目標。</ROCA_MechGun_ZPL94.description>
@@ -38,4 +36,5 @@
   <ROCA_GuidedMissile.description>裝在密封發射筒中的通用反坦克導引飛彈。具備飛彈彈艙的無人平台可裝填此彈藥。</ROCA_GuidedMissile.description>
   <ROCA_Bullet_GuidedMissile.label>導引飛彈</ROCA_Bullet_GuidedMissile.label>
   <ROCA_Bullet_MechAPGrenade.label>反人員榴彈</ROCA_Bullet_MechAPGrenade.label>
+  <ROCA_Bullet_MechSmokeGrenade.label>煙霧彈</ROCA_Bullet_MechSmokeGrenade.label>
 </LanguageData>

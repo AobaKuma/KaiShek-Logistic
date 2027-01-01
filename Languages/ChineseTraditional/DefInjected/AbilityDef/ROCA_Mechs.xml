@@ -6,4 +6,6 @@
   <ROCA_Ability_MechLoiter.description>從載具彈艙發射一枚輕型巡飛彈。巡飛彈會升空離開畫面，再飛回指定點上空，由導引頭鎖定附近視野內最危險的敵人俯衝；若找不到目標便盤旋一段時間，最後落在指定點。發射時不需要視線，但無法從厚岩頂下發射，也看不到屋頂下的目標。</ROCA_Ability_MechLoiter.description>
   <ROCA_Ability_MechAPGrenade.label>反人員榴彈</ROCA_Ability_MechAPGrenade.label>
   <ROCA_Ability_MechAPGrenade.description>以車體上的反人員榴彈發射具射擊逼近載具的步兵。發射具會隨時間自動重新裝填。</ROCA_Ability_MechAPGrenade.description>
+  <ROCA_Ability_MechSmoke.label>發射煙霧彈</ROCA_Ability_MechSmoke.label>
+  <ROCA_Ability_MechSmoke.description>以砲塔上的發射具齊射四枚煙霧彈。煙霧彈會並排落下，形成一道橫向煙幕，降低穿過煙幕的射擊準確度，並使砲塔無法鎖定目標。發射具會隨時間自動重新裝填。</ROCA_Ability_MechSmoke.description>
 </LanguageData>

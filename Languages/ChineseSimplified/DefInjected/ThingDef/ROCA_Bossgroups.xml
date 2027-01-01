@@ -24,7 +24,7 @@
   <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.guiLabelString>选择负责解析的人员</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.guiLabelString>
   <ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.inspectString>可由殖民者解析。</ROCA_Intel_FireControl.comps.CompAnalyzableUnlockResearch.inspectString>
   <ROCA_Intel_CipherKey.label>敌军加密密钥</ROCA_Intel_CipherKey.label>
-  <ROCA_Intel_CipherKey.description>59 式突击机兵与上级通信时使用的密钥设备。有了它，就能从内部读取敌军的指挥网络。\n\n可在研究台解析。</ROCA_Intel_CipherKey.description>
+  <ROCA_Intel_CipherKey.description>突击步行者与上级通信时使用的密钥设备。有了它，就能从内部读取敌军的指挥网络。\n\n可在研究台解析。</ROCA_Intel_CipherKey.description>
   <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetterLabel>加密密钥解析完成</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetterLabel>
   <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetter>{PAWN_labelShort}已经解析完敌军加密密钥。\n\n只要符合其他条件，就能开始下列研究：{RESEARCH}。</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.completedLetter>
   <ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.activateLabelString>解析…</ROCA_Intel_CipherKey.comps.CompAnalyzableUnlockResearch.activateLabelString>

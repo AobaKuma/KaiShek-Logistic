@@ -92,7 +92,8 @@
     <defName>ROCA_SupportMissile_AntiArmor</defName>
     <label>anti-armor missile</label>
     <graphicData>
-      <texPath>Things/Projectile/Rocket_Big</texPath>
+      <texPath>Things/Projectile/ROCA/AntiArmorMissile</texPath>
+      <drawSize>1.6</drawSize>
     </graphicData>
     <projectile>
       <speed>140</speed>
@@ -102,6 +103,32 @@
       <soundImpactAnticipate IsNull="True" />
       <soundAmbient IsNull="True" />
     </projectile>
+    <!-- 尾焰不畫在貼圖上，由 FFF 的特效產生，和其他飛彈一致 -->
+    <comps>
+      <li Class="Fortified.CompProperties_AfterBurner">
+        <lifeTime>90</lifeTime>
+        <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(1,1.2)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>FFF_Fleck_RocketSmokeTrail</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(1,1)</li>
+          </points>
+        </SmokeCurve>
+      </li>
+    </comps>
+    <modExtensions>
+      <!-- 噴口＝彈尾：貼圖中心到彈尾的距離，改 drawSize 時要重算 -->
+      <li Class="ROCALogistic.TailExhaustExtension">
+        <distance>0.68</distance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

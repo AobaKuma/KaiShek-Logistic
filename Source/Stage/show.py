@@ -37,6 +37,9 @@ def worker(id, x, z, face, seed, gun='none'): return crew(id, x, z, face, seed).
 def uniform(id, x, z, face, seed): return officer(id, x, z, face, seed)
 
 
+def asleep(id, bed, berth, x, z, seed): return f'pawn {id} ROCA_Trooper player {x} {z} S bare=1 weapon=none seed={seed} drafted=0 bed={bed} berth={berth}'
+
+
 def pilot(id, x, z, face, seed, more=''): return camo(id, x, z, face, 'none', H, seed, AVENGER, more)
 
 
@@ -47,10 +50,12 @@ def base():
          ground('PackedDirt', 50, 4, 5, 32), ground('Concrete', 11, 7, 39, 27), ground('PavedTile', 11, 18, 39, 5), ground('Gravel', 9, 7, 2, 27)]
     # barracks
     o += room(11, 23, 15, 10, 'TileSlate', doors=[(18, 23), (25, 27)])
-    o += row('ROCA_Footlocker', (12, 13, 15, 17, 18, 20, 21, 23, 24), 31, 'rot=N')
-    o += [P('ROCA_BunkBed_Aluminium', x, 28, 'stuff=Steel rot=S') for x in (12, 17, 21)] + [P('ROCA_BunkBed_Aluminium', x, 24, 'stuff=Steel rot=N') for x in (12, 20)]
-    o += lamps((16, 24), (16, 28)) + [P('Table1x2c', 15, 26, 'stuff=Steel rot=E'), P('Stool', 14, 26, 'stuff=Steel')]
-    o += [uniform('b1', 18.5, 26.5, 'N', 201), uniform('b2', 20.5, 27.5, 'W', 202), worker('b3', 13.5, 30.5, 'N', 203), worker('b4', 22.5, 30.5, 'N', 204), uniform('b5', 14.5, 27.4, 'S', 205)]
+    o += row('ROCA_Footlocker', (12, 13, 15, 16, 18, 19, 21, 22, 24), 31, 'rot=N')
+    bunks = [(12, 28, 'S'), (15, 28, 'S'), (18, 28, 'S'), (21, 28, 'S'), (12, 24, 'E'), (20, 24, 'N'), (23, 24, 'N')]
+    o += [f'put bunk{i} ROCA_BunkBed_Aluminium {x} {z} stuff=Steel rot={r}' for i, (x, z, r) in enumerate(bunks)]
+    o += [asleep(f'z{i}{k}', f'bunk{i}', k, *bunks[i][:2], 400 + 4 * i + k) for i, berths in ((3, range(4)), (4, range(2)), (5, range(3)), (6, range(1))) for k in berths]
+    o += lamps((17, 24), (17, 29), (24, 29)) + [P('Table1x2c', 15, 24, 'stuff=Steel rot=E')]
+    o += [uniform('b1', 18.5, 26.5, 'N', 201), uniform('b2', 20.5, 27.4, 'W', 202), worker('b3', 14.5, 30.3, 'N', 203), worker('b4', 20.5, 30.3, 'N', 204), uniform('b5', 15.5, 25.4, 'S', 205)]
     # command post
     o += room(25, 23, 12, 10, 'MetalTile', doors=[(31, 23), (25, 27), (36, 27)])
     o += [P('CommsConsole', 27, 30, 'rot=S'), P('MegascreenTelevision', 31, 31, 'rot=S'), P('MultiAnalyzer', 34, 30), P('Table3x3c', 30, 26, 'stuff=Steel'), P('HiTechResearchBench', 26, 24, 'rot=N')]

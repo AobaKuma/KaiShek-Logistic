@@ -6,4 +6,6 @@
   <ROCA_Ability_MechLoiter.description>从载具弹舱发射一枚轻型巡飞弹。巡飞弹会升空离开画面，再飞回指定点上空，由导引头锁定附近视野内最危险的敌人俯冲；若找不到目标便盘旋一段时间，最后落在指定点。发射时不需要视线，但无法从厚岩顶下发射，也看不到屋顶下的目标。</ROCA_Ability_MechLoiter.description>
   <ROCA_Ability_MechAPGrenade.label>反人员榴弹</ROCA_Ability_MechAPGrenade.label>
   <ROCA_Ability_MechAPGrenade.description>以车体上的反人员榴弹发射具射击逼近载具的步兵。发射具会随时间自动重新装填。</ROCA_Ability_MechAPGrenade.description>
+  <ROCA_Ability_MechSmoke.label>发射烟雾弹</ROCA_Ability_MechSmoke.label>
+  <ROCA_Ability_MechSmoke.description>以炮塔上的发射具齐射四枚烟雾弹。烟雾弹会并排落下，形成一道横向烟幕，降低穿过烟幕的射击精度，并使炮塔无法锁定目标。发射具会随时间自动重新装填。</ROCA_Ability_MechSmoke.description>
 </LanguageData>

@@ -2,14 +2,14 @@
 <Defs>
 
   <!-- ===================================================================
-       階段 F 任務（DESIGN §6.2）：E1、E2、M6、M8、M9、M10。M8 須有軍官在場才全額計功；M10 有區域指揮機首領。
+       階段 F 任務（DESIGN §6.2）：E1、E2、M6、M8、M9、M10。M8 須有軍官在場才全額計功；M10 有指揮步行者首領。
        M7 長期倉儲定義在 1.7/Defs/Quests/ROCA_LongStorage.xml。
   ==================================================================== -->
 
-  <!-- M10 首領：共軍區域指揮機。59 式車體加裝指揮核心（受到傷害減半），由 QuestPart_ROCAPLANCommander 在據點地圖生成。 -->
+  <!-- M10 首領：指揮步行者。突擊步行者車體加裝指揮核心（受到傷害減半），由 QuestPart_ROCAPLANCommander 在據點地圖生成。 -->
   <PawnKindDef ParentName="MechCentipedeBase">
     <defName>ROCA_Mech_Type59Command</defName>
-    <label>NORIMCO regional command unit</label>
+    <label>command walker</label>
     <race>ROCA_Mech_Type59Tank</race>
     <combatPower>900</combatPower>
     <lifeStages Inherit="False">

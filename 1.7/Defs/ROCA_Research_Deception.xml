@@ -21,7 +21,7 @@
   <ResearchProjectDef>
     <defName>ROCA_StrategicDeception</defName>
     <label>Strategic deception</label>
-    <description>Fake the signature of an entire headquarters. Only a target of that size draws out the enemy's assault mechs.</description>
+    <description>Fake the signature of an entire headquarters. Only a target of that size draws out the enemy's assault walkers.</description>
     <prerequisites>
       <li>ROCA_SignalDeception</li>
       <li>MultiAnalyzer</li>

@@ -116,7 +116,7 @@
   ==================================================================== -->
   <ThingDef ParentName="MechCentipede">
     <defName>ROCA_Mech_Type59Tank</defName>
-    <label>Type-59 assault mech</label>
+    <label>assault walker</label>
     <description>A tracked heavy mechanoid patterned after an ancient main battle tank. Slow but heavily armored, it grinds forward under sustained fire and answers with a 105mm tank gun. A remote-controlled anti-aircraft machine gun on the turret roof covers it against infantry.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
@@ -160,7 +160,8 @@
           </li>
         </eraEntries>
       </li>
-      <!-- 主砲側掛在車身右側：朝西時在車身後方。layer 1 等於身體節點的 100 層，0.15 介於車身與砲塔頂機槍（20 層）之間 -->
+      <!-- 主砲側掛在車身右側：朝西時在車身後方。layer 1 等於身體節點的 100 層，0.15 介於車身與砲塔頂機槍（20 層）之間；
+           朝西的 -8 仍在 Pawn 高度層內，差距太小時 Animation Studio 壓縮高度後會分不出前後 -->
       <li Class="ROCALogistic.CompProperties_HullWeapon">
         <defaultWeapon>ROCA_MechGun_ZPL94</defaultWeapon>
         <hullDrawSize>3.7</hullDrawSize>
@@ -168,7 +169,7 @@
           <dataNorth><offset>(1.0,0,0.32)</offset><layer>0.15</layer></dataNorth>
           <dataEast><offset>(0.32,0,-0.45)</offset><layer>0.15</layer></dataEast>
           <dataSouth><offset>(-1.0,0,-0.12)</offset><layer>0.15</layer></dataSouth>
-          <dataWest><offset>(-0.32,0,0.78)</offset><layer>-0.2</layer></dataWest>
+          <dataWest><offset>(-0.32,0,0.78)</offset><layer>-8</layer></dataWest>
         </drawData>
         <turretRotationFollowPawn>true</turretRotationFollowPawn>
         <rotationSmoothTime>0.12</rotationSmoothTime>
@@ -207,7 +208,7 @@
 
   <PawnKindDef ParentName="MechCentipedeBase">
     <defName>ROCA_Mech_Type59Tank</defName>
-    <label>Type-59 assault mech</label>
+    <label>assault walker</label>
     <race>ROCA_Mech_Type59Tank</race>
     <combatPower>440</combatPower>
     <lifeStages Inherit="False">

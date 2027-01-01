@@ -45,6 +45,10 @@
   <ThingDef ParentName="ROCA_AntiArmorRocketBase">
     <defName>ROCA_Bullet_TOW</defName>
     <label>TOW missile</label>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/TOW</texPath>
+      <drawSize>1.45</drawSize>
+    </graphicData>
     <projectile>
       <damageDef>ROCA_TandemHEAT</damageDef>
       <damageAmountBase>150</damageAmountBase>
@@ -52,11 +56,21 @@
       <explosionRadius>1.5</explosionRadius>
       <speed>60</speed>
     </projectile>
+    <modExtensions>
+      <!-- 噴口＝彈尾：貼圖中心到彈尾的距離，改 drawSize 時要重算 -->
+      <li Class="ROCALogistic.TailExhaustExtension">
+        <distance>0.6</distance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ROCA_AntiArmorRocketBase">
     <defName>ROCA_Bullet_Kestrel</defName>
     <label>Kestrel rocket</label>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/Kestrel</texPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
     <projectile>
       <damageDef>FFF_ShapeChargeBullet</damageDef>
       <damageAmountBase>75</damageAmountBase>
@@ -64,6 +78,12 @@
       <explosionRadius>1.1</explosionRadius>
       <speed>65</speed>
     </projectile>
+    <modExtensions>
+      <!-- 噴口＝彈尾，改 drawSize 時要重算 -->
+      <li Class="ROCALogistic.TailExhaustExtension">
+        <distance>0.5</distance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <!-- ============ 拖式：砲塔槍身與飛彈 ============ -->
@@ -261,6 +281,10 @@
   <ThingDef ParentName="ROCA_AntiArmorRocketBase">
     <defName>ROCA_Bullet_KestrelII</defName>
     <label>Kestrel II rocket</label>
+    <graphicData>
+      <texPath>Things/Projectile/ROCA/KestrelII</texPath>
+      <drawSize>1.1</drawSize>
+    </graphicData>
     <projectile>
       <damageDef>FFF_ShapeChargeBullet</damageDef>
       <damageAmountBase>100</damageAmountBase>
@@ -268,6 +292,12 @@
       <explosionRadius>1.1</explosionRadius>
       <speed>75</speed>
     </projectile>
+    <modExtensions>
+      <!-- 噴口＝彈尾，改 drawSize 時要重算 -->
+      <li Class="ROCALogistic.TailExhaustExtension">
+        <distance>0.5</distance>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="BaseHumanMakeableGun">

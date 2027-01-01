@@ -213,7 +213,13 @@
         <jobString>unlock container</jobString>
         <activateLabelString>Unlock container...</activateLabelString>
         <activateDescString>Unlock the container to access its contents.</activateDescString>
-        <activateTexPath>UI/Abilities/ROCA/UBGL_icon_rifle</activateTexPath>
+        <activateTexPath>UI/Commands/ROCA/UnlockContainer</activateTexPath>
+        <targetingParameters>
+          <canTargetBuildings>false</canTargetBuildings>
+          <canTargetAnimals>false</canTargetAnimals>
+          <canTargetMechs>false</canTargetMechs>
+          <onlyTargetControlledPawns>true</onlyTargetControlledPawns>
+        </targetingParameters>
       </li>
     </comps>
   </ThingDef>

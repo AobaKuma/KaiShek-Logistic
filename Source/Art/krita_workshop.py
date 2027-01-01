@@ -108,6 +108,10 @@ def svg(d, name, body, mode=None, opacity=255):
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
 def en(x, y, size, s, fill=WHITE, anchor='start'): return '<text x="%g" y="%g" font-family="RimWordFont" font-size="%g" fill="%s" text-anchor="%s">%s</text>' % (x, y, size, fill, anchor, esc(s))
 def zh(x, y, size, s, fill=WHITE, anchor='start', weight=700): return '<text x="%g" y="%g" font-family="Noto Sans TC" font-weight="%d" font-size="%g" fill="%s" text-anchor="%s">%s</text>' % (x, y, weight, size, fill, anchor, esc(s))
+def words(x, y, gap, size, s, *a):
+    """One or more lines (split at the newline), their middle where the baseline y of a single line would be."""
+    rows = s.split('\n')
+    return ''.join(zh(x, y + (k - (len(rows) - 1) / 2) * gap, size, t, *a) for k, t in enumerate(rows))
 def poly(points, fill, more=''): return '<polygon points="%s" fill="%s" %s/>' % (' '.join('%g,%g' % q for q in points), fill, more)
 def rect(x, y, w, h, fill, more=''): return '<rect x="%g" y="%g" width="%g" height="%g" fill="%s" %s/>' % (x, y, w, h, fill, more)
 def line(points, color, width, more=''): return '<polyline points="%s" fill="none" stroke="%s" stroke-width="%g" stroke-linejoin="round" %s/>' % (' '.join('%g,%g' % q for q in points), color, width, more)
@@ -120,7 +124,7 @@ def fade(x, y, w, h, stops, across=False):
 
 
 def headline(d, title, text, size=104, y=128, x=70, height=330, accent=AMBER, until=None):
-    """The dark band at the top, the headline in the font of the mod, and one line of Chinese below it."""
+    """The dark band at the top, the headline in the font of the mod, and one line in plain type below it."""
     band = ((0, .93), (.62, .72), (1, 0))
     if until:           # the band ends there and leaves the picture to its right clear
         def draw(p):
@@ -144,7 +148,7 @@ def frame(d, notch=1240):
 
 def tag(x, y, s, size=38, fill=INK, ink=WHITE, pad=20, width=None, anchor='start'):
     """A dark label plate, its text baseline at y."""
-    w = width or sum(size * (1 if ord(c) > 255 else .58) for c in s) + 2 * pad
+    w = width or sum(size * (1 if ord(c) > 255 else .53) for c in s) + 2 * pad
     x0 = x if anchor == 'start' else x - w / 2 if anchor == 'middle' else x - w
     return rect(x0, y - size - 2, w, size + 20, fill, 'fill-opacity="0.88"') + zh(x0 + w / 2, y, size, s, ink, 'middle')
 
@@ -163,17 +167,17 @@ def p00_cover(d):
 def p01_stranded(d):
     backdrop(d, 'shot_01_stranded')
     glow(d, 'camp fire', [(675, 750, 330, '#ff9a3c', .38)])
-    headline(d, 'Left behind. Still On duty.', '母艦走了，只留下五個人、一條狗和一台割草機。', height=290)
-    svg(d, 'note', tag(W - 60, 842, '開局劇本「落難弟兄」', 38, anchor='end'))
+    headline(d, 'Left behind. Still On duty.', 'The mothership left five soldiers, a dog and a lawnmower.', height=290)
+    svg(d, 'note', tag(W - 60, 782, 'Starting scenario', 36, width=400, anchor='end') + tag(W - 60, 842, 'Brothers in distress', 36, ink=AMBER, width=400, anchor='end'))
     frame(d)
 
 
 def p02_front(d):
     backdrop(d, 'shot_02_front')
     glow(d, 'danger side', [(1450, 480, 850, '#b02a16', .6)], 'overlay')
-    headline(d, 'Hold the frOnt line.', '司令部的戰線正在後退，由你把它推回去。')
+    headline(d, 'Hold the frOnt line.', 'Command is losing ground. Push the enemy back.')
     x0, w, bar = 70, 1540, ''
-    for a, b, c, s in ((0, 150, '#8e2f25', '危急'), (150, 400, '#a8692c', '劣勢'), (400, 750, '#6d7350', '膠著'), (750, 1000, '#4d7a8c', '優勢')):
+    for a, b, c, s in ((0, 150, '#8e2f25', 'Critical'), (150, 400, '#a8692c', 'Disadvantage'), (400, 750, '#6d7350', 'Stalemate'), (750, 1000, '#4d7a8c', 'Advantage')):
         bar += rect(x0 + a * w / 1000, 800, (b - a) * w / 1000 - 6, 58, c) + zh(x0 + (a + b) / 2 * w / 1000, 843, 40, s, WHITE, 'middle')
     svg(d, 'front bar', rect(x0 - 12, 788, w + 18, 82, '#0d1016', 'fill-opacity="0.92"') + bar + poly([(800, 796), (776, 756), (824, 756)], WHITE) + rect(796, 790, 8, 74, WHITE))
     frame(d)
@@ -181,11 +185,11 @@ def p02_front(d):
 
 def p03_ranks(d):
     backdrop(d, 'shot_03_ranks')
-    headline(d, 'From private tO general.', '從二兵做起，一路升到一級上將。', height=300)
+    headline(d, 'From private tO general.', 'Start at the bottom and rise through nineteen ranks.', height=300)
     svg(d, 'rank band', rect(0, 690, W, 200, '#0d1016', 'fill-opacity="0.92"'))
-    ranks = [('pvt', '二兵'), ('cpl', '下士'), ('sfc', '三等士官長'), ('lt', '少尉'), ('maj', '少校'), ('gen', '一級上將')]
-    pics(d, 'insignia', [('r_' + f, 190 + k * 260, 758, 116) for k, (f, s) in enumerate(ranks)], None)
-    svg(d, 'rank names', ''.join(zh(190 + k * 260, 860, 36, s, WHITE, 'middle') for k, (f, s) in enumerate(ranks)) + ''.join(poly([(306 + k * 260, 742), (334 + k * 260, 760), (306 + k * 260, 778)], AMBER) for k in range(5)))
+    ranks = [('pvt', 'Private'), ('cpl', 'Corporal'), ('sfc', 'Sergeant\nfirst class'), ('lt', 'Second\nlieutenant'), ('maj', 'Major'), ('gen', 'General\nfirst class')]
+    pics(d, 'insignia', [('r_' + f, 190 + k * 260, 744, 96) for k, (f, s) in enumerate(ranks)], None)
+    svg(d, 'rank names', ''.join(words(190 + k * 260, 845, 36, 34, s, WHITE, 'middle') for k, (f, s) in enumerate(ranks)) + ''.join(poly([(306 + k * 260, 726), (334 + k * 260, 744), (306 + k * 260, 762)], AMBER) for k in range(5)))
     frame(d)
 
 
@@ -205,49 +209,49 @@ def p04_fire(d):
     shells = [(800, 250), (1020, 330), (1290, 260), (1480, 330)]
     svg(d, 'shell trails', ''.join(poly([(x - 300, y - 196), (x + 9, y - 11), (x - 9, y + 11)], '#fff0cf', 'fill-opacity="0.55"') for x, y in shells))
     svg(d, 'shells', ''.join('<g transform="translate(%d %d) rotate(33)">' % s + poly([(-44, -17), (8, -17), (34, -9), (50, 0), (34, 9), (8, 17), (-44, 17)], '#05070a') + poly([(-38, -11), (8, -11), (30, -5), (40, 0), (30, 5), (8, 11), (-38, 11)], '#6a7048') + rect(-24, -11, 9, 22, '#d9a62e') + '</g>' for s in shells))
-    headline(d, 'Call fOr fire.', '背上無線電，就能呼叫砲擊、飛彈與空降增援。')
+    headline(d, 'Call fOr fire.', 'One radio brings artillery, missiles and airborne troops.')
     frame(d)
 
 
 def p05_units(d):
     backdrop(d, 'shot_05_units')
-    headline(d, 'Build yOur brigade.', '編成什麼部隊，就能申領什麼裝備。', height=300)
-    units = [('Infantry', '步兵'), ('Recon', '偵察'), ('Weapons', '火力'), ('Mortar', '迫砲'), ('AntiArmor', '反裝甲'), ('AirDefense', '防空'), ('SpecialForces', '特勤'), ('MilitaryPolice', '憲兵')]
+    headline(d, 'Build yOur brigade.', 'The units you form decide the gear you can request.', height=300)
+    units = [('Infantry', 'Infantry'), ('Recon', 'Recon'), ('Weapons', 'Weapons'), ('Mortar', 'Mortar'), ('AntiArmor', 'Anti-armor'), ('AirDefense', 'Air defense'), ('SpecialForces', 'Special forces'), ('MilitaryPolice', 'Military police')]
     at = [(256 + k % 4 * 389, 514 + k // 4 * 304) for k in range(8)]
-    svg(d, 'plates', ''.join(rect(x - 150, y, 300, 62, '#0d1016', 'fill-opacity="0.92"') + rect(x - 150, y, 8, 62, AMBER) + zh(x + 42, y + 46, 42, s, WHITE, 'middle') for (x, y), (f, s) in zip(at, units)))
-    pics(d, 'symbols', [('u_' + f, x - 94, y + 31, 50) for (x, y), (f, s) in zip(at, units)], None)
+    svg(d, 'plates', ''.join(rect(x - 186, y, 372, 62, '#0d1016', 'fill-opacity="0.92"') + rect(x - 186, y, 8, 62, AMBER) + zh(x + 52, y + 43, 34, s, WHITE, 'middle') for (x, y), (f, s) in zip(at, units)))
+    pics(d, 'symbols', [('u_' + f, x - 130, y + 31, 50) for (x, y), (f, s) in zip(at, units)], None)
     frame(d)
 
 
 def p06_armory(d):
     backdrop(d, 'shot_06_armory')
-    headline(d, 'Bayonet tO Javelin.', '國軍制式與實驗型武器，支援 Combat Extended。', height=310)
+    headline(d, 'Bayonet tO Javelin.', 'Service and prototype weapons. Supports Combat Extended.', height=310)
     frame(d)
 
 
 def p07_enemy(d):
     backdrop(d, 'shot_07_enemy')
     glow(d, 'red light', [(1000, 480, 1100, '#8e1f14', .28), (300, 800, 600, '#6a1710', .2)])
-    headline(d, 'NoRIMCo is cOming.', '無人軍團不吃、不睡，也不談判。', accent='#f0705c', height=300)
-    svg(d, 'names', ''.join(tag(x, y, s, 34, anchor='middle', pad=14) for x, y, s in ((600, 742, '59式突擊機甲'), (1465, 636, '裝甲步行者'), (1060, 556, '野戰指揮車'), (1060, 842, '機槍運載車'), (1460, 842, '機槍步行者'), (222, 612, '人形機兵'), (230, 842, '輕型機器狗'))))
+    headline(d, 'NoRIMCo is cOming.', 'The unmanned army does not eat, sleep or negotiate.', accent='#f0705c', height=300)
+    svg(d, 'names', ''.join(tag(x, y, s, 34, anchor='middle', pad=14) for x, y, s in ((600, 742, 'Assault walker'), (1465, 636, 'Armored walker'), (1060, 556, 'Field command vehicle'), (1050, 842, 'Machine gun carrier'), (1460, 842, 'Machine gun walker'), (222, 612, 'Synthroid'), (230, 842, 'Light dogge'))))
     frame(d, 400)
 
 
 def p08_bosses(d):
     backdrop(d, 'shot_08_station')
-    headline(d, 'Bait. Break. DecOde.', '架起誘敵電台引出首領，打贏就能取得情報。', size=92, until=1400)
-    cols = [(330, 'I', '野戰指揮車', '作戰序列', 'i_Intel_OrderOfBattle', ['i_Gun_T91', 'i_Gun_Kestrel'], (60, 50)),
-            (840, 'II', '裝甲步行者', '火控模組', 'i_Intel_FireControl', ['i_Javelin_Launcher', 'i_Gun_XT68'], (80, 112)),
-            (1350, 'III', '59式突擊機甲', '加密金鑰', 'i_Intel_CipherKey', [], ())]
+    headline(d, 'Bait. Break. DecOde.', 'Lure out their leaders with a decoy and take the intel.', size=92, until=1400)
+    cols = [(330, 'I', 'Field command vehicle', 'Order of\nbattle', 'i_Intel_OrderOfBattle', ['i_Gun_T91', 'i_Gun_Kestrel'], (60, 50)),
+            (840, 'II', 'Armored walker', 'Fire control\nmodule', 'i_Intel_FireControl', ['i_Javelin_Launcher', 'i_Gun_XT68'], (80, 112)),
+            (1350, 'III', 'Assault walker', 'Cipher key', 'i_Intel_CipherKey', [], ())]
     body = ''
     for x, n, boss, intel, *r in cols:
         body += rect(x - 240, 268, 480, 590, '#1d232d', 'fill-opacity="0.95"') + rect(x - 240, 268, 480, 590, 'none', 'stroke="%s" stroke-width="4"' % EDGE)
-        body += zh(x - 70, 642, 42, intel, AMBER)
+        body += words(x - 70, 642, 44, 40, intel, AMBER)
     svg(d, 'cards', body)
     def shots(p):
         for k, c in enumerate(cols): p.drawImage(c[0] - 238, 270, pic('shot_08_boss%d' % (k + 1)).scaled(476, 268, Qt.IgnoreAspectRatio, Qt.SmoothTransformation))
     paint(d, 'bosses', shots)
-    svg(d, 'names', ''.join(rect(c[0] - 238, 486, 476, 54, '#0d1016', 'fill-opacity="0.8"') + poly([(c[0] - 238, 270), (c[0] - 132, 270), (c[0] - 238, 376)], RED) + en(c[0] - 232, 312, 36, c[1], WHITE) + poly([(c[0] - 34, 538), (c[0] + 34, 538), (c[0], 572)], RED) + zh(c[0], 527, 36, c[2], WHITE, 'middle') for c in cols) + ''.join(rect(c[0] - 210, 694, 420, 4, EDGE, 'fill-opacity="0.6"') for c in cols) + zh(1350, 768, 44, '斬首作戰', WHITE, 'middle') + zh(1350, 822, 36, '直取敵軍指揮機', EDGE, 'middle'))
+    svg(d, 'names', ''.join(rect(c[0] - 238, 486, 476, 54, '#0d1016', 'fill-opacity="0.8"') + poly([(c[0] - 238, 270), (c[0] - 132, 270), (c[0] - 238, 376)], RED) + en(c[0] - 232, 312, 36, c[1], WHITE) + poly([(c[0] - 34, 538), (c[0] + 34, 538), (c[0], 572)], RED) + zh(c[0], 527, 36, c[2], WHITE, 'middle') for c in cols) + ''.join(rect(c[0] - 210, 694, 420, 4, EDGE, 'fill-opacity="0.6"') for c in cols) + zh(1350, 768, 42, 'Decapitation strike', WHITE, 'middle') + zh(1350, 820, 34, 'Storm the command node', EDGE, 'middle'))
     pics(d, 'intel', [(c[4], c[0] - 148, 628, 100) for c in cols], (4, 7, 5, 170))
     pics(d, 'unlocks', [(f, c[0] - 105 + 215 * k, 778, h) for c in cols for k, (f, h) in enumerate(zip(c[5], c[6]))], (4, 7, 5, 170))
     svg(d, 'next', ''.join(poly([(x - 9, 520), (x + 23, 560), (x - 9, 600)], AMBER) for x in (578, 1088)))
@@ -256,28 +260,28 @@ def p08_bosses(d):
 
 def p09_logistics(d):
     backdrop(d, 'shot_09_logistics')
-    headline(d, 'LOgistics wins wars.', '替司令部保管貨物，再完整送上運輸機。', height=290)
+    headline(d, 'LOgistics wins wars.', 'Guard the cargo, then load it on the transport intact.', height=290)
     frame(d)
 
 
 def p10_avenger(d):
     backdrop(d, 'shot_10_avenger')
-    parts = [(250, 440, 'Autocannon', '機砲', 70, 620, 400), (250, 680, 'LoaderArm', '裝載臂', 100, 690, 455), (1430, 365, 'RocketPod', '火箭砲', 130, 1050, 390), (1430, 565, 'AirDefense', '防空飛彈', 108, 1050, 390), (1430, 765, 'Javelin', '標槍飛彈', 130, 1050, 390)]
-    svg(d, 'leaders', ''.join(line([(x + (180 if x < 840 else -180), y), (tx, ty)], EDGE, 5) for x, y, f, s, h, tx, ty in parts) + ''.join(rect(x - 180, y - 88, 360, 176, '#1d232d', 'fill-opacity="0.93"') + rect(x - 180, y - 88, 360, 176, 'none', 'stroke="%s" stroke-width="4"' % EDGE) for x, y, *r in parts))
-    pics(d, 'modules', [('a_icon_' + f, x - 92, y, h) for x, y, f, s, h, tx, ty in parts], (4, 7, 5, 170))
-    svg(d, 'module names', ''.join(zh(x + 78, y + 14, 40, s, WHITE, 'middle') for x, y, f, s, *r in parts))
-    headline(d, 'Avenger, move Out.', '復仇者步行框架的武器由你搭配。需要 Exosuit Framework。', height=300)
+    parts = [(270, 440, 'Autocannon', 'Autocannon', 70, 620, 400), (270, 680, 'LoaderArm', 'Loading\narms', 100, 690, 455), (1410, 365, 'RocketPod', 'Rocket\npod', 130, 1050, 390), (1410, 565, 'AirDefense', 'Air\ndefense', 108, 1050, 390), (1410, 765, 'Javelin', 'Javelin\nlauncher', 130, 1050, 390)]
+    svg(d, 'leaders', ''.join(line([(x + (200 if x < 840 else -200), y), (tx, ty)], EDGE, 5) for x, y, f, s, h, tx, ty in parts) + ''.join(rect(x - 200, y - 88, 400, 176, '#1d232d', 'fill-opacity="0.93"') + rect(x - 200, y - 88, 400, 176, 'none', 'stroke="%s" stroke-width="4"' % EDGE) for x, y, *r in parts))
+    pics(d, 'modules', [('a_icon_' + f, x - 112, y, h) for x, y, f, s, h, tx, ty in parts], (4, 7, 5, 170))
+    svg(d, 'module names', ''.join(words(x + 80, y + 12, 42, 34, s, WHITE, 'middle') for x, y, f, s, *r in parts))
+    headline(d, 'Avenger, move Out.', 'Choose the weapons it carries. Requires Exosuit Framework.', height=300)
     frame(d)
 
 
 def p11_compat(d):
     backdrop(d, 'shot_11_compat')
-    headline(d, 'Fits yOur load order.', '支援繁體中文、簡體中文與英文。')
-    rows = [('必要', 'Fortified Features Framework', '重武器、據點與襲擊波次', RED), ('選用', 'Combat Extended', '專用數值與彈藥', '#5f6f56'), ('選用', 'Exosuit Framework', '復仇者步行框架', '#5f6f56'), ('選用', 'Ideology', '晨間點名儀式', '#5f6f56'), ('選用', 'Anomaly', '從天而降的銅像', '#5f6f56')]
+    headline(d, 'Fits yOur load order.', 'In English, Traditional Chinese and Simplified Chinese.')
+    rows = [('Required', 'Fortified Features Framework', 'Heavy weapons, outposts and raid waves', RED), ('Optional', 'Combat Extended', 'Its own stats and ammunition', '#5f6f56'), ('Optional', 'Exosuit Framework', 'The Avenger walker', '#5f6f56'), ('Optional', 'Ideology', 'Morning muster ritual', '#5f6f56'), ('Optional', 'Anomaly', 'A great bronze falls from the sky', '#5f6f56')]
     body = ''
     for k, (need, name, what, c) in enumerate(rows):
         y = 262 + k * 122
-        body += rect(70, y, 1130, 106, '#1d232d', 'fill-opacity="0.94"') + rect(70, y, 142, 106, c) + zh(141, y + 68, 44, need, WHITE, 'middle') + en(240, y + 50, 40, name) + zh(240, y + 92, 34, what, '#b7bfcb')
+        body += rect(70, y, 1130, 106, '#1d232d', 'fill-opacity="0.94"') + rect(70, y, 190, 106, c) + zh(165, y + 66, 36, need, WHITE, 'middle') + en(288, y + 50, 40, name) + zh(288, y + 92, 34, what, '#b7bfcb')
     svg(d, 'list', body)
     frame(d)
 

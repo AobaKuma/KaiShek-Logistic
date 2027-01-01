@@ -89,6 +89,12 @@
         <oldDefName>ROCA_Bullet_LowPressureCannon</oldDefName>
         <newDefName>ROCA_Bullet_RecoillessGun</newDefName>
       </li>
+      <!-- 裝甲步行者的遙控輕機槍改為 54 式高射機槍 -->
+      <li>
+        <defType>ThingDef</defType>
+        <oldDefName>ROCA_MechTurret_RemoteLMG</oldDefName>
+        <newDefName>ROCA_MechTurret_Type54AA</newDefName>
+      </li>
     </renames>
   </Fortified.DefRenameDef>
 </Defs>

@@ -1,0 +1,51 @@
+[img]網址/00_cover.png[/img]
+
+The mothership is gone and the unmanned army has landed. Raise a unit of your own and help the Defense Mobilization Command hold the line on this planet.
+
+[img]網址/01_stranded.png[/img]
+[h1]Brothers in distress[/h1]
+Five soldiers, a dog, one Javelin missile and a lawnmower. Everyone starts as a private. Report to Command by radio, then live long enough to rejoin your forces.
+
+[img]網址/02_front.png[/img]
+[h1]Hold the front line[/h1]
+The front falls back every operational month. Carry out operational orders and donate equipment to push it forward again. If it reaches zero, Command is destroyed.
+
+[img]網址/03_ranks.png[/img]
+[h1]Nineteen ranks[/h1]
+From private to general first class. Serve your time in grade, send soldiers to training and hold promotion ceremonies. The higher the rank, the larger the unit it can lead.
+
+[img]網址/04_fire.png[/img]
+[h1]Call for fire[/h1]
+Carry a radio and ask Command for support: mortars, 155mm artillery, anti-armor missiles, airborne reinforcements and more, 20 kinds in all.
+
+[img]網址/05_units.png[/img]
+[h1]Build your brigade[/h1]
+Grow from platoon to company, battalion and brigade. Infantry, recon, weapons, mortar, anti-armor, air defense, special forces or military police: the units you form decide the equipment you can request.
+
+[img]網址/06_armory.png[/img]
+[h1]Weapons of the ROC Army[/h1]
+From bayonets, the T65 and the T91 to the Javelin and the TOW, plus a few experimental designs.
+
+[img]網址/07_enemy.png[/img]
+[h1]The unmanned army[/h1]
+NORIMCO sends robot dogs, synthroids, armored walkers and assault walkers. They do not eat, sleep or negotiate.
+
+[img]網址/08_bosses.png[/img]
+[h1]Decoys and intelligence[/h1]
+Build a decoy station to draw out the enemy's leaders. Beat them to take their intelligence, which opens further research and leads to the decapitation strike.
+
+[img]網址/09_logistics.png[/img]
+[h1]Logistics missions[/h1]
+Store cargo for Command. Inspectors may check on it and raiders may come for it. When the time is up, load it onto the transport intact.
+
+[img]網址/10_avenger.png[/img]
+[h1]Avenger walker frame[/h1]
+Fit it your way with an autocannon, a rocket pod, air defense missiles, a Javelin launcher or loading arms. Requires Exosuit Framework.
+
+[img]網址/11_compat.png[/img]
+[h1]Compatibility[/h1]
+[list]
+[*][b]Required[/b]: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3498575851]Fortified Features Framework[/url]
+[*][b]Optional[/b]: Combat Extended, [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3352894993]Exosuit Framework[/url], Ideology, Anomaly
+[*][b]Languages[/b]: English, Traditional Chinese, Simplified Chinese
+[/list]

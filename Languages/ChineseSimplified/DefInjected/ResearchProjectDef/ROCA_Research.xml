@@ -74,7 +74,7 @@
   <!-- EN: Strategic deception -->
   <ROCA_StrategicDeception.label>战略欺骗</ROCA_StrategicDeception.label>
   <!-- EN: Fake the signature of an entire headquarters. Only a target of that size draws out the enemy's assault mechs. -->
-  <ROCA_StrategicDeception.description>伪造一整座指挥部的电磁特征。只有这种规模的目标，才能引出敌军的突击机兵。</ROCA_StrategicDeception.description>
+  <ROCA_StrategicDeception.description>伪造一整座指挥部的电磁特征。只有这种规模的目标，才能引出敌军的突击步行者。</ROCA_StrategicDeception.description>
 
   <!-- EN: Command network analysis -->
   <ROCA_CommandNetwork.label>指挥网络解析</ROCA_CommandNetwork.label>
