@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!--
+    重型武器的發射效果：砲尾噴焰、煙與揚塵。由武器（或技能）上的 ROCALogistic.LaunchEffectExtension 觸發，原版與 CE 共用。
+    參考 DMS 的 DMS_LaunchDust_Recoilless，改成從砲尾噴出、往後拉長，遠近距離外觀一致。
+    位置以射手為 0、射向 40 格外為 1 計算：positionLerpFactor 1.05 = 射手後方 2 格。角度 180 = 正後方。
+    戰車砲的砲口塵煙 ROCA_Effecter_TankGunDust 在 ROCA_SabotEffects.xml。
+  -->
+
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>ROCA_Fleck_BackblastSmoke</defName>
+    <graphicData>
+      <texPath>Things/Mote/Smoke</texPath>
+      <shaderType>Transparent</shaderType>
+      <color>(0.85,0.83,0.8,0.55)</color>
+    </graphicData>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.05</fadeInTime>
+    <solidTime>0.4</solidTime>
+    <fadeOutTime>1.8</fadeOutTime>
+    <growthRate>0.7</growthRate>
+    <speedPerTime>-5~-3</speedPerTime>
+  </FleckDef>
+
+  <!-- 無後座力砲、火箭發射器：砲尾的噴焰 -->
+  <EffecterDef>
+    <defName>ROCA_Effecter_Backblast</defName>
+    <children>
+      <li><!-- 中心噴流 -->
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>FFF_Fleck_RocketFlame</fleckDef>
+        <burstCount>8</burstCount>
+        <speed>3~20</speed>
+        <scale>1~1.8</scale>
+        <angle>177~183</angle>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+      <li><!-- 散開的火焰 -->
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>FFF_Fleck_RocketFlame</fleckDef>
+        <burstCount>8</burstCount>
+        <speed>3.5~8</speed>
+        <scale>1.6~2.4</scale>
+        <angle>160~200</angle>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+      <li><!-- 煙 -->
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_BackblastSmoke</fleckDef>
+        <burstCount>12</burstCount>
+        <speed>1~6.5</speed>
+        <scale>0.8~1.8</scale>
+        <angle>162~198</angle>
+        <rotation>0~360</rotation>
+        <rotationRate>-40~40</rotationRate>
+        <positionRadius>0.2</positionRadius>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <!-- 噴焰掃過地面揚起的塵土 -->
+  <EffecterDef>
+    <defName>ROCA_Effecter_BackblastDust</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>DustPuff</fleckDef>
+        <burstCount>12</burstCount>
+        <speed>1~3.5</speed>
+        <scale>1.4~2.8</scale>
+        <angle>145~215</angle>
+        <rotationRate>-30~30</rotationRate>
+        <positionRadius>0.9</positionRadius>
+        <positionLerpFactor>1.045</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+      <li><!-- 射手腳邊 -->
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>DustPuff</fleckDef>
+        <burstCount>5</burstCount>
+        <speed>0.4~0.9</speed>
+        <scale>1~1.6</scale>
+        <angle>0~360</angle>
+        <rotationRate>-30~30</rotationRate>
+        <positionRadius>0.6</positionRadius>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+      <li><!-- 留在地上較久的沙塵 -->
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_TankGunDust</fleckDef>
+        <burstCount>4</burstCount>
+        <speed>0.4~0.8</speed>
+        <scale>2.5~4</scale>
+        <angle>160~200</angle>
+        <rotationRate>1~2</rotationRate>
+        <positionRadius>1.2</positionRadius>
+        <positionLerpFactor>1.06</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <!-- 砲口的煙：迫擊砲、戰車砲與速射砲，往射向噴 -->
+  <EffecterDef>
+    <defName>ROCA_Effecter_MuzzleSmoke</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ROCA_Fleck_BackblastSmoke</fleckDef>
+        <burstCount>8</burstCount>
+        <speed>1~5</speed>
+        <scale>0.6~1.3</scale>
+        <angle>-16~16</angle>
+        <rotation>0~360</rotation>
+        <rotationRate>-40~40</rotationRate>
+        <positionRadius>0.15</positionRadius>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <!-- 迫擊砲座鈑震起的一圈塵土 -->
+  <EffecterDef>
+    <defName>ROCA_Effecter_MortarDust</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>DustPuff</fleckDef>
+        <burstCount>12</burstCount>
+        <speed>0.6~1.5</speed>
+        <scale>1.2~2.2</scale>
+        <angle>0~360</angle>
+        <rotationRate>-30~30</rotationRate>
+        <positionRadius>0.8</positionRadius>
+        <positionLerpFactor>1</positionLerpFactor>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+      </li>
+    </children>
+  </EffecterDef>
+
+</Defs>

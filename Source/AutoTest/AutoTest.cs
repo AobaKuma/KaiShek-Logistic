@@ -595,7 +595,16 @@ namespace ROCA_AutoTest
             if (Wanted("ce") && ModsConfig.IsActive("CETeam.CombatExtended"))
             {
                 CombatExtendedAudit();
+                CombatExtendedSupplyChain(map);
                 CombatExtendedLive(map);
+            }
+            if (Wanted("launchfx"))
+            {
+                foreach (int w in LaunchFxSection(map)) { yield return w; }
+            }
+            if (Wanted("muzzleflash"))
+            {
+                foreach (int w in MuzzleFlashSection(map)) { yield return w; }
             }
             if (Wanted("locker"))
             {
@@ -6962,6 +6971,41 @@ namespace ROCA_AutoTest
             {
                 ThingDef d = DefDatabase<ThingDef>.GetNamedSilentFail(name);
                 if (d != null) { Info("reference " + name + " sharp " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) + " blunt " + d.GetStatValueAbstract(StatDefOf.ArmorRating_Blunt)); }
+            }
+        }
+
+        /// <summary>CE moves the mortar shells to its own category: every supply contract category must still hold goods.</summary>
+        private static void CombatExtendedSupplyChain(Map map)
+        {
+            Section("Combat Extended supply contracts");
+            QuestScriptDef def = DefDatabase<QuestScriptDef>.GetNamed("ROCA_SupplyChain");
+            QuestNode_Root_ROCASupplyChain root = (QuestNode_Root_ROCASupplyChain)def.root;
+            foreach (ROCASupplyCategoryOption o in root.categoryPool)
+            {
+                float value = QuestNode_Root_ROCASupplyChain.MedianUnitValue(o.category);
+                Check(value > 0f, "CE: supply contracts can ask for " + o.category?.defName, "$" + value.ToString("0.##") + " " + QuestNode_Root_ROCASupplyChain.MedianUnitMass(o.category).ToString("0.##") + "kg");
+            }
+            Info("vanilla MortarShells holds " + ThingCategoryDef.Named("MortarShells").DescendantThingDefs.Count() + " defs");
+            ROCASupplyCategoryOption shells = root.categoryPool.FirstOrDefault(o => o.category != null && o.category.DescendantThingDefs.Contains(ThingDef.Named("Shell_HighExplosive")));
+            Check(shells != null, "CE: a supply contract category accepts Shell_HighExplosive", shells?.category.LabelCap);
+            if (shells == null) { return; }
+            Info("accepted shells: " + string.Join(", ", shells.category.DescendantThingDefs.Select(d => d.defName + " $" + d.BaseMarketValue.ToString("0.#"))));
+            List<ROCASupplyCategoryOption> pool = root.categoryPool;
+            try
+            {
+                root.categoryPool = new List<ROCASupplyCategoryOption> { shells };
+                Slate slate = new Slate();
+                slate.Set("points", 1500f);
+                slate.Set("map", map);
+                Quest quest = QuestUtility.GenerateQuestAndMakeAvailable(def, slate);
+                QuestPart_ROCASupplyChainGenerator part = quest.PartsListForReading.OfType<QuestPart_ROCASupplyChainGenerator>().First();
+                Check(part.category == shells.category && part.baseCount > 0, "CE: a mortar shell contract is issued", quest.name + ", first delivery " + part.baseCount);
+                Info(quest.description.Resolve().Replace("\n", " / "));
+                quest.End(QuestEndOutcome.Unknown, sendLetter: false);
+            }
+            finally
+            {
+                root.categoryPool = pool;
             }
         }
 

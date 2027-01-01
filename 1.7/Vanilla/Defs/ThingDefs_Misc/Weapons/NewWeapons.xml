@@ -19,6 +19,25 @@
       <arcHeightFactor>0.1</arcHeightFactor>
       <shadowSize>0.4</shadowSize>
     </projectile>
+    <comps>
+      <li Class="Fortified.CompProperties_AfterBurner">
+        <lifeTime>60</lifeTime>
+        <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,2)</li>
+            <li>(1,1.2)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>FFF_Fleck_RocketSmokeTrail</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,1.6)</li>
+            <li>(1,0.8)</li>
+          </points>
+        </SmokeCurve>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 7.62 全威力機槍彈：T74 與 FN MAG。比 5.56 傷害與穿甲高，以較少的連發數平衡。 -->
@@ -446,7 +465,7 @@
         <range>35.9</range>
         <minRange>5.9</minRange>
         <burstShotCount>1</burstShotCount>
-        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>14</muzzleFlashScale>
         <forcedMissRadius>1.9</forcedMissRadius>
@@ -465,6 +484,14 @@
         <cooldownTime>2.2</cooldownTime>
       </li>
     </tools>
+    <modExtensions>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_Backblast</blast>
+        <dust>ROCA_Effecter_BackblastDust</dust>
+        <breech>0.5</breech>
+        <scale>0.7</scale>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

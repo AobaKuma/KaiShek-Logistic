@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- offsets = 砲口到貼圖中心的距離（格），y 軸為槍管上方 -->
+
+	<!-- 兩邊尺寸相同的手持武器 -->
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_T74GPMG" or defName="ROCA_FNMAG"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalsh</def>
+				<drawSize>(0.9,0.7)</drawSize>
+				<offsets>
+					<li>(0.61,0)</li>
+				</offsets>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_Kestrel" or defName="ROCA_KestrelII"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshTwo</def>
+				<drawSize>(1.3,1.2)</drawSize>
+				<offsets>
+					<li>(0.58,0)</li>
+				</offsets>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 架設的武器：乘上砲塔建築的 turretTopDrawSize -->
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_Gun_T74GPMG" or defName="ROCA_Gun_FNMAG"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalsh</def>
+				<drawSize>(0.9,0.7)</drawSize>
+				<offsets>
+					<li>(0.61,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_Gun_T91GMG"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshTwo</def>
+				<drawSize>(0.9,0.8)</drawSize>
+				<offsets>
+					<li>(0.7,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_Gun_TOW"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshTwo</def>
+				<drawSize>(1.6,1.5)</drawSize>
+				<offsets>
+					<li>(1.19,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_Gun_Mortar81mm"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshTwo</def>
+				<drawSize>(1.4,1.2)</drawSize>
+				<offsets>
+					<li>(0.88,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 機體武器：位置由 ROCA.dll 的 Patch_MuzzleFlashOnMounts 提供，放大的車身會自動延長 -->
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_MechGun_CarrierHMG"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalsh</def>
+				<drawSize>(1.3,1)</drawSize>
+				<offsets>
+					<li>(0.78,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_MechGun_RecoillessGun"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshTwo</def>
+				<drawSize>(1.9,1.6)</drawSize>
+				<offsets>
+					<li>(1.2,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_MechGun_LightRapidGun"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalsh</def>
+				<drawSize>(1.7,1.4)</drawSize>
+				<offsets>
+					<li>(1.2,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_MechTurret_RemoteLMG"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalsh</def>
+				<drawSize>(0.8,0.6)</drawSize>
+				<offsets>
+					<li>(0.73,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_MechGun_ZPL94"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshThree</def>
+				<drawSize>(3,2.4)</drawSize>
+				<offsets>
+					<li>(1.6,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="SafePatcher.PatchOperationSetModExtension">
+		<xpath>Defs/ThingDef[defName="ROCA_MechTurret_Type54AA"]</xpath>
+		<value>
+			<li Class="MuzzleFlash.MuzzleFlashProps">
+				<def>MF_StandardMuzzleFalshThree</def>
+				<drawSize>(1.1,1)</drawSize>
+				<offsets>
+					<li>(0.99,0)</li>
+				</offsets>
+				<useFlipped>false</useFlipped>
+			</li>
+		</value>
+	</Operation>
+
+	<!-- 復仇者的機炮只在啟用 Exosuit Framework 時存在 -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/ThingDef[defName="ROCA_Gun_T82AC"]</xpath>
+		<match Class="SafePatcher.PatchOperationSetModExtension">
+			<xpath>Defs/ThingDef[defName="ROCA_Gun_T82AC"]</xpath>
+			<value>
+				<li Class="MuzzleFlash.MuzzleFlashProps">
+					<def>MF_StandardMuzzleFalshThree</def>
+					<drawSize>(1.5,1.3)</drawSize>
+					<offsets>
+						<li>(1,0)</li>
+					</offsets>
+				</li>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>

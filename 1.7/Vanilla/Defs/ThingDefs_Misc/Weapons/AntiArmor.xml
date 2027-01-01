@@ -110,7 +110,7 @@
         <minRange>9.9</minRange>
         <range>48.9</range>
         <burstShotCount>1</burstShotCount>
-        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>16</muzzleFlashScale>
         <targetParams>
@@ -121,6 +121,11 @@
     <modExtensions>
       <li Class="ROCALogistic.ModExtension_TurretAmmo">
         <ammo>ROCA_Missile_TOW</ammo>
+      </li>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_Backblast</blast>
+        <dust>ROCA_Effecter_BackblastDust</dust>
+        <breech>1.15</breech>
       </li>
     </modExtensions>
   </ThingDef>
@@ -224,7 +229,7 @@
         <minRange>4.9</minRange>
         <range>32.9</range>
         <burstShotCount>1</burstShotCount>
-        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>14</muzzleFlashScale>
         <targetParams>
@@ -243,6 +248,14 @@
         <cooldownTime>2.2</cooldownTime>
       </li>
     </tools>
+    <modExtensions>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_Backblast</blast>
+        <dust>ROCA_Effecter_BackblastDust</dust>
+        <breech>0.6</breech>
+        <scale>0.8</scale>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="ROCA_AntiArmorRocketBase">
@@ -296,7 +309,7 @@
         <minRange>4.9</minRange>
         <range>37.9</range>
         <burstShotCount>1</burstShotCount>
-        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
         <soundCastTail>GunTail_Heavy</soundCastTail>
         <muzzleFlashScale>14</muzzleFlashScale>
         <targetParams>
@@ -315,6 +328,14 @@
         <cooldownTime>2.2</cooldownTime>
       </li>
     </tools>
+    <modExtensions>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_Backblast</blast>
+        <dust>ROCA_Effecter_BackblastDust</dust>
+        <breech>0.6</breech>
+        <scale>0.8</scale>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

@@ -671,6 +671,14 @@
         </li>
       </options>
     </colorGenerator>
+    <modExtensions>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_Backblast</blast>
+        <dust>ROCA_Effecter_BackblastDust</dust>
+        <breech>0.7</breech>
+        <scale>0.6</scale>
+      </li>
+    </modExtensions>
   </ThingDef>
 
   <ThingDef ParentName="BaseBullet">
@@ -690,6 +698,25 @@
       <arcHeightFactor>0.15</arcHeightFactor>
       <soundExplode>Explosion_Rocket</soundExplode>
     </projectile>
+    <comps>
+      <li Class="Fortified.CompProperties_AfterBurner">
+        <lifeTime>60</lifeTime>
+        <ExhaustFleck>FFF_Fleck_RocketFlame</ExhaustFleck>
+        <ExhaustCurve>
+          <points>
+            <li>(0,1.8)</li>
+            <li>(1,1)</li>
+          </points>
+        </ExhaustCurve>
+        <SmokeFleck>FFF_Fleck_RocketSmokeTrail</SmokeFleck>
+        <SmokeCurve>
+          <points>
+            <li>(0,1.2)</li>
+            <li>(1,0.6)</li>
+          </points>
+        </SmokeCurve>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- ==================== 機炮（右肩，武器模塊） ==================== -->

@@ -18,5 +18,9 @@
 		<!-- The great bronze that falls from the sky requires Anomaly DLC -->
 		<li IfModActive="Ludeon.RimWorld.Anomaly">1.7/Anomaly</li>
 		<li IfModActiveAll="Ludeon.RimWorld.Anomaly,CETeam.CombatExtended">1.7/AnomalyCE</li>
+		<!-- Muzzle Flash: weapons are drawn at another size under CE -->
+		<li IfModActive="IssacZhuang.MuzzleFlash">1.7/MuzzleFlash</li>
+		<li IfModActive="IssacZhuang.MuzzleFlash" IfModNotActive="CETeam.CombatExtended">1.7/MuzzleFlashVanilla</li>
+		<li IfModActiveAll="IssacZhuang.MuzzleFlash,CETeam.CombatExtended">1.7/MuzzleFlashCE</li>
 	</v1.7>
 </loadFolders>

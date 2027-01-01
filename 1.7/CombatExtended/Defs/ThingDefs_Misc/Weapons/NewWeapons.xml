@@ -565,7 +565,7 @@
         <targetParams>
           <canTargetLocations>true</canTargetLocations>
         </targetParams>
-        <soundCast>InfernoCannon_Fire</soundCast>
+        <soundCast>RocketswarmLauncher_Fire</soundCast>
         <muzzleFlashScale>14</muzzleFlashScale>
       </li>
     </verbs>
@@ -589,6 +589,12 @@
       <li Class="CombatExtended.GunDrawExtension">
         <DrawSize>1.2,1.2</DrawSize>
         <DrawOffset>0,0</DrawOffset>
+      </li>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_Backblast</blast>
+        <dust>ROCA_Effecter_BackblastDust</dust>
+        <breech>0.5</breech>
+        <scale>0.7</scale>
       </li>
     </modExtensions>
   </ThingDef>

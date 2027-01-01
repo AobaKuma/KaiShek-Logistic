@@ -143,6 +143,13 @@
         </targetParams>
       </li>
     </verbs>
+    <modExtensions>
+      <li Class="ROCALogistic.LaunchEffectExtension">
+        <blast>ROCA_Effecter_MuzzleSmoke</blast>
+        <dust>ROCA_Effecter_MortarDust</dust>
+        <breech>-0.9</breech>
+      </li>
+    </modExtensions>
   </ThingDef>
 
 </Defs>

@@ -81,6 +81,8 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `26l_Canteen_Open`、`26m_Canteen_Trade` | 小蜜蜂運輸機來訪：降落後營業中、交易視窗（`-Only canteen`） |
 | `88_BlackBox_Wrecks`～`88_BlackBox_Home` | M12 回收黑盒子：兩套墜毀運輸機各四向、任務頁、墜機地點、拆黑盒子、等候中的運輸機、載人回到殖民地（`-Only blackbox`） |
 | `87_Pilot_Quest` / `87_Pilot_Found` / `87_Pilot_Pursuers` / `87_Pilot_Transport` / `87_Pilot_Takeoff` | M11 飛行員搜救：任務說明、倒地的飛行員、四個方向的追兵、等候中的運輸機、載著飛行員起飛（`-Only pilot`） |
+| `150`～`152_MuzzleFlash_*` | Muzzle Flash 相容：手持、架設、機體武器各方向的槍口火焰；另檢查每把武器都有設定（`-Only muzzleflash -MuzzleFlash -Exosuit`，可再加 `-CombatExtended`，程式在 `AutoTest.MuzzleFlash.cs`） |
+| `155_LaunchFx_*` | 重型武器的發射效果：砲尾噴焰（`_1_Flame`）、煙與揚塵（`_2_Smoke`）、飛行尾焰與殘塵（`_3_Flight`），朝東與朝南（`-Only launchfx -Exosuit`，可加 `-CombatExtended`、`-MuzzleFlash`） |
 | `64`～`70_*` | 反裝甲連：編制與補給分頁、配發的裝備、架設好的拖式、`67a`、`99_TOW_Worn`、`99b` 背負的拖式（後兩張在 `-Only stinger`）、標槍瞄準、升空與俯衝（`-Only antiarmor`） |
 | `96a`～`96d_WeaponBalance_*` | 武器平衡表：靶場量測中、量測後的表格（只在 `-Only balance1`～`balance4` 時執行，僅原版規則） |
 | `97a`～`97c_T74_*` | T74 排用機槍：架設射擊、朝北與朝西、體型 1.1 手持射擊（`-Only t74`，可加 `-CombatExtended`） |

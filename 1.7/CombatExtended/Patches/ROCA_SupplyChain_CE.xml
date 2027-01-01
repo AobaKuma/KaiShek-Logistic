@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- 後勤供應鏈：CE 用自己的 81mm 迫擊砲彈取代原版砲彈（defName 相同），改放在 Ammo81mmMortarShells，
+       原版的 MortarShells 因此是空的，供應合約永遠抽不到砲彈。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/QuestScriptDef[defName="ROCA_SupplyChain"]/root/categoryPool/li[category="MortarShells"]/category</xpath>
+    <value><category>Ammo81mmMortarShells</category></value>
+  </Operation>
+
+</Patch>

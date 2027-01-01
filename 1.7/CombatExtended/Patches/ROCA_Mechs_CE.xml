@@ -216,7 +216,7 @@
           <minRange>6.9</minRange>
           <burstShotCount>1</burstShotCount>
           <ai_IsBuildingDestroyer>true</ai_IsBuildingDestroyer>
-          <soundCast>Shot_TurretSniper</soundCast>
+          <soundCast>RocketswarmLauncher_Fire</soundCast>
           <muzzleFlashScale>16</muzzleFlashScale>
           <soundCastTail>GunTail_Heavy</soundCastTail>
           <recoilPattern>Mounted</recoilPattern>
