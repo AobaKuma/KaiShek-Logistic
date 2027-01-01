@@ -59,6 +59,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `87_HazmatSuit_Worn` | A 級防護服：五種體型（欄）、四個方向（列），右側為地面圖示；面窗看得到臉（內裡→頭→衣服→玻璃）；另測毒氣、疾病與傷口感染的防護，以及互斥（`-Only hazmat`） |
 | `87_DMC_Supply_HazmatSuit` | 化學兵連在合作等級 4 申請 A 級防護服，實際空投並核對箱內數量（`-Only hazmat`） |
 | `88_M1Helmet_Worn` / `89_PASGT_Worn` / `90_NVGPouch_Worn` | M1 鋼盔、PASGT、夜視鏡袋：五種體型（欄）、四個方向（列），右側為地面圖示（`-Only helmets`） |
+| `160`～`166_Bunk_*` | 雙層床：空床、四個方向各睡四人、遠景、起床後的床主名字、醫療與受損、建造選單（`-Only bunk`） |
 | `91_Crates_Left` / `92_Crates_Right` | 倉儲任務的各種貨箱：四個方向（列）（`-Only crates`） |
 | `91b_Liquids` / `91c_Leaking` / `91d_Fire` | 液體貨物（燃料、化學品）四個方向；受損的化學品桶散發毒氣與檢視面板；燃料罐櫃起火蔓延（`-Only hazards`） |
 | `91e_FireDivisionSigns` / `91f_FireDivisionSign_Selected` | 五間倉庫外牆的火災危險等級牌（1～4 與空白），選取時框出讀取的房間（`-Only signs`） |

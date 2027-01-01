@@ -48,6 +48,8 @@ dotnet build "Source/ROCALogistic/ROCALogistic.csproj" -c Release
 | `Comps/CompProperties_RadioBackpack.cs` | 通訊背包 comp 屬性。 |
 | `Comps/CompRadioBackpack.cs` | 通訊背包:行動通訊選單(交易信標由 `Patch_MobileTradeBeacon` 提供)。 |
 | `HarmonyPatches/Patch_ToxicWhenBurning.cs` | PU 地板（`1.7/Defs/ROCA_Floors.xml`，貼圖由 `Source/Art/krita_floors.py` 產生）：TerrainDef 或 TerrainTemplateDef（跟地毯一樣每種顏色一個地板，`ToxicFloors.CopyToColours` 在啟動時補上擴充）掛 `ModExtension_ToxicWhenBurning` 時，地板上的火每 150 tick 依火勢放出毒氣。`ToxicFumes.Release` 也供危險貨箱使用；沒有 Biotech 時改為直接傷害同一房間內附近的人。 |
+| `Comps/CompBunkBed.cs` | 2×2 的雙層床，掛在原版 `Building_Bed` 上：床位 0、1 為下鋪，2、3 為上鋪，各佔一格。上鋪另印一層在下鋪的人之上；頭部位置的常數要和 `Source/Art/krita_bunkbed.py` 的枕頭一致。朝南時下鋪的頭被上鋪遮住，名字與點選位置改在露出的床墊上。 |
+| `HarmonyPatches/Patch_BunkBed.cs` | 讓原版把有 `CompBunkBed` 的床當成四張單人床（床位數、格子、共用、心情、親熱、房間類型、缺床警報），並把睡眠者與名字畫在各自的枕頭上。 |
 | `HarmonyPatches/Patch_MobileTradeBeacon.cs` | 讓通訊背包週遭物品可進行軌道貿易。 |
 | `Progression/ROCA_RankDef.cs` | 官階 Def（完整官階，二兵～一級上將）：`promoteFrom` 晉升圖、殖民地軍人數門檻、停年、技能門檻、編制員額、技能/支援/被動屬性。 |
 | `Progression/ROCA_BranchDef.cs` | 軍官兵科 Def（步兵連/火力連/迫砲連），任官少尉時選擇，依官階累積授予支援與屬性。 |

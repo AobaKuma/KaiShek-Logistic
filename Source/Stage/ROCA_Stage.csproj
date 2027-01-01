@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Photographs scenes for the Workshop page; see README.md. Builds into its own mod folder, <RimWorld>/Mods/_ROCA_Stage. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ROCA_Stage</AssemblyName>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimWorldDir>$(MSBuildThisFileDirectory)..\..\..\..\</RimWorldDir>
+    <StudioDll>$(RimWorldDir)..\..\workshop\content\294100\3814460236\1.7\Assemblies\RimWorldAnimationStudio.dll</StudioDll>
+    <StageModDir>$(RimWorldDir)Mods\_ROCA_Stage\</StageModDir>
+    <OutputPath>$(StageModDir)1.7\Assemblies\</OutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\AutoTest\WindowCapture.cs" />
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
+    <Reference Include="Assembly-CSharp"><HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityStubs"><HintPath>$(RimWorldDir)UnityStubs.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Waylith"><HintPath>$(RimWorldDir)Waylith.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Fortified"><HintPath>$(MSBuildThisFileDirectory)..\..\..\_Fortified-Framework\1.7\Assemblies\Fortified.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="RimWorldAnimationStudio"><HintPath>$(StudioDll)</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+
+  <Target Name="CopyAbout" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)About.xml" DestinationFolder="$(StageModDir)About\" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

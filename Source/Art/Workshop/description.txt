@@ -1,0 +1,51 @@
+[img]網址/00_cover.png[/img]
+
+母艦走了，無人軍團來了。組起一支自己的部隊，幫防禦動員司令部守住這顆星球上的戰線。
+
+[img]網址/01_stranded.png[/img]
+[h1]落難弟兄[/h1]
+五個人、一條狗、一枚標槍飛彈，和一台割草機。所有人從二兵做起，用無線電向司令部回報，然後活到歸隊的那一天。
+
+[img]網址/02_front.png[/img]
+[h1]守住戰線[/h1]
+戰線每個作戰月都會後退。完成作戰命令、捐贈裝備，把它推回去；一旦歸零，司令部就完了。
+
+[img]網址/03_ranks.png[/img]
+[h1]十九階軍銜[/h1]
+從二兵到一級上將。熬停年、送訓、辦典禮，軍階越高，能指揮的部隊越大。
+
+[img]網址/04_fire.png[/img]
+[h1]呼叫火力[/h1]
+背上無線電，向上級申請支援：迫砲、155 公厘榴砲、反裝甲飛彈、空降增援，共 20 種。
+
+[img]網址/05_units.png[/img]
+[h1]編成部隊[/h1]
+從排、連、營一路編到旅。步兵、偵察、火力、迫砲、反裝甲、防空、特勤、憲兵，編成什麼部隊，就能申領什麼裝備。
+
+[img]網址/06_armory.png[/img]
+[h1]國軍武器[/h1]
+從刺刀、T65、T91 到標槍與拖式，外加幾款實驗型武器。
+
+[img]網址/07_enemy.png[/img]
+[h1]無人軍團[/h1]
+NORIMCO 的機器狗、人形機兵、裝甲步行者和 59 式突擊機甲。它們不吃、不睡，也不談判。
+
+[img]網址/08_bosses.png[/img]
+[h1]誘敵與情報[/h1]
+架起誘敵電台，把敵軍首領引過來。打贏就能取得情報，解鎖後續研究，最後發動斬首作戰。
+
+[img]網址/09_logistics.png[/img]
+[h1]後勤任務[/h1]
+替司令部保管貨物。督察會來查庫，劫匪會來搶，期限到了要完整送上運輸機。
+
+[img]網址/10_avenger.png[/img]
+[h1]復仇者步行框架[/h1]
+機砲、火箭砲、防空飛彈、標槍、裝載臂，自己搭配。需要 Exosuit Framework。
+
+[img]網址/11_compat.png[/img]
+[h1]相容性[/h1]
+[list]
+[*][b]必要[/b]：[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3498575851]Fortified Features Framework[/url]
+[*][b]選用[/b]：Combat Extended、[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3352894993]Exosuit Framework[/url]、Ideology、Anomaly
+[*][b]語言[/b]：繁體中文、簡體中文、英文
+[/list]

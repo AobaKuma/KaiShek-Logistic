@@ -606,6 +606,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in MuzzleFlashSection(map)) { yield return w; }
             }
+            if (Wanted("bunk"))
+            {
+                foreach (int w in BunkSection(map)) { yield return w; }
+            }
             if (Wanted("locker"))
             {
                 foreach (int w in LockerSection(map)) { yield return w; }

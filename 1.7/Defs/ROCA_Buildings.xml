@@ -1,20 +1,27 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Defs>
 
-  <!-- 四人雙層鋁床 — 寬度 4 => 4 個睡眠位 (BedUtility: slots = size.x) -->
+  <!-- 四人雙層鋁床 — 2×2，上下兩層各兩個床位，參考國軍鋁床。原版的床位數等於床寬，所以由 CompProperties_BunkBed 改成 4
+       （Source/ROCALogistic/Comps/CompBunkBed.cs，連同每個床位的格子、睡姿位置與名牌）。
+       貼圖：Source/Art/krita_bunkbed.py。BunkBed 是整張床，BunkBed_Upper 只有上鋪，會再印一次蓋在下鋪的人上面。 -->
   <ThingDef ParentName="BasicBedBase">
     <defName>ROCA_BunkBed_Aluminium</defName>
     <label>aluminum bunk bed</label>
     <description>A four-berth aluminum barracks bunk. Cramped but space-efficient, it sleeps four soldiers in the floorspace of two ordinary beds.</description>
     <graphicData>
-      <texPath>Things/Building/Furniture/Bed/DoubleBed</texPath>
+      <texPath>Things/Building/Furniture/ROCA/BunkBed</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
       <shaderType>CutoutComplex</shaderType>
-      <drawSize>(4,2.05)</drawSize>
+      <drawSize>(4,4)</drawSize>
+      <!-- 只刮前方的下鋪：上鋪那一層會蓋住刮痕 -->
       <damageData>
-        <rect>(0,0.05,4,1.95)</rect>
+        <rect>(0.05,0,1.9,0.6)</rect>
       </damageData>
     </graphicData>
+    <uiIconScale>0.68</uiIconScale>
+    <uiIconOffset>(0,0.1)</uiIconOffset>
+    <!-- 也是一般床鋪在地圖上的床墊顏色（CompBunkBed.SheetColor） -->
+    <uiIconColorTwo>(24,170,160)</uiIconColorTwo>
     <statBases>
       <MaxHitPoints>240</MaxHitPoints>
       <WorkToBuild>2400</WorkToBuild>
@@ -23,7 +30,8 @@
       <Comfort>0.70</Comfort>
       <BedRestEffectiveness>1</BedRestEffectiveness>
     </statBases>
-    <size>(4,2)</size>
+    <size>(2,2)</size>
+    <staticSunShadowHeight>0.35</staticSunShadowHeight>
     <stuffCategories Inherit="false">
       <li>Metallic</li>
     </stuffCategories>
@@ -34,9 +42,18 @@
     </researchPrerequisites>
     <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
     <building>
-      <bed_showSleeperBody>true</bed_showSleeperBody>
       <paintable>true</paintable>
     </building>
+    <comps>
+      <li Class="ROCALogistic.CompProperties_BunkBed">
+        <upperGraphicData>
+          <texPath>Things/Building/Furniture/ROCA/BunkBed_Upper</texPath>
+          <graphicClass>Graphic_Multi</graphicClass>
+          <shaderType>CutoutComplex</shaderType>
+          <drawSize>(4,4)</drawSize>
+        </upperGraphicData>
+      </li>
+    </comps>
   </ThingDef>
 
   <!-- 內務櫃 — 外觀是櫃子的服裝架（原版 Building_OutfitStand，需要 Odyssey：job、圖示與父級 Def 都在該 DLC）
