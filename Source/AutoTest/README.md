@@ -69,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | （無截圖） | 六個合作等級各自的長期倉儲：任務池裡只有該級那一份、條件逐級提高、說明文字與獎懲（`-Only storagelevels`，加 `-Language` 可檢查譯文） |
 | `17b_Storage_Alerts` / `17c_Storage_Pallet` | 「貨物正在損壞」與「危險貨物」警示、受損貨箱的檢視面板；空貨盤的檢視面板（`-Only warehouse`） |
 | `100_ResearchTree` | 研究分頁；另檢查節點位置、各物品所屬研究、舊存檔的研究遷移（`-Only progression`，可加 `-CombatExtended`、`-Exosuit`、`-Dmse`） |
-| `101_DecoyStation`～`105_CommandVehicle_*` | 誘敵電台、確認框、首領抵達信件、首領群、野戰指揮車三個方向；另檢查三個首領群的召喚、戰敗重來、擊敗、解析與波次（`-Only bossgroup`，可加 `-NoBiotech`） |
+| `101_DecoyStation`～`106_Intelligence` | 誘敵電台、確認框、首領抵達信件、首領群、野戰指揮車三個方向、地上的三件情報（加 `-Dmse` 時與 DMS 的首領掉落物並排）；另檢查三個首領群的召喚、戰敗重來、擊敗、解析與波次（`-Only bossgroup`，可加 `-NoBiotech`） |
 | `110_Credit_ServiceTab`～`112_Refresher_Quest` | 停年抵免的服役分頁、晉升選單裡的在職進修、進修任務；另檢查抵免的上限、來源與歸零（`-Only credit`） |
 | `113_Campaign_Situation` / `114_Campaign_Cooperation` / `115_Campaign_Orders` | 戰況分頁的階段與下一步、合作分頁、命令分頁；另檢查逾期命令離開清單、合作等級的情報條件、M10 直接下達、舊存檔的情報遷移（`-Only campaign`，可加 `-NoBiotech`） |
 | `116_Norimco_StandsDown` | 無人軍團的專屬名稱（含舊存檔改名）、敵對名單、入伍前中立（不襲擊、無前哨、倉儲無襲擊、誘敵電台停用）、加入司令部後立即敵對（`-Only norimco`） |

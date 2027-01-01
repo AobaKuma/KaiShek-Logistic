@@ -1,7 +1,6 @@
 """The three pieces of intelligence (DESIGN_ProgressionFlow.md §5), drawn with Pillow from the shapes of norimco_mechs.py. The decoy station
-itself is krita_decoy_station.py.
-    python decoy_station.py            writes the final pictures into Textures
-    python decoy_station.py <folder>   writes them there instead, for a look
+itself is krita_decoy_station.py. Superseded: the pictures in use come from krita_intel.py and intel_export.py, so this one only writes where it is told to.
+    python decoy_station.py <folder>   writes the old pictures there
 """
 import os
 import sys
@@ -51,7 +50,7 @@ PICTURES = {'Item/Special/ROCA/Intel_OrderOfBattle': (order_of_battle, 12, 128),
             'Item/Special/ROCA/Intel_FireControl': (fire_control, 12, 128), 'Item/Special/ROCA/Intel_CipherKey': (cipher_key, 12, 128)}
 
 if __name__ == '__main__':
-    root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'Textures', 'Things')
+    root = sys.argv[1]
     for name, (shape, line, size) in PICTURES.items():
         path = os.path.join(root, name + '.png')
         os.makedirs(os.path.dirname(path), exist_ok=True)

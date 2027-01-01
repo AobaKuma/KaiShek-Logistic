@@ -6124,6 +6124,19 @@ namespace ROCA_AutoTest
             near.Destroy(); far.Destroy(); hive.Destroy();
             ClearEnemies();
 
+            // The three pieces of intelligence on the ground, and below them the boss rewards of Dead Man's Switch they are drawn after (with -Dmse).
+            List<Thing> shown = new List<Thing>();
+            void Row(IEnumerable<ThingDef> defs, int z)
+            {
+                int x = -5;      // beside the officer who worked the station
+                foreach (ThingDef def in defs.Where(d => d != null)) { shown.Add(GenSpawn.Spawn(ThingMaker.MakeThing(def), center + new IntVec3(x += 1, 0, z), map)); }
+            }
+            Row(groups.Select(g => g.rewardDef), -4);
+            Row(new[] { "ComponentTransmitter", "ComponentFireControl", "ComponentControlChip", "Neurocomputer" }.Select(DefDatabase<ThingDef>.GetNamedSilentFail), -5);
+            Find.CameraDriver.SetRootPosAndSize((center + new IntVec3(-3, 0, -4)).ToVector3Shifted(), 4f);
+            foreach (int w in Shot("106_Intelligence")) { yield return w; }
+            foreach (Thing thing in shown) { thing.Destroy(); }
+
             // Without the command there is nothing to pay out, but the way forward stays open.
             manager.lastBossgroupCalled = -9999999;
             bool collapsed = dmc.collapsed;
