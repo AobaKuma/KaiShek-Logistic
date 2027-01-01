@@ -154,13 +154,72 @@ def tag(x, y, s, size=38, fill=INK, ink=WHITE, pad=20, width=None, anchor='start
 
 
 # ---------------------------------------------------------------- pages
+def silhouette(f, x, y, h, colour, more=(), flip=False):
+    """A whole-page picture of sprite f in one colour; more: (dx, dy) cuts the same shape, moved, out of it, which leaves the edge facing the other way."""
+    i = QImage(W, H, QImage.Format_ARGB32_Premultiplied); i.fill(Qt.transparent)
+    p = QPainter(i); p.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+    one(p, f, x, y, h, flip=flip, ink=colour)
+    if more: p.setCompositionMode(QPainter.CompositionMode_DestinationOut); one(p, f, x + more[0], y + more[1], h, flip=flip)
+    p.end()
+    return i
+
+
+def figure(d, name, f, x, y, h, dark=.5, cold='#101722', edge=7, rim='#ffa463', strength=1, flip=False, halo=.75):
+    """A sprite standing against the light: dark air behind it, its lower part sunk into the shadow, and a lit edge up and to the right."""
+    if halo: paint(d, name + ' air', lambda p: p.drawImage(0, 0, silhouette(f, x, y, h * 1.02, '#0a0e15', flip=flip)), 20, opacity=round(255 * halo))
+    def draw(p):
+        i = QImage(W, H, QImage.Format_ARGB32_Premultiplied); i.fill(Qt.transparent)
+        q = QPainter(i); q.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+        one(q, f, x, y, h, flip=flip)
+        q.setCompositionMode(QPainter.CompositionMode_SourceAtop)
+        g = QLinearGradient(0, y - h / 2, 0, y + h / 2)
+        for at, a in ((0, dark * .35), (.45, dark * .6), (1, min(1, dark * 1.5))): c = QColor(cold); c.setAlphaF(a); g.setColorAt(at, c)
+        q.fillRect(0, 0, W, H, g); q.end()
+        p.drawImage(0, 0, i)
+    paint(d, name, draw)
+    paint(d, name + ' rim', lambda p: p.drawImage(0, 0, silhouette(f, x, y, h, rim, (-edge, edge * .8), flip)), 2, mode='add', opacity=round(255 * strength))
+
+
+def ridge(seed, base, height, step, colour):
+    """A jagged horizon."""
+    wave = lambda k: sin(seed * 12.9898 + k * 78.233) * 43758.5453 % 1
+    points = [(k * step, base - height * (.25 + .75 * wave(k)) * (1 if k % 2 else .55)) for k in range(W // step + 2)]
+    return poly([(0, H)] + points + [(W + step, H)], colour)
+
+
 def p00_cover(d):
-    backdrop(d, 'shot_00_cover')
-    glow(d, 'fire on the horizon', [(330, 130, 420, '#c4571f', .5), (760, 60, 380, '#e07b2a', .4), (1180, 120, 360, '#c4571f', .4)])
-    paint(d, 'dark behind the logo', lambda p: p.fillRect(-200, 610, 1130, 500, QColor('#0d1016')), 70, opacity=225)
+    wave = lambda a, b: sin(a * 12.9898 + b * 78.233) * 43758.5453 % 1
+    def sky(p):
+        g = QLinearGradient(0, 0, 0, 720)
+        for at, c in ((0, '#121924'), (.3, '#27303f'), (.55, '#54454a'), (.78, '#a4522c'), (1, '#e58a3a')): g.setColorAt(at, QColor(c))
+        p.fillRect(0, 0, W, H, g)
+    paint(d, 'sky', sky)
+    glow(d, 'fire behind the enemy', [(1290, 480, 1000, '#e8481c', .85), (1290, 330, 640, '#ff7a3c', .8)])
+    clouds = [(wave(k, 1) * 1800 - 60, 90 + wave(k, 2) * 430, 260 + wave(k, 3) * 330) for k in range(26)]
+    pics(d, 'smoke in the sky', [('v_Smoke', x, y, h, dict(rot=360 * wave(k, 4), dim=.75, alpha=.5)) for k, (x, y, h) in enumerate(clouds)], None).setOpacity(95)
+    # the mothership leaves
+    paint(d, 'engine trail', lambda p: (p.setPen(Qt.NoPen), p.setBrush(QColor('#9fc4ff')), p.drawPolygon(QPointF(740, 158), QPointF(744, 170), QPointF(395, 318))), 5, mode='add', opacity=170)
+    svg(d, 'mothership', '<g transform="translate(790 138) rotate(-23)">' + poly([(-62, -12), (-40, -20), (26, -18), (78, -4), (84, 2), (60, 10), (-36, 16), (-62, 8)], '#0c1119') + rect(-30, -32, 34, 14, '#0c1119') + rect(-14, 12, 46, 11, '#0c1119') + '</g>')
+    glow(d, 'engines', [(737, 162, 46, '#bcd6ff', 1), (737, 162, 15, '#ffffff', 1)])
+    svg(d, 'far ridge', ridge(3, 620, 120, 92, '#7a4530'))
+    for n, x0, lean in (('left', 300, 9), ('right', 640, 6)):        # two burning places on the horizon
+        glow(d, n + ' fire', [(x0, 560, 135, '#ff6a24', .9), (x0, 566, 42, '#ffd9a0', .9)])
+        pics(d, n + ' smoke column', [('v_Smoke', x0 + lean * j + 14 * wave(j, 21), 545 - 27 * j, 62 + 13 * j, dict(rot=360 * wave(j, 22), dim=.9, alpha=.85 - .07 * j)) for j in range(10)], None)
+    svg(d, 'near ridge', ridge(8, 655, 80, 46, '#2c2126'))
+    # the enemy
+    glow(d, 'haze', [(1000, 640, 380, '#e07a35', .5), (1480, 640, 380, '#e07a35', .5)])
+    # (its turret is seen from above and has no face: the red light round it, not a pair of eyes, says whose it is)
+    march = [('m_walker', 520, 545, 80), ('m_mgwalker', 596, 565, 42), ('m_walker', 748, 545, 80)]
+    pics(d, 'column on the horizon', [(f, x, y, h, dict(dim=.9)) for f, x, y, h in march], None)
+    figure(d, 'assault walker', 'm_type59', 1250, 300, 590, .8, '#1a1216', 7, '#ff5436', 1, flip=True, halo=.35)
+    pics(d, 'ground smoke', [('v_Smoke', 700 + 130 * j, 700 + 60 * wave(j, 6), 330, dict(rot=360 * wave(j, 7), dim=.72, alpha=.6)) for j in range(9)], None)
+    svg(d, 'sparks', ''.join('<circle cx="%g" cy="%g" r="%g" fill="%s" fill-opacity="%g"/>' % (560 + 1120 * wave(j, 11), 120 + 640 * wave(j, 12), 1.5 + 3 * wave(j, 13), '#ffc477' if j % 3 else '#ff7a3a', .5 + .5 * wave(j, 14)) for j in range(70)))
+    # ours
+    for n, f, x, y, h, a in (('avenger', 'a_full', 1452, 585, 450, .35), ('missile gunner', 's_javelin', 1566, 715, 385, .3), ('machine gunner', 's_mg', 985, 712, 400, .35), ('special forces', 's_sf', 1345, 715, 395, .15), ('rifleman', 's_rifle', 1160, 690, 470, .15)): figure(d, n, f, x, y, h, a, edge=5)
+    paint(d, 'dark behind the logo', lambda p: p.fillRect(-200, 625, 1010, 500, QColor('#0b0f16')), 80, opacity=235)
     frame(d)
-    svg(d, 'logo shadow', en(68, 768, 262, 'ROCA', '#05070a') + en(74, 872, 41, 'Relics of Combined Armageddon', '#05070a'))
-    svg(d, 'logo', en(58, 758, 262, 'ROCA') + en(68, 866, 41, 'Relics of Combined Armageddon'))
+    svg(d, 'logo shadow', en(69, 769, 236, 'ROCA', '#05070a') + en(70, 855, 36.5, 'Relics of Combined Armageddon', '#05070a'))
+    svg(d, 'logo', en(58, 758, 236, 'ROCA') + en(64, 849, 36.5, 'Relics of Combined Armageddon'))
     svg(d, 'version', poly([(0, 0), (330, 0), (0, 330)], WHITE) + poly([(330, 0), (352, 0), (0, 352), (0, 330)], EDGE) + '<g transform="translate(118 118) rotate(-45)">' + en(0, 42, 128, '1.7', INK, 'middle') + '</g>')
 
 
@@ -292,6 +351,7 @@ def flush(names=None):
     for k, v in dict(alpha=False, compression=9, forceSRGB=True, saveSRGBProfile=False, indexed=False).items(): info.setProperty(k, v)
     os.makedirs(ART + '/Workshop', exist_ok=True)
     for n in names or list(DOCS):
+        if n == '00_cover': continue        # retouched by hand: Krita/Workshop_00_cover.kra is the original, export the picture from there
         d = DOCS[n]; d.waitForDone()
         d.saveAs(ART + '/Krita/Workshop_' + n + '.kra')
         d.exportImage(ART + '/Workshop/' + n + '.png', info)

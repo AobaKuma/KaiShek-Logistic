@@ -33,7 +33,7 @@ namespace ROCA_AutoTest
                 return;
             }
             AutoTest.Init();
-            Harmony harmony = new Harmony("AOBA.ROCA.Armory.AutoTest");
+            Harmony harmony = new Harmony("AOBA.ROCA.AutoTest");
             harmony.Patch(AccessTools.Method(typeof(Log), nameof(Log.Error), new[] { typeof(string) }),
                 prefix: new HarmonyMethod(typeof(AutoTest), nameof(AutoTest.LogErrorPrefix)));
             harmony.Patch(AccessTools.Method(typeof(Log), nameof(Log.Warning), new[] { typeof(string) }),

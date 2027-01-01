@@ -24,7 +24,7 @@ namespace ROCA_Stage
         {
             if (GenCommandLine.CommandLineArgPassed("rocastage"))
             {
-                Harmony harmony = new Harmony("AOBA.ROCA.Armory.Stage");
+                Harmony harmony = new Harmony("AOBA.ROCA.Stage");
                 harmony.Patch(AccessTools.Method(typeof(Root_Play), nameof(Root_Play.SetupForQuickTestPlay)), prefix: new HarmonyMethod(typeof(Stage), nameof(Stage.SetupPrefix)));
                 harmony.Patch(AccessTools.PropertyGetter(typeof(Pawn_DrawTracker), nameof(Pawn_DrawTracker.DrawPos)), postfix: new HarmonyMethod(typeof(Stage), nameof(Stage.DrawPosPostfix)));
                 // No names over the pawns.

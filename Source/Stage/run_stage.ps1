@@ -25,7 +25,7 @@ $p.Save((Join-Path $Data 'Config\Prefs.xml'))
 
 $version = ([xml](Get-Content -Raw -Encoding UTF8 (Join-Path $userConfig 'ModsConfig.xml'))).ModsConfigData.version
 $dlcs = 'ludeon.rimworld.royalty', 'ludeon.rimworld.ideology', 'ludeon.rimworld.biotech', 'ludeon.rimworld.anomaly', 'ludeon.rimworld.odyssey'
-$mods = @('brrainz.harmony', 'ludeon.rimworld') + $dlcs + $Extra + @('aoba.framework', 'aoba.exosuit.framework', 'aoba.roca.armory', 'animationstudio.rimworld.editor', 'aoba.roca.armory.stage')
+$mods = @('brrainz.harmony', 'ludeon.rimworld') + $dlcs + $Extra + @('aoba.framework', 'aoba.exosuit.framework', 'aoba.roca', 'animationstudio.rimworld.editor', 'aoba.roca.stage')
 $xml = @('<?xml version="1.0" encoding="utf-8"?>', '<ModsConfigData>', "  <version>$version</version>", '  <activeMods>') + ($mods | ForEach-Object { "    <li>$_</li>" }) + @('  </activeMods>', '  <knownExpansions>') + ($dlcs | ForEach-Object { "    <li>$_</li>" }) + @('  </knownExpansions>', '</ModsConfigData>')
 [IO.File]::WriteAllLines((Join-Path $Data 'Config\ModsConfig.xml'), $xml, (New-Object Text.UTF8Encoding($false)))
 

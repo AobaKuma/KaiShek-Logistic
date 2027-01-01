@@ -2,7 +2,7 @@
 <ModMetaData>
   <name>[ROCA] Auto test harness</name>
   <author>AOBA</author>
-  <packageId>AOBA.ROCA.Armory.AutoTest</packageId>
+  <packageId>AOBA.ROCA.AutoTest</packageId>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
@@ -13,11 +13,11 @@
       <displayName>Harmony</displayName>
     </li>
     <li>
-      <packageId>AOBA.ROCA.Armory</packageId>
+      <packageId>AOBA.ROCA</packageId>
       <displayName>Relics Of Combined Armageddon</displayName>
     </li>
   </modDependencies>
   <loadAfter>
-    <li>AOBA.ROCA.Armory</li>
+    <li>AOBA.ROCA</li>
   </loadAfter>
 </ModMetaData>

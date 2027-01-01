@@ -2,14 +2,12 @@
 <ModMetaData>
 	<name>Relics Of Combined Armageddon</name>
 	<author>AOBA</author>
-	<packageId>AOBA.ROCA.Armory</packageId>
+	<packageId>AOBA.ROCA</packageId>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
 	<loadAfter>
 		<li>CETeam.CombatExtended</li>
-		<li>IssacZhuang.PLA.Armory</li>
-		<li>IssacZhuang.PLA.Vehicle</li>
 		<li>AOBA.Framework</li>
 		<li>Aoba.Exosuit.Framework</li>
 		<li>Aoba.DeadManSwitch.Expedition</li>
@@ -23,5 +21,14 @@
 			<steamWorkshopUrl>steam://url/CommunityFilePage/3498575851</steamWorkshopUrl>
 		</li>
 	</modDependencies>
-	<description>the personal gears and weapons of ROCA.</description>
+	<description>The mothership is gone and the unmanned army has landed. Raise a unit of your own and help the Defense Mobilization Command hold the line on this planet.
+
+- Start as the Lost Squad: five soldiers, a dog, one Javelin missile and a lawnmower.
+- Hold a front line that falls back every month. Carry out orders and donate equipment to push it forward again.
+- Climb military ranks, from private to general first class, and grow your platoon into a brigade.
+- Call Command by radio for 20 kinds of support, from mortars and 155mm artillery to airborne reinforcements.
+- Fight with the weapons of the Army, from the T65 and the T91 to the Javelin and the TOW.
+- Face NORIMCO's robot dogs, robots, and deadly walkers. Draw out their main unit with a decoy station and take their intelligence.
+- Store cargo for Command and keep it safe from raiders until the transport arrives.
+- Pilot the Avenger walker frame (requires Exosuit Framework).</description>
 </ModMetaData>

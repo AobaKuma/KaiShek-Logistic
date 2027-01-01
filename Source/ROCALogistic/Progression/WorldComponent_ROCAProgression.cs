@@ -17,7 +17,8 @@ namespace ROCALogistic
     {
         public const int CurrentVersion = 4;
 
-        private const string PackageId = "aoba.roca.armory";
+        /// <summary>Start of the package id. Also covers "aoba.roca.armory", the id up to 2027-01-02, which older saves still list.</summary>
+        private const string PackageId = "aoba.roca";
 
         /// <summary>A project of the first tree: what it cost, and what now covers the items it unlocked.</summary>
         private static readonly (string project, float oldCost, string[] nowAlso)[] FirstTree =

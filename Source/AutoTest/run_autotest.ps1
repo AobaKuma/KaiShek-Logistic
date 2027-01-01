@@ -84,7 +84,7 @@ $mods += 'aoba.framework'
 if ($Dmse) { $mods += @('aoba.deadmanswitch.core', 'aoba.deadmanswitch.expedition') }
 if ($Exosuit) { $mods += 'aoba.exosuit.framework' }
 if ($MuzzleFlash) { $mods += 'issaczhuang.muzzleflash' }
-$mods += @('aoba.roca.armory', 'aoba.roca.armory.autotest')
+$mods += @('aoba.roca', 'aoba.roca.autotest')
 
 $xml = @('<?xml version="1.0" encoding="utf-8"?>', '<ModsConfigData>', "  <version>$version</version>", '  <activeMods>')
 $xml += $mods | ForEach-Object { "    <li>$_</li>" }

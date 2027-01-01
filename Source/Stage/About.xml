@@ -2,13 +2,13 @@
 <ModMetaData>
   <name>[ROCA] Stage</name>
   <author>AOBA</author>
-  <packageId>AOBA.ROCA.Armory.Stage</packageId>
+  <packageId>AOBA.ROCA.Stage</packageId>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
   <description>Development only. Builds scenes with RimWorld Animation Studio from text files and photographs them for the Workshop page, when the game is launched with -rocastage. Does nothing otherwise.</description>
   <loadAfter>
-    <li>AOBA.ROCA.Armory</li>
+    <li>AOBA.ROCA</li>
     <li>animationstudio.rimworld.editor</li>
   </loadAfter>
 </ModMetaData>
