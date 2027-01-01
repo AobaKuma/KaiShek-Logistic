@@ -5,5 +5,5 @@
   <ROCA_CrashedTransport_B.label>坠毁的联络运输机</ROCA_CrashedTransport_B.label>
   <ROCA_CrashedTransport_B.description>一架被击落的联络运输机。机体已无法修复，但还能拆出不少废钢。</ROCA_CrashedTransport_B.description>
   <ROCA_DMC_FlightRecorder.label>黑匣子</ROCA_DMC_FlightRecorder.label>
-  <ROCA_DMC_FlightRecorder.description>联络运输机的飞行记录器，虽然漆成橙色，大家还是叫它黑匣子。它撑过了坠机，保存着最后几小时的飞行数据与座舱录音。防御动员司令部想知道运输机是怎么掉下来的；把它送上前来接应的运输机。</ROCA_DMC_FlightRecorder.description>
+  <ROCA_DMC_FlightRecorder.description>联络运输机的飞行记录器，虽然漆成橙色，大家还是叫它黑匣子。它撑过了坠机，保存着最后几小时的飞行数据与座舱录音。防御动员司令部想知道运输机是怎么掉下来的。</ROCA_DMC_FlightRecorder.description>
 </LanguageData>

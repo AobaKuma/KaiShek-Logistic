@@ -212,7 +212,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_DecoyStation</defName>
     <label>decoy station</label>
-    <description>A radio set and a tall antenna that imitate the traffic of a unit worth hunting. A soldier at the set can let NORIMCO find this position on purpose, which draws one of its elite groups here within a day.\n\nDestroying the leader of that group leaves behind intelligence that opens further research. What the station can imitate depends on research in signals and deception.\n\nNeeds power. Each station can be used once.</description>
+    <description>A radio set and a tall antenna that imitate the traffic of a unit worth hunting. Letting NORIMCO find our position with it draws one of its elite groups here within a day.\n\nDestroying the leader of that group leaves behind intelligence that opens further research. What the station can imitate depends on research in signals and deception.\n\nEach station can be used once.</description>
     <category>Building</category>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/DecoyStation</texPath>
@@ -292,7 +292,7 @@
   <ThingDef ParentName="ROCA_IntelBase">
     <defName>ROCA_Intel_OrderOfBattle</defName>
     <label>enemy order of battle</label>
-    <description>Map overlays and unit records pulled from the memory of a field command vehicle. They show how NORIMCO is organized in this region, and that this unit can be trusted with newer equipment.\n\nSelect a colonist and right-click it to analyze it at a research bench.</description>
+    <description>Map overlays and unit records pulled from the memory of a field command vehicle. They show how NORIMCO is organized in this region, and that this unit can be trusted with newer equipment.\n\nCan be analyzed at a research bench.</description>
     <graphicData>
       <texPath>Things/Item/Special/ROCA/Intel_OrderOfBattle</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -328,7 +328,7 @@
   <ThingDef ParentName="ROCA_IntelBase">
     <defName>ROCA_Intel_FireControl</defName>
     <label>enemy fire control module</label>
-    <description>A fire control module taken out of an armored walker. The way it tracks a target is exactly what precision-guided weapons are still missing.\n\nSelect a colonist and right-click it to analyze it at a research bench.</description>
+    <description>A fire control module taken out of an armored walker. The way it tracks a target is exactly what precision-guided weapons are still missing.\n\nCan be analyzed at a research bench.</description>
     <graphicData>
       <texPath>Things/Item/Special/ROCA/Intel_FireControl</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -364,7 +364,7 @@
   <ThingDef ParentName="ROCA_IntelBase">
     <defName>ROCA_Intel_CipherKey</defName>
     <label>enemy cipher key</label>
-    <description>The key device a Type-59 assault mech uses to talk to its headquarters. With it the enemy command network can be read from the inside.\n\nSelect a colonist and right-click it to analyze it at a research bench.</description>
+    <description>The key device a Type-59 assault mech uses to talk to its headquarters. With it the enemy command network can be read from the inside.\n\nCan be analyzed at a research bench.</description>
     <graphicData>
       <texPath>Things/Item/Special/ROCA/Intel_CipherKey</texPath>
       <graphicClass>Graphic_Single</graphicClass>

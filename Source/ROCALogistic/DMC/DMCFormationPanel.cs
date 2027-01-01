@@ -106,7 +106,6 @@ namespace ROCALogistic
                     Text.Font = GameFont.Medium;
                     Widgets.Label(name, Faction.OfPlayer.HasName ? Faction.OfPlayer.Name.Truncate(name.width) : "ROCA_DMC_BrigadeUnnamed".Translate().ToString());
                     Text.Font = GameFont.Small;
-                    TooltipHandler.TipRegion(new Rect(name.x, name.yMax + 6f, 150f, 30f), "ROCA_DMC_NameBrigadeTip".Translate());
                     if (Dialog_DMC.ActionButton(new Rect(name.x, name.yMax + 6f, 150f, 30f), "ROCA_DMC_NameBrigade".Translate(), true))
                     {
                         Find.WindowStack.Add(new Dialog_NameBrigade(c));

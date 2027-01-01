@@ -11,7 +11,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_MusterSpot</defName>
     <label>muster spot</label>
-    <description>A marked assembly point for the morning muster. Each day at the set hour, soldiers form up here for roll call and the day's orders. Use the toggle on this spot to enable or disable automatic muster.</description>
+    <description>A marked assembly point for the morning muster.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <altitudeLayer>FloorEmplacement</altitudeLayer>
@@ -223,8 +223,8 @@
     <playsIdeoMusic>false</playsIdeoMusic>
     <canStartAnytime>false</canStartAnytime>
     <mergeGizmosForObligations>false</mergeGizmosForObligations>
-    <ritualExpectedDesc>{RITUAL_label} is held each morning: the garrison forms up at the muster spot for roll call and the day's orders.</ritualExpectedDesc>
-    <ritualExplanation>Held every morning at the muster spot, where the duty officer calls the troops into formation. An orderly muster steadies morale for the whole day.</ritualExplanation>
+    <ritualExpectedDesc>{RITUAL_label} is held each morning at the muster spot.</ritualExpectedDesc>
+    <ritualExplanation>The duty officer calls the troops into formation. An orderly muster steadies morale for the whole day.</ritualExplanation>
     <ritualObligationTriggers>
       <li Class="ROCALogistic.RitualObligationTrigger_MorningMusterProperties">
         <triggerHour>6</triggerHour>

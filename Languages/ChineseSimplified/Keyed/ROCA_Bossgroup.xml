@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ROCA_Boss_Command>诱敌…</ROCA_Boss_Command>
-  <ROCA_Boss_CommandDesc>选择这座电台要伪装成哪一种目标，再选择由谁操作。敌军的精锐会在一天内前来。\n\n广播后电台即报销。两次诱敌至少要间隔 2 天。</ROCA_Boss_CommandDesc>
+  <ROCA_Boss_CommandDesc>选择这座电台要伪装成哪一种目标，再选择由谁操作。两次诱敌至少要间隔 2 天。</ROCA_Boss_CommandDesc>
   <ROCA_Boss_Option>诱出{0}（{1}）</ROCA_Boss_Option>
   <ROCA_Boss_NeedResearch>需要研究：{0}</ROCA_Boss_NeedResearch>
   <ROCA_Boss_NoEnemy>已经没有会回应的敌军</ROCA_Boss_NoEnemy>
@@ -12,9 +12,9 @@
   <ROCA_Boss_Confirm>要以广播引诱{0}吗？\n\n{1}的下列部队会在半天到一天内抵达：\n\n{2}\n\n最后一辆首领被击毁时，会留下{3}。若有首领离开，就不会留下任何东西，之后可以再试一次。\n\n电台会在广播后报销。</ROCA_Boss_Confirm>
   <ROCA_Boss_ConfirmAnalyzed>{0}已经解析过。之后每次前来的敌军都会更强。</ROCA_Boss_ConfirmAnalyzed>
   <ROCA_Boss_CalledLabel>{0}已上钩</ROCA_Boss_CalledLabel>
-  <ROCA_Boss_CalledText>{0}截获了假通信，正派出{1}与护卫部队前来，将在半天到一天内抵达：\n\n{2}\n\n请让全员就位。</ROCA_Boss_CalledText>
+  <ROCA_Boss_CalledText>{0}截获了假通信，正派出{1}与护卫部队前来，将在半天到一天内抵达。</ROCA_Boss_CalledText>
   <ROCA_Boss_ArrivedLabel>{0}抵达</ROCA_Boss_ArrivedLabel>
-  <ROCA_Boss_ArrivedText>{0}派出的部队已经抵达。\n\n{1}\n\n敌军编成：\n\n{2}\n\n他们会先整队一段时间，再发动攻击。</ROCA_Boss_ArrivedText>
+  <ROCA_Boss_ArrivedText>{0}派出的部队已经抵达。\n\n{1}\n\n他们会先整队一段时间，再发动攻击。</ROCA_Boss_ArrivedText>
   <ROCA_Boss_Alert>{0}来袭</ROCA_Boss_Alert>
   <ROCA_Boss_AlertText>诱敌广播引来了{0}与护卫部队，一天内抵达。\n\n预期编成：\n\n{1}</ROCA_Boss_AlertText>
   <ROCA_Boss_DefeatedLabel>击毁{0}</ROCA_Boss_DefeatedLabel>

@@ -54,7 +54,7 @@
   <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
     <defName>ROCA_PLAN_SensorMast</defName>
     <label>NORIMCO sensor mast</label>
-    <description>An unmanned sensor mast with its own battery and solar panel, planted around NORIMCO positions to watch the approaches. When it sees an intruder it raises the post's alert level and passes the contact to the uplinks. It runs on its own power: hit it with EMP or knock it down to blind it.</description>
+    <description>An unmanned sensor mast with its own battery and solar panel, planted around NORIMCO positions to watch the approaches. When it sees an intruder it raises the post's alert level and passes the contact to the uplinks. Only EMP or knocking it down will blind it.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/PLAN_SensorMast</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -84,7 +84,7 @@
   <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
     <defName>ROCA_PLAN_Camera</defName>
     <label>NORIMCO surveillance camera</label>
-    <description>A wall-mounted camera covering a long, narrow strip in front of it. Wired into the post's alert network and its generator. It cannot see through smoke or spot camouflaged intruders. Cut the power or hit it with EMP to disable it.</description>
+    <description>A wall-mounted camera covering a long, narrow strip in front of it. It cannot see through smoke or spot camouflaged intruders. Cut the power or hit it with EMP to disable it.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/PLAN_Camera</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -137,7 +137,7 @@
   <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
     <defName>ROCA_PLAN_FireSupportUplink</defName>
     <label>NORIMCO fire support uplink</label>
-    <description>A ranging dome tied into the post's alert network. Once the alert runs high, it fixes an intruder's position and relays fire missions to an off-map mortar battery, which walks high-explosive rounds onto the target. It keeps calling as long as it has power and a target in the open; a thick roof stops the shells. Destroy the post's generator or hit the dome with EMP to silence it.</description>
+    <description>A ranging dome tied into the post's alert network. Once the alert runs high, it fixes an intruder's position and relays fire missions to an off-map mortar battery, which walks high-explosive rounds onto the target. It keeps calling as long as it has power and a target in the open; a thick roof stops the shells. Cutting its power or hitting it with EMP silences it.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/PLAN_FireSupportUplink</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -173,7 +173,7 @@
   <ThingDef ParentName="ROCA_PLAN_AlertBuildingBase">
     <defName>ROCA_PLAN_ReinforcementUplink</defName>
     <label>NORIMCO reinforcement uplink</label>
-    <description>An armored transmitter tied into the post's alert network. Once the alert climbs past half, it calls the sector's quick-reaction force, which arrives by drop pod shortly after to sweep the area. The transmitter burns out after one call. Destroy the post's generator or hit it with EMP before the alarm climbs to stop the call.</description>
+    <description>An armored transmitter tied into the post's alert network. Once the alert climbs past half, it calls the sector's quick-reaction force, which arrives by drop pod shortly after to sweep the area. The transmitter burns out after one call. Cutting its power or hitting it with EMP first stops the call.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/PLAN_ReinforcementUplink</texPath>
       <graphicClass>Graphic_Single</graphicClass>
@@ -258,7 +258,7 @@
   <ThingDef ParentName="CrateBase">
     <defName>ROCA_PLAN_SupplyContainer</defName>
     <label>NORIMCO supply container</label>
-    <description>A sealed NORIMCO logistics container: spare parts, fuel cells and stores for the machines holding the post. Unlock it to get at the contents.</description>
+    <description>A sealed NORIMCO logistics container: spare parts, fuel cells and stores for the machines holding the post.</description>
     <thingClass>Fortified.Building_ListedContainer</thingClass>
     <size>(2,3)</size>
     <defaultPlacingRot>South</defaultPlacingRot>

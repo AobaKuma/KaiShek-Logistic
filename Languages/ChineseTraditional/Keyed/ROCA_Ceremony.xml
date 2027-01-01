@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Ceremony_MenuLabel>{0}（晉升典禮）</ROCA_Ceremony_MenuLabel>
-  <ROCA_Ceremony_MenuDesc>軍官晉升由上級軍官授階：由殖民地內的上級軍官主持晉升典禮，非值勤的軍人會列隊觀禮。若殖民地內沒有人官階更高，則由司令部派員前來授階。</ROCA_Ceremony_MenuDesc>
+  <ROCA_Ceremony_MenuDesc>由殖民地內的上級軍官主持晉升典禮，非值勤的軍人會列隊觀禮。</ROCA_Ceremony_MenuDesc>
   <ROCA_Ceremony_Gizmo>主持晉升典禮</ROCA_Ceremony_Gizmo>
   <ROCA_Ceremony_GizmoDesc>在此集合場為符合資格、且有軍官缺額的軍人舉行晉升典禮，由地圖上的上級軍官主持。</ROCA_Ceremony_GizmoDesc>
   <ROCA_Ceremony_PresidedBy>由 {0}（{1}）主持</ROCA_Ceremony_PresidedBy>
@@ -28,7 +28,7 @@
 
 {0}
 
-選取集合場並使用「主持晉升典禮」。若尚無集合場，請從建造選單的「雜項」分類建造。</ROCA_Ceremony_AlertDesc>
+選取集合場並使用「主持晉升典禮」。</ROCA_Ceremony_AlertDesc>
   <ROCA_Ceremony_NoCandidates>此地圖上目前沒有可藉典禮晉升的軍人。</ROCA_Ceremony_NoCandidates>
   <ROCA_Ceremony_RolePresider>主持軍官</ROCA_Ceremony_RolePresider>
   <ROCA_Ceremony_RoleCandidate>受階者</ROCA_Ceremony_RoleCandidate>

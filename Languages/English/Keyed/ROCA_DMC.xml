@@ -32,10 +32,8 @@ Be clear about one thing: NORIMCO has no interest in you yet. Once you are on ou
   <ROCA_DMC_StatusDecay>Attrition: {0} per month</ROCA_DMC_StatusDecay>
   <ROCA_DMC_StatusDecayTip>One operational month is {0} days: {1} per day.</ROCA_DMC_StatusDecayTip>
   <ROCA_DMC_StatusForecast>Line holds for about {0} days</ROCA_DMC_StatusForecast>
-  <ROCA_DMC_StatusForecastTip>If no operation pushes the front forward.</ROCA_DMC_StatusForecastTip>
   <ROCA_DMC_StatusLog>Recent reports</ROCA_DMC_StatusLog>
   <ROCA_DMC_EnlistPersonnel>Enlist ({0})</ROCA_DMC_EnlistPersonnel>
-  <ROCA_DMC_NoCandidates>every colonist is already enlisted</ROCA_DMC_NoCandidates>
 
   <!-- Enlist window -->
   <ROCA_DMC_EnlistTitle>Report for duty</ROCA_DMC_EnlistTitle>
@@ -49,9 +47,9 @@ Be clear about one thing: NORIMCO has no interest in you yet. Once you are on ou
 
 Answer the broadcast from a powered comms console (or a worn radio set) to have a recruiter sent right away. Colonists can only enlist and be promoted after the colony joins.</ROCA_DMC_HintText>
   <ROCA_DMC_MobilizedLabel>Mobilization order</ROCA_DMC_MobilizedLabel>
-  <ROCA_DMC_MobilizedText>The colony is now attached to {0}. From now on NORIMCO treats us as an enemy and may raid the colony.\n\nFront line: {1} / {2}. It erodes by about {3} every operational month ({4} days). If it reaches zero the command is destroyed: no more promotions, enlistment or support calls.\n\nOperations and donated weapons and equipment will push the line back. Call the command from a comms console for the latest situation report.</ROCA_DMC_MobilizedText>
+  <ROCA_DMC_MobilizedText>The colony is now attached to {0}. From now on NORIMCO treats us as an enemy and may raid the colony.\n\nFront line: {1} / {2}. It erodes by about {3} every operational month ({4} days). If it reaches zero the command is destroyed: no more promotions, enlistment or support calls.\n\nOperations and donated weapons and equipment will push the line back. Check the situation from a comms console.</ROCA_DMC_MobilizedText>
   <ROCA_DMC_MigratedLabel>Command link restored</ROCA_DMC_MigratedLabel>
-  <ROCA_DMC_MigratedText>Your soldiers are now on the books of {0}, which is fighting NORIMCO on a distant front. Existing ranks are kept.\n\nThe front line now erodes over time; if it reaches zero the command is destroyed and stops granting promotions and support. Call the command from a comms console for a situation report.</ROCA_DMC_MigratedText>
+  <ROCA_DMC_MigratedText>Your soldiers are now on the books of {0}, which is fighting NORIMCO on a distant front. Existing ranks are kept.\n\nThe front line now erodes over time; if it reaches zero the command is destroyed and stops granting promotions and support. Check the situation from a comms console.</ROCA_DMC_MigratedText>
   <ROCA_DMC_BandLabel>Front: {0}</ROCA_DMC_BandLabel>
   <ROCA_DMC_BandText>The Defense Mobilization Command reports the front is now {0}.\n\nFront line: {1} / {2}. At current attrition it breaks in about {3} days.</ROCA_DMC_BandText>
   <ROCA_DMC_CollapseLabel>Command lost</ROCA_DMC_CollapseLabel>
@@ -83,23 +81,18 @@ Answer the broadcast from a powered comms console (or a worn radio set) to have 
   <ROCA_DMC_CapsText>enlisted {0} / officer {1}</ROCA_DMC_CapsText>
 
   <ROCA_DMC_StatusGrace>Attrition halved for {0} more days</ROCA_DMC_StatusGrace>
-  <ROCA_DMC_StatusLevel>Cooperation: {0} ({1})</ROCA_DMC_StatusLevel>
   <ROCA_DMC_StatusMeritNext>Merit {0} / {1}</ROCA_DMC_StatusMeritNext>
   <ROCA_DMC_StatusMeritMax>merit {0}, highest level</ROCA_DMC_StatusMeritMax>
   <ROCA_DMC_StatusCaps>Promotion limit: {0}</ROCA_DMC_StatusCaps>
 
   <ROCA_DMC_RequestLevelUp>Request cooperation {0}</ROCA_DMC_RequestLevelUp>
   <ROCA_DMC_LevelUpConfirm>Request {0}?\n\nPromotion limit: {1} → {2}\nMonthly attrition: {3} → {4}\nLine holds for about: {5} → {6} days\n\nThis cannot be undone.</ROCA_DMC_LevelUpConfirm>
-  <ROCA_DMC_LevelUpAccept>"We accept the responsibility." (Raise cooperation level)</ROCA_DMC_LevelUpAccept>
-  <ROCA_DMC_LevelUpBack>"Not yet." (Back)</ROCA_DMC_LevelUpBack>
 
   <ROCA_DMC_LevelAssignedLabel>Cooperation level set</ROCA_DMC_LevelAssignedLabel>
   <ROCA_DMC_LevelAssignedText>Based on the ranks your soldiers already hold, the Defense Mobilization Command rates your cooperation at {0}. No rank is taken away.\n\nMonthly front attrition at this level: {1}.{2}</ROCA_DMC_LevelAssignedText>
   <ROCA_DMC_LevelAssignedGrace>\n\nFor the next {0} days attrition is halved while the command adjusts.</ROCA_DMC_LevelAssignedGrace>
   <ROCA_DMC_LevelReadyLabel>Higher cooperation available</ROCA_DMC_LevelReadyLabel>
-  <ROCA_DMC_LevelReadyText>Your merit now qualifies for cooperation {0}. When the other requirements are met too (see the Cooperation tab), request it from the Defense Mobilization Command on the comms console.
-
-It raises the promotion limit, but monthly front attrition rises from {1} to {2}. It cannot be undone.</ROCA_DMC_LevelReadyText>
+  <ROCA_DMC_LevelReadyText>Your merit now qualifies for cooperation {0}. When the other requirements are met too (see the Cooperation tab), request it on the comms console.</ROCA_DMC_LevelReadyText>
   <ROCA_DMC_LevelUpLabel>Cooperation: {0}</ROCA_DMC_LevelUpLabel>
   <ROCA_DMC_LevelUpText>The Defense Mobilization Command now rates your unit at {0}.\n\nPromotion limit: {1}.\nMonthly front attrition: {2}. At this rate the line holds for about {3} days without new operations.</ROCA_DMC_LevelUpText>
 
@@ -109,23 +102,20 @@ It raises the promotion limit, but monthly front attrition rises from {1} to {2}
   <ROCA_DMC_Tab_Orders>Orders</ROCA_DMC_Tab_Orders>
   <ROCA_DMC_Tab_Donate>Donations</ROCA_DMC_Tab_Donate>
   <ROCA_DMC_Tab_Personnel>Personnel</ROCA_DMC_Tab_Personnel>
-  <ROCA_DMC_BandEffect_Advantage>Advantage: support-call cooldowns are 20% shorter.</ROCA_DMC_BandEffect_Advantage>
-  <ROCA_DMC_BandEffect_Stalemate>Stalemate: no modifiers.</ROCA_DMC_BandEffect_Stalemate>
-  <ROCA_DMC_BandEffect_Disadvantage>Disadvantage: no modifiers yet, but the line is weakening.</ROCA_DMC_BandEffect_Disadvantage>
-  <ROCA_DMC_BandEffect_Critical>Critical: support-call cooldowns are 50% longer.</ROCA_DMC_BandEffect_Critical>
+  <ROCA_DMC_BandEffect_Advantage>Support-call cooldowns are 20% shorter.</ROCA_DMC_BandEffect_Advantage>
+  <ROCA_DMC_BandEffect_Raids>NORIMCO raid points ×{0}.</ROCA_DMC_BandEffect_Raids>
+  <ROCA_DMC_BandEffect_Critical>Support-call cooldowns are 50% longer.</ROCA_DMC_BandEffect_Critical>
   <ROCA_DMC_DonationStandard>Donations accepted: {0}</ROCA_DMC_DonationStandard>
   <ROCA_DMC_Donation_Quality>quality {0} or better</ROCA_DMC_Donation_Quality>
   <ROCA_DMC_Donation_Tech>tech level {0} or higher</ROCA_DMC_Donation_Tech>
   <ROCA_DMC_Donation_HP>at least {0} hit points</ROCA_DMC_Donation_HP>
   <ROCA_DMC_Donation_NoTainted>no tainted apparel</ROCA_DMC_Donation_NoTainted>
-  <ROCA_DMC_NextPreview>Monthly attrition: {0} → {1}\nLine holds for about: {2} → {3} days</ROCA_DMC_NextPreview>
   <ROCA_DMC_Col_Level>Level</ROCA_DMC_Col_Level>
   <ROCA_DMC_Col_Merit>Merit</ROCA_DMC_Col_Merit>
   <ROCA_DMC_Col_Decay>Attrition</ROCA_DMC_Col_Decay>
   <ROCA_DMC_Col_Enlisted>Enlisted cap</ROCA_DMC_Col_Enlisted>
   <ROCA_DMC_Col_Officer>Officer cap</ROCA_DMC_Col_Officer>
   <ROCA_DMC_NotEnlisted>Not enlisted</ROCA_DMC_NotEnlisted>
-  <ROCA_DMC_JumpTo>Click to close and select this colonist.</ROCA_DMC_JumpTo>
 
   <ROCA_DMC_AlertLabel>Front critical</ROCA_DMC_AlertLabel>
   <ROCA_DMC_AlertText>The Defense Mobilization Command's front line is at {0} / {1}. At current attrition it breaks in about {2} days.\n\nIf it reaches zero the command is destroyed: no more promotions, enlistment or support calls. Push the line back with operations or donations.</ROCA_DMC_AlertText>
@@ -146,7 +136,7 @@ It raises the promotion limit, but monthly front attrition rises from {1} to {2}
   <ROCA_DMC_BroadcastOnTheWay>"A recruiter is already on the way. Expect them in about {0} days."</ROCA_DMC_BroadcastOnTheWay>
   <ROCA_DMC_RecruiterArrivedLabel>Recruiter arrives</ROCA_DMC_RecruiterArrivedLabel>
   <ROCA_DMC_RecruiterArrived>{RECRUITER_labelShort}, a recruiter from the Talent Recruitment Center of {1}, has come to your colony with a small escort. They will stay for about a day and a half.\n\nSelect a colonist and right-click the recruiter to talk. Joining is how your colonists get military rank, orders and support.{2}</ROCA_DMC_RecruiterArrived>
-  <ROCA_DMC_RecruiterArrivedRequested>{RECRUITER_labelShort}, the recruiter you asked {1} for, has arrived with a small escort. They will stay for about a day and a half.\n\nSelect a colonist and right-click the recruiter to talk. Joining is how your colonists get military rank, orders and support.{2}</ROCA_DMC_RecruiterArrivedRequested>
+  <ROCA_DMC_RecruiterArrivedRequested>{RECRUITER_labelShort}, the recruiter you asked {1} for, has arrived with a small escort. They will stay for about a day and a half.\n\nSelect a colonist and right-click the recruiter to talk.{2}</ROCA_DMC_RecruiterArrivedRequested>
   <ROCA_DMC_RecruiterArrivedScreening>\n\nBecause of the earlier attack on a recruiting team, expect an extra security screening.</ROCA_DMC_RecruiterArrivedScreening>
   <ROCA_DMC_TalkToRecruiter>Talk to recruiter {0}</ROCA_DMC_TalkToRecruiter>
   <ROCA_DMC_RecruiterIntro>{RECRUITER_labelShort} returns {PAWN_labelShort}'s greeting with a crisp salute and a folder of forms.
@@ -173,7 +163,7 @@ The recruiter waits, pen ready.</ROCA_DMC_RecruiterIntro>
   <ROCA_DMC_DonateRefresh>Refresh list</ROCA_DMC_DonateRefresh>
   <ROCA_DMC_DonateSelectAll>Select all</ROCA_DMC_DonateSelectAll>
   <ROCA_DMC_DonateConfirm>Donate (front +{0})</ROCA_DMC_DonateConfirm>
-  <ROCA_DMC_DonateConfirmText>Donate {0} items? They will not be returned.\n\nFront +{1}</ROCA_DMC_DonateConfirmText>
+  <ROCA_DMC_DonateConfirmText>Donate {0} items?\n\nFront +{1}</ROCA_DMC_DonateConfirmText>
   <ROCA_DMC_DonatePoints>+{0} points</ROCA_DMC_DonatePoints>
   <ROCA_DMC_Reject_NotMilitary>not military equipment</ROCA_DMC_Reject_NotMilitary>
   <ROCA_DMC_Reject_Biocoded>biocoded</ROCA_DMC_Reject_Biocoded>
@@ -189,9 +179,7 @@ The recruiter waits, pen ready.</ROCA_DMC_RecruiterIntro>
   <ROCA_DMC_DonationReceiptText>The logistics shuttle has collected {0} items for the front:
 {3}
 
-Front +{1} (worth {2} before this month's diminishing returns). Front line: {4} / {5}.
-
-Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText>
+Front +{1} (worth {2} before this month's diminishing returns). Front line: {4} / {5}.</ROCA_DMC_DonationReceiptText>
   <ROCA_DMC_Log_Donation>Equipment donated</ROCA_DMC_Log_Donation>
 
   <!-- Missions (DESIGN §6) -->
@@ -200,12 +188,12 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_Mission_ROCA_SupplyChain>supply run</ROCA_DMC_Mission_ROCA_SupplyChain>
   <ROCA_DMC_Mission_ROCA_PLANOutpostAssault>outpost raid</ROCA_DMC_Mission_ROCA_PLANOutpostAssault>
   <ROCA_DMC_OrdersTiming>Next order: about {0} days. Board refresh: {1} days.</ROCA_DMC_OrdersTiming>
-  <ROCA_DMC_OrdersRewardNote>Rewards ×{0} at the current front status ({1}).\nOrders taken from the board pay 10% less.\nHigher cooperation levels unlock more kinds of missions.</ROCA_DMC_OrdersRewardNote>
+  <ROCA_DMC_OrdersRewardNote>Rewards ×{0} at the current front status ({1}).\nOrders taken from the board pay 10% less.</ROCA_DMC_OrdersRewardNote>
   <ROCA_DMC_OrdersBoard>Standby orders</ROCA_DMC_OrdersBoard>
   <ROCA_DMC_OrdersReward>Front: {0}, merit +{1}</ROCA_DMC_OrdersReward>
   <ROCA_DMC_OrdersRewardOwn>Depends on the target</ROCA_DMC_OrdersRewardOwn>
   <ROCA_DMC_OrdersFailTip>On failure, front setback: {0}</ROCA_DMC_OrdersFailTip>
-  <ROCA_DMC_MissionTierTip>Mission tier {0}\nMissions of this tier open at cooperation level "{1}".\n\nDifficulty: {2} of 3 stars</ROCA_DMC_MissionTierTip>
+  <ROCA_DMC_MissionTierTip>Mission tier {0}\nDifficulty: {1} of 3 stars</ROCA_DMC_MissionTierTip>
   <ROCA_DMC_OrdersTake>Take order</ROCA_DMC_OrdersTake>
   <ROCA_DMC_OrdersTaken>Order received. Accept it in the Quests tab to begin.</ROCA_DMC_OrdersTaken>
   <ROCA_DMC_OrderCannotRun>This order cannot be carried out right now.</ROCA_DMC_OrderCannotRun>
@@ -218,7 +206,7 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_DMC_MissionCredited>Defense Mobilization Command credits "{0}". Front advance: {1}, merit +{2}.</ROCA_DMC_MissionCredited>
   <ROCA_DMC_MissionFailed>"{0}" failed. Front setback: {1}.</ROCA_DMC_MissionFailed>
   <ROCA_DMC_M3_ArrivedLabel>Wounded arriving</ROCA_DMC_M3_ArrivedLabel>
-  <ROCA_DMC_M3_ArrivedText>A transport with {0} wounded Defense Mobilization Command soldiers is landing near the colony.\n\nThey join the colony temporarily. Rescue them to beds and treat them. After {2} days a transport comes back for them. At least {1} must still be alive then.</ROCA_DMC_M3_ArrivedText>
+  <ROCA_DMC_M3_ArrivedText>A transport with {0} wounded Defense Mobilization Command soldiers is landing near the colony.\n\nRescue them to beds and treat them.</ROCA_DMC_M3_ArrivedText>
   <ROCA_DMC_M3_PickupLabel>Wounded going home</ROCA_DMC_M3_PickupLabel>
   <ROCA_DMC_M3_PickupText>The stay is over: {0} soldiers return to the Defense Mobilization Command. A transport is landing nearby, and those who can walk will board it on their own.</ROCA_DMC_M3_PickupText>
   <ROCA_DMC_M3_PickupDown>Unable to walk: {0}. Select a colonist and right-click them or the transport to load them. The transport waits for {1} at most; anyone left behind leaves on foot once recovered.</ROCA_DMC_M3_PickupDown>
@@ -243,10 +231,10 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <!-- M11 -->
   <ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>pilot rescue</ROCA_DMC_Mission_ROCA_DMC_M11_PilotRescue>
   <ROCA_DMC_M11_PursuitLabel>Pursuers inbound</ROCA_DMC_M11_PursuitLabel>
-  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now. Command has sent a transport that will land near the pilot in {TIME}: hold the ground until then and get the pilot aboard. It can take us home as well. Do not pull out before that. Leaving the pilot behind fails the order.</ROCA_DMC_M11_PursuitText>
+  <ROCA_DMC_M11_PursuitText>NORIMCO has picked up movement around {PAWN_nameDef}. Pursuers are closing in from: {EDGES}.\n\n{PAWN_nameDef} cannot walk, but is with us for now. A transport lands near the pilot in {TIME}. Hold the ground until then.</ROCA_DMC_M11_PursuitText>
   <ROCA_DMC_M11_GroupArrived>NORIMCO pursuers have arrived. Direction: {EDGE}.</ROCA_DMC_M11_GroupArrived>
   <ROCA_DMC_M11_TransportLabel>Transport arriving</ROCA_DMC_M11_TransportLabel>
-  <ROCA_DMC_M11_TransportText>The transport for {PAWN_nameDef} is here.\n\nSelect a colonist and right-click {PAWN_nameDef} or the transport to load the pilot. Our own people and goods can come along: select them and right-click the transport to board, or use its loading button.\n\nOnce {PAWN_nameDef} is aboard, order the transport to take off. That completes the order, and the transport sets our people down at our colony. It leaves by itself when none of us are left on the ground.\n\n{PAWN_nameDef} cannot join a caravan. Leaving before the transport takes off means leaving the pilot behind.</ROCA_DMC_M11_TransportText>
+  <ROCA_DMC_M11_TransportText>The transport for {PAWN_nameDef} is here.\n\nSelect a colonist and right-click {PAWN_nameDef} or the transport to load the pilot, then order the transport to take off. Our own people and goods can ride home with it.\n\n{PAWN_nameDef} cannot join a caravan. Leaving before the transport takes off means leaving the pilot behind.</ROCA_DMC_M11_TransportText>
   <ROCA_DMC_M11_TransportAlert>Transport waiting for pilot</ROCA_DMC_M11_TransportAlert>
   <ROCA_DMC_M11_TransportETA>Transport arrives in {TIME}</ROCA_DMC_M11_TransportETA>
   <ROCA_DMC_M11_TransportSent>Command has sent a transport. It arrives in {TIME}.</ROCA_DMC_M11_TransportSent>
@@ -260,9 +248,9 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_FlightRecorder_Inside>The flight recorder is still inside.</ROCA_FlightRecorder_Inside>
   <ROCA_FlightRecorder_Remove>Remove flight recorder</ROCA_FlightRecorder_Remove>
   <ROCA_DMC_M12_RemovedLabel>Beacon silent</ROCA_DMC_M12_RemovedLabel>
-  <ROCA_DMC_M12_RemovedText>The flight recorder is out of the wreck and its beacon has gone silent. NORIMCO has noticed: another search team will be here in about {0}.\n\nCommand has sent a transport that will land near the recorder in {1}: hold the ground until then and load it. The transport can take us home as well. If the recorder is destroyed or left behind, the order fails.</ROCA_DMC_M12_RemovedText>
+  <ROCA_DMC_M12_RemovedText>The flight recorder is out of the wreck and its beacon has gone silent. NORIMCO has noticed: another search team will be here in about {0}.\n\nA transport lands near the recorder in {1}. Hold the ground until then.</ROCA_DMC_M12_RemovedText>
   <ROCA_DMC_M12_TransportLabel>Transport arriving</ROCA_DMC_M12_TransportLabel>
-  <ROCA_DMC_M12_TransportText>The transport for the flight recorder is here.\n\nSelect a colonist and right-click the recorder or the transport to load it. Our own people and goods can come along: select them and right-click the transport to board, or use its loading button.\n\nOnce the recorder is aboard, order the transport to take off. That completes the order, and the transport sets our people down at our colony. It leaves by itself when none of us are left on the ground.</ROCA_DMC_M12_TransportText>
+  <ROCA_DMC_M12_TransportText>The transport for the flight recorder is here.\n\nSelect a colonist and right-click the recorder or the transport to load it, then order the transport to take off. Our own people and goods can ride home with it.</ROCA_DMC_M12_TransportText>
   <ROCA_DMC_M12_TransportAlert>Transport waiting for black box</ROCA_DMC_M12_TransportAlert>
   <ROCA_DMC_M12_Delivered>The flight recorder is on its way to the Defense Mobilization Command.</ROCA_DMC_M12_Delivered>
   <ROCA_DMC_M12_Lost>The flight recorder is lost. The order has failed.</ROCA_DMC_M12_Lost>
@@ -303,9 +291,9 @@ Donations give no merit toward cooperation levels.</ROCA_DMC_DonationReceiptText
   <ROCA_Settings_Category>Relics Of Combined Armageddon</ROCA_Settings_Category>
   <ROCA_Settings_DMCHeader>Defense Mobilization Command</ROCA_Settings_DMCHeader>
   <ROCA_Settings_AllowCollapse>The command can collapse</ROCA_Settings_AllowCollapse>
-  <ROCA_Settings_AllowCollapseDesc>If off, the front never drops below 1 and the Defense Mobilization Command is never destroyed. For a relaxed game.</ROCA_Settings_AllowCollapseDesc>
+  <ROCA_Settings_AllowCollapseDesc>If off, the front never drops below 1 and the Defense Mobilization Command is never destroyed.</ROCA_Settings_AllowCollapseDesc>
   <ROCA_Settings_DecayMultiplier>Front attrition: {0}</ROCA_Settings_DecayMultiplier>
-  <ROCA_Settings_DecayMultiplierDesc>Multiplies how fast the front erodes each operational month, on top of the storyteller's difficulty. 0% turns attrition off.</ROCA_Settings_DecayMultiplierDesc>
+  <ROCA_Settings_DecayMultiplierDesc>Multiplies how fast the front erodes each operational month, on top of the storyteller's difficulty.</ROCA_Settings_DecayMultiplierDesc>
   <ROCA_Settings_PlanPressure>Losing the front strengthens NORIMCO raids</ROCA_Settings_PlanPressure>
   <ROCA_Settings_PlanPressureDesc>NORIMCO raids on your colonies get more points while the front is in disadvantage (×1.1) or critical (×1.15), and after the command collapses (×1.2).</ROCA_Settings_PlanPressureDesc>
   <ROCA_Settings_Remnants>Stragglers after a collapse</ROCA_Settings_Remnants>
@@ -326,8 +314,8 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_FrontDegree3>massive</ROCA_DMC_FrontDegree3>
   <ROCA_Reward_DMCFront>Front advance: {0}</ROCA_Reward_DMCFront>
   <ROCA_Reward_DMCMerit>Merit {0}</ROCA_Reward_DMCMerit>
-  <ROCA_Reward_DMCFrontTip>The Defense Mobilization Command pushes the front line forward when this mission succeeds. Extent: {0}.\n\nCurrent front line: {1}.</ROCA_Reward_DMCFrontTip>
-  <ROCA_Reward_DMCMeritTip>The Defense Mobilization Command credits the colony with {0} merit when this mission succeeds. Merit raises the cooperation level.\n\nCurrent merit: {1}.</ROCA_Reward_DMCMeritTip>
+  <ROCA_Reward_DMCFrontTip>Current front line: {0}.</ROCA_Reward_DMCFrontTip>
+  <ROCA_Reward_DMCMeritTip>Merit raises the cooperation level, and can be spent on infantry, or on cargo from a storage order when its term ends.\n\nCurrent merit: {0}.</ROCA_Reward_DMCMeritTip>
   <ROCA_Reward_DMCNoOfficerTip>Only {0} is credited if no officer is on the site when it falls.</ROCA_Reward_DMCNoOfficerTip>
   <ROCA_Reward_DMCDescription>Defense Mobilization Command. Front advance: {0}, merit +{1}</ROCA_Reward_DMCDescription>
 
@@ -414,19 +402,19 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_ReorganizeCancelConfirm>Call off the reorganization? The remaining documents will be withdrawn and the unit stays as it is.</ROCA_DMC_ReorganizeCancelConfirm>
   <ROCA_DMC_Log_ReorganizeStarted>Reorganization requested: {0} to {1}</ROCA_DMC_Log_ReorganizeStarted>
   <ROCA_DMC_ReorganizeStartedLabel>Reorganization papers</ROCA_DMC_ReorganizeStartedLabel>
-  <ROCA_DMC_ReorganizeStartedText>The papers for turning the {0} into: {1} are arriving by drop pod. {2} documents must be processed at a research bench. If one is destroyed, the reorganization is void.</ROCA_DMC_ReorganizeStartedText>
+  <ROCA_DMC_ReorganizeStartedText>The papers for turning the {0} into: {1} are arriving by drop pod. There are {2} documents. If one is destroyed, the reorganization is void.</ROCA_DMC_ReorganizeStartedText>
   <ROCA_DMC_ReorganizeDoneLabel>Reorganized: {0}</ROCA_DMC_ReorganizeDoneLabel>
   <ROCA_DMC_ReorganizeDoneText>The paperwork is complete. Former unit: {0}. It now serves as: {1}.</ROCA_DMC_ReorganizeDoneText>
   <ROCA_DMC_ReorganizeFailedLabel>Reorganization void</ROCA_DMC_ReorganizeFailedLabel>
   <ROCA_DMC_ReorganizeFailedText>Part of the paperwork was lost, so the {0} keeps its present organization. You can request the reorganization again.</ROCA_DMC_ReorganizeFailedText>
   <ROCA_DMC_NameBrigade>Name brigade...</ROCA_DMC_NameBrigade>
-  <ROCA_DMC_NameBrigadeTip>The unit type in a suggested name follows your organization.</ROCA_DMC_NameBrigadeTip>
   <ROCA_DMC_BrigadeUnnamed>Unnamed brigade</ROCA_DMC_BrigadeUnnamed>
   <ROCA_DMC_NameBrigadeMessage>{0} suggests a formal name for the brigade.</ROCA_DMC_NameBrigadeMessage>
   <ROCA_DMC_NameBrigadeDone>The brigade is now known as {0}.</ROCA_DMC_NameBrigadeDone>
   <ROCA_DMC_Slot_Rounds>Small arms ammunition</ROCA_DMC_Slot_Rounds>
   <ROCA_DMC_SupplyKindEquipment>Equipment</ROCA_DMC_SupplyKindEquipment>
   <ROCA_DMC_SupplyKindAmmo>Ammunition</ROCA_DMC_SupplyKindAmmo>
+  <ROCA_DMC_SupplyKindSoldiers>Soldiers</ROCA_DMC_SupplyKindSoldiers>
   <ROCA_DMC_AmmoNone>No ammunition for this unit type.</ROCA_DMC_AmmoNone>
   <ROCA_DMC_AmmoArrivedLabel>Ammunition delivered</ROCA_DMC_AmmoArrivedLabel>
   <ROCA_DMC_Log_AmmoRequested>Ammunition requested: {0}</ROCA_DMC_Log_AmmoRequested>
@@ -450,7 +438,7 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_SupplyNothingChosen>nothing selected</ROCA_DMC_SupplyNothingChosen>
   <ROCA_DMC_Log_SupplyRequested>Supplies requested: {0} items</ROCA_DMC_Log_SupplyRequested>
   <ROCA_DMC_SupplyArrivedLabel>Supplies delivered</ROCA_DMC_SupplyArrivedLabel>
-  <ROCA_DMC_SupplyArrivedText>The equipment requested from the Defense Mobilization Command has been dropped in a {0}. Install it, then open it.\n\nContents:\n{1}</ROCA_DMC_SupplyArrivedText>
+  <ROCA_DMC_SupplyArrivedText>The equipment requested from the Defense Mobilization Command has been dropped in a {0}. Open it to take it out.\n\nContents:\n{1}</ROCA_DMC_SupplyArrivedText>
   <ROCA_DMC_SupplyLostLabel>Supplies lost</ROCA_DMC_SupplyLostLabel>
   <ROCA_DMC_SupplyLostText>The Defense Mobilization Command has collapsed. The supplies on their way to us will not arrive:\n\n{0}</ROCA_DMC_SupplyLostText>
   <ROCA_DMC_EnlistIssueDesc>First-time recruits are issued: {0}.</ROCA_DMC_EnlistIssueDesc>
@@ -466,4 +454,23 @@ Their units are gone. They keep their ranks and have joined you.</ROCA_DMC_Remna
   <ROCA_DMC_AgeWarnLabel>Service age limit</ROCA_DMC_AgeWarnLabel>
   <ROCA_DMC_AgeWarnText>These soldiers are close to the maximum service age of their rank. They will be discharged unless promoted in time to a rank that may serve longer:\n{0}</ROCA_DMC_AgeWarnText>
   <ROCA_DMC_AgeWarnRow>{0} ({1}): until age {2}, {3} days left</ROCA_DMC_AgeWarnRow>
+
+  <!-- Supply tab: soldiers for merit -->
+  <ROCA_DMC_ExchangeMerit>Merit to spend: {0}</ROCA_DMC_ExchangeMerit>
+  <ROCA_DMC_ExchangeMeritTip>Requesting soldiers or buying stored cargo takes merit to spend. It does not affect the cooperation level, which goes by all merit ever earned (now {0}).</ROCA_DMC_ExchangeMeritTip>
+  <ROCA_DMC_ExchangeOnTheWay>On the way</ROCA_DMC_ExchangeOnTheWay>
+  <ROCA_DMC_ExchangeOrderRow>{0} (arrives in about {1} days)</ROCA_DMC_ExchangeOrderRow>
+  <ROCA_DMC_ExchangeTerms>Delivered in {0}-{1} days</ROCA_DMC_ExchangeTerms>
+  <ROCA_DMC_ExchangeTermsCooldown>, once every {0} days</ROCA_DMC_ExchangeTermsCooldown>
+  <ROCA_DMC_ExchangeKit>Comes with: {0}</ROCA_DMC_ExchangeKit>
+  <ROCA_DMC_ExchangeCost>{0} merit</ROCA_DMC_ExchangeCost>
+  <ROCA_DMC_ExchangeRedeem>Request</ROCA_DMC_ExchangeRedeem>
+  <ROCA_DMC_ExchangeCooldown>available in {0} days</ROCA_DMC_ExchangeCooldown>
+  <ROCA_DMC_ExchangeNeedMerit>not enough merit</ROCA_DMC_ExchangeNeedMerit>
+  <ROCA_DMC_ExchangeConfirm>Spend {0} merit to request: {1}?\n\nThis cannot be taken back.</ROCA_DMC_ExchangeConfirm>
+  <ROCA_DMC_ExchangeSoldierLabel>Replacement: {0}</ROCA_DMC_ExchangeSoldierLabel>
+  <ROCA_DMC_ExchangeSoldierText>{PAWN_nameDef}, an infantryman ({1}) sent by the Defense Mobilization Command, is arriving by transport to join our unit for good.</ROCA_DMC_ExchangeSoldierText>
+  <ROCA_DMC_ExchangeLostLabel>Soldiers lost</ROCA_DMC_ExchangeLostLabel>
+  <ROCA_DMC_ExchangeLostText>The Defense Mobilization Command has collapsed. The soldiers we requested for merit will not arrive:\n\n{0}</ROCA_DMC_ExchangeLostText>
+  <ROCA_DMC_Log_MeritSpent>Spent on {0}: merit to spend −{1}</ROCA_DMC_Log_MeritSpent>
 </LanguageData>

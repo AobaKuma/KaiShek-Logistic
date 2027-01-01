@@ -79,11 +79,6 @@ namespace ROCALogistic
             return n;
         }
 
-        public override string ExtraTooltipPart()
-        {
-            return "ROCA_MissileMagazine_LoadHint".Translate(Props.ammoDef.label);
-        }
-
         /// <summary>機體上裝這種飛彈的彈艙；沒有為 null。</summary>
         public static CompAbilityEffect_MissileAmmo FindOn(Pawn pawn, ThingDef ammoDef)
         {

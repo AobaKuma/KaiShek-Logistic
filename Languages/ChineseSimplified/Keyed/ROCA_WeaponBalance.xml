@@ -20,11 +20,9 @@
   <ROCA_Balance_DifficultyTip>自制 {0}／补给 {1}／购买 {2}，取最容易的一种。</ROCA_Balance_DifficultyTip>
   <ROCA_Balance_Note>强度与性价比以{0}为 100。每秒伤害未计护甲，射手的射击技能为 {1}，武器为普通品质。实测过的武器，强度改以实测值计算。</ROCA_Balance_Note>
   <ROCA_Balance_Damage>伤害／穿甲</ROCA_Balance_Damage>
-  <ROCA_Balance_DamageDesc>每发的伤害与护甲穿透。</ROCA_Balance_DamageDesc>
   <ROCA_Balance_Cycle>连发／周期</ROCA_Balance_Cycle>
   <ROCA_Balance_CycleDesc>每轮发数，以及两轮之间的秒数。</ROCA_Balance_CycleDesc>
   <ROCA_Balance_Range>射程</ROCA_Balance_Range>
-  <ROCA_Balance_RangeDesc>射程（格）。</ROCA_Balance_RangeDesc>
   <ROCA_Balance_Expected>理论 DPS</ROCA_Balance_Expected>
   <ROCA_Balance_ExpectedDesc>对单一目标在 12／24 格的理论每秒伤害。</ROCA_Balance_ExpectedDesc>
   <ROCA_Balance_Measured>实测 DPS</ROCA_Balance_Measured>
@@ -32,11 +30,9 @@
   <ROCA_Balance_Group>群体</ROCA_Balance_Group>
   <ROCA_Balance_GroupDesc>靶场实测：24 格外五个间隔一格的人，合计的每秒伤害。</ROCA_Balance_GroupDesc>
   <ROCA_Balance_Materials>材料</ROCA_Balance_Materials>
-  <ROCA_Balance_MaterialsDesc>材料的市场价值。</ROCA_Balance_MaterialsDesc>
   <ROCA_Balance_Work>工时</ROCA_Balance_Work>
   <ROCA_Balance_WorkDesc>工作速度 100% 时所需的游戏小时。</ROCA_Balance_WorkDesc>
   <ROCA_Balance_Value>市值</ROCA_Balance_Value>
-  <ROCA_Balance_ValueDesc>市场价值，已含材料与工时。</ROCA_Balance_ValueDesc>
   <ROCA_Balance_Skill>技能</ROCA_Balance_Skill>
   <ROCA_Balance_SkillDesc>配方要求的最高技能等级。</ROCA_Balance_SkillDesc>
   <ROCA_Balance_Research>研究</ROCA_Balance_Research>
@@ -44,7 +40,6 @@
   <ROCA_Balance_Supply>补给</ROCA_Balance_Supply>
   <ROCA_Balance_SupplyDesc>防御动员司令部配发所需的最低合作等级。</ROCA_Balance_SupplyDesc>
   <ROCA_Balance_Buy>可购</ROCA_Balance_Buy>
-  <ROCA_Balance_BuyDesc>商队是否贩售。</ROCA_Balance_BuyDesc>
   <ROCA_Balance_Body>体型</ROCA_Balance_Body>
   <ROCA_Balance_BodyDesc>手持所需的体型。</ROCA_Balance_BodyDesc>
   <ROCA_Balance_Difficulty>获取难度</ROCA_Balance_Difficulty>

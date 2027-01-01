@@ -33,7 +33,7 @@
   <!-- ========== 封存貨箱 ==========
        貼圖 Crates/<種類>_<尺寸>：Tiny 1x1、Small 1x2、Medium 2x2、Large 3x2。畫布比佔地多一格，所以 drawSize＝尺寸＋1。 -->
   <ThingDef Name="ROCA_StorageCrateBase" ParentName="BuildingBase" Abstract="True">
-    <thingClass>Building</thingClass>
+    <thingClass>ROCALogistic.Building_ROCAStorageCrate</thingClass>
     <category>Building</category>
     <graphicData>
       <!-- 放在拖板車上時換方向貼圖，不整張旋轉；所以下面的 towDirections 是 4，車與貨箱才對得齊 -->
@@ -62,6 +62,7 @@
     </costList>
     <building>
       <claimable>false</claimable>
+      <openingStartedSound>CrateOpeningStarted</openingStartedSound>
     </building>
     <comps>
       <li Class="CompProperties_Forbiddable" />
@@ -77,7 +78,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Tiny</defName>
     <label>sealed small cargo crate</label>
-    <description>A sealed military crate in long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A sealed military crate in long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Tiny</texPath>
@@ -105,7 +106,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Small</defName>
     <label>sealed cargo crate</label>
-    <description>A sealed military crate in long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A sealed military crate in long-term storage. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Small</texPath>
@@ -135,7 +136,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Medium</defName>
     <label>sealed cargo container</label>
-    <description>A sealed military container in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A sealed military container in long-term storage. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Medium</texPath>
@@ -165,7 +166,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGeneralBase">
     <defName>ROCA_StorageCrate_Large</defName>
     <label>sealed freight container</label>
-    <description>A large sealed military freight container in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A large sealed military freight container in long-term storage. Moved only with a hand pallet jack.</description>
     <size>(3,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Large</texPath>
@@ -218,7 +219,7 @@
       </li>
     </modExtensions>
     <label>sealed ammunition can set</label>
-    <description>Military ammunition, sealed and marked for long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Military ammunition, sealed and marked for long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Ammo_Tiny</texPath>
@@ -259,7 +260,7 @@
       </li>
     </modExtensions>
     <label>sealed ammunition crate</label>
-    <description>Military ammunition, sealed and marked for long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Military ammunition, sealed and marked for long-term storage. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Ammo_Small</texPath>
@@ -302,7 +303,7 @@
       </li>
     </modExtensions>
     <label>sealed ammunition crate stack</label>
-    <description>Military ammunition, sealed and marked for long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Military ammunition, sealed and marked for long-term storage. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Ammo_Medium</texPath>
@@ -348,7 +349,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGunBase">
     <defName>ROCA_StorageCrate_Gun_Tiny</defName>
     <label>sealed carbine crate</label>
-    <description>Service rifles, greased and packed in wooden crates for long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Service rifles, greased and packed in wooden crates for long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Gun_Tiny</texPath>
@@ -376,7 +377,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGunBase">
     <defName>ROCA_StorageCrate_Gun_Small</defName>
     <label>sealed rifle crate</label>
-    <description>Service rifles, greased and packed in wooden crates for long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Service rifles, greased and packed in wooden crates for long-term storage. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Gun_Small</texPath>
@@ -406,7 +407,7 @@
   <ThingDef ParentName="ROCA_StorageCrateGunBase">
     <defName>ROCA_StorageCrate_Gun_Medium</defName>
     <label>sealed rifle crate stack</label>
-    <description>Service rifles, greased and packed in wooden crates for long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Service rifles, greased and packed in wooden crates for long-term storage. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Gun_Medium</texPath>
@@ -459,7 +460,7 @@
       </li>
     </modExtensions>
     <label>sealed small missile case</label>
-    <description>Guided missiles in molded gray-green plastic cases with a humidity gauge, in long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Guided missiles in molded gray-green plastic cases with a humidity gauge, in long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Missile_Tiny</texPath>
@@ -500,7 +501,7 @@
       </li>
     </modExtensions>
     <label>sealed missile case</label>
-    <description>Guided missiles in molded gray-green plastic cases with a humidity gauge, in long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Guided missiles in molded gray-green plastic cases with a humidity gauge, in long-term storage. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Missile_Small</texPath>
@@ -543,7 +544,7 @@
       </li>
     </modExtensions>
     <label>sealed missile case stack</label>
-    <description>Guided missiles in molded gray-green plastic cases with a humidity gauge, in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Guided missiles in molded gray-green plastic cases with a humidity gauge, in long-term storage. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Missile_Medium</texPath>
@@ -595,7 +596,7 @@
   <ThingDef ParentName="ROCA_StorageCrateInstrumentBase">
     <defName>ROCA_StorageCrate_Instrument_Tiny</defName>
     <label>sealed small instrument case</label>
-    <description>Radios and precision instruments in shock-proof dark gray plastic cases, in long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Radios and precision instruments in shock-proof dark gray plastic cases, in long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Instrument_Tiny</texPath>
@@ -623,7 +624,7 @@
   <ThingDef ParentName="ROCA_StorageCrateInstrumentBase">
     <defName>ROCA_StorageCrate_Instrument_Small</defName>
     <label>sealed instrument case</label>
-    <description>Radios and precision instruments in shock-proof dark gray plastic cases, in long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Radios and precision instruments in shock-proof dark gray plastic cases, in long-term storage. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Instrument_Small</texPath>
@@ -653,7 +654,7 @@
   <ThingDef ParentName="ROCA_StorageCrateInstrumentBase">
     <defName>ROCA_StorageCrate_Instrument_Medium</defName>
     <label>sealed instrument rack case</label>
-    <description>Radios and precision instruments in shock-proof dark gray plastic cases, in long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Radios and precision instruments in shock-proof dark gray plastic cases, in long-term storage. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Instrument_Medium</texPath>
@@ -708,7 +709,7 @@
       </li>
     </modExtensions>
     <label>sealed fuel drum</label>
-    <description>A steel drum of vehicle fuel, sealed for long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A steel drum of vehicle fuel, sealed for long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Fuel_Tiny</texPath>
@@ -750,7 +751,7 @@
       </li>
     </modExtensions>
     <label>sealed fuel drum pair</label>
-    <description>Two steel drums of vehicle fuel strapped together, sealed for long-term storage. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Two steel drums of vehicle fuel strapped together, sealed for long-term storage. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Fuel_Small</texPath>
@@ -794,7 +795,7 @@
       </li>
     </modExtensions>
     <label>sealed fuel drum set</label>
-    <description>Four steel drums of vehicle fuel strapped together, sealed for long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Four steel drums of vehicle fuel strapped together, sealed for long-term storage. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Fuel_Medium</texPath>
@@ -838,7 +839,7 @@
       </li>
     </modExtensions>
     <label>sealed fuel tank container</label>
-    <description>A tank of vehicle fuel in a steel container frame, sealed for long-term storage. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A tank of vehicle fuel in a steel container frame, sealed for long-term storage. Moved only with a hand pallet jack.</description>
     <size>(3,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Fuel_Large</texPath>
@@ -896,7 +897,7 @@
   <ThingDef ParentName="ROCA_StorageCrateChemicalBase">
     <defName>ROCA_StorageCrate_Chemical_Tiny</defName>
     <label>sealed chemical drum</label>
-    <description>A steel drum of something the label only gives a number for, sealed for long-term storage. It cannot be uninstalled: it is moved whole, by hand, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A steel drum of something the label only gives a number for, sealed for long-term storage. Moved by hand.</description>
     <size>(1,1)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Chemical_Tiny</texPath>
@@ -924,7 +925,7 @@
   <ThingDef ParentName="ROCA_StorageCrateChemicalBase">
     <defName>ROCA_StorageCrate_Chemical_Small</defName>
     <label>sealed chemical drum pair</label>
-    <description>Two steel drums strapped together, sealed for long-term storage. The label only gives a number. It cannot be uninstalled: it is moved whole, by hand or with a pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Two steel drums strapped together, sealed for long-term storage. The label only gives a number. Moved by hand or with a pallet jack.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Chemical_Small</texPath>
@@ -954,7 +955,7 @@
   <ThingDef ParentName="ROCA_StorageCrateChemicalBase">
     <defName>ROCA_StorageCrate_Chemical_Medium</defName>
     <label>sealed chemical drum set</label>
-    <description>Four steel drums strapped together, sealed for long-term storage. The label only gives a number. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>Four steel drums strapped together, sealed for long-term storage. The label only gives a number. Moved only with a hand pallet jack.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Chemical_Medium</texPath>
@@ -984,7 +985,7 @@
   <ThingDef ParentName="ROCA_StorageCrateChemicalBase">
     <defName>ROCA_StorageCrate_Chemical_Large</defName>
     <label>sealed chemical tank container</label>
-    <description>A chemical tank in a steel container frame, sealed for long-term storage. The label only gives a number. It cannot be uninstalled: it is moved whole, with a hand pallet jack, and can only be set down on a cargo pallet. Keep it in a store that meets its storage standard until its owner collects it; destroying it fails the storage order.</description>
+    <description>A chemical tank in a steel container frame, sealed for long-term storage. The label only gives a number. Moved only with a hand pallet jack.</description>
     <size>(3,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Chemical_Large</texPath>
@@ -1045,6 +1046,9 @@
       <deliveryDays>3</deliveryDays>
       <integrityLossPerHour>0.01</integrityLossPerHour>
       <minIntegrity>0.5</minIntegrity>
+      <!-- 期滿後、運輸機來之前，詢問是否用戰功認購貨物的機率；戰功不夠時不問（ROCA_StoragePurchase.xml） -->
+      <purchaseChance>0.35</purchaseChance>
+      <purchaseOfferHours>24</purchaseOfferHours>
       <raidPointsFactor>0.8</raidPointsFactor>
       <cargoRaidDamageFraction>0.4</cargoRaidDamageFraction>
       <!-- 變體 A：NPC 檢查。動員司令部派督察與護衛來看貨 1 天，每小時記錄是否全數合乎標準。
@@ -1507,6 +1511,9 @@
       <deliveryDays>3</deliveryDays>
       <integrityLossPerHour>0.01</integrityLossPerHour>
       <minIntegrity>0.5</minIntegrity>
+      <!-- 期滿後、運輸機來之前，詢問是否用戰功認購貨物的機率；戰功不夠時不問（ROCA_StoragePurchase.xml） -->
+      <purchaseChance>0.35</purchaseChance>
+      <purchaseOfferHours>24</purchaseOfferHours>
       <raidPointsFactor>0.8</raidPointsFactor>
       <cargoRaidDamageFraction>0.4</cargoRaidDamageFraction>
       <!-- 變體 A：NPC 檢查。動員司令部派督察與護衛來看貨 1 天，每小時記錄是否全數合乎標準。

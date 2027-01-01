@@ -20,7 +20,7 @@
   <ROCA_Storage_DescPickup>Hand the cargo over to the transport within {0}.</ROCA_Storage_DescPickup>
   <ROCA_Storage_DescIntegrity>Average cargo integrity: {0} (needs {1}).</ROCA_Storage_DescIntegrity>
   <ROCA_Storage_ArrivedLabel>Crates arrived</ROCA_Storage_ArrivedLabel>
-  <ROCA_Storage_ArrivedText>{0}x {1} from {6} have arrived. Look after them for {2} days, until a liaison transport comes to collect them.\n\nYou have {8} hours to put the crates away. They need:\n{4}\n\n{9}</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_ArrivedText>{0}x {1} from {6} have arrived. Look after them for {2} days, until a liaison transport comes to collect them.\n\nYou have {8} hours to put the crates away. They need:\n{4}</ROCA_Storage_ArrivedText>
   <ROCA_Storage_Warning>The cargo you are keeping is badly stored and has begun to spoil.</ROCA_Storage_Warning>
   <ROCA_Storage_PickupLabel>Liaison transport arrived</ROCA_Storage_PickupLabel>
   <ROCA_Storage_PickupText>A liaison transport has arrived to collect {0}x {1}. It will take off in {2} days. Load all the crates before then.</ROCA_Storage_PickupText>
@@ -40,14 +40,14 @@
   <ROCA_Storage_InspectionLabel>Inspector arrived</ROCA_Storage_InspectionLabel>
   <ROCA_Storage_InspectionText>{0}, an inspector from {5}, has arrived and will stay for {1} days to look over the cargo.\n\nIf the cargo is well stored most of the time, the inspector will help tidy up the crates, and their integrity will rise by {3}. Otherwise the inspector will open the crates to check them, and their integrity will drop by {4}.\n\nIf {0} dies, the quest will fail.</ROCA_Storage_InspectionText>
   <ROCA_Storage_InspectionPassLabel>Inspector satisfied</ROCA_Storage_InspectionPassLabel>
-  <ROCA_Storage_InspectionPassText>The inspector could find nothing to complain about, and seems a little disappointed.\n\nThe integrity of each crate rises by {2}. It is now {3} on average.</ROCA_Storage_InspectionPassText>
+  <ROCA_Storage_InspectionPassText>The inspector could find nothing to complain about, and seems a little disappointed.\n\nThe crates are now at {3} integrity on average.</ROCA_Storage_InspectionPassText>
   <ROCA_Storage_InspectionFailLabel>Inspector dissatisfied</ROCA_Storage_InspectionFailLabel>
-  <ROCA_Storage_InspectionFailText>The inspector took every crate apart, and did not entirely put them back together.\n\nThe integrity of each crate drops by {2}. It is now {3} on average.</ROCA_Storage_InspectionFailText>
+  <ROCA_Storage_InspectionFailText>The inspector took every crate apart, and did not entirely put them back together.\n\nThe crates are now at {3} integrity on average.</ROCA_Storage_InspectionFailText>
   <ROCA_Storage_FailInspector>The inspector from {0} died at your colony. {0} does not intend to send another.</ROCA_Storage_FailInspector>
   <ROCA_Storage_CertifiedLabel>A reliable storehouse</ROCA_Storage_CertifiedLabel>
   <ROCA_Storage_CertifiedText>The inspector's report has reached {0}. It is a single line: "Has a roof, has a floor, has no rats."\n\n{0} will keep trusting you with cargo, including the kind that other storehouses refuse to take, but will not send an inspector every time.</ROCA_Storage_CertifiedText>
   <ROCA_Storage_SpoilingAlertLabel>Cargo spoiling</ROCA_Storage_SpoilingAlertLabel>
-  <ROCA_Storage_SpoilingAlertText>These crates are badly stored, and the cargo inside is slowly spoiling:\n{0}\n\nMove them onto pallets in a suitable place, or improve the room they are in.\n\n(Select a crate to see what it needs.)</ROCA_Storage_SpoilingAlertText>
+  <ROCA_Storage_SpoilingAlertText>These crates are badly stored, and the cargo inside is slowly spoiling:\n{0}\n\nMove them onto pallets in a suitable place, or improve the room they are in.</ROCA_Storage_SpoilingAlertText>
   <ROCA_Storage_SpoilingAlertLine>{0} ({1} integrity)</ROCA_Storage_SpoilingAlertLine>
 
   <!-- 貨盤與搬移 -->
@@ -74,9 +74,9 @@
   <ROCA_Dock_PadSoft>part of the pad is too soft for a transport to stand on</ROCA_Dock_PadSoft>
   <ROCA_Dock_PadRoofed>part of the pad is roofed</ROCA_Dock_PadRoofed>
   <ROCA_Dock_PadOccupied>{0} is in the way</ROCA_Dock_PadOccupied>
-  <ROCA_Dock_PadClear>Landing pad clear: liaison transports sent for goods will land here.</ROCA_Dock_PadClear>
+  <ROCA_Dock_PadClear>Landing pad clear</ROCA_Dock_PadClear>
   <ROCA_Dock_PadBlocked>Landing pad blocked: {0}.</ROCA_Dock_PadBlocked>
-  <ROCA_Dock_Loading>Transport on the pad: {0} / {1} {2} aboard. The dock crew loads requested cargo from the apron.</ROCA_Dock_Loading>
+  <ROCA_Dock_Loading>Transport on the pad: {0} / {1} {2} aboard.</ROCA_Dock_Loading>
   <ROCA_Dock_Loaded>Loaded: {0}</ROCA_Dock_Loaded>
 
   <!-- Danger labels on the cargo -->
@@ -100,7 +100,7 @@
   <ROCA_Hazard_LeakingMessage>{0} is damaged and leaking toxic gas.</ROCA_Hazard_LeakingMessage>
   <ROCA_Hazard_UnstableMessage>{0} is badly damaged and may explode at any moment.</ROCA_Hazard_UnstableMessage>
   <ROCA_Hazard_AlertLabel>Dangerous cargo</ROCA_Hazard_AlertLabel>
-  <ROCA_Hazard_AlertText>These crates are a threat to colonists nearby:\n{0}\n\nRepair the damaged crates. A corroding crate has to be moved somewhere cooler first, or it will keep getting damaged after the repair.\n\n(Colonists only repair crates inside the home area.)</ROCA_Hazard_AlertText>
+  <ROCA_Hazard_AlertText>These crates are a threat to colonists nearby:\n{0}\n\nRepair the damaged crates. A corroding crate has to be moved somewhere cooler first, or it will keep getting damaged after the repair.</ROCA_Hazard_AlertText>
   <ROCA_Hazard_AlertLine>{0} ({1})</ROCA_Hazard_AlertLine>
   <ROCA_Storage_SurveyTooWarm>All pallets that can take these crates are warmer than {0}. The cargo would corrode there.</ROCA_Storage_SurveyTooWarm>
 
@@ -113,4 +113,14 @@
   <ROCA_FireDivision_Cargo>Rated for: {0}</ROCA_FireDivision_Cargo>
   <ROCA_FireDivision_None>Blank: no cargo with a fire division here</ROCA_FireDivision_None>
   <ROCA_FireDivision_SouthFaceOnly>Must be hung on the south face of a wall.</ROCA_FireDivision_SouthFaceOnly>
+
+  <!-- Cargo offered for merit when the storage period ends -->
+  <ROCA_Storage_DescOffer>We are asked whether to keep the cargo for {1} merit. Without an answer within {0}, a transport collects it.</ROCA_Storage_DescOffer>
+  <ROCA_Storage_PurchaseLabel>Stored cargo for sale</ROCA_Storage_PurchaseLabel>
+  <ROCA_Storage_PurchaseText>The storage period is over. After going through the books, {0} finds that leaving the cargo with us is less trouble than sending a transport for it.\n\nFor {3} merit, the cargo ({1}x {2}) is ours to use and stays where it is. Nobody remembers exactly what is inside. We will know once we open it.\n\nIf we buy it, the order is complete and pays its reward. No answer within {5} counts as declining.\n\nMerit to spend: {4}</ROCA_Storage_PurchaseText>
+  <ROCA_Storage_PurchaseAccept>Keep the cargo ({0} merit)</ROCA_Storage_PurchaseAccept>
+  <ROCA_Storage_PurchaseDecline>Decline and send the transport</ROCA_Storage_PurchaseDecline>
+  <ROCA_Storage_Purchased>Bought the stored cargo for {0} merit. The crates are ours now and can be opened.</ROCA_Storage_Purchased>
+  <ROCA_Storage_PurchasedInspect>Bought, contents unknown. Open it to take out the cargo.</ROCA_Storage_PurchasedInspect>
+  <ROCA_Storage_PurchaseOpened>{0} opened: {1}</ROCA_Storage_PurchaseOpened>
 </LanguageData>

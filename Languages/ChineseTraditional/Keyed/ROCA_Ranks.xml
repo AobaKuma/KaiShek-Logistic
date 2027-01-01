@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Promote>晉升</ROCA_Promote>
-  <ROCA_PromoteDesc>選擇此地圖上的一名軍人進行晉升。★ 表示目前符合晉升資格。\n\n晉升需要：殖民地軍人數達門檻、停年、技能，以及尚有編制員額。任官少尉時選擇兵科。</ROCA_PromoteDesc>
+  <ROCA_PromoteDesc>選擇此地圖上的一名軍人進行晉升。★ 表示目前符合晉升資格。</ROCA_PromoteDesc>
   <ROCA_Promote_Max>沒有可晉升的軍階。</ROCA_Promote_Max>
   <ROCA_Discharge>解除軍籍</ROCA_Discharge>
   <ROCA_DischargeDesc>選擇此地圖上的一名軍人解除軍籍，移除其軍階、兵科與軍事技能。</ROCA_DischargeDesc>
@@ -34,7 +34,6 @@
   <ROCA_Support_NoFriendlyFaction>{0} 不存在或處於敵對</ROCA_Support_NoFriendlyFaction>
 
   <ROCA_TabService>軍籍</ROCA_TabService>
-  <ROCA_CardRank_ClickToView>點擊以檢視軍籍。</ROCA_CardRank_ClickToView>
   <ROCA_Tab_TrackEnlisted>士官兵</ROCA_Tab_TrackEnlisted>
   <ROCA_Tab_TrackOfficer>軍官</ROCA_Tab_TrackOfficer>
   <ROCA_Tab_Promotion>晉升</ROCA_Tab_Promotion>
@@ -55,5 +54,5 @@
   <ROCA_Assembly_RosterEntry>{0}：{1}</ROCA_Assembly_RosterEntry>
   <ROCA_Tab_ServiceAge>服役至 {0} 歲</ROCA_Tab_ServiceAge>
   <ROCA_Block_ServiceAge>已超過該階的服役年齡（{0} 歲）</ROCA_Block_ServiceAge>
-  <ROCA_Tab_ServiceAgeTip>此軍階年滿 {0} 歲就會退伍；升階後改依新軍階的年齡限制。剩餘 {1} 年。</ROCA_Tab_ServiceAgeTip>
+  <ROCA_Tab_ServiceAgeTip>剩餘 {0} 年。升階後改依新軍階的年齡限制。</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

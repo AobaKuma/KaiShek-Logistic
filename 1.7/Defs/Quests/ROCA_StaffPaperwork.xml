@@ -9,7 +9,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>ROCA_QuestDocument</defName>
     <label>staff document</label>
-    <description>A sealed folder of garrison-command paperwork. It must be processed at a research bench and may not be lost or destroyed.</description>
+    <description>A sealed folder of garrison-command paperwork. It is processed at a research bench.</description>
     <graphicData>
       <texPath>Things/Item/Special/ROCA/Document</texPath>
       <graphicClass>Graphic_Single</graphicClass>

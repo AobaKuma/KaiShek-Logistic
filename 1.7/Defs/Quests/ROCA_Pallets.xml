@@ -23,7 +23,7 @@
 
   <!-- 同機庫停機坪：地面層、非 edifice、可走過，貨箱才能疊在上面 -->
   <ThingDef Name="ROCA_PalletBase" ParentName="BuildingBase" Abstract="True">
-    <description>A sturdy wooden pallet that keeps cargo off the ground and leaves room underneath for the forks of a pallet jack. Sealed storage crates can only be set down on a pallet, with the whole crate on the same one. Several small crates can share a larger pallet.</description>
+    <description>A sturdy wooden pallet that keeps cargo off the ground and leaves room underneath for the forks of a pallet jack. A storage crate has to sit entirely on one pallet.</description>
     <thingClass>ROCALogistic.Building_ROCAPallet</thingClass>
     <graphicData>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -116,7 +116,7 @@
        但更易燃，燃燒時放出毒氣（ModExtension_ToxicWhenBurning，同 PU 地板，打包時也一樣）。
        costList 只決定拆除時回收的材料；價格由 MarketValue 決定。燒毀時不掉化合燃料，免得火上加油。 -->
   <ThingDef Name="ROCA_PalletPlasticBase" ParentName="ROCA_PalletBase" Abstract="True">
-    <description>A molded plastic pallet that keeps cargo off the ground and leaves room underneath for the forks of a pallet jack. It has no splinters, soaks nothing up and wipes clean, so it helps keep a storeroom tidy, and it lasts longer than a wooden one. However, it burns readily and gives off toxic fumes for as long as it is on fire.\n\nSealed storage crates can only be set down on a pallet, with the whole crate on the same one. Several small crates can share a larger pallet.\n\nIt cannot be made here, only bought from traders or earned as a quest reward. It can be uninstalled and moved.</description>
+    <description>A molded plastic pallet. It soaks nothing up and wipes clean, which helps keep a storeroom tidy, and it lasts longer than a wooden one. However, it burns readily and gives off toxic fumes for as long as it is on fire.\n\nA storage crate has to sit entirely on one pallet. It cannot be made, only bought or earned from quests.</description>
     <techLevel>Industrial</techLevel>
     <minifiedDef>MinifiedThing</minifiedDef>
     <thingCategories>
@@ -209,11 +209,9 @@
   <ThingDef ParentName="FFF_TowCartBase">
     <defName>ROCA_PalletJack</defName>
     <label>hand pallet jack</label>
-    <description>A hand-pumped hydraulic pallet jack. Its forks slide into a pallet and lift the cargo just clear of it. Colonists fetch the jack on their own when a storage crate has to be moved, and put it away afterwards.
+    <description>A hand-pumped hydraulic pallet jack. Its forks slide into a pallet and lift the cargo just clear of it. Colonists fetch it on their own when they move a storage crate.
 
-Large crates (2x2 and up) cannot be moved without one. Smaller crates can be pushed by hand, but the jack is faster.
-
-It is returned to the nearest free jack parking spot, or to where it was taken from if there is none.</description>
+Large crates (2x2 and up) cannot be moved without one. Smaller ones move faster with it. Afterwards it is returned to the nearest free jack parking spot, or to where it was taken from if there is none.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Pallets/PalletJack</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -285,9 +283,7 @@ It is returned to the nearest free jack parking spot, or to where it was taken f
 1: everything explodes at once
 2: explodes piece by piece, with fragments
 3: burns fiercely
-4: burns, without much of a blast
-
-It can only be hung on the south face of a wall.</description>
+4: burns, without much of a blast</description>
     <thingClass>ROCALogistic.Building_ROCAFireDivisionSign</thingClass>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Signs/FireDivision_0</texPath>

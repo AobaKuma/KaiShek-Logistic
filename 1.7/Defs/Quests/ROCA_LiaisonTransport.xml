@@ -81,7 +81,7 @@
 
   <ThingDef Name="ROCA_LiaisonTransport" ParentName="ROCA_LiaisonTransportBase">
     <defName>ROCA_LiaisonTransport</defName>
-    <description>A garrison-command utility transport used to ferry couriers, staff officers and course students between outposts. It answers to its own crew and cannot be claimed or flown by the colony.</description>
+    <description>A garrison-command utility transport used to ferry couriers, staff officers and course students between outposts. Its crew answers only to the command.</description>
     <comps>
       <li Class="CompProperties_Shuttle">
         <!-- 玩家派它飛往別的地圖時，原版靠這個決定降落的機型；不填就會用皇權的穿梭機 -->
@@ -212,7 +212,7 @@
   <ThingDef ParentName="ROCA_LiaisonTransport">
     <defName>ROCA_CanteenTransport</defName>
     <label>canteen transport</label>
-    <description>A retired liaison transport, repainted blue and rebuilt by a civilian vendor. The cabin sides swing up into awnings over shelves of snacks and a cool box of drinks. Troops call these vendors "little bees", because they find every exercise, however secret its location. It answers to its own crew and cannot be claimed or flown by the colony.</description>
+    <description>A retired liaison transport, repainted blue and rebuilt by a civilian vendor. The cabin sides swing up into awnings over shelves of snacks and a cool box of drinks. Troops call these vendors "little bees", because they find every exercise, however secret its location.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/TransportShuttleCanteen</texPath>
     </graphicData>

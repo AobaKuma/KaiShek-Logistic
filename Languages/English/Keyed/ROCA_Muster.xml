@@ -3,10 +3,8 @@
   <ROCA_MusterTriggerDesc>Occurs every morning around {0}h at the muster spot.</ROCA_MusterTriggerDesc>
   <ROCA_MusterStarted>{0} has called the morning muster. The garrison is forming up.</ROCA_MusterStarted>
   <ROCA_MusterAutoToggle>Automatic muster</ROCA_MusterAutoToggle>
-  <ROCA_MusterAutoToggleDesc>When enabled, the morning muster starts automatically each day at the set hour. When disabled, you will receive a notification instead and can start it manually.</ROCA_MusterAutoToggleDesc>
+  <ROCA_MusterAutoToggleDesc>Starts the morning muster each day at the set hour. When off, you get a notification and start it yourself.</ROCA_MusterAutoToggleDesc>
   <ROCA_MusterNow>Begin muster now</ROCA_MusterNow>
-  <ROCA_MusterNowDesc>Call an off-schedule muster at this spot right away.</ROCA_MusterNowDesc>
+  <ROCA_MusterNowDesc>Call an off-schedule muster.</ROCA_MusterNowDesc>
   <ROCA_MusterNoPrecept>Requires the "morning muster" ritual in your ideoligion.</ROCA_MusterNoPrecept>
-  <ROCA_MusterModeAuto>Muster mode: automatic</ROCA_MusterModeAuto>
-  <ROCA_MusterModeManual>Muster mode: manual</ROCA_MusterModeManual>
 </LanguageData>

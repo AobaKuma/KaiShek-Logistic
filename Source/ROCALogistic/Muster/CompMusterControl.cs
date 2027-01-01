@@ -77,11 +77,7 @@ namespace ROCALogistic
             {
                 return null;
             }
-            if (MorningMusterUtility.FindMusterRitual() == null)
-            {
-                return "ROCA_MusterNoPrecept".Translate();
-            }
-            return (autoMuster ? "ROCA_MusterModeAuto" : "ROCA_MusterModeManual").Translate();
+            return MorningMusterUtility.FindMusterRitual() == null ? "ROCA_MusterNoPrecept".Translate().ToString() : null;
         }
     }
 }

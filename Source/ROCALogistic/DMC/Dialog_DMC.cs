@@ -119,7 +119,7 @@ namespace ROCALogistic
             GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
             float statusW = Text.CalcSize(status).x + 8f;
-            Tip(new Rect(header.xMax - statusW, header.y + 5f, statusW, 24f), ("ROCA_DMC_BandEffect_" + c.Band).Translate());
+            Tip(new Rect(header.xMax - statusW, header.y + 5f, statusW, 24f), BandTip(c));
 
             // tabs
             Rect body = new Rect(inRect.x, header.yMax + 40f, inRect.width, inRect.height - header.yMax - 40f);
@@ -197,7 +197,7 @@ namespace ROCALogistic
             Line(rect, ref y, "ROCA_DMC_StatusDecay".Translate(c.MonthlyDecay.ToString("0")), Color.white,
                 "ROCA_DMC_StatusDecayTip".Translate(S.decayPeriodDays.ToString("0"), c.DailyDecay.ToString("0.#")));
             Line(rect, ref y, "ROCA_DMC_StatusForecast".Translate(c.ForecastDays.ToString("0")),
-                c.Band == DMCFrontBand.Critical ? Bad : Color.white, "ROCA_DMC_StatusForecastTip".Translate());
+                c.Band == DMCFrontBand.Critical ? Bad : Color.white);
             if (c.InGrace)
             {
                 Line(rect, ref y, "ROCA_DMC_StatusGrace".Translate(c.GraceDaysLeft.ToString("0")), Good);
@@ -276,9 +276,7 @@ namespace ROCALogistic
             }
             string terms = "ROCA_DMC_NextRequirements".Translate(next.meritRequired, Mathf.RoundToInt(next.minFrontToRequest),
                     next.requiredRankHeld != null ? next.requiredRankHeld.LabelCap.ToString() : "-")
-                + (next.requiredIntel != null ? "\n" + "ROCA_DMC_NextRequirementIntel".Translate(next.requiredIntel.label) : TaggedString.Empty)
-                + "\n\n" + "ROCA_DMC_NextPreview".Translate(c.MonthlyDecay.ToString("0"), c.MonthlyDecayAt(next).ToString("0"),
-                    c.ForecastDays.ToString("0"), c.ForecastDaysAt(next).ToString("0"));
+                + (next.requiredIntel != null ? "\n" + "ROCA_DMC_NextRequirementIntel".Translate(next.requiredIntel.label) : TaggedString.Empty);
             Rect btn = new Rect(rect.x, y + 4f, 320f, 34f);
             if (ButtonWithReason(rect, btn, "ROCA_DMC_RequestLevelUp".Translate(WorldComponent_DMC.LevelLabel(next)), c.CanRequestLevelUp()))
             {
@@ -418,12 +416,10 @@ namespace ROCALogistic
 
         private Vector2 ordersScroll;
 
-        /// <summary>What the tier badge means: the cooperation level that opens the mission, and its difficulty in the Quests tab.</summary>
+        /// <summary>What the tier badge means, and the difficulty the mission will show in the Quests tab.</summary>
         public static string MissionTierTip(QuestScriptDef def, DefModExtension_DMCMission ext)
         {
-            ROCA_CooperationLevelDef opens = ROCA_CooperationLevelDef.Ordered.FirstOrDefault(l => l.missionTier >= ext.tier);
-            return "ROCA_DMC_MissionTierTip".Translate(ext.tier, opens != null ? WorldComponent_DMC.LevelLabel(opens) : "-",
-                WorldComponent_DMCMissions.MissionStars(def));
+            return "ROCA_DMC_MissionTierTip".Translate(ext.tier, WorldComponent_DMCMissions.MissionStars(def));
         }
 
         private void DrawOrders(Rect rect, WorldComponent_DMC c)
@@ -608,13 +604,28 @@ namespace ROCALogistic
                 Close();
                 CameraJumper.TryJumpAndSelect(p);
             }
-            TooltipHandler.TipRegion(row, "ROCA_DMC_JumpTo".Translate());
             y += RowH;
         }
 
         // ================================================================== helpers
 
         private static void Line(Rect rect, ref float y, string text) => Line(rect, ref y, text, Color.white);
+
+        /// <summary>What the current front band changes; null when it changes nothing.</summary>
+        private static string BandTip(WorldComponent_DMC c)
+        {
+            var effects = new List<string>();
+            string key = "ROCA_DMC_BandEffect_" + c.Band;
+            if (key.CanTranslate())
+            {
+                effects.Add(key.Translate());
+            }
+            if (ROCALogisticMod.Settings.dmcPlanPressure && c.PlanRaidFactor != 1f)
+            {
+                effects.Add("ROCA_DMC_BandEffect_Raids".Translate(c.PlanRaidFactor.ToString("0.##")));
+            }
+            return effects.Count > 0 ? string.Join("\n", effects) : null;
+        }
 
         /// <summary>A line of text. With a tip, only the text itself is the hover area.</summary>
         internal static void Line(Rect rect, ref float y, string text, Color color, string tip = null)

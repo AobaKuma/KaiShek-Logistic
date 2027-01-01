@@ -42,7 +42,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechGun_CarrierHMG</defName>
     <label>mounted heavy machine gun</label>
-    <description>A heavy machine gun on a remote weapon station, built for the machine gun carrier.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A heavy machine gun on a remote weapon station, built for the machine gun carrier.</description>
     <graphicData>
       <!-- 與車體 elephant 同畫布比例，drawSize 必須與 PawnKindDef 的車體相同；遮罩為 Gun_ElephantTurret_m -->
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_ElephantTurret</texPath>
@@ -104,7 +104,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechGun_RecoillessGun</defName>
     <label>field recoilless gun</label>
-    <description>A light field recoilless gun moved from its tripod to a walker mount, with a spotting rifle over the barrel. Its shaped-charge shells pierce heavy armor at long range, but burst over a small area, and each shot throws up a cloud of dust behind the gun.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A light field recoilless gun moved from its tripod to a walker mount, with a spotting rifle over the barrel. Its shaped-charge shells pierce heavy armor at long range, but burst over a small area, and each shot throws up a cloud of dust behind the gun.</description>
     <generateCommonality>0.6</generateCommonality>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_RecoillessGun</texPath>
@@ -172,7 +172,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechGun_LightRapidGun</defName>
     <label>light rapid-fire gun</label>
-    <description>A cut-down rapid-fire gun for walkers, simplified from the heavy quick-firing systems carried by ships and super-heavy mechs. A small revolver loader feeds it three armor-piercing shells at a time. It hits single targets hard and keeps firing, but its solid shells do little against groups and fortifications.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A cut-down rapid-fire gun for walkers, simplified from the heavy quick-firing systems carried by ships and super-heavy mechs. A small revolver loader feeds it three armor-piercing shells at a time. It hits single targets hard and keeps firing, but its solid shells do little against groups and fortifications.</description>
     <generateCommonality>0.4</generateCommonality>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_LightRapidGun</texPath>
@@ -209,7 +209,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechTurret_RemoteLMG</defName>
     <label>remote light machine gun</label>
-    <description>A light machine gun in a small remote turret, used to keep infantry away from the vehicle.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A light machine gun in a small remote turret, used to keep infantry away from the vehicle.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_RemoteLMG</texPath>
       <drawSize>1.5</drawSize>
@@ -301,7 +301,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechGun_ZPL94</defName>
     <label>ZPL94 tank gun</label>
-    <description>A Chinese 105mm rifled tank gun, fitted in place of the 100mm gun this hull was designed for. It can knock out heavy armor at long range, but it is slow to reload and cannot hit targets close to the hull.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A Chinese 105mm rifled tank gun, fitted in place of the 100mm gun this hull was designed for. It can knock out heavy armor at long range, but it is slow to reload and cannot hit targets close to the hull.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_ZPL94</texPath>
       <drawSize>3.2</drawSize>
@@ -343,7 +343,7 @@
   <ThingDef ParentName="ROCA_MechMountedGunBase">
     <defName>ROCA_MechTurret_Type54AA</defName>
     <label>Type 54 anti-aircraft machine gun</label>
-    <description>A 12.7mm heavy machine gun on a remote-controlled ring mount over the loader's hatch. Designed to fire at aircraft, it is now used mostly against infantry and light vehicles.\n\nThis weapon is designed specifically for mounted use, so only specific units can equip it.</description>
+    <description>A 12.7mm heavy machine gun on a remote-controlled ring mount over the loader's hatch. Designed to fire at aircraft, it is now used mostly against infantry and light vehicles.</description>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/ROCA/Gun_Type54AA</texPath>
       <drawSize>2.0</drawSize>
@@ -447,7 +447,7 @@
   <AbilityDef>
     <defName>ROCA_Ability_MechATGM</defName>
     <label>fire guided missile</label>
-    <description>Launch an anti-tank guided missile from the vehicle's magazine. The missile is steered onto the target and always strikes it.\n\nEach launch uses one guided missile from the magazine; load more by selecting a colonist and right-clicking the vehicle.</description>
+    <description>Launch an anti-tank guided missile from the vehicle's magazine. The missile is steered onto the target and always strikes it.</description>
     <iconPath>Things/Item/Resource/ROCA/GuidedMissile/GuidedMissile_a</iconPath>
     <aiCanUse>true</aiCanUse>
     <ai_IsOffensive>true</ai_IsOffensive>
@@ -488,7 +488,7 @@
   <AbilityDef>
     <defName>ROCA_Ability_MechLoiter</defName>
     <label>launch loitering munition</label>
-    <description>Launch a light loitering munition from the vehicle's magazine. It climbs off the map and comes back down over the chosen spot, where its seeker dives on the most dangerous enemy it can see nearby. If it sees none, it loiters for a while, then falls on the chosen spot. It needs no line of sight, but cannot be launched from under a mountain or see anyone under a roof.\n\nEach launch uses one light loitering munition from the magazine; load more by selecting a colonist and right-clicking the vehicle.</description>
+    <description>Launch a light loitering munition from the vehicle's magazine. It climbs off the map and comes back down over the chosen spot, where its seeker dives on the most dangerous enemy it can see nearby. If it sees none, it loiters for a while, then falls on the chosen spot. It needs no line of sight, but cannot be launched from under a mountain or see anyone under a roof.</description>
     <iconPath>Things/Weapon/FFF_LightLoiter/Folded</iconPath>
     <aiCanUse>true</aiCanUse>
     <ai_IsOffensive>true</ai_IsOffensive>

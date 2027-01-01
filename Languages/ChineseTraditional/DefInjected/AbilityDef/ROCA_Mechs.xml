@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <ROCA_Ability_MechATGM.label>發射導引飛彈</ROCA_Ability_MechATGM.label>
-  <ROCA_Ability_MechATGM.description>從載具彈艙發射一枚反坦克導引飛彈，飛彈會被導引至目標並必定命中。\n\n每次發射消耗彈艙中的一枚導引飛彈；選取殖民者後右鍵點擊載具即可補充。</ROCA_Ability_MechATGM.description>
+  <ROCA_Ability_MechATGM.description>從載具彈艙發射一枚反坦克導引飛彈，飛彈會被導引至目標並必定命中。</ROCA_Ability_MechATGM.description>
   <ROCA_Ability_MechLoiter.label>發射巡飛彈</ROCA_Ability_MechLoiter.label>
-  <ROCA_Ability_MechLoiter.description>從載具彈艙發射一枚輕型巡飛彈。巡飛彈會升空離開畫面，再飛回指定點上空，由導引頭鎖定附近視野內最危險的敵人俯衝；若找不到目標便盤旋一段時間，最後落在指定點。發射時不需要視線，但無法從厚岩頂下發射，也看不到屋頂下的目標。\n\n每次發射消耗彈艙中的一枚輕型巡飛彈；選取殖民者後右鍵點擊載具即可補充。</ROCA_Ability_MechLoiter.description>
+  <ROCA_Ability_MechLoiter.description>從載具彈艙發射一枚輕型巡飛彈。巡飛彈會升空離開畫面，再飛回指定點上空，由導引頭鎖定附近視野內最危險的敵人俯衝；若找不到目標便盤旋一段時間，最後落在指定點。發射時不需要視線，但無法從厚岩頂下發射，也看不到屋頂下的目標。</ROCA_Ability_MechLoiter.description>
   <ROCA_Ability_MechAPGrenade.label>反人員榴彈</ROCA_Ability_MechAPGrenade.label>
   <ROCA_Ability_MechAPGrenade.description>以車體上的反人員榴彈發射具射擊逼近載具的步兵。發射具會隨時間自動重新裝填。</ROCA_Ability_MechAPGrenade.description>
 </LanguageData>

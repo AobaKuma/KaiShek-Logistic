@@ -29,7 +29,7 @@
   <ROCA_Apparel_OfficerDress.label>甲式軍禮服</ROCA_Apparel_OfficerDress.label>
   <ROCA_Apparel_OfficerDress.description>軍官在正式場合穿的較華麗制服，顏色代表穿戴者的軍種。</ROCA_Apparel_OfficerDress.description>
   <ROCA_Apparel_RadioBackpack.label>背負式無線電</ROCA_Apparel_RadioBackpack.label>
-  <ROCA_Apparel_RadioBackpack.description>背負式野戰無線電。穿戴時可作為移動式軌道貿易信標。能隨時開啟通訊呼叫各派系與貿易船。&lt;NL&gt;&lt;NL&gt;佔用功能欄位。</ROCA_Apparel_RadioBackpack.description>
+  <ROCA_Apparel_RadioBackpack.description>背負式野戰無線電。穿戴時可作為移動式軌道貿易信標。能隨時開啟通訊呼叫各派系與貿易船。</ROCA_Apparel_RadioBackpack.description>
   <ROCA_Apparel_RiotGoggles.label>防暴護目鏡</ROCA_Apparel_RiotGoggles.label>
   <ROCA_Apparel_RiotGoggles.description>鎮暴警察與憲兵使用的聚合物防彈護目鏡。能擋下輕兵器破片又不妨礙視線，讓穿戴者能放心近身作戰。</ROCA_Apparel_RiotGoggles.description>
   <ROCA_Apparel_ServiceDress.label>甲式軍便服</ROCA_Apparel_ServiceDress.label>
@@ -40,7 +40,7 @@
   <ROCA_BunkBed_Aluminium.label>鋁製上下鋪</ROCA_BunkBed_Aluminium.label>
   <ROCA_BunkBed_Aluminium.description>四人用鋁製營房床鋪。雖然擁擠但節省空間，在兩張普通床的面積內能睡四名士兵。</ROCA_BunkBed_Aluminium.description>
   <ROCA_CargoContainer_Medium.label>補給貨櫃</ROCA_CargoContainer_Medium.label>
-  <ROCA_CargoContainer_Medium.description>密封的軍用補給貨櫃。解鎖後可取用內容物。</ROCA_CargoContainer_Medium.description>
+  <ROCA_CargoContainer_Medium.description>密封的軍用補給貨櫃。</ROCA_CargoContainer_Medium.description>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>解鎖貨櫃以取用內容物。</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateDescString>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>解鎖貨櫃……</ROCA_CargoContainer_Medium.comps.CompListedContainer.activateLabelString>
   <ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>解鎖貨櫃</ROCA_CargoContainer_Medium.comps.CompListedContainer.jobString>
@@ -52,7 +52,7 @@
   <ROCA_AssemblyGround.label>集合場</ROCA_AssemblyGround.label>
   <ROCA_AssemblyGround.description>劃設標線的部隊集合場，部隊的人事命令都在此執行：晉升、晉升典禮與解除軍籍。</ROCA_AssemblyGround.description>
   <ROCA_MusterSpot.label>集合點</ROCA_MusterSpot.label>
-  <ROCA_MusterSpot.description>晨間點名的指定集合地點。每天在設定的時間，士兵會在此集合點名並接受當日命令。</ROCA_MusterSpot.description>
+  <ROCA_MusterSpot.description>晨間點名的集合地點。</ROCA_MusterSpot.description>
   <ROCA_SupportMissile_AntiArmor.label>反裝甲飛彈</ROCA_SupportMissile_AntiArmor.label>
   <ROCA_SupportShell_106mm_HEAT.label>106mm無後座力砲彈</ROCA_SupportShell_106mm_HEAT.label>
   <ROCA_SupportShell_120mm_HE.label>120mm迫擊砲彈</ROCA_SupportShell_120mm_HE.label>
@@ -60,7 +60,7 @@
   <ROCA_SupportShell_81mm_HE.label>81mm迫擊砲彈</ROCA_SupportShell_81mm_HE.label>
   <ROCA_SupportShell_81mm_Smoke.label>81mm煙幕彈</ROCA_SupportShell_81mm_Smoke.label>
   <ROCA_WeaponCrate_T65Rifle.label>T65步槍箱</ROCA_WeaponCrate_T65Rifle.label>
-  <ROCA_WeaponCrate_T65Rifle.description>密封的運輸箱，裝有十把T65突擊步槍。打開即可取出步槍。</ROCA_WeaponCrate_T65Rifle.description>
+  <ROCA_WeaponCrate_T65Rifle.description>密封的運輸箱，裝有十把T65突擊步槍。</ROCA_WeaponCrate_T65Rifle.description>
   <ROCA_FNMAG.label>班用機槍</ROCA_FNMAG.label>
   <ROCA_FNMAG.description>堅固耐用的彈鏈供彈通用機槍，發射全威力彈藥。是單兵可攜帶的最重步兵武器，持續射擊時威力驚人，可彈藥消耗也同樣可觀。\n\n一般士兵可以收在背包裡攜帶，徵召後架設到相鄰格射擊；體型夠大，或有義肢、動力裝甲輔助的人才能直接提在手上開火。</ROCA_FNMAG.description>
   <ROCA_FNMAG.tools.barrel.label>槍管</ROCA_FNMAG.tools.barrel.label>

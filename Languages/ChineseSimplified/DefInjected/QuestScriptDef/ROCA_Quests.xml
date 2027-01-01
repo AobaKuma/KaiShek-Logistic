@@ -44,7 +44,7 @@
     <li>questExplain->司令部会派联络运输机接[trainee_nameDef]去参加为期 [trainingDays] 天的[courseName]，期间伙食、住宿与医疗由司令部负担。</li>
     <li>questExplain->[asker_nameDef]会派一架联络运输机，把[trainee_nameDef]送到训练营参加 [trainingDays] 天的[courseName]。</li>
 
-    <li>questCredit->进修不会晋升，但受训的每一天都以两天计入任职年限。每个军衔只能参加一次。</li>
+    <li>questCredit->受训的每一天都以两天计入任职年限。</li>
 
     <li>questBoarding->接受任务后，[trainee_nameDef]须在两天内登机，否则名额会让给别人。</li>
 
@@ -61,7 +61,7 @@
   </ROCA_SupplyChain.questNameRules.rulesStrings>
 
   <ROCA_SupplyChain.questDescriptionRules.rulesStrings>
-    <li>questDescription->[issuerFactionName]的补给官[asker_nameFull]代[issuerUnit]向我们提出一份长期请购。他们需要分约 [totalStages] 期交付的[categoryLabel]，总量约 [approxTotalCount] 个，用来[supplyPurpose]。\n\n依[asker_possessive]估算，第一期约需 [firstCount] 个[categoryLabel]。若我们接下合约，[asker_pronoun]会[deployMethod]，让一架联络运输机降落在[map_definite]。第一期须在 [deadlineDays] 天内装货并确认交付，才赶得上[freightWindow]。\n\n每期货到即付款。接受合约时选定的奖励是全勤奖金，每一期都如期送达才会发放。</li>
+    <li>questDescription->[issuerFactionName]的补给官[asker_nameFull]代[issuerUnit]向我们提出一份长期请购。他们需要分约 [totalStages] 期交付的[categoryLabel]，总量约 [approxTotalCount] 个，用来[supplyPurpose]。\n\n依[asker_possessive]估算，第一期约需 [firstCount] 个[categoryLabel]。若我们接下合约，[asker_pronoun]会[deployMethod]，让一架联络运输机降落在[map_definite]。第一期须在 [deadlineDays] 天内交付，才赶得上[freightWindow]。\n\n每期货到即付款。接受合约时选定的奖励是全勤奖金，每一期都如期送达才会发放。</li>
 
     <li>supplyPurpose->维持前进哨所这一季的补给</li>
     <li>supplyPurpose->补足补给库的存量缺口</li>
@@ -133,7 +133,7 @@
 
     <li>questVisit->[asker_nameFull]（[askerRank]）会带 [escortCount] 名护卫搭联络运输机前来，在我们的集合场主持典礼。</li>
 
-    <li>questStart->[asker_nameDef]落地后，选中[asker_objective]或集合场即可开始典礼。一行人最多停留 [stayPeriod]。</li>
+    <li>questStart->一行人最多停留 [stayPeriod]。</li>
 
     <li>questWarning->一行人在此期间由我方负责保护。若殖民地对他们动手，司令部会撤回对我方战线的支援。</li>
 

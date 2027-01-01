@@ -107,6 +107,8 @@ namespace ROCALogistic
         public int graceUntilTick = -1;
         /// <summary>The storage period is over and the lifter is waiting: how the cargo stands no longer matters.</summary>
         public bool awaitingPickup;
+        /// <summary>The player bought the crate with its contents (StoragePurchase.cs).</summary>
+        public bool purchased;
         private bool wasViolated;
 
         private int GraceTicksLeft => graceUntilTick - Find.TickManager.TicksGame;
@@ -143,6 +145,10 @@ namespace ROCALogistic
 
         public override string CompInspectStringExtra()
         {
+            if (purchased)
+            {
+                return "ROCA_Storage_PurchasedInspect".Translate();
+            }
             StringBuilder sb = new StringBuilder();
             sb.Append("ROCA_Storage_Integrity".Translate(integrity.ToStringPercent()));
             if (!active)
@@ -178,6 +184,7 @@ namespace ROCALogistic
             Scribe_Values.Look(ref wasViolated, "wasViolated");
             Scribe_Values.Look(ref graceUntilTick, "graceUntilTick", -1);
             Scribe_Values.Look(ref awaitingPickup, "awaitingPickup");
+            Scribe_Values.Look(ref purchased, "purchased");
             if (Scribe.mode == LoadSaveMode.Saving && standard == null)
             {
                 return;
@@ -218,6 +225,9 @@ namespace ROCALogistic
         public float deliveryDays = 3f;
         public float integrityLossPerHour = 0.01f;
         public float minIntegrity = 0.5f;
+        /// <summary>Chance that the cargo is offered for merit before it is collected, if the player can pay.</summary>
+        public float purchaseChance = 0f;
+        public float purchaseOfferHours = 24f;
         public float raidPointsFactor = 0.8f;
         /// <summary>Variant B: a raid on the cargo itself leaves once it has done this fraction of damage to it.</summary>
         public float cargoRaidDamageFraction = 0.4f;
@@ -308,6 +318,8 @@ namespace ROCALogistic
                 deliveryTicks = Mathf.RoundToInt(deliveryDays * GenDate.TicksPerDay),
                 lossPerHour = integrityLossPerHour,
                 minIntegrity = minIntegrity,
+                purchaseOffer = Rand.Chance(purchaseChance),
+                offerTicks = Mathf.RoundToInt(purchaseOfferHours * GenDate.TicksPerHour),
                 graceTicks = Mathf.RoundToInt(terms.graceHours * GenDate.TicksPerHour),
                 raids = mayRaid ? terms.raidCount.RandomInRange : 0,
                 raidPoints = points * raidPointsFactor,
@@ -449,6 +461,7 @@ namespace ROCALogistic
     {
         public static ThingDef ROCA_StorageCrateIncoming;
         public static QuestScriptDef ROCA_Garrison_LongStorage;
+        public static LetterDef ROCA_CargoPurchase;
 
         static ROCA_StorageDefOf()
         {
@@ -471,6 +484,9 @@ namespace ROCALogistic
         public int graceTicks;
         public float lossPerHour = 0.01f;
         public float minIntegrity = 0.5f;
+        /// <summary>Ask, before the cargo is collected, whether to keep it for merit.</summary>
+        public bool purchaseOffer;
+        public int offerTicks;
         public int raids;
         public float raidPoints;
         public float cargoRaidChance;
@@ -492,11 +508,12 @@ namespace ROCALogistic
         public string successSignal;
         public string failSignal;
 
-        private enum Phase { Waiting, Storing, Pickup, Done }
+        private enum Phase { Waiting, Storing, Offer, Pickup, Done }
 
         private Phase phase = Phase.Waiting;
         private int storeStartTick = -1;
         private int pickupStartTick = -1;
+        private int offerStartTick = -1;
         private List<Thing> containers = new List<Thing>();
         private List<int> raidTicks = new List<int>();
         private Thing lifter;
@@ -547,13 +564,15 @@ namespace ROCALogistic
         {
             get
             {
-                if (phase != Phase.Storing && phase != Phase.Pickup)
+                if (phase != Phase.Storing && phase != Phase.Offer && phase != Phase.Pickup)
                 {
                     return null;
                 }
                 int now = Find.TickManager.TicksGame;
                 string time = phase == Phase.Storing
                     ? "ROCA_Storage_DescStoring".Translate((storeStartTick + storageTicks - now).ToStringTicksToPeriod())
+                    : phase == Phase.Offer
+                    ? "ROCA_Storage_DescOffer".Translate((offerStartTick + offerTicks - now).ToStringTicksToPeriod(), PurchasePrice)
                     : "ROCA_Storage_DescPickup".Translate((pickupStartTick + deliveryTicks - now).ToStringTicksToPeriod());
                 return time + "\n" + "ROCA_Storage_DescIntegrity".Translate(AverageIntegrity().ToStringPercent(), minIntegrity.ToStringPercent());
             }
@@ -614,14 +633,14 @@ namespace ROCALogistic
             Find.LetterStack.ReceiveLetter("ROCA_Storage_ArrivedLabel".Translate(),
                 "ROCA_Storage_ArrivedText".Translate(containerCount, containerDef.label, (storageTicks / (float)GenDate.TicksPerDay).ToString("0"),
                     ("ROCA_Storage_Standard_" + standard.key).Translate(), standard.Describe(), minIntegrity.ToStringPercent(), IssuerName, "",
-                    (graceTicks / (float)GenDate.TicksPerHour).ToString("0"), CompROCACargoHazards.Note(containerDef)).Resolve().TrimEndNewlines(),
+                    (graceTicks / (float)GenDate.TicksPerHour).ToString("0")).Resolve().TrimEndNewlines(),
                 LetterDefOf.PositiveEvent, new LookTargets(containers.Select(c => c.ParentHolder as Thing)), null, quest);
         }
 
         public override void QuestPartTick()
         {
             base.QuestPartTick();
-            if (phase != Phase.Storing && phase != Phase.Pickup)
+            if (phase != Phase.Storing && phase != Phase.Offer && phase != Phase.Pickup)
             {
                 return;
             }
@@ -660,7 +679,7 @@ namespace ROCALogistic
                     {
                         continue;
                     }
-                    comp.awaitingPickup = phase == Phase.Pickup;
+                    comp.awaitingPickup = phase != Phase.Storing;
                     // During pickup the cargo is expected to leave its pallets; only count real damage to the standard while storing.
                     warn |= phase == Phase.Storing && comp.HourlyCheck(lossPerHour);
                     if (comp.integrity <= 0f)
@@ -703,7 +722,14 @@ namespace ROCALogistic
 
             if (phase == Phase.Storing && now - storeStartTick >= storageTicks)
             {
-                BeginPickup(map);
+                if (!TryOfferPurchase(map))
+                {
+                    BeginPickup(map);
+                }
+            }
+            else if (phase == Phase.Offer && now - offerStartTick >= offerTicks)
+            {
+                DeclineOffer();
             }
             else if (phase == Phase.Pickup)
             {
@@ -718,10 +744,98 @@ namespace ROCALogistic
             }
         }
 
-        private void BeginPickup(Map map)
+        // ------------------------------------------------------------------ the cargo offered for merit (StoragePurchase.cs)
+
+        public bool OfferOpen => phase == Phase.Offer;
+
+        public int PurchasePrice => containerCount * (ROCA_CargoContentsDef.For(containerDef)?.MeritFor(containerDef) ?? 0);
+
+        /// <summary>Asks whether to keep the cargo for merit, if this order is to ask and the player could say yes. The transport waits for the answer.</summary>
+        private bool TryOfferPurchase(Map map)
+        {
+            WorldComponent_DMC c = WorldComponent_DMC.Get;
+            // Crates from older saves cannot be opened.
+            if (!purchaseOffer || c == null || !c.Active || PurchasePrice <= 0 || c.SpendableMerit < PurchasePrice || !containers.All(x => x is Building_ROCAStorageCrate))
+            {
+                return false;
+            }
+            if (inspector != null)
+            {
+                FinishInspection();
+            }
+            // Cargo that would be rejected is not for sale either: that would be a way out of a failed order.
+            if (AverageIntegrity() < minIntegrity)
+            {
+                return false;
+            }
+            EndStorage();
+            phase = Phase.Offer;
+            offerStartTick = Find.TickManager.TicksGame;
+            ChoiceLetter_ROCACargoPurchase letter = (ChoiceLetter_ROCACargoPurchase)LetterMaker.MakeLetter("ROCA_Storage_PurchaseLabel".Translate(),
+                "ROCA_Storage_PurchaseText".Translate(IssuerName, containers.Count, containerDef.label, PurchasePrice, c.SpendableMerit, offerTicks.ToStringTicksToPeriod()),
+                ROCA_StorageDefOf.ROCA_CargoPurchase, new LookTargets(containers.Select(Outermost)), Issuer, quest);
+            letter.title = "ROCA_Storage_PurchaseLabel".Translate();
+            letter.StartTimeout(offerTicks);
+            Find.LetterStack.ReceiveLetter(letter);
+            return true;
+        }
+
+        /// <summary>Keeps the cargo. The storage was done as ordered, so the order is a success.</summary>
+        public void AcceptOffer()
+        {
+            WorldComponent_DMC c = WorldComponent_DMC.Get;
+            if (!OfferOpen || c == null || c.SpendableMerit < PurchasePrice || containers.Any(x => x == null || x.Destroyed))
+            {
+                return;
+            }
+            int price = PurchasePrice;
+            c.SpendMerit(price, containerDef.LabelCap);
+            foreach (Thing t in containers)
+            {
+                t.TryGetComp<CompROCAStoredCargo>().purchased = true;
+            }
+            CloseOfferLetter();
+            Messages.Message("ROCA_Storage_Purchased".Translate(price), new LookTargets(QuestLookTargets), MessageTypeDefOf.PositiveEvent);
+            Finish(QuestEndOutcome.Success, null);
+        }
+
+        /// <summary>The cargo is collected as usual.</summary>
+        public void DeclineOffer()
+        {
+            Map map = mapParent?.Map;
+            if (!OfferOpen || map == null)
+            {
+                return;
+            }
+            BeginPickup(map);
+            CloseOfferLetter();
+        }
+
+        private void CloseOfferLetter()
+        {
+            foreach (ChoiceLetter_ROCACargoPurchase letter in Find.LetterStack.LettersListForReading.OfType<ChoiceLetter_ROCACargoPurchase>().Where(l => l.quest == quest).ToList())
+            {
+                Find.LetterStack.RemoveLetter(letter);
+            }
+        }
+
+        /// <summary>The storage period is over: how the crates stand no longer matters, and nobody comes for them but the transport.</summary>
+        private void EndStorage()
         {
             raidTicks.Clear();
             inspectionTick = -1;
+            foreach (Thing c in containers)
+            {
+                if (c.TryGetComp<CompROCAStoredCargo>() is CompROCAStoredCargo cargo)
+                {
+                    cargo.awaitingPickup = true;
+                }
+            }
+        }
+
+        private void BeginPickup(Map map)
+        {
+            EndStorage();
             Thing pod = ThingMaker.MakeThing(lifterDef);
             pod.SetFactionDirect(Faction.OfPlayer);
             CompROCASupplyRequest comp = pod.TryGetComp<CompROCASupplyRequest>();
@@ -737,13 +851,6 @@ namespace ROCALogistic
             SkyfallerMaker.SpawnSkyfaller(lifterSkyfaller, pod, cell, map);
             lifter = pod;
             phase = Phase.Pickup;
-            foreach (Thing c in containers)
-            {
-                if (c.TryGetComp<CompROCAStoredCargo>() is CompROCAStoredCargo cargo)
-                {
-                    cargo.awaitingPickup = true;
-                }
-            }
             pickupStartTick = Find.TickManager.TicksGame;
             Find.LetterStack.ReceiveLetter("ROCA_Storage_PickupLabel".Translate(),
                 "ROCA_Storage_PickupText".Translate(containers.Count, containerDef.label, (deliveryTicks / (float)GenDate.TicksPerDay).ToString("0.#")),
@@ -938,6 +1045,7 @@ namespace ROCALogistic
         public override void Cleanup()
         {
             base.Cleanup();
+            CloseOfferLetter();
             if (lifter != null && !lifter.Destroyed)
             {
                 lifter.TryGetComp<CompROCASupplyRequest>()?.SendAway();
@@ -965,6 +1073,9 @@ namespace ROCALogistic
             Scribe_Values.Look(ref graceTicks, "graceTicks");
             Scribe_Values.Look(ref lossPerHour, "lossPerHour", 0.01f);
             Scribe_Values.Look(ref minIntegrity, "minIntegrity", 0.5f);
+            Scribe_Values.Look(ref purchaseOffer, "purchaseOffer");
+            Scribe_Values.Look(ref offerTicks, "offerTicks");
+            Scribe_Values.Look(ref offerStartTick, "offerStartTick", -1);
             Scribe_Values.Look(ref raids, "raids");
             Scribe_Values.Look(ref raidPoints, "raidPoints");
             Scribe_Values.Look(ref cargoRaidChance, "cargoRaidChance");

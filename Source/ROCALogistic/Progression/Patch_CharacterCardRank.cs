@@ -72,20 +72,16 @@ namespace ROCALogistic
             }
             if (Mouse.IsOver(r))
             {
-                TooltipHandler.TipRegion(r, () => Tip(record, canOpen), pawn.thingIDNumber ^ 0x524F4341);
+                TooltipHandler.TipRegion(r, () => Tip(record), pawn.thingIDNumber ^ 0x524F4341);
             }
         }
 
-        private static string Tip(Hediff_ROCARank record, bool canOpen)
+        private static string Tip(Hediff_ROCARank record)
         {
             string tip = record.Label.AsTipTitle() + "\n" + record.TimeInRankText;
             if (!record.rank.description.NullOrEmpty())
             {
                 tip += "\n\n" + record.rank.description;
-            }
-            if (canOpen)
-            {
-                tip += "\n\n" + "ROCA_CardRank_ClickToView".Translate().Colorize(ColoredText.SubtleGrayColor);
             }
             return tip;
         }

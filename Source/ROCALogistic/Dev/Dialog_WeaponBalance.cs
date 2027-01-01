@@ -208,7 +208,10 @@ namespace ROCALogistic
                 Text.Anchor = TextAnchor.LowerCenter;
                 GUI.color = sortBy == c ? Color.yellow : Color.white;
                 Widgets.Label(cell, c.key.Translate());
-                TooltipHandler.TipRegionByKey(cell, c.key + "Desc");
+                if ((c.key + "Desc").CanTranslate())
+                {
+                    TooltipHandler.TipRegionByKey(cell, c.key + "Desc");
+                }
                 if (Widgets.ButtonInvisible(cell))
                 {
                     descending = sortBy != c || !descending;

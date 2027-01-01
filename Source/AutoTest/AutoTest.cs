@@ -339,6 +339,10 @@ namespace ROCA_AutoTest
             {
                 foreach (int w in SupplySection(map, officer, dmc)) { yield return w; }
             }
+            if (Wanted("exchange"))
+            {
+                foreach (int w in ExchangeSection(map, officer, dmc)) { yield return w; }
+            }
             if (Wanted("mortar"))
             {
                 foreach (int w in MortarSection(map, officer, dmc)) { yield return w; }
@@ -671,17 +675,19 @@ namespace ROCA_AutoTest
         }
 
         /// <summary>The supply crates lying on the map, as one: what is in the smaller ones is moved into the largest.</summary>
-        private static MinifiedThing LandedCrate(Map map)
+        private static Building_ROCASupplyCrate LandedCrate(Map map)
         {
-            List<MinifiedThing> packs = map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).OfType<MinifiedThing>().Where(m => m.InnerThing is Building_ROCASupplyCrate)
-                .OrderByDescending(m => m.InnerThing.def.size.Area).ToList();
-            foreach (MinifiedThing other in packs.Skip(1))
+            List<Building_ROCASupplyCrate> crates = SupplyCrates(map);
+            foreach (Building_ROCASupplyCrate other in crates.Skip(1))
             {
-                ((Building_ROCASupplyCrate)other.InnerThing).GetDirectlyHeldThings().TryTransferAllToContainer(((Building_ROCASupplyCrate)packs[0].InnerThing).GetDirectlyHeldThings());
+                other.GetDirectlyHeldThings().TryTransferAllToContainer(crates[0].GetDirectlyHeldThings());
                 other.Destroy();
             }
-            return packs.FirstOrDefault();
+            return crates.FirstOrDefault();
         }
+
+        private static List<Building_ROCASupplyCrate> SupplyCrates(Map map) =>
+            map.listerThings.AllThings.OfType<Building_ROCASupplyCrate>().OrderByDescending(c => c.def.size.Area).ToList();
 
         /// <summary>What the Lost Squad scenario starts with: cooperation level 2 and a full squad kit, on the ground or already worn.</summary>
         private static void StartingKitChecks(Map map, List<Pawn> colonists, WorldComponent_DMC dmc)
@@ -1028,41 +1034,51 @@ namespace ROCA_AutoTest
             yield return 1;
 
             // the crate
-            MinifiedThing Package() => map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).OfType<MinifiedThing>().FirstOrDefault(m => m.InnerThing is Building_ROCASupplyCrate);
-            MinifiedThing pack = Package();
-            Check(pack != null, "An uninstalled supply crate has landed");
-            if (pack != null)
+            Building_ROCASupplyCrate crate = LandedCrate(map);
+            Check(crate != null && !crate.def.Minifiable && crate.Faction == Faction.OfPlayer && !map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).OfType<MinifiedThing>().Any(m => m.InnerThing is Building_ROCASupplyCrate),
+                "A supply crate has landed as a building that cannot be packed");
+            if (crate != null)
             {
-                Building_ROCASupplyCrate crate = (Building_ROCASupplyCrate)pack.InnerThing;
                 ThingOwner held = crate.GetDirectlyHeldThings();
                 Check(held.Count(t => t.def == rifle) == quota && held.Count(t => t.def == helmet) == 1 && held.Count(t => t.def == bdu) == 2 && held.Count == quota + 3,
                     "It holds exactly what was asked for", held.ContentsString);
                 Check(held.All(t => !t.TryGetQuality(out QualityCategory q) || q == QualityCategory.Poor), "Everything in it is of poor quality");
                 Check(held.Where(t => t.def == bdu).All(t => Camo(t) == "ROCA_Camo_Digital"), "The uniforms in it are camouflaged");
-                Find.CameraDriver.JumpToCurrentMapLoc(pack.Position);
-                Select(pack);
-                foreach (int w in Shot("47_SupplyCrate_Uninstalled")) { yield return w; }
-
                 errorsBefore = errors.Count;
                 crate.SetFactionDirect(null);
                 Scribe.saver.InitSaving(path, "test");
-                Thing saved = pack;
-                Scribe_Deep.Look(ref saved, "pack");
+                Thing saved = crate;
+                Scribe_Deep.Look(ref saved, "crate");
                 Scribe.saver.FinalizeSaving();
                 crate.SetFactionDirect(Faction.OfPlayer);
                 string packXml = File.ReadAllText(path);
                 Check(packXml.Split(new[] { "<def>ROCA_T65AR</def>" }, StringSplitOptions.None).Length - 1 == quota && errors.Count == errorsBefore, "Its contents are written to a save");
 
-                // install it as a builder would, then have a colonist open it
-                IntVec3 cell = CellFinder.RandomClosewalkCellNear(officer.Position, map, 12, c => GenAdj.CellsOccupiedBy(c, Rot4.North, crate.def.size).All(o => o.InBounds(map) && o.Standable(map) && o.GetFirstPawn(map) == null && o.GetFirstItem(map) == null));
-                pack.GetDirectlyHeldThings().Remove(crate);
-                pack.Destroy();
-                GenSpawn.Spawn(crate, cell, map, Rot4.North);
-                Check(crate.CanOpen && held.Count == quota + 3, "Installing keeps the contents");
+                // landed: it can be opened there
+                IntVec3 cell = crate.Position;
+                officer.Position = CellFinder.RandomClosewalkCellNear(cell, map, 6);
+                officer.Notify_Teleported();
+                Check(crate.CanOpen && held.Count == quota + 3 && !crate.GetGizmos().OfType<Designator_Install>().Any(), "It can be opened where it landed, and offers no reinstalling");
                 Select(crate);
                 Find.CameraDriver.JumpToCurrentMapLoc(crate.Position);
                 CloseAll<Dialog_GiveName>(); // vanilla asks for a colony name once days have passed
-                foreach (int w in Shot("48_SupplyCrate_Installed")) { yield return w; }
+                foreach (int w in Shot("48_SupplyCrate_Landed")) { yield return w; }
+                // push it somewhere else by hand, with everything in it
+                foreach (Thing t in map.listerThings.ThingsOfDef(ThingDef.Named("ROCA_PalletJack")).ToList()) { t.Destroy(); }
+                CompRelocatable move = crate.GetComp<CompRelocatable>();
+                IntVec3 to = GenRadial.RadialCellsAround(cell, 20f, false).FirstOrDefault(c => c.DistanceTo(cell) > 5f && move.CanPlaceAt(c, Rot4.North, map).Accepted);
+                move.SetOrder(to, Rot4.North);
+                officer.drafter.Drafted = false;
+                officer.needs.food.CurLevelPercentage = 1f;
+                officer.needs.rest.CurLevelPercentage = 1f;
+                officer.jobs.TryTakeOrderedJob(((WorkGiver_Scanner)DefDatabase<WorkGiverDef>.GetNamed("FFF_Relocate").Worker).JobOnThing(officer, crate), JobTag.Misc);
+                for (int i = 0; i < 6000 && !(crate.Spawned && crate.Position == to); i++)
+                {
+                    Find.TickManager.DoSingleTick();
+                    if (i % 100 == 0) { yield return 1; }
+                }
+                Check(crate.Spawned && crate.Position == to && held.Count == quota + 3, "Pushed elsewhere by hand, with its contents", cell + " to " + crate.Position + ", wanted " + to + "; " + held.Count + " items");
+                if (!crate.Spawned) { yield break; }
                 Pawn opener = recruits[0];
                 opener.drafter.Drafted = false;
                 opener.needs.food.CurLevelPercentage = 1f;
@@ -1093,18 +1109,55 @@ namespace ROCA_AutoTest
                 foreach (Thing t in contents.Where(t => !t.Destroyed)) { t.Destroy(); }
             }
 
-            // wrecked before it was installed
+            // landing: clear of the pallets
+            CellFinder.TryFindRandomCellNear(map.Center, map, 60, c => CellRect.CenteredOn(c, 6).Cells.All(o => o.InBounds(map) && o.Standable(map) && !o.Roofed(map) && !o.Fogged(map) && o.GetFirstItem(map) == null), out IntVec3 yard);
+            Thing pallet = ThingMaker.MakeThing(DefDatabase<ThingDef>.AllDefs.First(d => typeof(Building_ROCAPallet).IsAssignableFrom(d.thingClass) && d.size.Area >= 6), null);
+            pallet.SetFactionDirect(Faction.OfPlayer);
+            GenSpawn.Spawn(pallet, yard, map);
+            foreach (ThingDef d in ROCA_DMCSettingsDef.Settings.supplyCrates.Select(o => o.crateDef))
+            {
+                bool found = ROCACrates.TryFindLanding(d, yard, map, new List<CellRect>(), out IntVec3 at, out Rot4 r, usePallets: false);
+                CellRect rect = GenAdj.OccupiedRect(at, r, d.size);
+                Check(found && !rect.Overlaps(pallet.OccupiedRect()) && rect.Cells.All(o => o.Standable(map) && !o.Roofed(map)), d.defName + " lands on open ground beside a pallet, not on it", at + " against " + pallet.OccupiedRect());
+            }
+            pallet.Destroy();
+
+            // the large one goes on a pallet jack, loaded
+            Building_ROCASupplyCrate big = (Building_ROCASupplyCrate)ThingMaker.MakeThing(ThingDef.Named("ROCA_SupplyCrate_Large"));
+            big.SetFactionDirect(Faction.OfPlayer);
+            Thing load0 = ThingMaker.MakeThing(ThingDefOf.Steel);
+            load0.stackCount = 50;
+            big.TryAcceptThing(load0);
+            GenSpawn.Spawn(big, yard + new IntVec3(4, 0, 2), map, Rot4.North);
+            officer.Position = yard;
+            officer.Notify_Teleported();
+            foreach (int w in MoveByJack(map, officer, big, yard + new IntVec3(-3, 0, 2), "48b_SupplyCrate_Jack")) { yield return w; }
+            Check(big.Spawned && big.GetDirectlyHeldThings().Contains(load0) && load0.stackCount == 50, "Its load came with it");
+            big.Destroy();
+
+            // wrecked unopened
             next.SetValue(supply, -1);
             supply.Submit(want, map);
             Check(supply.TryDeliver(), "A second delivery");
             Tick(600);
             yield return 1;
-            pack = Package();
-            if (pack != null)
+            crate = LandedCrate(map);
+            Check(crate != null, "It lands too");
+            if (crate != null)
             {
-                List<Thing> contents = ((IThingHolder)pack.InnerThing).GetDirectlyHeldThings().ToList();
-                pack.Destroy(DestroyMode.KillFinalize);
-                Check(contents.Count == quota + 3 && contents.All(t => t.Spawned), "Wrecking an uninstalled crate spills the contents", contents.Count(t => t.Spawned) + "/" + contents.Count);
+                // as an older save has it: packed up, lying on the ground
+                List<Thing> contents = crate.GetDirectlyHeldThings().ToList();
+                IntVec3 at = crate.Position;
+                crate.DeSpawn();
+                MinifiedThing pack = (MinifiedThing)ThingMaker.MakeThing(ThingDefOf.MinifiedThing);
+                pack.InnerThing = crate;
+                GenSpawn.Spawn(pack, at, map);
+                Traverse.Create(all).Field("checkedForPacked").SetValue(false); // as after loading
+                all.WorldComponentTick();
+                Check(pack.Destroyed && crate.Spawned && crate.Position.DistanceTo(at) < 5f && crate.GetDirectlyHeldThings().Count == contents.Count, "Old saves: a packed crate is set down with its contents", crate.Position + " from " + at);
+
+                crate.Destroy(DestroyMode.KillFinalize);
+                Check(contents.Count == quota + 3 && contents.All(t => t.Spawned), "Wrecking a crate spills the contents", contents.Count(t => t.Spawned) + "/" + contents.Count);
                 foreach (Thing t in contents.Where(t => !t.Destroyed)) { t.Destroy(); }
             }
 
@@ -1146,9 +1199,9 @@ namespace ROCA_AutoTest
                 all.WorldComponentTick();
                 Tick(600);
                 yield return 1;
-                List<MinifiedThing> both = map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).OfType<MinifiedThing>().Where(m => m.InnerThing is Building_ROCASupplyCrate).ToList();
-                MinifiedThing one = LandedCrate(map);
-                List<Thing> got = (one?.InnerThing as Building_ROCASupplyCrate)?.GetDirectlyHeldThings().ToList() ?? new List<Thing>();
+                List<Building_ROCASupplyCrate> both = SupplyCrates(map);
+                Building_ROCASupplyCrate one = LandedCrate(map);
+                List<Thing> got = one?.GetDirectlyHeldThings().ToList() ?? new List<Thing>();
                 Check(both.Count == 2 && got.Where(t => rounds.Contains(t.def)).Sum(t => t.stackCount) == most && got.Count(t => t.def == rifle) == quota, "Two crates land side by side with everything in them", both.Count + " crates: " + string.Join(", ", got.Select(t => t.LabelCap)));
                 one?.Destroy();
             }
@@ -1335,11 +1388,11 @@ namespace ROCA_AutoTest
                 Check(RequestAndDrop(supply, want, map), name + ": everything on the list is requested and dropped", supply.equipment.CanRequest(map).Reason);
                 for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); }
                 yield return 1;
-                MinifiedThing pack = LandedCrate(map);
+                Building_ROCASupplyCrate pack = LandedCrate(map);
                 Check(pack != null, name + ": the crate lands");
                 if (pack != null)
                 {
-                    List<Thing> held = ((Building_ROCASupplyCrate)pack.InnerThing).GetDirectlyHeldThings().ToList();
+                    List<Thing> held = pack.GetDirectlyHeldThings().ToList();
                     Dictionary<ThingDef, int> got = held.GroupBy(t => t.GetInnerIfMinified().def).ToDictionary(g => g.Key, g => g.Sum(t => t.stackCount));
                     Check(got.Count == want.Count && want.All(p => got.TryGetValue(p.Key, out int n) && n == p.Value), name + ": the crate holds exactly what was asked for", string.Join(", ", held.Select(t => t.LabelCap)));
                     Check(held.All(t => !DMCDonation.Evaluate(t.GetInnerIfMinified(), dmc.level).Accepted), name + ": none of it can be donated back", string.Join(", ", held.Where(t => DMCDonation.Evaluate(t.GetInnerIfMinified(), dmc.level).Accepted).Select(t => t.LabelCap)));
@@ -1444,13 +1497,11 @@ namespace ROCA_AutoTest
             Check(RequestAndDrop(supply, want, map), "A mortar and shells are requested and dropped", supply.equipment.CanRequest(map).Reason);
             for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); }
             yield return 1;
-            MinifiedThing pack = LandedCrate(map);
-            Check(pack?.InnerThing.def.defName == "ROCA_SupplyCrate_Medium", "Bulky equipment comes in a medium crate", pack?.InnerThing.def.defName);
-            if (pack == null) { yield break; }
-            Building_ROCASupplyCrate crate = (Building_ROCASupplyCrate)pack.InnerThing;
+            Building_ROCASupplyCrate crate = LandedCrate(map);
+            Check(crate?.def.defName == "ROCA_SupplyCrate_Medium", "Bulky equipment comes in a medium crate", crate?.def.defName);
+            if (crate == null) { yield break; }
             IntVec3 post = CellFinder.RandomClosewalkCellNear(officer.Position, map, 15, c => CellRect.CenteredOn(c, 3).Cells.All(o => o.InBounds(map) && o.Standable(map) && !o.Roofed(map)));
-            pack.GetDirectlyHeldThings().Remove(crate);
-            pack.Destroy();
+            crate.DeSpawn();
             GenSpawn.Spawn(crate, post + new IntVec3(2, 0, 1), map, Rot4.North);
             List<Thing> contents = crate.GetDirectlyHeldThings().ToList();
             crate.Open();
@@ -1578,13 +1629,11 @@ namespace ROCA_AutoTest
             Check(RequestAndDrop(supply, want, map), "Requested and dropped", supply.equipment.CanRequest(map).Reason);
             for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); }
             yield return 1;
-            MinifiedThing pack = LandedCrate(map);
-            Check(pack?.InnerThing.def.defName == "ROCA_SupplyCrate_Medium", "It comes in a medium crate", pack?.InnerThing.def.defName);
-            if (pack == null) { yield break; }
-            Building_ROCASupplyCrate crate = (Building_ROCASupplyCrate)pack.InnerThing;
+            Building_ROCASupplyCrate crate = LandedCrate(map);
+            Check(crate?.def.defName == "ROCA_SupplyCrate_Medium", "It comes in a medium crate", crate?.def.defName);
+            if (crate == null) { yield break; }
             IntVec3 post = CellFinder.RandomClosewalkCellNear(officer.Position, map, 15, c => CellRect.CenteredOn(c, 3).Cells.All(o => o.InBounds(map) && o.Standable(map) && !o.Roofed(map)));
-            pack.GetDirectlyHeldThings().Remove(crate);
-            pack.Destroy();
+            crate.DeSpawn();
             GenSpawn.Spawn(crate, post + new IntVec3(2, 0, 1), map, Rot4.North);
             List<Thing> contents = crate.GetDirectlyHeldThings().ToList();
             crate.Open();
@@ -1796,12 +1845,10 @@ namespace ROCA_AutoTest
                 Check(RequestAndDrop(supply, want, map), "Requested and dropped: " + string.Join(", ", want.Select(x => x.Key.label)), supply.equipment.CanRequest(map).Reason);
                 for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); }
                 yield return 1;
-                MinifiedThing pack = LandedCrate(map);
-                if (pack == null) { Check(false, "A crate arrived"); yield break; }
-                Building_ROCASupplyCrate crate = (Building_ROCASupplyCrate)pack.InnerThing;
+                Building_ROCASupplyCrate crate = LandedCrate(map);
+                if (crate == null) { Check(false, "A crate arrived"); yield break; }
                 Info("Crate: " + crate.def.defName);
-                pack.GetDirectlyHeldThings().Remove(crate);
-                pack.Destroy();
+                crate.DeSpawn();
                 GenSpawn.Spawn(crate, post + new IntVec3(-3, 0, 0), map, Rot4.North);
                 issued.AddRange(crate.GetDirectlyHeldThings());
                 crate.Open();
@@ -2171,14 +2218,12 @@ namespace ROCA_AutoTest
             Check(RequestAndDrop(supply, want, map), "Requested and dropped", supply.equipment.CanRequest(map).Reason);
             for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); }
             yield return 1;
-            MinifiedThing pack = LandedCrate(map);
-            Check(pack?.InnerThing.def.defName == "ROCA_SupplyCrate_Large", "A walker frame comes in the large crate", pack?.InnerThing.def.defName);
-            if (pack == null) { yield break; }
-            Building_ROCASupplyCrate crate = (Building_ROCASupplyCrate)pack.InnerThing;
+            Building_ROCASupplyCrate crate = LandedCrate(map);
+            Check(crate?.def.defName == "ROCA_SupplyCrate_Large", "A walker frame comes in the large crate", crate?.def.defName);
+            if (crate == null) { yield break; }
             CellFinder.TryFindRandomCellNear(map.Center, map, 60, c => CellRect.CenteredOn(c, 6).Cells.All(o => o.InBounds(map) && o.Standable(map) && !o.Roofed(map) && !o.Fogged(map)), out IntVec3 post);
             if (!post.IsValid || !post.InBounds(map)) { post = map.Center; }
-            pack.GetDirectlyHeldThings().Remove(crate);
-            pack.Destroy();
+            crate.DeSpawn();
             GenSpawn.Spawn(crate, post + new IntVec3(4, 0, 3), map, Rot4.North);
             List<Thing> contents = crate.GetDirectlyHeldThings().ToList();
             crate.Open();
@@ -4427,6 +4472,7 @@ namespace ROCA_AutoTest
                         puller.Drawer.tweener.ResetTweenedPosToRoot();
                         yield return 1;
                     }
+                    CloseAll<Dialog_GiveName>();
                     foreach (int w in Shot(shot)) { yield return w; }
                 }
             }
@@ -5715,7 +5761,7 @@ namespace ROCA_AutoTest
                 DefModExtension_DMCMission ext = def.GetModExtension<DefModExtension_DMCMission>();
                 board.Add(new DMCBoardOffer { def = def });
                 string tip = Dialog_DMC.MissionTierTip(def, ext);
-                Check(ext.tier == board.Count && DMCTex.ForTier(ext.tier) != BaseContent.BadTex && tip.Contains(WorldComponent_DMC.LevelLabel(Level(ext.tier))),
+                Check(ext.tier == board.Count && DMCTex.ForTier(ext.tier) != BaseContent.BadTex && tip.Contains(WorldComponent_DMCMissions.MissionStars(def).ToString()),
                     "Tier " + board.Count + " badge and tooltip", tip.Replace("\n", " / "));
             }
             window = new Dialog_DMC(officer);
@@ -6487,7 +6533,7 @@ namespace ROCA_AutoTest
             Check(crates.All(d => !d.Minifiable && d.HasComp(typeof(CompRelocatable)) && d.placeWorkers?.Contains(typeof(PlaceWorker_ROCAOnPallet)) == true),
                 "No storage crate can be uninstalled, all can be moved, and only onto pallets", string.Join(", ", crates.Where(d => d.Minifiable || !d.HasComp(typeof(CompRelocatable))).Select(d => d.defName)));
             Check(crates.All(d => ROCACrates.NeedsJack(d) == d.size.Area >= 4), "Exactly the 2x2 and larger crates need a pallet jack");
-            Check(new[] { "ROCA_SupplyCrate_Small", "ROCA_SupplyCrate_Medium", "ROCA_SupplyCrate_Large" }.Select(ThingDef.Named).All(d => d.Minifiable && d.placeWorkers.NullOrEmpty()), "DMC supply crates can still be uninstalled and stand anywhere");
+            Check(new[] { "ROCA_SupplyCrate_Small", "ROCA_SupplyCrate_Medium", "ROCA_SupplyCrate_Large" }.Select(ThingDef.Named).All(d => !d.Minifiable && d.HasComp(typeof(CompRelocatable)) && ROCACrates.NeedsJack(d) == d.size.Area >= 4 && d.placeWorkers.NullOrEmpty()), "DMC supply crates cannot be uninstalled, can be moved like storage crates, and stand anywhere");
             // Bottom rows: each pallet empty and with a crate on it, then the jack in four directions.
             int px = center.x - 14, pz = center.z - 9;
             void Put(string name, Rot4 rot, string cargo = null)
@@ -6733,8 +6779,8 @@ namespace ROCA_AutoTest
             Check(suits > 0 && RequestAndDrop(supply, want, map), "Suits are requested and dropped", suits + " " + supply.equipment.CanRequest(map).Reason);
             for (int i = 0; i < 600; i++) { Find.TickManager.DoSingleTick(); }
             yield return 1;
-            MinifiedThing pack = LandedCrate(map);
-            List<Thing> held = (pack?.InnerThing as Building_ROCASupplyCrate)?.GetDirectlyHeldThings().ToList() ?? new List<Thing>();
+            Building_ROCASupplyCrate pack = LandedCrate(map);
+            List<Thing> held = pack?.GetDirectlyHeldThings().ToList() ?? new List<Thing>();
             Check(held.Count > 0 && held.All(t => t.def == suit) && held.Sum(t => t.stackCount) == suits, "The crate holds the suits asked for", string.Join(", ", held.Select(t => t.LabelCap)));
             Check(held.All(t => !DMCDonation.Evaluate(t, dmc.level).Accepted), "Issued suits cannot be donated back");
             pack?.Destroy();

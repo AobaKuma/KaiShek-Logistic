@@ -20,11 +20,9 @@
   <ROCA_Balance_DifficultyTip>Craft {0} / supply {1} / buy {2}. The easiest counts.</ROCA_Balance_DifficultyTip>
   <ROCA_Balance_Note>{0} = 100 for strength and worth. Damage per second is before armor, for a soldier with Shooting {1} and a gun of normal quality. The measurement replaces the expected value in the strength once it has been taken.</ROCA_Balance_Note>
   <ROCA_Balance_Damage>Dmg / AP</ROCA_Balance_Damage>
-  <ROCA_Balance_DamageDesc>Damage and armor penetration of one round.</ROCA_Balance_DamageDesc>
   <ROCA_Balance_Cycle>Burst / cycle</ROCA_Balance_Cycle>
   <ROCA_Balance_CycleDesc>Rounds per burst, and seconds from one burst to the next.</ROCA_Balance_CycleDesc>
   <ROCA_Balance_Range>Range</ROCA_Balance_Range>
-  <ROCA_Balance_RangeDesc>Range in cells.</ROCA_Balance_RangeDesc>
   <ROCA_Balance_Expected>DPS calculated</ROCA_Balance_Expected>
   <ROCA_Balance_ExpectedDesc>Calculated damage per second at 12 / 24 cells against one target.</ROCA_Balance_ExpectedDesc>
   <ROCA_Balance_Measured>DPS measured</ROCA_Balance_Measured>
@@ -32,11 +30,9 @@
   <ROCA_Balance_Group>Group</ROCA_Balance_Group>
   <ROCA_Balance_GroupDesc>Damage per second from the firing range at 24 cells against five men standing one cell apart, added up.</ROCA_Balance_GroupDesc>
   <ROCA_Balance_Materials>Materials</ROCA_Balance_Materials>
-  <ROCA_Balance_MaterialsDesc>Market value of the materials.</ROCA_Balance_MaterialsDesc>
   <ROCA_Balance_Work>Work (h)</ROCA_Balance_Work>
   <ROCA_Balance_WorkDesc>Hours of work at a work speed of 100%.</ROCA_Balance_WorkDesc>
   <ROCA_Balance_Value>Value</ROCA_Balance_Value>
-  <ROCA_Balance_ValueDesc>Market value: materials and work together.</ROCA_Balance_ValueDesc>
   <ROCA_Balance_Skill>Skill</ROCA_Balance_Skill>
   <ROCA_Balance_SkillDesc>Highest skill level the recipe asks for.</ROCA_Balance_SkillDesc>
   <ROCA_Balance_Research>Research</ROCA_Balance_Research>
@@ -44,7 +40,6 @@
   <ROCA_Balance_Supply>Supply</ROCA_Balance_Supply>
   <ROCA_Balance_SupplyDesc>Lowest cooperation level at which the Defense Mobilization Command issues it.</ROCA_Balance_SupplyDesc>
   <ROCA_Balance_Buy>Buy</ROCA_Balance_Buy>
-  <ROCA_Balance_BuyDesc>Whether traders sell it.</ROCA_Balance_BuyDesc>
   <ROCA_Balance_Body>Body</ROCA_Balance_Body>
   <ROCA_Balance_BodyDesc>Body size needed to hold it.</ROCA_Balance_BodyDesc>
   <ROCA_Balance_Difficulty>Difficulty</ROCA_Balance_Difficulty>

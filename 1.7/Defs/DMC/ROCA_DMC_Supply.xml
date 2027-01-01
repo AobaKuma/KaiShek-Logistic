@@ -3,21 +3,16 @@
 
   <!--
     補給貨櫃（DESIGN_SupplyRequisition.md §6）。外觀同長期倉儲的封存貨箱，但可開啟並裝有內容物，且不帶倉儲任務的 comp。
-    與倉儲貨箱不同：可以拆裝，不必放在貨盤上。
-    由 WorldComponent_DMCSupply 裝入申請的裝備後空投；安裝後打開即可取出。
+    同樣不可拆裝，空投落地就是建築（ROCA_StorageCrateIncoming），但不必放在貨盤上。搬移方式同尺寸相同的封存貨箱：
+    小型可徒手推，中、大型要拖板車；內容物跟著箱子走。由 WorldComponent_DMCSupply 裝入申請的裝備後空投；打開即可取出。
   -->
   <ThingDef Name="ROCA_SupplyCrateBase" ParentName="ROCA_StorageCrateBase" Abstract="True">
     <thingClass>ROCALogistic.Building_ROCASupplyCrate</thingClass>
     <drawerType>MapMeshAndRealTime</drawerType>
     <noRightClickDraftAttack>true</noRightClickDraftAttack>
-    <description>A sealed container of equipment issued by the Defense Mobilization Command. Install it, then open it to take out the contents. The empty container can be deconstructed for steel.</description>
     <building>
       <openingStartedSound>CrateOpeningStarted</openingStartedSound>
     </building>
-    <minifiedDef>MinifiedThing</minifiedDef>
-    <thingCategories>
-      <li>BuildingsMisc</li>
-    </thingCategories>
     <placeWorkers Inherit="False" />
     <comps Inherit="False" />
   </ThingDef>
@@ -25,6 +20,7 @@
   <ThingDef ParentName="ROCA_SupplyCrateBase">
     <defName>ROCA_SupplyCrate_Small</defName>
     <label>supply crate</label>
+    <description>A sealed container of equipment issued by the Defense Mobilization Command. Moved by hand or with a pallet jack. The empty container can be deconstructed for steel.</description>
     <size>(1,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Small</texPath>
@@ -37,11 +33,24 @@
       <MaxHitPoints>250</MaxHitPoints>
       <Mass>35</Mass>
     </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>120</workTicksPickup>
+        <workTicksPlace>120</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <towDirections>4</towDirections>
+        <cartUse>Preferred</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="ROCA_SupplyCrateBase">
     <defName>ROCA_SupplyCrate_Medium</defName>
     <label>supply container</label>
+    <description>A sealed container of equipment issued by the Defense Mobilization Command. Moved only with a hand pallet jack. The empty container can be deconstructed for steel.</description>
     <size>(2,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Medium</texPath>
@@ -54,11 +63,24 @@
       <MaxHitPoints>350</MaxHitPoints>
       <Mass>60</Mass>
     </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <towDirections>4</towDirections>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
   </ThingDef>
 
   <ThingDef ParentName="ROCA_SupplyCrateBase">
     <defName>ROCA_SupplyCrate_Large</defName>
     <label>large supply container</label>
+    <description>A sealed container of equipment issued by the Defense Mobilization Command. Moved only with a hand pallet jack. The empty container can be deconstructed for steel.</description>
     <size>(3,2)</size>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Cargo_Large</texPath>
@@ -71,6 +93,18 @@
       <MaxHitPoints>500</MaxHitPoints>
       <Mass>90</Mass>
     </statBases>
+    <comps>
+      <li Class="Fortified.CompProperties_Relocatable">
+        <workTicksPickup>180</workTicksPickup>
+        <workTicksPlace>180</workTicksPlace>
+        <moveSpeedFactor>0.4</moveSpeedFactor>
+        <towDirections>4</towDirections>
+        <cartUse>Required</cartUse>
+        <cartTags>
+          <li>ROCA_PalletJack</li>
+        </cartTags>
+      </li>
+    </comps>
   </ThingDef>
 
 </Defs>

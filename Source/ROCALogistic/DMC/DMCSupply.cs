@@ -41,8 +41,8 @@ namespace ROCALogistic
     }
 
     /// <summary>
-    /// Supply crate: a vanilla crate that keeps its contents while uninstalled, and spills them when it is
-    /// destroyed in that state (vanilla would lose them).
+    /// Supply crate: a vanilla crate, set down as a building. In older saves it could be packed up: one wrecked in
+    /// that state, before WorldComponent_DMCSupply sets it down again, spills its contents (vanilla would lose them).
     /// </summary>
     public class Building_ROCASupplyCrate : Building_Crate
     {
@@ -267,9 +267,14 @@ namespace ROCALogistic
             {
                 crate.TryAcceptThing(t);
             }
-            Thing package = crate.MakeMinified();
-            IntVec3 spot = DropCellFinder.TradeDropSpot(map);
-            DropPodUtility.DropThingsNear(spot, map, new[] { package }, forbid: false);
+            IntVec3 near = DropCellFinder.TradeDropSpot(map);
+            if (!ROCACrates.TryFindLanding(crateDef, near, map, new List<CellRect>(), out IntVec3 spot, out Rot4 rot, usePallets: false))
+            {
+                spot = near;
+                rot = Rot4.North;
+            }
+            crate.Rotation = rot;
+            SkyfallerMaker.SpawnSkyfaller(ROCA_StorageDefOf.ROCA_StorageCrateIncoming, crate, spot, map);
             Find.LetterStack.ReceiveLetter((ammo ? "ROCA_DMC_AmmoArrivedLabel" : "ROCA_DMC_SupplyArrivedLabel").Translate(),
                 "ROCA_DMC_SupplyArrivedText".Translate(crate.LabelNoCount, WorldComponent_DMCSupply.ListText(lines)), LetterDefOf.PositiveEvent, new TargetInfo(spot, map));
             return true;
@@ -330,14 +335,37 @@ namespace ROCALogistic
 
         private static ROCA_DMCSettingsDef S => ROCA_DMCSettingsDef.Settings;
 
+        private bool checkedForPacked;
+
         public override void WorldComponentTick()
         {
             base.WorldComponentTick();
             int now = Find.TickManager.TicksGame;
-            if (now % GenDate.TicksPerHour == 0)
+            bool hour = now % GenDate.TicksPerHour == 0;
+            if (hour || !checkedForPacked)
+            {
+                checkedForPacked = true;
+                SetDownPacked();
+            }
+            if (hour)
             {
                 equipment.Tick(now);
                 ammunition.Tick(now);
+            }
+        }
+
+        /// <summary>
+        /// Crates packed in an older save can no longer be installed, so they are set down where they lie: right after
+        /// loading, and every hour for those that were still in a caravan, a drop pod or someone's hands.
+        /// </summary>
+        private static void SetDownPacked()
+        {
+            foreach (Map map in Find.Maps)
+            {
+                foreach (Building_ROCASupplyCrate crate in map.listerThings.ThingsInGroup(ThingRequestGroup.MinifiedThing).OfType<MinifiedThing>().Select(m => m.InnerThing).OfType<Building_ROCASupplyCrate>().ToList())
+                {
+                    ROCACrates.UnpackLegacy(crate);
+                }
             }
         }
 
@@ -397,10 +425,13 @@ namespace ROCALogistic
         private ROCA_UnitTypeDef chosenFor;
         private Vector2 scroll;
         private bool ammo;
+        private bool soldiersForm;
+        private readonly DMCReplacementsForm replacements;
 
         public DMCSupplyPanel(Map map)
         {
             this.map = map;
+            replacements = new DMCReplacementsForm(map);
         }
 
         private int Chosen(ThingDef def) => chosen.TryGetValue(def, out int n) ? n : 0;
@@ -422,18 +453,29 @@ namespace ROCALogistic
             AcceptanceReport can = supply.CanRequest(map);
             float y = rect.y;
 
-            // Two separate forms; what was picked on one waits while the other is shown.
+            // Separate forms; what was picked on one waits while another is shown.
             Rect kind = new Rect(rect.x, y, 110f, 30f);
-            if (Widgets.RadioButtonLabeled(kind, "ROCA_DMC_SupplyKindEquipment".Translate(), !ammo))
+            if (Widgets.RadioButtonLabeled(kind, "ROCA_DMC_SupplyKindEquipment".Translate(), !ammo && !soldiersForm))
             {
-                ammo = false;
+                ammo = soldiersForm = false;
             }
             kind.x = kind.xMax + 30f;
-            if (Widgets.RadioButtonLabeled(kind, "ROCA_DMC_SupplyKindAmmo".Translate(), ammo))
+            if (Widgets.RadioButtonLabeled(kind, "ROCA_DMC_SupplyKindAmmo".Translate(), ammo && !soldiersForm))
             {
                 ammo = true;
+                soldiersForm = false;
+            }
+            kind.x = kind.xMax + 30f;
+            if (Widgets.RadioButtonLabeled(kind, "ROCA_DMC_SupplyKindSoldiers".Translate(), soldiersForm))
+            {
+                soldiersForm = true;
             }
             y += 36f;
+            if (soldiersForm)
+            {
+                replacements.Draw(new Rect(rect.x, y, rect.width, rect.yMax - y), c);
+                return;
+            }
 
             string days = supply.CooldownDays.ToString("0"), soonest = s.supplyDeliveryDays.min.ToString("0"), latest = s.supplyDeliveryDays.max.ToString("0");
             string terms = "ROCA_DMC_SupplyTerms".Translate(days, soonest, latest);

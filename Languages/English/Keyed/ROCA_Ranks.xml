@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Promote>Promote</ROCA_Promote>
-  <ROCA_PromoteDesc>Choose a soldier on this map to promote. ★ marks soldiers who qualify now.\n\nPromotion requires: enough soldiers in the colony, time in rank, skills, and a free billet. Officers choose a branch when commissioned.</ROCA_PromoteDesc>
+  <ROCA_PromoteDesc>Choose a soldier on this map to promote. ★ marks soldiers who qualify now.</ROCA_PromoteDesc>
   <ROCA_Promote_Max>No further promotion available.</ROCA_Promote_Max>
   <ROCA_Discharge>Discharge</ROCA_Discharge>
   <ROCA_DischargeDesc>Choose a soldier on this map to discharge, removing their rank, branch and military abilities.</ROCA_DischargeDesc>
@@ -34,7 +34,6 @@
   <ROCA_Support_NoFriendlyFaction>{0} is unavailable or hostile</ROCA_Support_NoFriendlyFaction>
 
   <ROCA_TabService>Service</ROCA_TabService>
-  <ROCA_CardRank_ClickToView>Click to view the service record.</ROCA_CardRank_ClickToView>
   <ROCA_Tab_TrackEnlisted>Enlisted / NCO</ROCA_Tab_TrackEnlisted>
   <ROCA_Tab_TrackOfficer>Officer</ROCA_Tab_TrackOfficer>
   <ROCA_Tab_Promotion>Promotion</ROCA_Tab_Promotion>
@@ -55,5 +54,5 @@
   <ROCA_Assembly_RosterEntry>{0}: {1}</ROCA_Assembly_RosterEntry>
   <ROCA_Tab_ServiceAge>Service until {0}</ROCA_Tab_ServiceAge>
   <ROCA_Block_ServiceAge>too old for that rank (service until age {0})</ROCA_Block_ServiceAge>
-  <ROCA_Tab_ServiceAgeTip>Holders of this rank are discharged at the age of {0}. Promotion brings the age limit of the new rank. Years left: {1}.</ROCA_Tab_ServiceAgeTip>
+  <ROCA_Tab_ServiceAgeTip>Years left: {0}. Promotion brings the age limit of the new rank.</ROCA_Tab_ServiceAgeTip>
 </LanguageData>

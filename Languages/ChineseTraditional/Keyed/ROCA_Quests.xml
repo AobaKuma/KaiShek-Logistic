@@ -11,7 +11,7 @@
   <ROCA_Training_AlreadyScheduled>已有待受訓的任務</ROCA_Training_AlreadyScheduled>
   <ROCA_Training_CannotArrange>守備司令部目前無法安排受訓。</ROCA_Training_CannotArrange>
   <ROCA_Training_BoardDeadline>登機期限：{0}</ROCA_Training_BoardDeadline>
-  <ROCA_Training_BoardDeadlineTip>學員登上聯絡運輸機的剩餘時間。若運輸機空機離場，受訓名額即遭撤銷。</ROCA_Training_BoardDeadlineTip>
+  <ROCA_Training_BoardDeadlineTip>{0} 前無人登機，受訓名額即遭撤銷。</ROCA_Training_BoardDeadlineTip>
   <ROCA_Training_CourseInfo>結訓倒數：{0}</ROCA_Training_CourseInfo>
   <ROCA_Training_NoRank>無軍階</ROCA_Training_NoRank>
 
@@ -41,9 +41,9 @@
   <ROCA_SupplyPod_SelectLabel>運輸機</ROCA_SupplyPod_SelectLabel>
 
   <ROCA_SupplyChain_DeadlineTitle>交付期限</ROCA_SupplyChain_DeadlineTitle>
-  <ROCA_SupplyChain_DeadlineTip>把指定物資裝進運輸機並確認交付的剩餘時間。</ROCA_SupplyChain_DeadlineTip>
+  <ROCA_SupplyChain_DeadlineTip>{0} 為止。</ROCA_SupplyChain_DeadlineTip>
   <ROCA_SupplyChain_AlertLabel>補給交付即將到期</ROCA_SupplyChain_AlertLabel>
-  <ROCA_SupplyChain_AlertExplanation>須在期限前將 {0} 個{1}裝入運輸機並確認交付，否則供應合約終止。</ROCA_SupplyChain_AlertExplanation>
+  <ROCA_SupplyChain_AlertExplanation>將 {0} 個{1}裝入運輸機並確認交付。</ROCA_SupplyChain_AlertExplanation>
   <ROCA_SupplyChain_FallbackIssuer>守備補給庫</ROCA_SupplyChain_FallbackIssuer>
   <ROCA_SupplyChain_BonusLetterLabel>供應合約履行完畢</ROCA_SupplyChain_BonusLetterLabel>
   <ROCA_SupplyChain_BonusLetterText>供應合約的每一期都如期送達。補給庫依約在已付貨款之外另發了一筆獎勵。</ROCA_SupplyChain_BonusLetterText>
@@ -56,7 +56,7 @@
 
   <!-- {0} = 參謀軍官全名 -->
   <ROCA_DocQuest_ArrivedLabel>司令部文書送達</ROCA_DocQuest_ArrivedLabel>
-  <ROCA_DocQuest_ArrivedText1>{0} 送來的文書已由空投艙送達貿易信標或殖民地中心附近。司令部要求每一份都完好繳回。</ROCA_DocQuest_ArrivedText1>
+  <ROCA_DocQuest_ArrivedText1>{0} 送來的文書已由空投艙送達貿易信標或殖民地中心附近。</ROCA_DocQuest_ArrivedText1>
   <ROCA_DocQuest_ArrivedText2>彌封的公文箱已降落在貿易信標附近。附件簽名是 {0}：「處理、用印、繳回，一份不能少。」</ROCA_DocQuest_ArrivedText2>
   <ROCA_DocQuest_ArrivedText3>守備司令部的積壓公文送到了。{0} 請我們儘快開工：參謀組的進度早已落後。</ROCA_DocQuest_ArrivedText3>
 
@@ -73,7 +73,7 @@
 
   <!-- officer conferral -->
   <ROCA_Conferral_MenuLabel>{0}（司令部授階）</ROCA_Conferral_MenuLabel>
-  <ROCA_Conferral_MenuDesc>殖民地內沒有人的官階高於此軍階，無人能夠授階。選擇後會請防禦動員司令部派一名上級軍官前來：接受任務，待軍官抵達後在集合場舉行典禮。</ROCA_Conferral_MenuDesc>
+  <ROCA_Conferral_MenuDesc>殖民地內沒有人的官階高於此軍階。選擇後會請防禦動員司令部派一名上級軍官前來，在集合場主持典禮。</ROCA_Conferral_MenuDesc>
   <ROCA_Conferral_CannotArrange>司令部目前無法派員前來。</ROCA_Conferral_CannotArrange>
   <ROCA_Conferral_NoGround>此地圖上需有集合場</ROCA_Conferral_NoGround>
   <ROCA_Conferral_AlreadyScheduled>已安排授階</ROCA_Conferral_AlreadyScheduled>
@@ -83,7 +83,7 @@
   <ROCA_Conferral_Begin>開始授階典禮：{0}</ROCA_Conferral_Begin>
   <ROCA_Conferral_BeginDesc>由司令部派來的 {0} 在集合場主持典禮，授予 {1} {2}軍階。可選擇由誰列隊觀禮。</ROCA_Conferral_BeginDesc>
   <ROCA_Conferral_AlertLabel>授階軍官等候中</ROCA_Conferral_AlertLabel>
-  <ROCA_Conferral_AlertDesc>{0} 奉司令部之命前來為 {1} 授階，正在集合場等候。\n\n選取 {0} 或集合場即可開始典禮。剩餘時間：{2}。</ROCA_Conferral_AlertDesc>
+  <ROCA_Conferral_AlertDesc>{0} 正在集合場等候為 {1} 授階。剩餘時間：{2}。</ROCA_Conferral_AlertDesc>
   <ROCA_Conferral_ArrivingLabel>授階軍官即將抵達</ROCA_Conferral_ArrivingLabel>
   <ROCA_Conferral_ArrivingText>載著 {0}（{1}）的聯絡運輸機正在降落。{0} 會前往集合場等候 {2}。\n\n選取 {0} 或集合場即可開始典禮。一行人最多停留 {3}。</ROCA_Conferral_ArrivingText>
   <ROCA_Conferral_FailLabel>授階取消：{0}</ROCA_Conferral_FailLabel>

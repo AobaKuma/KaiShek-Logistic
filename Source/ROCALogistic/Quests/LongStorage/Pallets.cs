@@ -151,11 +151,12 @@ namespace ROCALogistic
 
         /// <summary>
         /// Picks where a delivered crate lands: a free pallet under the open sky if there is one, else open ground near <paramref name="near"/>.
+        /// Supply crates (<paramref name="usePallets"/> false) leave the pallets to the storage crates.
         /// <paramref name="taken"/> collects the footprints already given to other crates of the delivery.
         /// </summary>
-        public static bool TryFindLanding(ThingDef crate, IntVec3 near, Map map, List<CellRect> taken, out IntVec3 cell, out Rot4 rot)
+        public static bool TryFindLanding(ThingDef crate, IntVec3 near, Map map, List<CellRect> taken, out IntVec3 cell, out Rot4 rot, bool usePallets = true)
         {
-            foreach (Building_ROCAPallet p in PalletsOn(map).Where(p => p.Faction == Faction.OfPlayer).OrderBy(p => p.Position.DistanceToSquared(near)))
+            foreach (Building_ROCAPallet p in PalletsOn(map).Where(p => usePallets && p.Faction == Faction.OfPlayer).OrderBy(p => p.Position.DistanceToSquared(near)))
             {
                 CellRect deck = p.OccupiedRect();
                 foreach (Rot4 r in new[] { p.Rotation, p.Rotation.Rotated(RotationDirection.Clockwise) })
@@ -175,6 +176,10 @@ namespace ROCALogistic
             }
             rot = Rot4.North;
             List<CellRect> pads = CompROCALoadingDock.DocksOn(map).Select(d => d.PadRect).ToList();
+            if (!usePallets)
+            {
+                pads.AddRange(PalletsOn(map).Select(p => p.OccupiedRect()));
+            }
             foreach (IntVec3 c in GenRadial.RadialCellsAround(near, 50f, true))
             {
                 // One free cell around it: room to get at the crate, and between the crates.
@@ -225,7 +230,7 @@ namespace ROCALogistic
         }
     }
 
-    /// <summary>A storage crate on its way down. Drawn as the crate itself, and set down as a building exactly where it was sent.</summary>
+    /// <summary>A storage or supply crate on its way down. Drawn as the crate itself, and set down as a building exactly where it was sent.</summary>
     public class Skyfaller_ROCACrate : Skyfaller
     {
         protected override void GetDrawPositionAndRotation(ref Vector3 drawLoc, out float extraRotation)

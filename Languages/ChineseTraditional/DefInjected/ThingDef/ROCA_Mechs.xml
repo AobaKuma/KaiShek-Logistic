@@ -9,7 +9,7 @@
   <ROCA_Mech_MGWalker.tools.sensor_turret.label>感測砲塔</ROCA_Mech_MGWalker.tools.sensor_turret.label>
 
   <ROCA_Mech_MGCarrier.label>機槍運載車</ROCA_Mech_MGCarrier.label>
-  <ROCA_Mech_MGCarrier.description>一種能夠搭載重機槍、反坦克導引飛彈及輕型巡飛彈的無人履帶車輛。在尺寸只有半輛小轎車大小的同時，其火力與續航力都能對戰場上的大部分目標造成威脅。\n\n導引飛彈與巡飛彈各有獨立的車內彈艙，必須以人力裝填：選取殖民者後右鍵點擊運載車即可裝填。</ROCA_Mech_MGCarrier.description>
+  <ROCA_Mech_MGCarrier.description>一種能夠搭載重機槍、反坦克導引飛彈及輕型巡飛彈的無人履帶車輛。在尺寸只有半輛小轎車大小的同時，其火力與續航力都能對戰場上的大部分目標造成威脅。\n\n導引飛彈與巡飛彈各有獨立的車內彈艙，必須以人力裝填。</ROCA_Mech_MGCarrier.description>
   <ROCA_Mech_MGCarrier.tools.hull.label>車體</ROCA_Mech_MGCarrier.tools.hull.label>
 
   <ROCA_Mech_ArmouredWalker.label>裝甲步行者</ROCA_Mech_ArmouredWalker.label>
@@ -19,20 +19,20 @@
 
   <ROCA_Bullet_MechHMG.label>重機槍彈</ROCA_Bullet_MechHMG.label>
   <ROCA_MechGun_CarrierHMG.label>車載重機槍</ROCA_MechGun_CarrierHMG.label>
-  <ROCA_MechGun_CarrierHMG.description>裝在遙控武器站上的重機槍，專為機槍運載車設計。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_CarrierHMG.description>
+  <ROCA_MechGun_CarrierHMG.description>裝在遙控武器站上的重機槍，專為機槍運載車設計。</ROCA_MechGun_CarrierHMG.description>
   <ROCA_Bullet_RecoillessGun.label>無後座力砲彈</ROCA_Bullet_RecoillessGun.label>
   <ROCA_MechGun_RecoillessGun.label>野戰無後座力砲</ROCA_MechGun_RecoillessGun.label>
-  <ROCA_MechGun_RecoillessGun.description>由三腳架改裝到步行機體上的輕型野戰無後座力砲，砲管上方附有測距槍。發射成形裝藥彈，能在遠距離貫穿重裝甲，但爆炸範圍小，每次發射都會在砲尾後方揚起大片塵土。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_RecoillessGun.description>
+  <ROCA_MechGun_RecoillessGun.description>由三腳架改裝到步行機體上的輕型野戰無後座力砲，砲管上方附有測距槍。發射成形裝藥彈，能在遠距離貫穿重裝甲，但爆炸範圍小，每次發射都會在砲尾後方揚起大片塵土。</ROCA_MechGun_RecoillessGun.description>
   <ROCA_Bullet_LightRapidGun.label>速射砲彈</ROCA_Bullet_LightRapidGun.label>
   <ROCA_MechGun_LightRapidGun.label>輕型速射砲</ROCA_MechGun_LightRapidGun.label>
-  <ROCA_MechGun_LightRapidGun.description>供步行機體使用的縮減型速射砲，由艦載與超重型機兵的重型速射砲系統簡化而來。小型轉輪裝彈機每次供應三發穿甲彈，能持續重擊單一目標，但實心彈對人群與工事的效果有限。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_LightRapidGun.description>
+  <ROCA_MechGun_LightRapidGun.description>供步行機體使用的縮減型速射砲，由艦載與超重型機兵的重型速射砲系統簡化而來。小型轉輪裝彈機每次供應三發穿甲彈，能持續重擊單一目標，但實心彈對人群與工事的效果有限。</ROCA_MechGun_LightRapidGun.description>
   <ROCA_MechTurret_RemoteLMG.label>遙控輕機槍</ROCA_MechTurret_RemoteLMG.label>
-  <ROCA_MechTurret_RemoteLMG.description>裝在小型遙控砲塔內的輕機槍，用來阻止步兵接近載具。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechTurret_RemoteLMG.description>
+  <ROCA_MechTurret_RemoteLMG.description>裝在小型遙控砲塔內的輕機槍，用來阻止步兵接近載具。</ROCA_MechTurret_RemoteLMG.description>
   <ROCA_Bullet_ZPL94.label>105mm穩定翼脫殼穿甲彈</ROCA_Bullet_ZPL94.label>
   <ROCA_MechGun_ZPL94.label>ZPL94戰車砲</ROCA_MechGun_ZPL94.label>
-  <ROCA_MechGun_ZPL94.description>一種105mm線膛戰車砲。能在遠距離擊毀重裝甲目標，但裝填緩慢，也打不到靠近車身的目標。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechGun_ZPL94.description>
+  <ROCA_MechGun_ZPL94.description>一種105mm線膛戰車砲。能在遠距離擊毀重裝甲目標，但裝填緩慢，也打不到靠近車身的目標。</ROCA_MechGun_ZPL94.description>
   <ROCA_MechTurret_Type54AA.label>54式高射機槍</ROCA_MechTurret_Type54AA.label>
-  <ROCA_MechTurret_Type54AA.description>裝在環形槍架上方的12.7mm重機槍，由遙控操作。原本用來對付飛機，現在多半用來掃射步兵與輕型載具。\n\n此武器專為車載設計，只有特定單位能夠裝備。</ROCA_MechTurret_Type54AA.description>
+  <ROCA_MechTurret_Type54AA.description>裝在環形槍架上方的12.7mm重機槍，由遙控操作。原本用來對付飛機，現在多半用來掃射步兵與輕型載具。</ROCA_MechTurret_Type54AA.description>
 
   <ROCA_GuidedMissile.label>導引飛彈</ROCA_GuidedMissile.label>
   <ROCA_GuidedMissile.description>裝在密封發射筒中的通用反坦克導引飛彈。具備飛彈彈艙的無人平台可裝填此彈藥。</ROCA_GuidedMissile.description>

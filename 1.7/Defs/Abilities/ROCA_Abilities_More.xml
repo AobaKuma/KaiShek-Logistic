@@ -6,7 +6,7 @@
     <defName>ROCA_Ability_QuickFire</defName>
     <label>quick-reaction fire</label>
     <iconPath>UI/Abilities/ROCA/QuickFire</iconPath>
-    <description>For a short time, aim and reload at a frantic pace. The rough handling costs the weapon some durability. Requires a ROCA firearm.</description>
+    <description>For a short time, aim and reload at a frantic pace. The rough handling costs the weapon some durability.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>300000</cooldownTicksRange>
     <targetRequired>false</targetRequired>
@@ -41,7 +41,7 @@
     <defName>ROCA_Ability_FireSupport</defName>
     <label>fire support</label>
     <iconPath>UI/Abilities/ROCA/FireSupport</iconPath>
-    <description>Order nearby soldiers to lay down concentrated fire. They shoot far faster but are rooted in place for the duration. Requires squadmates nearby.</description>
+    <description>Order nearby soldiers to lay down concentrated fire. They shoot far faster but are rooted in place for the duration.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>600000</cooldownTicksRange>
     <targetRequired>false</targetRequired>
@@ -81,7 +81,7 @@
     <defName>ROCA_Ability_Charge</defName>
     <label>charge forward</label>
     <iconPath>UI/Abilities/ROCA/Charge</iconPath>
-    <description>Order nearby soldiers to charge. They move far faster for a short time. Requires squadmates nearby.</description>
+    <description>Order nearby soldiers to charge. They move far faster for a short time.</description>
     <jobDef>CastAbilityOnThing</jobDef>
     <cooldownTicksRange>600000</cooldownTicksRange>
     <targetRequired>false</targetRequired>

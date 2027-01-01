@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Turret_TOW.label>陶式导弹发射架</ROCA_Turret_TOW.label>
-  <ROCA_Turret_TOW.description>一种能够发射线导反坦克导弹的发射平台。步兵可以拾起，并连同脚架收在背上携带。\n\n串联弹头能直接击穿反应装甲。导弹需要与目标之间有清晰的视线，无法攻击距离太近的目标，一次只能装填一枚导弹。</ROCA_Turret_TOW.description>
+  <ROCA_Turret_TOW.description>一种能够发射线导反坦克导弹的发射平台。可收起背负。\n\n串联弹头能直接击穿反应装甲。需要清晰的视线，无法攻击太近的目标，一次装填一枚。</ROCA_Turret_TOW.description>
   <ROCA_Turret_TOW.comps.CompUsable.useLabel>拾起{0_label}</ROCA_Turret_TOW.comps.CompUsable.useLabel>
   <ROCA_Apparel_TOW.label>陶式导弹发射架（收起）</ROCA_Apparel_TOW.label>
-  <ROCA_Apparel_TOW.description>一种能够发射线导反坦克导弹的发射平台，连同脚架收起后由步兵背负。它相当沉重，会拖慢背负者的速度。征召后可部署到相邻格，用后可再拾起背上。\n\n串联弹头能直接击穿反应装甲。导弹需要与目标之间有清晰的视线，无法攻击距离太近的目标，一次只能装填一枚导弹。</ROCA_Apparel_TOW.description>
+  <ROCA_Apparel_TOW.description>一种能够发射线导反坦克导弹的发射平台，连同脚架收起后由步兵背负。相当沉重，会拖慢背负者。征召后可部署到相邻格。\n\n串联弹头能直接击穿反应装甲。需要清晰的视线，无法攻击太近的目标，一次装填一枚。</ROCA_Apparel_TOW.description>
   <ROCA_Gun_TOW.label>陶式导弹发射架</ROCA_Gun_TOW.label>
   <ROCA_Gun_TOW.description>陶式导弹发射架的发射管与瞄准具。</ROCA_Gun_TOW.description>
   <ROCA_Bullet_TOW.label>陶式导弹</ROCA_Bullet_TOW.label>

@@ -1,186 +1,91 @@
 ROCA auto test - UI screenshots
-Written 2026-12-31 11:46:09, 112 s after mod load, world seed "rocaautotest"
-FINISHED - 129 passed, 0 failed, 0 errors and 1 warnings logged
+Written 2027-01-01 17:23:51, 76 s after mod load, world seed "rocaautotest"
+FINISHED - 56 passed, 1 failed, 0 errors and 1 warnings logged
 
 == Arrival
 PASS  The scenario's start dialog is shown
       Screenshot 01_StartDialog.png (PrintWindow)
-      Colonists: Sparky (ROCA_Rank_Trooper), Sammi (ROCA_Rank_Trooper), Paul (ROCA_Rank_Trooper), Yuki (ROCA_Rank_Trooper), Aoba (ROCA_Rank_Trooper)
+      Colonists: Newton (ROCA_Rank_Trooper), Simpson (ROCA_Rank_Trooper), Aoba (ROCA_Rank_Trooper), Goose (ROCA_Rank_Trooper), Lunge (ROCA_Rank_Trooper)
 PASS  At least two colonists on the map   [5]
 PASS  Every starting colonist holds a rank (ScenPart_DMCContacted)
-PASS  The squad starts between 16 and 25 years old   [18, 18, 19, 16, 16]
+PASS  The squad starts between 16 and 25 years old   [23, 20, 19, 16, 24]
 PASS  Nobody in the starting squad is incapable of violence
 PASS  In contact with the Defense Mobilization Command from the start
 PASS  The DMC faction exists   [防禦動員司令部]
 PASS  Starts at cooperation level 2 with its merit   [ROCA_Coop_2, merit 100]
 PASS  Supplies can be requested from the start
-PASS  Starting kit: ROCA_T65K2AR   [5 / 2]
+PASS  Starting kit: ROCA_T65K2AR   [6 / 2]
 PASS  Starting kit: ROCA_M249SAW   [1 / 1]
 PASS  Starting kit: ROCA_Apparel_M1Helmet   [6 / 5]
-PASS  Starting kit: ROCA_Apparel_MaskPouch   [5 / 3]
+PASS  Starting kit: ROCA_Apparel_MaskPouch   [6 / 3]
 PASS  Starting kit: ROCA_Apparel_RadioBackpack   [1 / 1]
 PASS  Starting kit: ROCA_Apparel_JavelinLauncher   [1 / 1]
 PASS  Starting kit: ROCA_Weeder   [1 / 1]
 PASS  Exactly one Javelin missile, already in its launcher   [1]
-      Weapons in hand: ROCA_T65K2AR, ROCA_T65AR, ROCA_T65K2AR, ROCA_T65K2AR, ROCA_T65AR_Bayonet
+      Weapons in hand: ROCA_T65K2AR, ROCA_T65K2AR, ROCA_T65AR, ROCA_T65K2AR, ROCA_T65K2AR
       Scenario summary:  / 可能是由於今天沒燒香，無人軍團襲擊了在軌道上等待地面補給的母艦。 / 由於襲擊過於突然且猛烈，母艦司令部在回收軌道上的人員後下達了啟動約翰遜-田中引擎的指令。 / 這意味著他們將離開這個星系，把那些在地面上收集補給的人留下。 /  / 緊接著，無人軍團開始登陸，地面上的部隊被打散，彼此失去了聯繫。 / 排長決定在這裡紮營等待，直到母艦回來…… / 不過僅僅過了一個晚上，整個排就跑得只剩下五個人，排長也不在其中。 /  / 我們現在擁有的只是身上的裝備，一隻不知從何而來的狗，口袋裡的零錢和有限的補給，以及一枚沒人來得及打掉的標槍飛彈。 / 好在無線電還能用。防禦動員司令部仍在這顆星球上抵擋無人軍團，他們把我們編入了名冊，所有人都從二兵做起。 / 我們的目標是重新組建部隊，協助司令部守住戰線，並活到能夠歸隊的那一天。 /  / 幸運的是，我們在附近發現了一台被遺棄的重裝備…… /  / 是台割草機。 /  /  / 你將以失聯部隊派系開始遊戲。 / 5人開局。 / 你的殖民者年齡將介於16至25歲之間。 / 殖民者開局即以「二兵」身分在防禦動員司令部服役（合作等級 2，不需招募官）。 /  / 起始資源: /    -白銀 x1450 /    -生存食品包 x30 /    -醫療包 x10 /    -零件 x5 /    -割草機 /    -鐵製工兵鏟 /    -增強型戰術背心 /    -T65K2突擊步槍 x2 /    -M249班用自動武器 /    -M1鋼盔 x5 /    -T3-75面具袋 x3 /    -背負式無線電 /    -標槍飛彈發射具 /    -哈士奇 x1 /    -棉布 x300
 
 == Officer and NCO setup
-PASS  Sparky is an infantry lieutenant
-PASS  Sammi is a sergeant
-PASS  Sparky wears ROCA_Apparel_MaskPouch
-PASS  Sammi wears ROCA_Apparel_RadioBackpack
+PASS  Newton is an infantry lieutenant
+PASS  Simpson is a sergeant
+PASS  Newton wears ROCA_Apparel_MaskPouch
+PASS  Simpson wears ROCA_Apparel_RadioBackpack
 
-== Pawn kinds
-      18C tile: 0 of 21 kinds lack required apparel. 
-      -3C tile: 4 of 21 kinds lack required apparel. ROCA_SupportGunner wears ROCA_Apparel_FlightSuit, ROCA_Apparel_TacVest, ROCA_Apparel_NVGPouch, Apparel_Tuque
-PASS  ROCA_DMC_Recruiter: generates with its required apparel   [weapon ROCA_T75K2HG]
-PASS  ROCA_Drone_LightDogge: generates with its required apparel   [weapon none]
-PASS  ROCA_Gar_Grenadier: generates with its required apparel   [weapon ROCA_T85GL]
-PASS  ROCA_Gar_Gunner: generates with its required apparel   [weapon ROCA_FNMAG]
-PASS  ROCA_Gar_Marksman: generates with its required apparel   [weapon ROCA_T93K1SR]
-PASS  ROCA_Gar_Officer: generates with its required apparel   [weapon ROCA_XT68AR]
-PASS  ROCA_Gar_Pilot: generates with its required apparel   [weapon none]
-PASS  ROCA_Gar_Quartermaster: generates with its required apparel   [weapon ROCA_T65AR_Bayonet]
-PASS  ROCA_Gar_Reservist: generates with its required apparel   [weapon ROCA_T65AR_Bayonet]
-PASS  ROCA_Gar_Sergeant: generates with its required apparel   [weapon ROCA_T91SAR]
-PASS  ROCA_Grenadier: generates with its required apparel   [weapon ROCA_T85GL]
-PASS  ROCA_LiangshanSapper: generates with its required apparel   [weapon ROCA_XT107SMG]
-PASS  ROCA_LiangshanSniper: generates with its required apparel   [weapon ROCA_XT98SR]
-PASS  ROCA_LiangshanTrooper: generates with its required apparel   [weapon ROCA_XT68AR]
-PASS  ROCA_LivingBronze: generates with its required apparel   [weapon none]
-PASS  ROCA_LivingBronze_Ally: generates with its required apparel   [weapon none]
-PASS  ROCA_Mech_ArmouredWalker: generates with its required apparel   [weapon ROCA_MechGun_RecoillessGun]
-PASS  ROCA_Mech_FieldCommandVehicle: generates with its required apparel   [weapon ROCA_MechGun_CarrierHMG]
-PASS  ROCA_Mech_MGCarrier: generates with its required apparel   [weapon ROCA_MechGun_CarrierHMG]
-PASS  ROCA_Mech_MGWalker: generates with its required apparel   [weapon ROCA_T65AR_Bayonet]
-PASS  ROCA_Mech_MGWalker_AT: generates with its required apparel   [weapon ROCA_M72Rocket]
-PASS  ROCA_Mech_PLANSynthroid_DMR: generates with its required apparel   [weapon Gun_SniperRifle]
-PASS  ROCA_Mech_PLANSynthroid_LMG: generates with its required apparel   [weapon Gun_LMG]
-PASS  ROCA_Mech_PLANSynthroid_Rifle: generates with its required apparel   [weapon Gun_AssaultRifle]
-PASS  ROCA_Mech_Type59Command: generates with its required apparel   [weapon Gun_ChargeBlasterHeavy]
-PASS  ROCA_Mech_Type59Tank: generates with its required apparel   [weapon Gun_ChargeBlasterHeavy]
-PASS  ROCA_MilitaryPolice: generates with its required apparel   [weapon ROCA_T91SAR]
-PASS  ROCA_MilitaryPoliceSapper: generates with its required apparel   [weapon ROCA_T91AR_UBGL]
-PASS  ROCA_MilitaryPoliceSniper: generates with its required apparel   [weapon ROCA_T93K1SR]
-PASS  ROCA_SupportGunner: generates with its required apparel   [weapon ROCA_FNMAG]
-PASS  ROCA_Trooper: generates with its required apparel   [weapon ROCA_T65K2AR]
-
-== Gun art
-PASS  Guns: the T57 is issued to infantry, garrison and reconnaissance   [ROCA_Unit_Infantry/Rifle3,ROCA_Unit_Recon/Rifle2,ROCA_Unit_Guard/Rifle3]
-PASS  Guns: the T77 is issued to mortar crews and military police   [ROCA_Unit_Mortar/Rifle3,ROCA_Unit_MilitaryPolice/Rifle4]
-PASS  Guns: the XT68 is issued to special forces   [ROCA_Unit_SpecialForces/Rifle5]
-PASS  Guns: ROCA_T91AR texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91]
-PASS  Guns: ROCA_T91AR has a projectile and a recipe
-PASS  Guns: ROCA_T91AR_Bayonet texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91LB]
-PASS  Guns: ROCA_T91AR_Bayonet has a projectile and a recipe
-PASS  Guns: ROCA_T91AR_UBGL texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91UB]
-PASS  Guns: ROCA_T91AR_UBGL has a projectile and a recipe
-PASS  Guns: ROCA_T91SAR texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T91S]
-PASS  Guns: ROCA_T91SAR has a projectile and a recipe
-PASS  Guns: ROCA_T65AR texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65]
-PASS  Guns: ROCA_T65AR has a projectile and a recipe
-PASS  Guns: ROCA_T65AR_Bayonet texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T65B]
-PASS  Guns: ROCA_T65AR_Bayonet has a projectile and a recipe
-PASS  Guns: ROCA_XT98SR texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_XT98]
-PASS  Guns: ROCA_XT98SR has a projectile and a recipe
-PASS  Guns: ROCA_T93K1SR texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T93K1]
-PASS  Guns: ROCA_T93K1SR has a projectile and a recipe
-PASS  Guns: ROCA_XT107SMG texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_XT107SMG]
-PASS  Guns: ROCA_XT107SMG has a projectile and a recipe
-PASS  Guns: ROCA_T75K2HG texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T75K2]
-PASS  Guns: ROCA_T75K2HG has a projectile and a recipe
-PASS  Guns: ROCA_M72Rocket texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_M72Rocket]
-PASS  Guns: ROCA_M72Rocket has a projectile and a recipe
-PASS  Guns: ROCA_T57R texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T57]
-PASS  Guns: ROCA_T57R has a projectile and a recipe
-PASS  Guns: ROCA_T77SMG texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_T77]
-PASS  Guns: ROCA_T77SMG has a projectile and a recipe
-PASS  Guns: ROCA_Kestrel texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel]
-PASS  Guns: ROCA_Kestrel has a projectile and a recipe
-PASS  Guns: ROCA_KestrelII texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_Kestrel2]
-PASS  Guns: ROCA_KestrelII has a projectile and a recipe
-PASS  Guns: ROCA_XT68AR texture loads   [Things/Item/Equipment/WeaponRanged/ROCA/Gun_XT68]
-PASS  Guns: ROCA_XT68AR has a projectile and a recipe
-      Screenshot 26_Guns.png (PrintWindow)
-
-== Research tree
-PASS  Every project is on the tab   [16]
-PASS  No two share a place, and the game moved none of them
-PASS  Prerequisites stand to the left
-PASS  No config errors
-PASS  Each has a description
-      ROCA_Research_A (聯合後勤司令部, 400): ROCA_M7LBayonet, ROCA_T57R, ROCA_T65AR, ROCA_T65AR_Bayonet, ROCA_T75K2HG, ROCA_T77SMG, ROCA_SapperShowel
-      ROCA_BDU (作戰制服, 200): ROCA_Apparel_M1Helmet, ROCA_BDUPants, ROCA_Apparel_MechanicCoverall, ROCA_Apparel_ServiceDress, ROCA_Apparel_OfficerDress, ROCA_Apparel_OfficerCap, ROCA_Apparel_FieldCap, ROCA_Apparel_FieldUniform, ROCA_Apparel_FlightSuit
-      ROCA_FieldComms (野戰通信, 600): ROCA_Apparel_RadioBackpack, ROCA_DecoyStation
-      ROCA_SquadSupport (班用支援武器, 700): ROCA_M72Rocket, ROCA_Turret_Mortar81mm, ROCA_T65K2AR, ROCA_Turret_T74GPMG
-      ROCA_VestGear (戰術裝備, 400): ROCA_Apparel_HelmetPASGT, ROCA_Apparel_MaskPouch, ROCA_Apparel_Balaclava, ROCA_Apparel_TacVest, ROCA_Apparel_Helmet, ROCA_Apparel_HelmetEyeCover, ROCA_Apparel_HelmetCover, ROCA_Apparel_HelmetGasMask, ROCA_Apparel_RiotGoggles, ROCA_Apparel_FlightHelmet, ROCA_Apparel_FlightHelmetOxygen
-      ROCA_Research_B (武備升級方案, 1500): ROCA_T85GL, ROCA_T91SAR
-      ROCA_VestGearAdv (先進戰術裝備, 1200): ROCA_Apparel_HazmatSuit, ROCA_Apparel_NVGPouch, ROCA_Apparel_ProtectiveVestBlack, ROCA_Apparel_BallisticMask
-      ROCA_SignalDeception (電子欺敵, 1500): 
-      ROCA_NewRifle (新式步槍, 2200): ROCA_T91AR, ROCA_T91AR_UBGL, ROCA_T91AR_Bayonet, ROCA_T93K1SR
-      ROCA_HeavySupport (重型支援武器, 1500): ROCA_M249SAW, ROCA_Apparel_T91GMG, ROCA_FNMAG
-      ROCA_AntiArmorOps (反裝甲作戰, 2000): ROCA_Missile_TOW, ROCA_Apparel_TOW, ROCA_Kestrel
-      ROCA_FieldAirDefense (野戰防空, 1800): ROCA_InfantrySearchRadar, FFF_Apparel_StingerLauncher, FFF_Missile_Stinger
-      ROCA_StrategicDeception (戰略欺敵, 2500): 
-      ROCA_Research_C (實驗性裝備生產, 3000): ROCA_XT107SMG, ROCA_XT68AR, ROCA_XT98SR
-      ROCA_PrecisionGuided (精準導引武器, 4000): ROCA_GuidedMissile, ROCA_Missile_Javelin, ROCA_Apparel_JavelinLauncher, ROCA_KestrelII, FFF_Missile_LightLoiter
-      ROCA_CommandNetwork (指揮網路解析, 5000): 
-PASS  Only the projects for boss groups and missions make nothing   [ROCA_SignalDeception, ROCA_StrategicDeception, ROCA_CommandNetwork]
-PASS  All 56 recipes for this mod's gear need research from this tab   [Make_ROCA_Weeder]
-PASS  The machine gun does not inherit the need for mortars
-PASS  ROCA_T57R needs ROCA_Research_A   [Make_ROCA_T57R: ROCA_Research_A]
-PASS  ROCA_T65AR needs ROCA_Research_A   [Make_ROCA_T65AR: ROCA_Research_A]
-PASS  ROCA_T77SMG needs ROCA_Research_A   [Make_ROCA_T77SMG: ROCA_Research_A]
-PASS  ROCA_M72Rocket needs ROCA_SquadSupport   [Make_ROCA_M72Rocket: ROCA_SquadSupport]
-PASS  ROCA_Turret_T74GPMG needs ROCA_SquadSupport   [Make_ROCA_Turret_T74GPMG: ROCA_SquadSupport]
-PASS  ROCA_Turret_Mortar81mm needs ROCA_SquadSupport   [Make_ROCA_Turret_Mortar81mm: Mortars, ROCA_SquadSupport]
-PASS  ROCA_Apparel_RadioBackpack needs ROCA_FieldComms   [Make_ROCA_Apparel_RadioBackpack: ROCA_FieldComms]
-PASS  ROCA_T85GL needs ROCA_Research_B   [Make_ROCA_T85GL: ROCA_Research_B]
-PASS  ROCA_T91SAR needs ROCA_Research_B   [Make_ROCA_T91SAR: ROCA_Research_B]
-PASS  ROCA_T91AR needs ROCA_NewRifle   [Make_ROCA_T91AR: ROCA_NewRifle]
-PASS  ROCA_T93K1SR needs ROCA_NewRifle   [Make_ROCA_T93K1SR: ROCA_NewRifle]
-PASS  ROCA_M249SAW needs ROCA_HeavySupport   [Make_ROCA_M249SAW: ROCA_HeavySupport]
-PASS  ROCA_Apparel_T91GMG needs ROCA_HeavySupport   [Make_ROCA_Apparel_T91GMG: ROCA_HeavySupport]
-PASS  ROCA_Apparel_TOW needs ROCA_AntiArmorOps   [Make_ROCA_Apparel_TOW: ROCA_AntiArmorOps]
-PASS  ROCA_Kestrel needs ROCA_AntiArmorOps   [Make_ROCA_Kestrel: ROCA_AntiArmorOps]
-PASS  ROCA_InfantrySearchRadar needs ROCA_FieldAirDefense   [Make_ROCA_InfantrySearchRadar: ROCA_FieldAirDefense]
-PASS  ROCA_XT68AR needs ROCA_Research_C   [Make_ROCA_XT68AR: ROCA_Research_C]
-PASS  ROCA_Apparel_JavelinLauncher needs ROCA_PrecisionGuided   [Make_ROCA_Apparel_JavelinLauncher: ROCA_PrecisionGuided]
-PASS  ROCA_KestrelII needs ROCA_PrecisionGuided   [Make_ROCA_KestrelII: ROCA_PrecisionGuided]
-PASS  The raised cost alone would undo finished research
-PASS  Old save, first project done   [FieldComms,Research_A,SquadSupport]
-PASS  Old save, weapons done   [AntiArmorOps,BDU,FieldAirDefense,FieldComms,HeavySupport,NewRifle,PrecisionGuided,Research_A,Research_B,Research_C,SquadSupport]
-PASS  Unfinished research keeps its progress, and no vanilla research is given away
-PASS  Without Combat Extended vanilla research carries nothing over
-PASS  Old Combat Extended save, rifles done   [NewRifle,Research_A,Research_B]
-PASS  A new game starts at the current version
-PASS  The research window opens
-      Screenshot 100_ResearchTree.png (PrintWindow)
-
-== Weapon balance table
-      Screenshot 96a_WeaponBalance_Measuring.png (PrintWindow)
-PASS  Every weapon asked for is measured   [3]
-PASS  Every weapon hits something in every test
-PASS  The range is cleared afterwards   [33 -> 32]
-      DPS Gun_AssaultRifle | calculated 4.7 / 2.7 | measured 4.0 / 3.1 / 3.1 | value 480, research 9700, supply 0 | difficulty 43, strength 100, worth 100
-      DPS ROCA_M249SAW | calculated 7.3 / 4.0 | measured 7.0 / 4.8 / 5.5 | value 565, research 9400, supply 4 | difficulty 61, strength 173, worth 142
-      DPS ROCA_FNMAG | calculated 6.3 / 4.8 | measured 6.4 / 6.1 / 8.2 | value 720, research 9400, supply 5 | difficulty 67, strength 225, worth 176
-PASS  The table is written to a file   [D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\ROCA_WeaponBalance.csv]
-      Screenshot 96a_WeaponBalance_Table.png (PrintWindow)
-
-== Translation load errors (Traditional Chinese)
-PASS  No translation load errors from this mod   [lines mentioning ROCA: 0 (see TranslationErrors.txt)]
-      Missing translations from this mod: 19 (see MissingTranslations.txt)
-PASS  Every screenshot was written   [5 taken]
+== Merit exchange
+PASS  Merit granted with the starting level cannot be spent   [0 of 100]
+PASS  Refused without merit   [可用戰功不足]
+      Screenshot 140_DMC_Exchange_Poor.png (PrintWindow)
+PASS  Earned merit counts for both
+PASS  Merit taken back is taken from both
+PASS  The large box needs a higher cooperation level   [需要合作等級 4]
+      Screenshot 141_DMC_Exchange_Ready.png (PrintWindow)
+PASS  Infantry: paid from the merit to spend, the total stays
+PASS  Infantry: not again at once   [15 天後可再次兌換]
+PASS  Boxes: as many as the merit allows
+PASS  Three orders on the way, each within its delivery time
+      Screenshot 142_DMC_Exchange_OnTheWay.png (PrintWindow)
+PASS  Orders and cooldown survive saving
+PASS  An older save can spend what it has earned; a spent balance stays spent
+PASS  Nothing arrives early
+PASS  Everything due is delivered
+PASS  The infantryman steps out of the transport as a colonist
+PASS  A private, here to stay, able to fight   [ROCA_Rank_Trooper]
+PASS  Carries the kit and wears it   [T65突擊步槍 (劣質); 野戰服 (劣質), M1鋼盔 (劣質); 無]
+PASS  Draws no second issue on enlisting again
+      Screenshot 143_Exchange_Infantryman.png (PrintWindow)
+PASS  Thirty more are all fit to serve   [ages 18 to 31]
+PASS  Two boxes have landed   [2]
+PASS  Uninstalled: the contents are unknown   [未安裝 | 內容: 未知]
+PASS  Installed: still unknown   [內容: 未知]
+PASS  Neither the map search nor a button gives them away
+      Screenshot 144_BlindBox_Sealed.png (PrintWindow)
+FAIL  A colonist opens it and the contents come out   [生存食品包 x25]
+      Screenshot 144_BlindBox_Opened.png (PrintWindow)
+PASS  ROCA_Merit_Box_Small: never empty
+PASS  ROCA_Merit_Box_Small: worth about 20 silver per merit on average   [17.3 per merit; mean 520, lowest 92, 10% 181, median 522, 90% 744, highest 1525]
+PASS  ROCA_Merit_Box_Small: everything on its list turns up   [16 of 16]
+      WoodLog 1.2, Steel 1.9, Beer 12, MedicineIndustrial 18, MealSurvivalPack 24, ComponentIndustrial 32, ROCA_Apparel_FieldCap 35.4, ROCA_Apparel_FieldUniform 47.2, ROCA_Apparel_MaskPouch 59.8, ROCA_Apparel_M1Helmet 80.9, ROCA_T75K2HG 139, ROCA_Apparel_NVGPouch 155.8, ROCA_Kestrel 210, ROCA_T57R 370, ROCA_T65AR 480, ROCA_T93K1SR 530
+PASS  ROCA_Merit_Box_Medium: never empty
+PASS  ROCA_Merit_Box_Medium: worth about 20 silver per merit on average   [24.2 per merit; mean 1937, lowest 653, 10% 1084, median 1732, 90% 3022, highest 5131]
+PASS  ROCA_Merit_Box_Medium: everything on its list turns up   [17 of 17]
+      Chemfuel 2.3, Plasteel 9, MedicineIndustrial 18, ComponentIndustrial 32, ROCA_Apparel_TacVest 58.8, ROCA_Apparel_MaskPouch 59.8, ROCA_Apparel_HelmetPASGT 146.2, ROCA_Apparel_NVGPouch 155.8, ComponentSpacer 200, ROCA_Kestrel 210, ROCA_T77SMG 235, ROCA_Apparel_RadioBackpack 235, ROCA_T85GL 255, ROCA_T65K2AR 410, ROCA_T91AR 480, ROCA_T91SAR 480, ROCA_T93K1SR 530
+PASS  ROCA_Merit_Box_Large: never empty
+PASS  ROCA_Merit_Box_Large: worth about 20 silver per merit on average   [16.8 per merit; mean 3361, lowest 1566, 10% 2390, median 3267, 90% 4531, highest 7799]
+PASS  ROCA_Merit_Box_Large: everything on its list turns up   [16 of 16]
+      Uranium 6, Plasteel 9, Gold 10, MedicineUltratech 50, ROCA_Apparel_ProtectiveVestBlack 58.8, ROCA_Apparel_NVGPouch 155.8, ComponentSpacer 200, ROCA_Kestrel 210, ROCA_Apparel_RadioBackpack 235, ROCA_KestrelII 250, ROCA_XT98SR 255, ROCA_Apparel_Helmet 260, ROCA_T91AR_UBGL 480, ROCA_T93K1SR 530, ROCA_Apparel_T91GMG 720, ROCA_Apparel_TOW 745
+PASS  After a collapse nothing more arrives, and a letter says so
+PASS  No errors
+PASS  Every screenshot was written   [7 taken]
 PASS  No errors from this mod   [0]
 
-== Screenshots (5) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
+== Screenshots (7) in D:\Steam\steamapps\common\RimWorld\Mods\_KaiShek Logistic\Source\AutoTest\bin\run\Screenshots
       01_StartDialog.png
-      26_Guns.png
-      100_ResearchTree.png
-      96a_WeaponBalance_Measuring.png
-      96a_WeaponBalance_Table.png
+      140_DMC_Exchange_Poor.png
+      141_DMC_Exchange_Ready.png
+      142_DMC_Exchange_OnTheWay.png
+      143_Exchange_Infantryman.png
+      144_BlindBox_Sealed.png
+      144_BlindBox_Opened.png
 
 == Errors logged (0)
 

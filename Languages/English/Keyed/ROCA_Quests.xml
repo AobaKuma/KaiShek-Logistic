@@ -11,7 +11,7 @@
   <ROCA_Training_AlreadyScheduled>already has a course pending</ROCA_Training_AlreadyScheduled>
   <ROCA_Training_CannotArrange>The garrison command cannot arrange a course right now.</ROCA_Training_CannotArrange>
   <ROCA_Training_BoardDeadline>Boarding deadline: {0}</ROCA_Training_BoardDeadline>
-  <ROCA_Training_BoardDeadlineTip>Time left for the trainee to board the liaison transport. If it leaves empty, the course seat is withdrawn.</ROCA_Training_BoardDeadlineTip>
+  <ROCA_Training_BoardDeadlineTip>If nobody has boarded by {0}, the course seat is withdrawn.</ROCA_Training_BoardDeadlineTip>
   <ROCA_Training_CourseInfo>Course ends in: {0}</ROCA_Training_CourseInfo>
   <ROCA_Training_NoRank>no rank</ROCA_Training_NoRank>
 
@@ -41,9 +41,9 @@
   <ROCA_SupplyPod_SelectLabel>liaison transport</ROCA_SupplyPod_SelectLabel>
 
   <ROCA_SupplyChain_DeadlineTitle>Delivery deadline</ROCA_SupplyChain_DeadlineTitle>
-  <ROCA_SupplyChain_DeadlineTip>Time left to load the requested goods into the transport and confirm the delivery.</ROCA_SupplyChain_DeadlineTip>
+  <ROCA_SupplyChain_DeadlineTip>Until {0}.</ROCA_SupplyChain_DeadlineTip>
   <ROCA_SupplyChain_AlertLabel>Supply delivery due</ROCA_SupplyChain_AlertLabel>
-  <ROCA_SupplyChain_AlertExplanation>Load {0}x {1} into the transport and confirm the delivery before the deadline, or the supply contract ends.</ROCA_SupplyChain_AlertExplanation>
+  <ROCA_SupplyChain_AlertExplanation>Load {0}x {1} into the transport and confirm the delivery.</ROCA_SupplyChain_AlertExplanation>
   <ROCA_SupplyChain_FallbackIssuer>the garrison supply depot</ROCA_SupplyChain_FallbackIssuer>
   <ROCA_SupplyChain_BonusLetterLabel>Supply contract fulfilled</ROCA_SupplyChain_BonusLetterLabel>
   <ROCA_SupplyChain_BonusLetterText>Every delivery under the supply contract arrived on schedule. As promised, the depot has sent a bonus on top of the payments already made.</ROCA_SupplyChain_BonusLetterText>
@@ -56,7 +56,7 @@
 
   <!-- {0} = the staff officer's full name -->
   <ROCA_DocQuest_ArrivedLabel>Staff documents arrived</ROCA_DocQuest_ArrivedLabel>
-  <ROCA_DocQuest_ArrivedText1>The paperwork from {0} has arrived by drop pod near our trade beacons or the colony center. The command expects every document back intact.</ROCA_DocQuest_ArrivedText1>
+  <ROCA_DocQuest_ArrivedText1>The paperwork from {0} has arrived by drop pod near our trade beacons or the colony center.</ROCA_DocQuest_ArrivedText1>
   <ROCA_DocQuest_ArrivedText2>Sealed document cases have landed near our trade beacons. The covering note is signed by {0}: "Process, stamp, return. All of it."</ROCA_DocQuest_ArrivedText2>
   <ROCA_DocQuest_ArrivedText3>The garrison command's backlog has arrived. {0} asks that work begin as soon as possible: the staff section is already behind schedule.</ROCA_DocQuest_ArrivedText3>
 
@@ -73,7 +73,7 @@
 
   <!-- officer conferral -->
   <ROCA_Conferral_MenuLabel>{0} (conferred by headquarters)</ROCA_Conferral_MenuLabel>
-  <ROCA_Conferral_MenuDesc>Nobody in the colony outranks this rank, so nobody here can confer it. Choosing it asks the Defense Mobilization Command to send a senior officer: accept the quest, and hold the ceremony on the assembly ground once the officer has landed.</ROCA_Conferral_MenuDesc>
+  <ROCA_Conferral_MenuDesc>Nobody in the colony outranks this rank. Choosing it asks the Defense Mobilization Command to send a senior officer, who holds the ceremony on the assembly ground.</ROCA_Conferral_MenuDesc>
   <ROCA_Conferral_CannotArrange>Headquarters cannot send an officer right now.</ROCA_Conferral_CannotArrange>
   <ROCA_Conferral_NoGround>needs an assembly ground on this map</ROCA_Conferral_NoGround>
   <ROCA_Conferral_AlreadyScheduled>a conferral is already arranged</ROCA_Conferral_AlreadyScheduled>
@@ -83,7 +83,7 @@
   <ROCA_Conferral_Begin>Begin conferral: {0}</ROCA_Conferral_Begin>
   <ROCA_Conferral_BeginDesc>{0} from headquarters presides and confers the rank of {2} on {1} at the assembly ground. Choose who falls in to attend.</ROCA_Conferral_BeginDesc>
   <ROCA_Conferral_AlertLabel>Conferring officer waiting</ROCA_Conferral_AlertLabel>
-  <ROCA_Conferral_AlertDesc>{0} has come from headquarters to promote {1} and is waiting at the assembly ground.\n\nSelect {0} or the assembly ground to begin the ceremony. Time left: {2}.</ROCA_Conferral_AlertDesc>
+  <ROCA_Conferral_AlertDesc>{0} is waiting at the assembly ground to promote {1}. Time left: {2}.</ROCA_Conferral_AlertDesc>
   <ROCA_Conferral_ArrivingLabel>Conferring officer arriving</ROCA_Conferral_ArrivingLabel>
   <ROCA_Conferral_ArrivingText>The liaison transport carrying {0} ({1}) is coming in to land. {0} will walk to the assembly ground and wait there for {2}.\n\nSelect {0} or the assembly ground to begin the ceremony. The party can stay for {3}.</ROCA_Conferral_ArrivingText>
   <ROCA_Conferral_FailLabel>Conferral called off: {0}</ROCA_Conferral_FailLabel>

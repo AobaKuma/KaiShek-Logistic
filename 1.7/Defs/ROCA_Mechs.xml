@@ -306,7 +306,7 @@
   <ThingDef ParentName="ROCA_BaseCombatMech">
     <defName>ROCA_Mech_MGCarrier</defName>
     <label>machine gun carrier</label>
-    <description>An unmanned tracked vehicle that mounts a heavy machine gun, anti-tank guided missiles and light loitering munitions. Although it is only about half the size of a small car, its firepower and endurance threaten most targets on the battlefield.\n\nThe guided missiles and the loitering munitions each have their own internal magazine that must be loaded by hand: select a colonist and right-click the carrier to load it.</description>
+    <description>An unmanned tracked vehicle that mounts a heavy machine gun, anti-tank guided missiles and light loitering munitions. Although it is only about half the size of a small car, its firepower and endurance threaten most targets on the battlefield.\n\nThe guided missiles and the loitering munitions each have their own internal magazine that must be loaded by hand.</description>
     <statBases>
       <MoveSpeed>3.4</MoveSpeed>
       <ArmorRating_Sharp>0.60</ArmorRating_Sharp>

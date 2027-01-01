@@ -189,7 +189,7 @@ namespace ROCALogistic
             {
                 float left = DMCServiceAge.YearsLeft(h.pawn, h.rank);
                 chips.Add(new Chip("ROCA_Tab_ServiceAge".Translate(h.rank.maxServiceAge),
-                    "ROCA_Tab_ServiceAgeTip".Translate(h.rank.maxServiceAge, ROCARankUtil.YearsText(Mathf.Max(0f, left))))
+                    "ROCA_Tab_ServiceAgeTip".Translate(ROCARankUtil.YearsText(Mathf.Max(0f, left))))
                 {
                     color = left <= ROCA_DMCSettingsDef.Settings.serviceAgeWarnYears ? ColorLibrary.Orange : Color.white,
                 });

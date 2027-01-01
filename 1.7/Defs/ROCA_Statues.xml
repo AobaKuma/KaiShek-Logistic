@@ -44,7 +44,7 @@
   <ThingDef ParentName="ROCA_StatueBase">
     <defName>ROCA_Statue_ChiangKaiShek</defName>
     <label>statue of Chiang Kai-shek</label>
-    <description>A standing statue in a Zhongshan suit, smiling, with a walking cane at its side. There are plenty of scary stories about these, but at least this bronze no longer climbs down to walk around at night.\n\nIt can be uninstalled and moved, or moved whole by hand or with a pallet jack.</description>
+    <description>A standing statue in a Zhongshan suit, smiling, with a walking cane at its side. There are plenty of scary stories about these, but at least this bronze no longer climbs down to walk around at night.</description>
     <graphicData>
       <texPath>Things/Building/Art/ROCA/ChiangStatue</texPath>
       <!-- 搬運時不跟著車旋轉，保持直立 -->
@@ -84,7 +84,7 @@
   <ThingDef ParentName="ROCA_StatueBase">
     <defName>ROCA_Bust_ChiangKaiShek</defName>
     <label>bust of Chiang Kai-shek</label>
-    <description>A bust on a stone plinth, for units without the budget or the ceiling height for the standing statue. Wherever it is placed, it seems to be staring at someone.\n\nIt can be uninstalled and moved wherever you like.</description>
+    <description>A bust on a stone plinth, for units without the budget or the ceiling height for the standing statue. Wherever it is placed, it seems to be staring at someone.</description>
     <graphicData>
       <texPath>Things/Building/Art/ROCA/ChiangBust</texPath>
       <graphicClass>Graphic_Multi</graphicClass>

@@ -123,7 +123,7 @@
   <ThingDef ParentName="CrateBase">
     <defName>ROCA_WeaponCrate_T65Rifle</defName>
     <label>T65 rifle crate</label>
-    <description>A sealed shipping crate packed with ten T65 assault rifles. Open it to unpack the rifles.</description>
+    <description>A sealed shipping crate packed with ten T65 assault rifles.</description>
     <graphicData>
       <texPath>Things/Building/Misc/ROCA/Crates/Gun_Tiny</texPath>
       <graphicClass>Graphic_Multi</graphicClass>
@@ -166,7 +166,7 @@
   <ThingDef ParentName="CrateBase">
     <defName>ROCA_CargoContainer_Medium</defName>
     <label>supply container</label>
-    <description>A sealed military supply container. Unlock it to access the contents.</description>
+    <description>A sealed military supply container.</description>
     <thingClass>Fortified.Building_ListedContainer</thingClass>
     <size>(2,3)</size>
     <defaultPlacingRot>South</defaultPlacingRot>
@@ -257,7 +257,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>ROCA_AssemblyGround</defName>
     <label>assembly ground</label>
-    <description>A marked-out parade square where the unit's personnel orders are carried out: promotions, promotion ceremonies and discharges. Becomes available once the colony has at least one soldier.</description>
+    <description>A marked-out parade square where the unit's personnel orders are carried out: promotions, promotion ceremonies and discharges.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
     <size>(5,5)</size>

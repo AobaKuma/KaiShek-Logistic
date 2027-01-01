@@ -2,101 +2,101 @@
 <LanguageData>
 
   <ROCA_StorageCrate_Small.label>封存貨箱</ROCA_StorageCrate_Small.label>
-  <ROCA_StorageCrate_Small.description>封存的軍用貨箱，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Small.description>
+  <ROCA_StorageCrate_Small.description>封存的軍用貨箱，長期儲存中。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Small.description>
 
   <ROCA_StorageCrate_Medium.label>封存貨櫃</ROCA_StorageCrate_Medium.label>
-  <ROCA_StorageCrate_Medium.description>封存的軍用貨櫃，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Medium.description>
+  <ROCA_StorageCrate_Medium.description>封存的軍用貨櫃，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Medium.description>
 
   <ROCA_StorageCrate_Large.label>封存大型貨櫃</ROCA_StorageCrate_Large.label>
-  <ROCA_StorageCrate_Large.description>封存的軍用大型貨櫃，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨櫃被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Large.description>
+  <ROCA_StorageCrate_Large.description>封存的軍用大型貨櫃，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Large.description>
 
   <ROCA_StorageCrate_Tiny.label>封存小型貨箱</ROCA_StorageCrate_Tiny.label>
-  <ROCA_StorageCrate_Tiny.description>封存的軍用貨箱，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Tiny.description>
+  <ROCA_StorageCrate_Tiny.description>封存的軍用貨箱，長期儲存中。只能徒手推動。</ROCA_StorageCrate_Tiny.description>
 
   <ROCA_StorageCrate_Ammo_Tiny.label>封存彈藥罐組</ROCA_StorageCrate_Ammo_Tiny.label>
-  <ROCA_StorageCrate_Ammo_Tiny.description>封存並標示妥當的軍用彈藥，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Ammo_Tiny.description>
+  <ROCA_StorageCrate_Ammo_Tiny.description>封存並標示妥當的軍用彈藥，長期儲存中。只能徒手推動。</ROCA_StorageCrate_Ammo_Tiny.description>
 
   <ROCA_StorageCrate_Ammo_Small.label>封存彈藥箱</ROCA_StorageCrate_Ammo_Small.label>
-  <ROCA_StorageCrate_Ammo_Small.description>封存並標示妥當的軍用彈藥，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Ammo_Small.description>
+  <ROCA_StorageCrate_Ammo_Small.description>封存並標示妥當的軍用彈藥，長期儲存中。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Ammo_Small.description>
 
   <ROCA_StorageCrate_Ammo_Medium.label>封存彈藥箱堆</ROCA_StorageCrate_Ammo_Medium.label>
-  <ROCA_StorageCrate_Ammo_Medium.description>封存並標示妥當的軍用彈藥，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Ammo_Medium.description>
+  <ROCA_StorageCrate_Ammo_Medium.description>封存並標示妥當的軍用彈藥，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Ammo_Medium.description>
 
   <ROCA_StorageCrate_Gun_Tiny.label>封存短槍箱</ROCA_StorageCrate_Gun_Tiny.label>
-  <ROCA_StorageCrate_Gun_Tiny.description>上油後裝入木箱的制式步槍，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Gun_Tiny.description>
+  <ROCA_StorageCrate_Gun_Tiny.description>上油後裝入木箱的制式步槍，長期儲存中。只能徒手推動。</ROCA_StorageCrate_Gun_Tiny.description>
 
   <ROCA_StorageCrate_Gun_Small.label>封存步槍箱</ROCA_StorageCrate_Gun_Small.label>
-  <ROCA_StorageCrate_Gun_Small.description>上油後裝入木箱的制式步槍，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Gun_Small.description>
+  <ROCA_StorageCrate_Gun_Small.description>上油後裝入木箱的制式步槍，長期儲存中。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Gun_Small.description>
 
   <ROCA_StorageCrate_Gun_Medium.label>封存步槍箱堆</ROCA_StorageCrate_Gun_Medium.label>
-  <ROCA_StorageCrate_Gun_Medium.description>上油後裝入木箱的制式步槍，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Gun_Medium.description>
+  <ROCA_StorageCrate_Gun_Medium.description>上油後裝入木箱的制式步槍，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Gun_Medium.description>
 
   <ROCA_StorageCrate_Missile_Tiny.label>封存小型飛彈箱</ROCA_StorageCrate_Missile_Tiny.label>
-  <ROCA_StorageCrate_Missile_Tiny.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Missile_Tiny.description>
+  <ROCA_StorageCrate_Missile_Tiny.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。只能徒手推動。</ROCA_StorageCrate_Missile_Tiny.description>
 
   <ROCA_StorageCrate_Missile_Small.label>封存飛彈儲存箱</ROCA_StorageCrate_Missile_Small.label>
-  <ROCA_StorageCrate_Missile_Small.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Missile_Small.description>
+  <ROCA_StorageCrate_Missile_Small.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Missile_Small.description>
 
   <ROCA_StorageCrate_Missile_Medium.label>封存飛彈儲存箱堆</ROCA_StorageCrate_Missile_Medium.label>
-  <ROCA_StorageCrate_Missile_Medium.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Missile_Medium.description>
+  <ROCA_StorageCrate_Missile_Medium.description>裝在灰綠色塑膠模製箱內的飛彈，箱上附有濕度指示器，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Missile_Medium.description>
 
   <ROCA_StorageCrate_Instrument_Tiny.label>封存小型儀器箱</ROCA_StorageCrate_Instrument_Tiny.label>
-  <ROCA_StorageCrate_Instrument_Tiny.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Instrument_Tiny.description>
+  <ROCA_StorageCrate_Instrument_Tiny.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。只能徒手推動。</ROCA_StorageCrate_Instrument_Tiny.description>
 
   <ROCA_StorageCrate_Instrument_Small.label>封存儀器箱</ROCA_StorageCrate_Instrument_Small.label>
-  <ROCA_StorageCrate_Instrument_Small.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Instrument_Small.description>
+  <ROCA_StorageCrate_Instrument_Small.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Instrument_Small.description>
 
   <ROCA_StorageCrate_Instrument_Medium.label>封存儀器機櫃箱</ROCA_StorageCrate_Instrument_Medium.label>
-  <ROCA_StorageCrate_Instrument_Medium.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨箱被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Instrument_Medium.description>
+  <ROCA_StorageCrate_Instrument_Medium.description>裝在深灰色防震塑膠箱內的無線電與精密儀器，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Instrument_Medium.description>
 
 
 
   <ROCA_StorageCrate_Fuel_Tiny.label>封存燃料桶</ROCA_StorageCrate_Fuel_Tiny.label>
-  <ROCA_StorageCrate_Fuel_Tiny.description>一個裝滿車用燃料的鋼桶，長期儲存中。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Fuel_Tiny.description>
+  <ROCA_StorageCrate_Fuel_Tiny.description>一個裝滿車用燃料的鋼桶，長期儲存中。只能徒手推動。</ROCA_StorageCrate_Fuel_Tiny.description>
 
   <ROCA_StorageCrate_Fuel_Small.label>封存燃料雙桶</ROCA_StorageCrate_Fuel_Small.label>
-  <ROCA_StorageCrate_Fuel_Small.description>兩個綁在一起的鋼桶，裝滿車用燃料，長期儲存中。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Fuel_Small.description>
+  <ROCA_StorageCrate_Fuel_Small.description>兩個綁在一起的鋼桶，裝滿車用燃料，長期儲存中。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Fuel_Small.description>
 
   <ROCA_StorageCrate_Fuel_Medium.label>封存燃料四桶組</ROCA_StorageCrate_Fuel_Medium.label>
-  <ROCA_StorageCrate_Fuel_Medium.description>四個綁在一起的鋼桶，裝滿車用燃料，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Fuel_Medium.description>
+  <ROCA_StorageCrate_Fuel_Medium.description>四個綁在一起的鋼桶，裝滿車用燃料，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Fuel_Medium.description>
 
   <ROCA_StorageCrate_Fuel_Large.label>封存燃料罐櫃</ROCA_StorageCrate_Fuel_Large.label>
-  <ROCA_StorageCrate_Fuel_Large.description>固定在貨櫃框架裡的燃料罐，長期儲存中。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Fuel_Large.description>
+  <ROCA_StorageCrate_Fuel_Large.description>固定在貨櫃框架裡的燃料罐，長期儲存中。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Fuel_Large.description>
 
   <ROCA_StorageCrate_Chemical_Tiny.label>封存化學品桶</ROCA_StorageCrate_Chemical_Tiny.label>
-  <ROCA_StorageCrate_Chemical_Tiny.description>一個裝著化學品的鋼桶，長期儲存中。標籤上只寫了一組編號。不可拆裝，要整個搬移（只能徒手推動），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Chemical_Tiny.description>
+  <ROCA_StorageCrate_Chemical_Tiny.description>一個裝著化學品的鋼桶，長期儲存中。標籤上只寫了一組編號。只能徒手推動。</ROCA_StorageCrate_Chemical_Tiny.description>
 
   <ROCA_StorageCrate_Chemical_Small.label>封存化學品雙桶</ROCA_StorageCrate_Chemical_Small.label>
-  <ROCA_StorageCrate_Chemical_Small.description>兩個綁在一起的化學品鋼桶，長期儲存中。標籤上只寫了一組編號。不可拆裝，要整個搬移（可以徒手推動或用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Chemical_Small.description>
+  <ROCA_StorageCrate_Chemical_Small.description>兩個綁在一起的化學品鋼桶，長期儲存中。標籤上只寫了一組編號。可以徒手推動，或用手動油壓拖板車搬移。</ROCA_StorageCrate_Chemical_Small.description>
 
   <ROCA_StorageCrate_Chemical_Medium.label>封存化學品四桶組</ROCA_StorageCrate_Chemical_Medium.label>
-  <ROCA_StorageCrate_Chemical_Medium.description>四個綁在一起的化學品鋼桶，長期儲存中。標籤上只寫了一組編號。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Chemical_Medium.description>
+  <ROCA_StorageCrate_Chemical_Medium.description>四個綁在一起的化學品鋼桶，長期儲存中。標籤上只寫了一組編號。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Chemical_Medium.description>
 
   <ROCA_StorageCrate_Chemical_Large.label>封存化學品罐櫃</ROCA_StorageCrate_Chemical_Large.label>
-  <ROCA_StorageCrate_Chemical_Large.description>固定在貨櫃框架裡的化學品罐，長期儲存中。標籤上只寫了一組編號。不可拆裝，要整個搬移（只能用手動油壓拖板車搬移），而且只能放在貨盤上。在物主收回前，必須存放在符合儲存標準的倉庫內；貨物被摧毀會導致儲存命令失敗。</ROCA_StorageCrate_Chemical_Large.description>
+  <ROCA_StorageCrate_Chemical_Large.description>固定在貨櫃框架裡的化學品罐，長期儲存中。標籤上只寫了一組編號。只能用手動油壓拖板車搬移。</ROCA_StorageCrate_Chemical_Large.description>
 
   <!-- 裝卸場 -->
   <ROCA_LoadingDock.label>裝卸場</ROCA_LoadingDock.label>
-  <ROCA_LoadingDock.description>在地面劃出九格見方的裝卸平台，嵌有降落燈：一側標著 H 的是降落坪，另外六個格位是待運區。平台可以走過，也可以放置貨物與貨盤。降落坪淨空且上方沒有屋頂時，前來收貨的聯絡運輸機會降落在這裡。運輸機停在坪上時，裝卸班會從待運區把它要的貨物裝上機：把貨物送到待運區就好，不必有人扛上機。</ROCA_LoadingDock.description>
+  <ROCA_LoadingDock.description>在地面劃出九格見方的裝卸平台，不妨礙通行。標著 H 的是降落坪，另外六個格位是待運區。\n\n降落坪淨空且上方沒有屋頂時，來收貨的聯絡運輸機會降落在這裡，裝卸班會把待運區裡它要的貨物裝上機。</ROCA_LoadingDock.description>
 
   <!-- 貨盤與拖板車 -->
   <ROCA_Pallet_Small.label>小型貨盤</ROCA_Pallet_Small.label>
-  <ROCA_Pallet_Small.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。</ROCA_Pallet_Small.description>
+  <ROCA_Pallet_Small.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。倉儲貨箱要整個放在同一塊貨盤上。</ROCA_Pallet_Small.description>
   <ROCA_Pallet_Medium.label>貨盤</ROCA_Pallet_Medium.label>
-  <ROCA_Pallet_Medium.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。</ROCA_Pallet_Medium.description>
+  <ROCA_Pallet_Medium.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。倉儲貨箱要整個放在同一塊貨盤上。</ROCA_Pallet_Medium.description>
   <ROCA_Pallet_Large.label>大型貨盤</ROCA_Pallet_Large.label>
-  <ROCA_Pallet_Large.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。</ROCA_Pallet_Large.description>
+  <ROCA_Pallet_Large.description>堅固的木製貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。倉儲貨箱要整個放在同一塊貨盤上。</ROCA_Pallet_Large.description>
   <ROCA_PalletPlastic_Small.label>小型塑膠貨盤</ROCA_PalletPlastic_Small.label>
-  <ROCA_PalletPlastic_Small.description>一體成形的塑膠貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。沒有木刺，不吸水，一擦就乾淨，有助於維持倉庫整潔，也比木製貨盤耐用，但是容易燒起來，而且只要還在燃燒就會不斷放出毒煙。\n\n封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。\n\n無法自行製造，只能向商人購買或由任務獎勵取得。可以拆下搬走。</ROCA_PalletPlastic_Small.description>
+  <ROCA_PalletPlastic_Small.description>一體成形的塑膠貨盤。不吸水，一擦就乾淨，有助於維持倉庫整潔，也比木製貨盤耐用；但容易燃燒，燃燒時會不斷放出毒煙。\n\n倉儲貨箱要整個放在同一塊貨盤上。無法自行製造，只能購買或由任務取得。</ROCA_PalletPlastic_Small.description>
   <ROCA_PalletPlastic_Medium.label>塑膠貨盤</ROCA_PalletPlastic_Medium.label>
-  <ROCA_PalletPlastic_Medium.description>一體成形的塑膠貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。沒有木刺，不吸水，一擦就乾淨，有助於維持倉庫整潔，也比木製貨盤耐用，但是容易燒起來，而且只要還在燃燒就會不斷放出毒煙。\n\n封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。\n\n無法自行製造，只能向商人購買或由任務獎勵取得。可以拆下搬走。</ROCA_PalletPlastic_Medium.description>
+  <ROCA_PalletPlastic_Medium.description>一體成形的塑膠貨盤。不吸水，一擦就乾淨，有助於維持倉庫整潔，也比木製貨盤耐用；但容易燃燒，燃燒時會不斷放出毒煙。\n\n倉儲貨箱要整個放在同一塊貨盤上。無法自行製造，只能購買或由任務取得。</ROCA_PalletPlastic_Medium.description>
   <ROCA_PalletPlastic_Large.label>大型塑膠貨盤</ROCA_PalletPlastic_Large.label>
-  <ROCA_PalletPlastic_Large.description>一體成形的塑膠貨盤，讓貨物不直接接觸地面，底下留有拖板車牙叉的空間。沒有木刺，不吸水，一擦就乾淨，有助於維持倉庫整潔，也比木製貨盤耐用，但是容易燒起來，而且只要還在燃燒就會不斷放出毒煙。\n\n封存的倉儲貨箱只能放在貨盤上，而且要整個落在同一塊貨盤上。較大的貨盤可以放好幾個小貨箱。\n\n無法自行製造，只能向商人購買或由任務獎勵取得。可以拆下搬走。</ROCA_PalletPlastic_Large.description>
+  <ROCA_PalletPlastic_Large.description>一體成形的塑膠貨盤。不吸水，一擦就乾淨，有助於維持倉庫整潔，也比木製貨盤耐用；但容易燃燒，燃燒時會不斷放出毒煙。\n\n倉儲貨箱要整個放在同一塊貨盤上。無法自行製造，只能購買或由任務取得。</ROCA_PalletPlastic_Large.description>
   <ROCA_PalletJack.label>手動油壓拖板車</ROCA_PalletJack.label>
-  <ROCA_PalletJack.description>用手柄打壓的油壓拖板車。牙叉伸進貨盤，把貨物頂起到剛好離開貨盤的高度。需要搬移倉儲貨箱時，殖民者會自己去取車，用完再停好。\n\n大型貨箱（2×2 以上）一定要有拖板車才能搬。較小的貨箱可以徒手推，但用拖板車比較快。\n\n用完會停到最近的空停放點；沒有停放點就停回原處。</ROCA_PalletJack.description>
+  <ROCA_PalletJack.description>用手柄打壓的油壓拖板車。牙叉伸進貨盤，把貨物頂起到剛好離開貨盤的高度。殖民者搬移倉儲貨箱時會自己去取車。\n\n大型貨箱（2×2 以上）一定要有拖板車才能搬，較小的用拖板車也比較快。用完會停到最近的空停放點，沒有就停回原處。</ROCA_PalletJack.description>
   <ROCA_PalletJackSpot.label>拖板車停放點</ROCA_PalletJackSpot.label>
   <ROCA_PalletJackSpot.description>標出殖民者用完拖板車後停放的位置。拖板車會朝停放點的方向停好。</ROCA_PalletJackSpot.description>
   <ROCA_FireDivisionSign.label>火災危險等級牌</ROCA_FireDivisionSign.label>
-  <ROCA_FireDivisionSign.description>讓消防人員知道倉庫裡的貨物燒起來會怎樣的告示牌。會顯示牆後房間裡最危險貨物的火災危險等級；牆後沒有這類貨物時，改看牌子所在的房間。\n\n1：整批同時爆炸\n2：陸續爆炸，破片四散\n3：猛烈燃燒\n4：會起火，但沒有明顯的爆炸\n\n只能掛在牆的南面。</ROCA_FireDivisionSign.description>
+  <ROCA_FireDivisionSign.description>讓消防人員知道倉庫裡的貨物燒起來會怎樣的告示牌，顯示牆後房間裡最危險貨物的火災危險等級；牆後沒有這類貨物時，改看牌子所在的房間。\n\n1：整批同時爆炸\n2：陸續爆炸，破片四散\n3：猛烈燃燒\n4：會起火，但沒有明顯的爆炸</ROCA_FireDivisionSign.description>
   <ROCA_StorageCrateIncoming.label>封存貨物（空投中）</ROCA_StorageCrateIncoming.label>
 </LanguageData>

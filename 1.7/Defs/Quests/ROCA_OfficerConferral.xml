@@ -27,7 +27,7 @@
 
         <li>questVisit->[asker_nameFull] ([askerRank]) will fly in by liaison transport with [escortCount] escorts and preside over the ceremony on our assembly ground.</li>
 
-        <li>questStart->Once [asker_nameDef] has landed, select [asker_objective] or the assembly ground to begin. The party can stay for [stayPeriod].</li>
+        <li>questStart->The party can stay for [stayPeriod].</li>
 
         <li>questWarning->The party is under our protection while it is here. If the colony turns on it, headquarters will pull support from our front.</li>
 

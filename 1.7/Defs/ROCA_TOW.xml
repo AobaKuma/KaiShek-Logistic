@@ -22,7 +22,7 @@
   <ThingDef ParentName="BaseArtilleryBuilding">
     <defName>ROCA_Turret_TOW</defName>
     <label>TOW missile launcher</label>
-    <description>A launch platform for wire-guided anti-tank missiles. An infantryman can pick it up and carry it on the back, folded with its tripod.\n\nThe tandem warhead goes straight through reactive armor. The missile needs a clear line of sight to the target and cannot hit targets that are too close. Only one missile can be loaded at a time.</description>
+    <description>A launch platform for wire-guided anti-tank missiles. It folds up to be carried on the back.\n\nThe tandem warhead goes straight through reactive armor. It needs a clear line of sight, cannot hit targets that are too close, and holds one missile.</description>
     <techLevel>Industrial</techLevel>
     <uiIconPath>Things/Building/Security/ROCA/TOW_IconMenu</uiIconPath>
     <graphicData>
@@ -102,7 +102,7 @@
   <ThingDef ParentName="ApparelNoQualityBase">
     <defName>ROCA_Apparel_TOW</defName>
     <label>TOW missile launcher (folded)</label>
-    <description>A launch platform for wire-guided anti-tank missiles, folded with its tripod to be carried on an infantryman's back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell, and pick it up again afterwards.\n\nThe tandem warhead goes straight through reactive armor. The missile needs a clear line of sight to the target and cannot hit targets that are too close. Only one missile can be loaded at a time.</description>
+    <description>A launch platform for wire-guided anti-tank missiles, folded with its tripod to be carried on an infantryman's back. It is heavy and slows its bearer. A drafted soldier can set it up on an adjacent cell.\n\nThe tandem warhead goes straight through reactive armor. It needs a clear line of sight, cannot hit targets that are too close, and holds one missile.</description>
     <descriptionHyperlinks>
       <ThingDef>ROCA_Turret_TOW</ThingDef>
     </descriptionHyperlinks>

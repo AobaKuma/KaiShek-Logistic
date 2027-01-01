@@ -68,6 +68,14 @@ namespace ROCALogistic
         /// <summary>Total merit earned from missions. Never spent; levels only check thresholds.</summary>
         public int merit;
 
+        /// <summary>
+        /// Merit still to be spent, on replacements (<see cref="WorldComponent_DMCExchange"/>) and stored cargo (StoragePurchase.cs). Earned together with
+        /// <see cref="merit"/>, but merit the colony was merely granted with a starting level does not count.
+        /// </summary>
+        private int spendableMerit;
+
+        public int SpendableMerit => spendableMerit;
+
         /// <summary>Supply disruption (front event): attrition ×1.3 and donations count ×1.5 until this tick.</summary>
         public int supplyDisruptedUntilTick = -1;
 
@@ -660,11 +668,12 @@ namespace ROCALogistic
             ROCA_CooperationLevelDef next = NextLevel;
             bool wasReady = next != null && merit >= next.meritRequired;
             merit += amount;
+            spendableMerit += amount;
             AddLog(0f, "ROCA_DMC_Log_Merit".Translate(reason, amount));
             if (next != null && !wasReady && merit >= next.meritRequired)
             {
                 Find.LetterStack.ReceiveLetter("ROCA_DMC_LevelReadyLabel".Translate(),
-                    "ROCA_DMC_LevelReadyText".Translate(LevelLabel(next), MonthlyDecay.ToString("0"), MonthlyDecayAt(next).ToString("0")),
+                    "ROCA_DMC_LevelReadyText".Translate(LevelLabel(next)),
                     LetterDefOf.PositiveEvent);
             }
         }
@@ -678,7 +687,15 @@ namespace ROCALogistic
             }
             amount = Mathf.Min(amount, merit);
             merit -= amount;
+            spendableMerit = Mathf.Max(0, spendableMerit - amount);
             AddLog(0f, "ROCA_DMC_Log_MeritLost".Translate(reason, amount));
+        }
+
+        /// <summary>Pays for soldiers or cargo. The total that the cooperation level goes by stays as it is.</summary>
+        public void SpendMerit(int amount, string reason)
+        {
+            spendableMerit = Mathf.Max(0, spendableMerit - amount);
+            AddLog(0f, "ROCA_DMC_Log_MeritSpent".Translate(reason, amount));
         }
 
         /// <summary>Raises the cooperation level by one. Irreversible; attrition rises with it.</summary>
@@ -800,6 +817,7 @@ namespace ROCALogistic
             // §4.4: the client is gone, so its orders end without counting as the player's failure.
             WorldComponent_DMCMissions.Get?.Notify_Collapsed();
             WorldComponent_DMCSupply.Get?.Notify_Collapsed();
+            WorldComponent_DMCExchange.Get?.Notify_Collapsed();
             PendingReorganization?.Cancel();
             if (ROCALogisticMod.Settings.dmcRemnants)
             {
@@ -834,6 +852,8 @@ namespace ROCALogistic
             Scribe_Collections.Look(ref log, "log", LookMode.Deep);
             Scribe_Defs.Look(ref level, "level");
             Scribe_Values.Look(ref merit, "merit");
+            // Saves from before the exchange: everything earned so far can be spent.
+            Scribe_Values.Look(ref spendableMerit, "spendableMerit", merit, forceSave: true);
             LookOptionalDef(ref echelon, "echelon");
             LookOptionalDef(ref unitType, "unitType");
             ExposeFormation();
@@ -900,6 +920,7 @@ namespace ROCALogistic
             c.hintSent = false;
             c.level = null;
             c.merit = 0;
+            c.spendableMerit = 0;
             c.echelon = null;
             c.unitType = null;
             PendingReorganization?.Cancel();

@@ -17,5 +17,4 @@
   <ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.label.slateRef>任務過期：[resolvedQuestName]</ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.label.slateRef>
   <ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.text.slateRef>求救信標已經沉寂，無人軍團先找到了飛行員。任務「[resolvedQuestName]」已過期。</ROCA_DMC_M11_PilotRescue.root.nodes.7.node.nodes.0.text.slateRef>
 
-  <ROCA_DMC_M11_PilotRescue.modExtensions.0.label>飛行員搜救</ROCA_DMC_M11_PilotRescue.modExtensions.0.label>
 </LanguageData>

@@ -28,7 +28,7 @@
    → 調整各品項數量（上限＝依人數計算的配額）→ 確認
    → 扣用本期申請、開始 30 天冷卻、排定 7～15 天後的送達時間
    → 到期：貨櫃空投到據點，寄出送達信件
-   → 殖民者安裝貨櫃 → 打開 → 裝備掉落在旁邊
+   → 殖民者打開（可先整箱搬移）→ 裝備掉落在旁邊
 ```
 
 - 冷卻從**送出申請時**起算。最長送達時間 15 天小於冷卻 30 天，所以同時最多只有一批在途。
@@ -404,8 +404,8 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 新增 `ROCA_SupplyCrate_Small／Medium／Large`：
 
-- 貼圖、尺寸、重量、耐久與 `ROCA_StorageCrate_*` 一致，皆可拆裝（`MinifiedThing`）。
-- `thingClass` 用 `Building_ROCASupplyCrate`，繼承原版 `Building_Crate`，未安裝時被毀會掉出內容物（原版會連內容一起消失）：它有 `ThingOwner`，可用原版「打開」指令，並會存檔內容物。
+- 貼圖、尺寸、重量、耐久與 `ROCA_StorageCrate_*` 一致，同樣不可拆裝；用 `Fortified.CompRelocatable` 整箱搬移（小型可徒手，中、大型要拖板車），但不必放在貨盤上。
+- `thingClass` 用 `Building_ROCASupplyCrate`，繼承原版 `Building_Crate`：它有 `ThingOwner`，可用原版「打開」指令，並會存檔內容物。
 - 不掛 `CompROCAStoredCargo`。不使用 `CompProperties_LootSpawn`，內容由程式放入。
 - 空箱可拆解回收少量鋼鐵。
 
@@ -423,7 +423,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 1. `ThingMaker.MakeThing(crateDef)`，設為玩家陣營。
 2. 逐件生成裝備、設定品質，以 `TryAcceptThing` 放入。
-3. `MakeMinified()`，再以 `DropCellFinder.TradeDropSpot` 與 `DropPodUtility.DropThingsNear` 空投。
+3. 在 `DropCellFinder.TradeDropSpot` 附近以 `ROCACrates.TryFindLanding`（避開貨盤）選一塊露天空地，用 `ROCA_StorageCrateIncoming` 空投，落地就是建築。
 4. 寄出附內容清單與落點的信件。
 
 裝備在送達時才生成；在途只存品項與數量，避免存檔裡留著無人持有的 Thing。
@@ -557,7 +557,7 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 |---|---|---|
 | S0 | 編制層級與部隊類型 Def；先做步兵、火力、憲兵、特勤（裝備已齊全）；「編制」分頁介面 | 條件判定正確，可升級、改編並存讀檔 |
 | S1 | 補給狀態、配額、申請與冷卻、Dev 動作 | 可用 Dev 動作申請，存讀檔後狀態不變 |
-| S2 | 補給貨櫃與空投 | 送達、安裝、打開後，品項與數量正確 |
+| S2 | 補給貨櫃與空投 | 送達、打開後，品項與數量正確 |
 | S3 | 介面、信件、三語言文字 | 可由通訊台走完整個流程 |
 | S4 | 迫砲連：便攜式迫砲與 CE 補丁 | 可攜帶、部署、射擊、拾起，並能由補給取得 |
 | S5 | 防空連：複製刺針與雷達 | 不啟用 DMSE 時，能擊落敵方空投 |
@@ -569,8 +569,8 @@ CE 會把砲彈歸為可捐贈的彈藥，而砲彈沒有品質，品質限制�
 
 **實作前要確認：**
 
-1. 內含物品的 `Building_Crate` 經拆裝後內容物會保留，也會寫入存檔；完整讀檔重進遊戲尚未測 `[UNVERIFIED]`。
-2. 未安裝的貨櫃被摧毀時，原版會讓內容物消失；已用 `Building_ROCASupplyCrate` 改為掉落。
+1. `Building_Crate` 的內容物會寫入存檔；完整讀檔重進遊戲尚未測 `[UNVERIFIED]`。
+2. 舊存檔裡已打包的貨櫃無法再安裝，由 `WorldComponent_DMCSupply.SetDownPacked` 在讀檔後原地放下；還在商隊或空投艙裡的，落到地圖上後每小時檢查一次。
 3. `Building_Crate` 改用 `BuildingBase` 而非 `CrateBase` 作父項時，不需互動格即可由殖民者打開；開箱音效已補上。
 4. 已收起的迫砲與步行框架可放進貨櫃，取出後完好。
 5. 迫砲拾起時，已裝填的砲彈會保留。

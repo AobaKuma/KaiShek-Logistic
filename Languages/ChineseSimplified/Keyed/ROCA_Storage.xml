@@ -20,7 +20,7 @@
   <ROCA_Storage_DescPickup>须在 {0} 内把货物交给运输机。</ROCA_Storage_DescPickup>
   <ROCA_Storage_DescIntegrity>平均货物完整度：{0}（需要 {1}）。</ROCA_Storage_DescIntegrity>
   <ROCA_Storage_ArrivedLabel>货箱抵达</ROCA_Storage_ArrivedLabel>
-  <ROCA_Storage_ArrivedText>{6}的 {0} 个{1}已经抵达。在 {2} 天内保管好它们，直到运输机前来取货。\n\n你有 {8} 小时可以安置货箱。存放的地方需要：\n{4}\n\n{9}</ROCA_Storage_ArrivedText>
+  <ROCA_Storage_ArrivedText>{6}的 {0} 个{1}已经抵达。在 {2} 天内保管好它们，直到运输机前来取货。\n\n你有 {8} 小时可以安置货箱。存放的地方需要：\n{4}</ROCA_Storage_ArrivedText>
   <ROCA_Storage_Warning>你保管的货物没有存放妥当，正在逐渐损坏。</ROCA_Storage_Warning>
   <ROCA_Storage_PickupLabel>联络运输机抵达</ROCA_Storage_PickupLabel>
   <ROCA_Storage_PickupText>联络运输机已经抵达，准备收回 {0} 个{1}。它将在 {2} 天后起飞，在这之前请将所有货箱装载完毕。</ROCA_Storage_PickupText>
@@ -40,14 +40,14 @@
   <ROCA_Storage_InspectionLabel>督察抵达</ROCA_Storage_InspectionLabel>
   <ROCA_Storage_InspectionText>{5}的督察{0}已经抵达，将停留 {1} 天查看货物。\n\n如果货物大部分时间都存放妥当，督察会协助整理货箱，完整度提高 {3}。否则督察会拆箱检查，完整度降低 {4}。\n\n如果{0}死亡，任务就会失败。</ROCA_Storage_InspectionText>
   <ROCA_Storage_InspectionPassLabel>督察很满意</ROCA_Storage_InspectionPassLabel>
-  <ROCA_Storage_InspectionPassText>督察找不到可以抱怨的地方，看起来有些失望。\n\n每个货箱的完整度提高 {2}，目前平均为 {3}。</ROCA_Storage_InspectionPassText>
+  <ROCA_Storage_InspectionPassText>督察找不到可以抱怨的地方，看起来有些失望。\n\n货箱的平均完整度目前为 {3}。</ROCA_Storage_InspectionPassText>
   <ROCA_Storage_InspectionFailLabel>督察不满意</ROCA_Storage_InspectionFailLabel>
-  <ROCA_Storage_InspectionFailText>督察拆开了每一个货箱，然后没有完全装回去。\n\n每个货箱的完整度降低 {2}，目前平均为 {3}。</ROCA_Storage_InspectionFailText>
+  <ROCA_Storage_InspectionFailText>督察拆开了每一个货箱，然后没有完全装回去。\n\n货箱的平均完整度目前为 {3}。</ROCA_Storage_InspectionFailText>
   <ROCA_Storage_FailInspector>{0}的督察死在你的殖民地。{0}不打算再派另一个。</ROCA_Storage_FailInspector>
   <ROCA_Storage_CertifiedLabel>可靠的仓库</ROCA_Storage_CertifiedLabel>
   <ROCA_Storage_CertifiedText>督察的报告已经送回{0}。内容只有一行：“有屋顶，有地板，没有老鼠。”\n\n{0}今后仍会把货物交给你保管，包括其他仓库不愿意收的那些，但不会每次都派督察前来。</ROCA_Storage_CertifiedText>
   <ROCA_Storage_SpoilingAlertLabel>货物正在损坏</ROCA_Storage_SpoilingAlertLabel>
-  <ROCA_Storage_SpoilingAlertText>这些货箱的存放条件不符，里面的货物正在逐渐损坏：\n{0}\n\n将它们搬到符合条件的货盘上，或改善存放的房间。\n\n（选择货箱可以查看缺少的条件。）</ROCA_Storage_SpoilingAlertText>
+  <ROCA_Storage_SpoilingAlertText>这些货箱的存放条件不符，里面的货物正在逐渐损坏：\n{0}\n\n将它们搬到符合条件的货盘上，或改善存放的房间。</ROCA_Storage_SpoilingAlertText>
   <ROCA_Storage_SpoilingAlertLine>{0}（完整度 {1}）</ROCA_Storage_SpoilingAlertLine>
 
   <!-- 货盘与搬移 -->
@@ -74,9 +74,9 @@
   <ROCA_Dock_PadSoft>降落坪有地面太软，运输机停不住</ROCA_Dock_PadSoft>
   <ROCA_Dock_PadRoofed>降落坪上方有屋顶</ROCA_Dock_PadRoofed>
   <ROCA_Dock_PadOccupied>{0}挡住了降落坪</ROCA_Dock_PadOccupied>
-  <ROCA_Dock_PadClear>降落坪净空：联络运输机会降落在这里。</ROCA_Dock_PadClear>
+  <ROCA_Dock_PadClear>降落坪净空</ROCA_Dock_PadClear>
   <ROCA_Dock_PadBlocked>降落坪受阻：{0}。</ROCA_Dock_PadBlocked>
-  <ROCA_Dock_Loading>运输机在坪上：已装 {0} / {1} {2}。装卸班会从待运区装上要求的货物。</ROCA_Dock_Loading>
+  <ROCA_Dock_Loading>运输机在坪上：已装 {0} / {1} {2}。</ROCA_Dock_Loading>
   <ROCA_Dock_Loaded>已装机：{0}</ROCA_Dock_Loaded>
 
   <!-- 货物的危险标签 -->
@@ -100,7 +100,7 @@
   <ROCA_Hazard_LeakingMessage>{0}受损，正在散发毒气。</ROCA_Hazard_LeakingMessage>
   <ROCA_Hazard_UnstableMessage>{0}严重受损，随时可能爆炸。</ROCA_Hazard_UnstableMessage>
   <ROCA_Hazard_AlertLabel>危险货物</ROCA_Hazard_AlertLabel>
-  <ROCA_Hazard_AlertText>这些货箱正在威胁附近的殖民者：\n{0}\n\n修理受损的货箱。锈蚀的货箱必须先移到较凉的地方，否则修好后仍会继续受损。\n\n（殖民者只会修理居住区内的货箱。）</ROCA_Hazard_AlertText>
+  <ROCA_Hazard_AlertText>这些货箱正在威胁附近的殖民者：\n{0}\n\n修理受损的货箱。锈蚀的货箱必须先移到较凉的地方，否则修好后仍会继续受损。</ROCA_Hazard_AlertText>
   <ROCA_Hazard_AlertLine>{0}（{1}）</ROCA_Hazard_AlertLine>
   <ROCA_Storage_SurveyTooWarm>放得下这些货箱的货盘都高于 {0}，货物会在那里锈蚀。</ROCA_Storage_SurveyTooWarm>
 
@@ -113,4 +113,14 @@
   <ROCA_FireDivision_Cargo>依据货物：{0}</ROCA_FireDivision_Cargo>
   <ROCA_FireDivision_None>空白：这里没有需要分级的货物</ROCA_FireDivision_None>
   <ROCA_FireDivision_SouthFaceOnly>只能挂在墙的南面。</ROCA_FireDivision_SouthFaceOnly>
+
+  <!-- Cargo offered for merit when the storage period ends -->
+  <ROCA_Storage_DescOffer>对方询问是否认购货物（{1} 战功），{0}内未答复即派运输机收回。</ROCA_Storage_DescOffer>
+  <ROCA_Storage_PurchaseLabel>认购仓储货物</ROCA_Storage_PurchaseLabel>
+  <ROCA_Storage_PurchaseText>储存期已满。{0}清点账目后发现，把这批货物留给我们，比派运输机来收还省事。\n\n只要付出 {3} 点战功，{1} 个{2}就归我们所有，留在原地使用。没有人记得里面确切装了什么，打开才会知道。\n\n认购后这次仓储即告完成，奖励照给。{5}内未答复即视为不认购。\n\n可用战功：{4}</ROCA_Storage_PurchaseText>
+  <ROCA_Storage_PurchaseAccept>认购（{0} 战功）</ROCA_Storage_PurchaseAccept>
+  <ROCA_Storage_PurchaseDecline>不认购，派运输机来</ROCA_Storage_PurchaseDecline>
+  <ROCA_Storage_Purchased>已用 {0} 点战功认购仓储货物。货箱现在归我们所有，可以打开。</ROCA_Storage_Purchased>
+  <ROCA_Storage_PurchasedInspect>已认购，内容未知。打开即可取出货物。</ROCA_Storage_PurchasedInspect>
+  <ROCA_Storage_PurchaseOpened>打开{0}：{1}</ROCA_Storage_PurchaseOpened>
 </LanguageData>

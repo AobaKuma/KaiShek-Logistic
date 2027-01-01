@@ -5,7 +5,7 @@
   <ThingDef ParentName="ApparelMakeableBase">
     <defName>ROCA_Apparel_RadioBackpack</defName>
     <label>man-pack radio</label>
-    <description>A back-mounted field radio set. Worn, it acts as a mobile orbital trade beacon - goods stacked nearby can be sold to orbital traders - and lets the operator open the comms menu from anywhere to hail factions and trade ships.\n\nOccupies the utility slot.</description>
+    <description>A back-mounted field radio set. Worn, it acts as a mobile orbital trade beacon and can hail factions and trade ships from anywhere.</description>
     <techLevel>Industrial</techLevel>
     <recipeMaker>
       <researchPrerequisite>ROCA_FieldComms</researchPrerequisite>

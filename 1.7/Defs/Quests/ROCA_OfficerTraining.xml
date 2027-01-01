@@ -92,7 +92,7 @@
         <li>questExplain->A liaison transport will collect [trainee_nameDef] for a [trainingDays]-day [courseName]. Rations, quarters and medical care are on the command's account.</li>
         <li>questExplain->[asker_nameDef] will send a liaison transport to take [trainee_nameDef] to the training camp for [trainingDays] days of the [courseName].</li>
 
-        <li>questCredit->The course brings no promotion, but every day of it counts twice toward the time in rank. It can be attended once in each rank.</li>
+        <li>questCredit->Every day of the course counts twice toward the time in rank.</li>
 
         <li>questBoarding->Once we accept, [trainee_nameDef] must board the transport within two days, or the course seat goes to someone else.</li>
 

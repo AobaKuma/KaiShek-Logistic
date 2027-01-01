@@ -46,7 +46,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `40_DMC_Unit_Platoon` / `41_DMC_Unit_Brigade` | 「編制」分頁：排級步兵；旅級並選取憲兵連（`-Only unit`） |
 | `42_DMC_Enlist_Issue` / `43_Enlist_Issue_Dropped` | 入伍視窗的配發說明；空投下來的迷彩 BDU 與小帽（`-Only supply`） |
 | `44`～`46_DMC_Supply_*` | 「補給申請」分頁：等級 1 鎖定、選取中、運送中 |
-| `47` / `48_SupplyCrate_*` | 補給貨櫃：未安裝、已安裝 |
+| `48_SupplyCrate_Landed` / `48b_SupplyCrate_Jack` | 補給貨櫃：空投落地、用拖板車搬移 |
 | `50`～`53_*Mortar*` | 迫砲連：編制與補給分頁、收起與架設的 81mm 迫砲（`-Only mortar`） |
 | `56`～`59_*` | 防空連：編制與補給分頁、刺針瞄準與發射，`58b_Radar` 為架設與收起的步兵搜索雷達（`-Only airdefense`） |
 | `61`～`63_*` | 裝甲連：編制與補給分頁、駕駛中的復仇者（`-Only armor -Exosuit`） |
@@ -87,6 +87,7 @@ powershell -ExecutionPolicy Bypass -File Source\AutoTest\run_autotest.ps1
 | `97d`、`97e_FNMAG_*` | FN MAG：收在背包時的架設按鈕、架設射擊；另檢查存讀檔、收回同一把槍、拆除還槍（`-Only fnmag`，可加 `-CombatExtended`） |
 | `98_T91GMG_Worn`、`98a`～`98c` | T91 榴彈機槍：背負（五種體型、四個方向）、背著、架設射擊、朝北與朝西（`-Only t91`，可加 `-CombatExtended`） |
 | `72`～`80_*` | 守備、衛生、化學兵、保修連：編制與補給分頁、大面積煙幕（`-Only services`） |
+| `140_Supply_Soldiers_Poor`～`146_Purchase_Opened` | 「補給申請」的兵員表單（戰功不足、可申請、運送中）、搭運輸機報到的步兵、倉儲貨物的認購信、認購後的貨箱與打開後；另檢查拒絕與逾時、各種貨箱的平均市價、合作等級不受影響、存讀檔（`-Only exchange`，可加 `-CombatExtended`，程式在 `AutoTest.Exchange.cs`） |
 | `54` / `55_*Attached` | 配屬排：編制分頁與合併後的補給清單（`-Only formation`） |
 | `120_Aviation_*`～`123_Aviation_Standby` | 高空勤務中隊與空運支援中隊：編制分頁、選點時的機身虛影（可降落與不可降落）、六名涼山特勤隊員下機、待命的運輸機；另測起飛後組成遠行隊、降落到另一張地圖、遣返與冷卻天數（`-Only aviation`，程式在 `AutoTest.Aviation.cs`） |
 | `125_Freight_Loaded`、`126_Freight_Dock_*`、`127_Freight_Takeoff`、`128_Freight_Platform_*`、`129_Freight_Platform_EdgeOfScreen` | 供應合約的交付：聯絡運輸機降落、搬運上機、9×9 裝卸場朝四個方向時的停放與裝載，舊存檔桅杆轉成平台、逾期離開與被摧毀（`-Only freight`，程式在 `AutoTest.Freight.cs`） |

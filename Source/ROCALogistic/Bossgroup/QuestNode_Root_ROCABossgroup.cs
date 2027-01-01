@@ -64,11 +64,11 @@ namespace ROCALogistic
             quest.AddPart(arrival);
 
             quest.Letter(LetterDefOf.NeutralEvent, relatedFaction: faction, label: "ROCA_Boss_CalledLabel".Translate(bossLabel).CapitalizeFirst(),
-                text: "ROCA_Boss_CalledText".Translate(faction.NameColored, bossLabel, def.GetWaveDescription(waveIndex)));
+                text: "ROCA_Boss_CalledText".Translate(faction.NameColored, bossLabel));
             // Biotech's own letter, when there is one.
             LetterDef letter = DefDatabase<LetterDef>.GetNamedSilentFail("Bossgroup") ?? LetterDefOf.ThreatBig;
             quest.Letter(letter, arrives, relatedFaction: faction, lookTargets: bosses, label: "ROCA_Boss_ArrivedLabel".Translate(bossLabel).CapitalizeFirst(),
-                text: "ROCA_Boss_ArrivedText".Translate(faction.NameColored, def.LeaderDescription, def.GetWaveDescription(waveIndex)));
+                text: "ROCA_Boss_ArrivedText".Translate(faction.NameColored, def.LeaderDescription));
             quest.Alert("ROCA_Boss_Alert".Translate(bossLabel).CapitalizeFirst(), "ROCA_Boss_AlertText".Translate(bossLabel, def.GetWaveDescription(waveIndex)),
                 critical: true, inSignalDisable: arrives);
 

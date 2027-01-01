@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <ROCA_Ceremony_MenuLabel>{0} (promotion ceremony)</ROCA_Ceremony_MenuLabel>
-  <ROCA_Ceremony_MenuDesc>Officer promotions are conferred by a superior officer. A superior officer in the colony will preside over a promotion ceremony; off-duty soldiers fall in to witness it. If nobody in the colony is senior enough, headquarters sends an officer to confer the rank instead.</ROCA_Ceremony_MenuDesc>
+  <ROCA_Ceremony_MenuDesc>A superior officer in the colony presides over a promotion ceremony; off-duty soldiers fall in to witness it.</ROCA_Ceremony_MenuDesc>
   <ROCA_Ceremony_Gizmo>Promotion ceremony</ROCA_Ceremony_Gizmo>
   <ROCA_Ceremony_GizmoDesc>Hold a promotion ceremony on this assembly ground for a soldier who qualifies for an open officer billet. A superior officer on the map presides.</ROCA_Ceremony_GizmoDesc>
   <ROCA_Ceremony_PresidedBy>Presided by {0} ({1})</ROCA_Ceremony_PresidedBy>
@@ -28,7 +28,7 @@ From now on {0} is {1}'s superior, and {1} is {0}'s subordinate.</ROCA_Ceremony_
 
 {0}
 
-Select an assembly ground and use "Promotion ceremony". If there is none, build one from the Misc tab.</ROCA_Ceremony_AlertDesc>
+Select an assembly ground and use "Promotion ceremony".</ROCA_Ceremony_AlertDesc>
   <ROCA_Ceremony_NoCandidates>No soldier on this map can be promoted by ceremony right now.</ROCA_Ceremony_NoCandidates>
   <ROCA_Ceremony_RolePresider>presiding officer</ROCA_Ceremony_RolePresider>
   <ROCA_Ceremony_RoleCandidate>candidate</ROCA_Ceremony_RoleCandidate>

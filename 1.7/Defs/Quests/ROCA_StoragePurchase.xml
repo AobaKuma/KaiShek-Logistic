@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    倉儲貨物的戰功認購（DESIGN_LogisticsQuest.md）。詢問機率在 ROCA_LongStorage.xml 的 purchaseChance。
+    ROCA_CargoContentsDef：一種貨物（cargoKind）的價格與可能的內容，認購後打開貨箱時擲一次。
+    - meritPerCell：每格佔地的戰功；貨箱越大越貴，也裝得越多。
+    - 內容市價 = 戰功 × missionRewardSilverPerPoint（20 銀）× valueFactor；luckyChance 的機率改乘 luckyFactor。
+    - kinds：幾種東西，不超過貨箱佔地格數。maxCountPerCell：單一品項每格上限（預設 500），裝不下的價值改放別的品項。items：品項與權重。
+    CE 的槍枝彈藥在 1.7/CombatExtended/Patches/ROCA_DMC_CE.xml 加入。改完用 -Only exchange 量測平均市價。
+  -->
+
+  <LetterDef ParentName="CustomChoiceLetterBase">
+    <defName>ROCA_CargoPurchase</defName>
+    <letterClass>ROCALogistic.ChoiceLetter_ROCACargoPurchase</letterClass>
+  </LetterDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_General</defName>
+    <cargoKind>general</cargoKind>
+    <meritPerCell>15</meritPerCell>
+    <kinds>1~3</kinds>
+    <items>
+      <MealSurvivalPack>2</MealSurvivalPack>
+      <MedicineIndustrial>2</MedicineIndustrial>
+      <ComponentIndustrial>2</ComponentIndustrial>
+      <Steel>2</Steel>
+      <Plasteel>1</Plasteel>
+      <Cloth>1</Cloth>
+      <Beer>0.7</Beer>
+      <WoodLog>0.5</WoodLog>
+      <ROCA_Apparel_FieldUniform>1</ROCA_Apparel_FieldUniform>
+      <ROCA_Apparel_M1Helmet>1</ROCA_Apparel_M1Helmet>
+      <ROCA_Apparel_TacVest>1</ROCA_Apparel_TacVest>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_Ammo</defName>
+    <cargoKind>ammo</cargoKind>
+    <meritPerCell>15</meritPerCell>
+    <kinds>1~3</kinds>
+    <items>
+      <Shell_HighExplosive>3</Shell_HighExplosive>
+      <Shell_Incendiary>2</Shell_Incendiary>
+      <Shell_EMP>1</Shell_EMP>
+      <Shell_Firefoam>1</Shell_Firefoam>
+      <Shell_Smoke>1</Shell_Smoke>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_Gun</defName>
+    <cargoKind>gun</cargoKind>
+    <meritPerCell>20</meritPerCell>
+    <kinds>1~2</kinds>
+    <items>
+      <ROCA_T65AR>3</ROCA_T65AR>
+      <ROCA_T57R>3</ROCA_T57R>
+      <ROCA_T75K2HG>2</ROCA_T75K2HG>
+      <ROCA_T77SMG>2</ROCA_T77SMG>
+      <ROCA_T65K2AR>2</ROCA_T65K2AR>
+      <ROCA_T91AR>1</ROCA_T91AR>
+      <ROCA_T85GL>0.7</ROCA_T85GL>
+      <ROCA_T93K1SR>0.5</ROCA_T93K1SR>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_Missile</defName>
+    <cargoKind>missile</cargoKind>
+    <meritPerCell>25</meritPerCell>
+    <kinds>1~2</kinds>
+    <items>
+      <ROCA_M72Rocket>3</ROCA_M72Rocket>
+      <ROCA_GuidedMissile>2</ROCA_GuidedMissile>
+      <ROCA_Missile_TOW>2</ROCA_Missile_TOW>
+      <ROCA_Missile_Javelin>1</ROCA_Missile_Javelin>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_Instrument</defName>
+    <cargoKind>instrument</cargoKind>
+    <meritPerCell>20</meritPerCell>
+    <kinds>1~3</kinds>
+    <items>
+      <ComponentIndustrial>3</ComponentIndustrial>
+      <ComponentSpacer>2</ComponentSpacer>
+      <ROCA_Apparel_NVGPouch>2</ROCA_Apparel_NVGPouch>
+      <ROCA_Apparel_RadioBackpack>1</ROCA_Apparel_RadioBackpack>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_Fuel</defName>
+    <cargoKind>fuel</cargoKind>
+    <meritPerCell>8</meritPerCell>
+    <kinds>1~1</kinds>
+    <items>
+      <Chemfuel>1</Chemfuel>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+  <ROCALogistic.ROCA_CargoContentsDef>
+    <defName>ROCA_CargoContents_Chemical</defName>
+    <cargoKind>chemical</cargoKind>
+    <meritPerCell>12</meritPerCell>
+    <kinds>1~2</kinds>
+    <items>
+      <Neutroamine>3</Neutroamine>
+      <MedicineIndustrial>1</MedicineIndustrial>
+      <Penoxycyline>1</Penoxycyline>
+      <Chemfuel>1</Chemfuel>
+    </items>
+  </ROCALogistic.ROCA_CargoContentsDef>
+
+</Defs>

@@ -12,7 +12,7 @@
   <ThingDef ParentName="ResourceBase">
     <defName>ROCA_DMC_FlightRecorder</defName>
     <label>flight recorder</label>
-    <description>The flight recorder of a liaison transport, commonly called the black box although it is painted orange. It has survived the crash and holds the flight data and cockpit voices of the last hours. The Defense Mobilization Command wants to know what brought the transport down; load it onto the transport they send for it.</description>
+    <description>The flight recorder of a liaison transport, commonly called the black box although it is painted orange. It has survived the crash and holds the flight data and cockpit voices of the last hours. The Defense Mobilization Command wants to know what brought the transport down.</description>
     <graphicData>
       <texPath>Things/Item/Special/ROCA/FlightRecorder</texPath>
       <graphicClass>Graphic_Single</graphicClass>

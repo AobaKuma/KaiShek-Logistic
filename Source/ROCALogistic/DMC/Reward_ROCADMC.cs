@@ -45,7 +45,7 @@ namespace ROCALogistic
                                 GUI.color = Color.white;
                             }
                         },
-                        () => Tip("ROCA_Reward_DMCFrontTip".Translate(ROCA_DMCSettingsDef.FrontDegree(front), CurrentFront())));
+                        () => Tip("ROCA_Reward_DMCFrontTip".Translate(CurrentFront())));
                 }
                 if (merit > 0)
                 {
@@ -58,7 +58,7 @@ namespace ROCALogistic
                                 GUI.DrawTexture(r, RewardDMCTex.Merit);
                             }
                         },
-                        () => Tip("ROCA_Reward_DMCMeritTip".Translate(merit, WorldComponent_DMC.Get?.merit ?? 0)));
+                        () => Tip("ROCA_Reward_DMCMeritTip".Translate(WorldComponent_DMC.Get?.merit ?? 0)));
                 }
             }
         }

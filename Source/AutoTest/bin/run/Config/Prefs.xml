@@ -2,13 +2,13 @@
 <PrefsData>
   <volumeMaster>1</volumeMaster>
   <volumeGame>1</volumeGame>
-  <volumeMusic>0.1707616</volumeMusic>
+  <volumeMusic>0</volumeMusic>
   <volumeAmbient>0.7235872</volumeAmbient>
   <volumeUI>1</volumeUI>
-  <screenWidth>1600</screenWidth>
-  <screenHeight>900</screenHeight>
-  <windowPositionX>2277</windowPositionX>
-  <windowPositionY>67</windowPositionY>
+  <screenWidth>1536</screenWidth>
+  <screenHeight>816</screenHeight>
+  <windowPositionX>-490</windowPositionX>
+  <windowPositionY>0</windowPositionY>
   <fullscreen>False</fullscreen>
   <scaleRelativeToSystem>True</scaleRelativeToSystem>
   <windowedSizeLogical>True</windowedSizeLogical>

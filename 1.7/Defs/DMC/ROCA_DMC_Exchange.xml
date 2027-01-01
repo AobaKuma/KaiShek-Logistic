@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!--
+    補給申請分頁的「兵員」（DESIGN_DefenseMobilizationCommand.md §5.5）。只扣「可用戰功」，不影響合作等級看的累計戰功。
+    ROCA_MeritOfferDef：
+    - meritCost／minCooperationLevel：價格與開放等級。cooldownDays：同一項目再次申請的間隔，0 = 只受戰功限制。
+    - deliveryDays：申請後幾天送達。
+    - soldierKind 決定背景與技能，以二等兵入伍並永久加入；soldierKit 取代該兵種原本的裝備
+      （原本的裝備市價遠高於戰功，會變成用戰功換裝備），品質依合作等級的 supplyQuality。
+  -->
+
+  <ROCALogistic.ROCA_MeritOfferDef>
+    <defName>ROCA_Merit_Infantryman</defName>
+    <label>infantry replacement</label>
+    <description>One private from a replacement depot, transferred to your unit for good. Able to fight, young enough to serve, and not asked for an opinion.</description>
+    <order>10</order>
+    <meritCost>80</meritCost>
+    <minCooperationLevel>2</minCooperationLevel>
+    <cooldownDays>15</cooldownDays>
+    <deliveryDays>1~3</deliveryDays>
+    <soldierKind>ROCA_Gar_Reservist</soldierKind>
+    <soldierKit>
+      <ROCA_Apparel_FieldUniform>1</ROCA_Apparel_FieldUniform>
+      <ROCA_Apparel_M1Helmet>1</ROCA_Apparel_M1Helmet>
+      <ROCA_T65AR>1</ROCA_T65AR>
+    </soldierKit>
+  </ROCALogistic.ROCA_MeritOfferDef>
+
+</Defs>

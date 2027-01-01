@@ -71,4 +71,28 @@
     </value>
   </Operation>
 
+  <!-- 戰功申請的步兵：CE 的步槍需要彈藥，隨身帶三個彈匣。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ROCALogistic.ROCA_MeritOfferDef[defName="ROCA_Merit_Infantryman"]/soldierKit</xpath>
+    <value>
+      <Ammo_556x45mmNATO_FMJ>90</Ammo_556x45mmNATO_FMJ>
+    </value>
+  </Operation>
+
+  <!-- 戰功認購的彈藥箱：加入三種制式槍彈。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ROCALogistic.ROCA_CargoContentsDef[defName="ROCA_CargoContents_Ammo"]/items</xpath>
+    <value>
+      <Ammo_556x45mmNATO_FMJ>5</Ammo_556x45mmNATO_FMJ>
+      <Ammo_762x51mmNATO_FMJ>4</Ammo_762x51mmNATO_FMJ>
+      <Ammo_9x19mmPara_FMJ>3</Ammo_9x19mmPara_FMJ>
+    </value>
+  </Operation>
+
+  <!-- CE 的拖式用 CE 的飛彈彈藥，沒有 ROCA_Missile_TOW。 -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/ROCALogistic.ROCA_CargoContentsDef[defName="ROCA_CargoContents_Missile"]/items/ROCA_Missile_TOW</xpath>
+    <value><Ammo_BGM71_HEAT>2</Ammo_BGM71_HEAT></value>
+  </Operation>
+
 </Patch>
